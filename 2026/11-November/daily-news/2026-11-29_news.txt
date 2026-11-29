@@ -12,4 +12,4 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. A public exploit dubbed 4HTTP2SHELL (also called 4HTTP2ROOT) was published on November 26 for the open-source Cacti network monitoring tool. Per BleepingComputer and The Hacker News, it chains four HTTP requests to run commands on a Cacti 1.2.31 server, but only when the guest account is enabled (it's off by default). No CVE yet; maintainers have merged fixes and say 1.2.32 is coming, and the advice for now is to turn guest access off. Meanwhile, somewhere a salesperson just wanted to see the graphs. What's the weirdest thing you've ever found left enabled "just for convenience"? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #Cacti #InfoSec #TicketClosed #ITLife #ITMemes #NetworkMonitoring #ZeroDay #TechHumor #Sysadminlife
 
-POST STATUS: PENDING (updated below after posting)
+POST STATUS: POSTED 2026-11-29 via Windsor from repo URL. Facebook: POSTED (post id 1514255875100332_122112450957552627). Instagram: POSTED (media id 17929170768451172).
