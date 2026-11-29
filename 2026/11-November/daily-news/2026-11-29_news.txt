@@ -1,0 +1,15 @@
+DATE: 2026-11-29
+FORMAT: 1080x1350 (4:5) Daily News satire card, customer: Sam from Sales, expert: Dr. Pat Reboot
+HEADLINE: MONITORING TOOL WATCHES EVERY DEVICE EXCEPT THE GUEST AT ITS FRONT DOOR
+SOURCE: https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution (BleepingComputer, Nov 27 2026); https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html (The Hacker News, Nov 27 2026, updated with fix details)
+FACTS USED: PoC 4HTTP2SHELL/4HTTP2ROOT published Nov 26 2026 by a researcher; four HTTP requests to command execution on Cacti Core 1.2.31 when the guest account is enabled (disabled by default); no CVE; Cacti maintainers merged fixes, 1.2.32 expected; mitigation = disable guest access. No in-the-wild exploitation reported as of Nov 27 (not stated on card). Researcher and affected organizations not named.
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. A public exploit dubbed 4HTTP2SHELL (also called 4HTTP2ROOT) was published on November 26 for the open-source Cacti network monitoring tool. Per BleepingComputer and The Hacker News, it chains four HTTP requests to run commands on a Cacti 1.2.31 server, but only when the guest account is enabled (it's off by default). No CVE yet; maintainers have merged fixes and say 1.2.32 is coming, and the advice for now is to turn guest access off. Meanwhile, somewhere a salesperson just wanted to see the graphs. What's the weirdest thing you've ever found left enabled "just for convenience"? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Cacti #InfoSec #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. A public exploit dubbed 4HTTP2SHELL (also called 4HTTP2ROOT) was published on November 26 for the open-source Cacti network monitoring tool. Per BleepingComputer and The Hacker News, it chains four HTTP requests to run commands on a Cacti 1.2.31 server, but only when the guest account is enabled (it's off by default). No CVE yet; maintainers have merged fixes and say 1.2.32 is coming, and the advice for now is to turn guest access off. Meanwhile, somewhere a salesperson just wanted to see the graphs. What's the weirdest thing you've ever found left enabled "just for convenience"? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Cacti #InfoSec #TicketClosed #ITLife #ITMemes #NetworkMonitoring #ZeroDay #TechHumor #Sysadminlife
+
+POST STATUS: PENDING (updated below after posting)
