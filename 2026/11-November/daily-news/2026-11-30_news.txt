@@ -12,6 +12,6 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. Akamai's status page says it is investigating an HTTP/3 issue that causes incomplete object delivery with HTTP 200 OK responses; its notice opened Nov 27 and, as of the latest update we found, the incident was still open. So the server says everything is fine, and the file says otherwise. Somewhere a salesperson is presenting half a slide. What's the most misleading "success" message you've ever had to explain to a user? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #Akamai #CDN #TicketClosed #ITLife #ITMemes #HTTP3 #NetworkEngineer #TechHumor #Sysadminlife
 
-POST STATUS: PENDING (pushed, posting next)
-Facebook: pending
-Instagram: pending
+POST STATUS: POSTED 2026-11-30 via Windsor from repo URL
+Facebook: POSTED (post id 1514255875100332_122113129671552627)
+Instagram: POSTED (media id 17970764058200123)
