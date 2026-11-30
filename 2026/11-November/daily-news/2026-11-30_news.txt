@@ -1,0 +1,17 @@
+DATE: 2026-11-30
+FORMAT: 1080x1350 (4:5) Daily News satire card, customer: Sam from Sales, expert: Dr. Pat Reboot
+HEADLINE: CDN SAYS "200 OK" WHILE DELIVERING ONLY PART OF THE FILE
+SOURCE: https://www.akamaistatus.com (Akamai Status, "Edge Delivery Issues": "We are investigating an issue with HTTP/3 related to incomplete object delivery with HTTP 200 OK responses", opened Nov 27 2026 04:26 UTC, update Nov 27 05:08 UTC: still investigating); status still open as of Nov 29 per isinternetup.com/updates/2026-11-29 (secondary, not verified against Akamai)
+FACTS USED: Vendor notice only; no cause, scope or fix published publicly (details are for customers). Card does not claim cause, impact size or that it is still unresolved today beyond "latest update found".
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Akamai's status page says it is investigating an HTTP/3 issue that causes incomplete object delivery with HTTP 200 OK responses; its notice opened Nov 27 and, as of the latest update we found, the incident was still open. So the server says everything is fine, and the file says otherwise. Somewhere a salesperson is presenting half a slide. What's the most misleading "success" message you've ever had to explain to a user? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Akamai #CDN #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Akamai's status page says it is investigating an HTTP/3 issue that causes incomplete object delivery with HTTP 200 OK responses; its notice opened Nov 27 and, as of the latest update we found, the incident was still open. So the server says everything is fine, and the file says otherwise. Somewhere a salesperson is presenting half a slide. What's the most misleading "success" message you've ever had to explain to a user? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Akamai #CDN #TicketClosed #ITLife #ITMemes #HTTP3 #NetworkEngineer #TechHumor #Sysadminlife
+
+POST STATUS: PENDING (pushed, posting next)
+Facebook: pending
+Instagram: pending
