@@ -1,0 +1,15 @@
+DATE: 2026-12-01
+FORMAT: 1080x1350 (4:5) Daily News satire card, customer: Brenda from Accounting, expert: Dr. Pat Reboot (rotation note: Sam ran Nov 29 and 30, so Brenda is next)
+HEADLINE: MICROSOFT HOTPATCHES ITS OWN HOTPATCH, NO RESTART REQUIRED
+SOURCE: https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2025/2026/kb5138318-windows-server-2025-security-update (Microsoft KB5138318, Nov 25 2026); also The Register, Nov 26: https://www.theregister.com/os-platforms/2026/11/26/microsoft-hotpatches-hotpatch-that-could-crash-windows-server-2025/5312301
+FACTS USED: Per Microsoft's note (quoted via ZeroDayFeed Nov 28; the Microsoft page itself was not fetched directly), after KB5131077 some Windows Server 2025 devices with Router Advertisement enabled and receiving time-bound IPv6 routes might stop with 0x139 when a route timer expires. KB5138318 (OS Build 26100.33732) released Nov 25 as an out-of-band hotpatch, installs without a restart. Story is 6 days old (slow news day; no other fresh, multi-source story found; not used before). No cause, exploitation or scale claims made.
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft's November hotpatch KB5131077 could crash some Windows Server 2025 machines with stop error 0x139 (KERNEL_SECURITY_CHECK_FAILURE) when an IPv6 route timer expired, so on Nov 25 it released out-of-band hotpatch KB5138318 to fix it, with no restart required. A patch to fix the patch that was supposed to end the reboots. What's the most ironic fix you've ever had to deploy? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #WindowsServer #Hotpatch #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft's November hotpatch KB5131077 could crash some Windows Server 2025 machines with stop error 0x139 (KERNEL_SECURITY_CHECK_FAILURE) when an IPv6 route timer expired, so on Nov 25 it released out-of-band hotpatch KB5138318 to fix it, with no restart required. A patch to fix the patch that was supposed to end the reboots. What's the most ironic fix you've ever had to deploy? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #ITSupport #TechHumor #WindowsServer #Hotpatch #Microsoft #Patching #ITLife #TicketClosed #TechMemes
+
+POST STATUS: NOT POSTED YET (updated below after Windsor posting)
