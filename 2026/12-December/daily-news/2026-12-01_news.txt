@@ -12,4 +12,4 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. Microsoft's November hotpatch KB5131077 could crash some Windows Server 2025 machines with stop error 0x139 (KERNEL_SECURITY_CHECK_FAILURE) when an IPv6 route timer expired, so on Nov 25 it released out-of-band hotpatch KB5138318 to fix it, with no restart required. A patch to fix the patch that was supposed to end the reboots. What's the most ironic fix you've ever had to deploy? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #ITSupport #TechHumor #WindowsServer #Hotpatch #Microsoft #Patching #ITLife #TicketClosed #TechMemes
 
-POST STATUS: NOT POSTED YET (updated below after Windsor posting)
+POST STATUS: POSTED 2026-12-01 via Windsor.ai from repo raw URL. Facebook: POSTED (post id 1514255875100332_122113656921552627, photo id 122113656885552627). Instagram: POSTED (media id 18203397832354310).
