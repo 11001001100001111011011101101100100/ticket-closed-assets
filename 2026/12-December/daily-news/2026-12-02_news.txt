@@ -1,0 +1,15 @@
+DATE: 2026-12-02
+FORMAT: 1080x1350 (4:5) Daily News satire card, customer: Sam from Sales, expert: Dr. Pat Reboot
+HEADLINE: ZOOM SSO CERTIFICATE EXPIRES ON SCHEDULE; EVERYONE WHO SAW IT COMING STILL SURPRISED
+SOURCE: https://www.zoomstatus.com/incidents/cgztynnc34tf (Zoom Status, "Zoom SSO Certificate Rotation 2026": old 2025/2026 certificate expires Dec 1 2026; new one available Nov 9; manual rotation needed if IdP lacks dynamic metadata refresh or auto-update is off) and https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067680
+FACTS USED: Vendor notice only. Card does not claim any real outage or lockout actually happened; no customer impact was verified. Story is 1-2 days old (expiry date Dec 1, notice Nov 9).
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Zoom's status page said its previously issued SSO certificate (2025/2026) would expire on Dec 1, 2026, and that admins whose identity provider cannot auto-refresh had to rotate to the new certificate (valid to May 27, 2027) by hand or SSO sign-in would stop working. The notice went up Nov 9. Somewhere a salesperson is on a client call asking why the login button now says no. What is the longest-lived certificate surprise you have had to fix on a deadline? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Zoom #SSO #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Zoom's status page said its previously issued SSO certificate (2025/2026) would expire on Dec 1, 2026, and that admins whose identity provider cannot auto-refresh had to rotate to the new certificate (valid to May 27, 2027) by hand or SSO sign-in would stop working. The notice went up Nov 9. Somewhere a salesperson is on a client call asking why the login button now says no. What is the longest-lived certificate surprise you have had to fix on a deadline? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Zoom #SSO #TicketClosed #ITLife #ITMemes #Certificates #SAML #TechHumor #Sysadminlife
+
+POST STATUS: pending
