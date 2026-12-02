@@ -12,4 +12,6 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. Zoom's status page said its previously issued SSO certificate (2025/2026) would expire on Dec 1, 2026, and that admins whose identity provider cannot auto-refresh had to rotate to the new certificate (valid to May 27, 2027) by hand or SSO sign-in would stop working. The notice went up Nov 9. Somewhere a salesperson is on a client call asking why the login button now says no. What is the longest-lived certificate surprise you have had to fix on a deadline? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #Zoom #SSO #TicketClosed #ITLife #ITMemes #Certificates #SAML #TechHumor #Sysadminlife
 
-POST STATUS: pending
+POST STATUS: POSTED 2026-12-02 via Windsor from repo URL
+Facebook: POSTED (post id 1514255875100332_122114406975552627)
+Instagram: POSTED (media id 18381272956208933)
