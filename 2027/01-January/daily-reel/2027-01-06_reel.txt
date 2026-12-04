@@ -1,6 +1,8 @@
 TICKET CLOSED: IT MEMES - REEL - 2027-01-06 (Wednesday)
 POST TIME: 8:00 PM ET
-VIDEO: 2027-01-06_reel.mp4 (1080x1920, about 11 s, silent)
+STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer sam, rebuilt 2026-12-04
+POSTING: Auto-post via Windsor (Claude scheduled job), Instagram create_video_post + Facebook create_reel
+VIDEO: 2027-01-06_reel.mp4 (1080x1920, about 11 s, original built-in sound: Ticket Closed intro/outro sting + effects)
 TITLE: "Can you see my screen?"
 
 CAPTION (Facebook and Instagram):

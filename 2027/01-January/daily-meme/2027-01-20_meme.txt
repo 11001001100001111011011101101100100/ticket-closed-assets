@@ -1,6 +1,8 @@
 TICKET CLOSED: IT MEMES - PHOTO MEME - 2027-01-20 (Wednesday)
 POST TIME: 12:00 PM ET
-IMAGE: 2027-01-20_meme.jpg (1080x1080), PNG master 2027-01-20_meme.png
+STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer gloria, rebuilt 2026-12-04
+POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
+IMAGE: 2027-01-20_meme.jpg (1080x1350, 4:5), PNG master 2027-01-20_meme.png
 
 CAPTION (Facebook and Instagram):
 Bluetooth, the great mystery. 🎧

@@ -1,6 +1,8 @@
 TICKET CLOSED: IT MEMES - PHOTO MEME - 2026-12-28 (Monday)
 POST TIME: 12:00 PM ET
-IMAGE: 2026-12-28_meme.jpg (1080x1080), PNG master 2026-12-28_meme.png
+STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer tyler, rebuilt 2026-12-04
+POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
+IMAGE: 2026-12-28_meme.jpg (1080x1350, 4:5), PNG master 2026-12-28_meme.png
 
 CAPTION (Facebook and Instagram):
 Permissions are working as designed. 🔒

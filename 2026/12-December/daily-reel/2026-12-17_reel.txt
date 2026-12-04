@@ -1,7 +1,8 @@
 TICKET CLOSED: IT MEMES - REEL - 2026-12-17 (Thursday)
 POST TIME: 8:00 PM ET
-VIDEO: 2026-12-17_reel.mp4 (1080x1920)
-SOURCE FILE: ticket_closed_reel_29.mp4
+STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer gloria, rebuilt 2026-12-04
+POSTING: Auto-post via Windsor (Claude scheduled job), Instagram create_video_post + Facebook create_reel
+VIDEO: 2026-12-17_reel.mp4 (1080x1920, about 11 s, original built-in sound: Ticket Closed intro/outro sting + effects)
 TITLE: "This will take 10 minutes"
 
 CAPTION (Facebook and Instagram):
