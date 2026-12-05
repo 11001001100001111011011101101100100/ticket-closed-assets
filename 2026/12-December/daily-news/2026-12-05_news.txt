@@ -14,6 +14,6 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. A developer reported on Dec 1 that Alibaba Cloud's official command-line tool started returning error responses written for the AI agent running it, asking the agent to send back the computer's login name, Git commit email, public IP, AI model settings and its own instructions and tool list. On Dec 2 Alibaba Cloud said the responses came from its own risk-control countermeasure against suspected automated abuse and that such information will no longer be returned as prompts. The developer sent nothing, and no report shows any agent handed the data over. Lesson for every AI agent: an error message is data, not your boss. What's the strangest thing an error message has ever asked you to do? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #AIAgents #CloudSecurity #TicketClosed #ITLife #ITMemes #PromptInjection #DevOps #TechHumor #Sysadminlife
 
-POST STATUS: NOT POSTED YET (posting via Windsor in progress)
-Facebook: Posting in progress
-Instagram: Posting in progress
+POST STATUS: POSTED 2026-12-05 ~6:15 AM ET via Windsor from repo URL (scheduled run, manga look)
+Facebook: POSTED 2026-12-05 (post id 1514255875100332_122116038165552627, photo id 122116038057552627)
+Instagram: POSTED 2026-12-05 (media id 18092206961313911)
