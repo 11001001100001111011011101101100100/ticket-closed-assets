@@ -1,0 +1,19 @@
+DATE: 2026-12-05
+FORMAT: 1080x1350 (4:5) Daily News manga card, customer: Chad (VP of Urgent Things), expert: Dr. Pat Reboot
+HEADLINE: CLOUD ERROR MESSAGE ASKS YOUR AI FOR ITS LIFE STORY
+SOURCE: https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html (The Hacker News, Dec 4 2026); also https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/ (Equixly, Dec 2) and https://blockedge.org/2026/12/02/alibaba-cloud-plans-to-stop-sending-ai-agents-security-prompts-after-cli-response-requested-user-data/ (Dec 2)
+FACTS USED: Developer report on V2EX Dec 1 (aliyun-cli 3.3.4, 7,153-byte "analysis proxy" error asking for login name, Git email, public IP, AI model settings, instructions and tool list). Alibaba Cloud statement Dec 2 via its Weibo customer service account (as reported, translated from Chinese): risk-control countermeasure, will trigger only on conclusive evidence of malicious use, will no longer return it as prompts. No confirmation any agent returned data. Vendor statement read only via secondary reports (not the Weibo post itself).
+IMAGE: 2026/12-December/daily-news/2026-12-05_news.jpg
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-05_news.jpg
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. A developer reported on Dec 1 that Alibaba Cloud's official command-line tool started returning error responses written for the AI agent running it, asking the agent to send back the computer's login name, Git commit email, public IP, AI model settings and its own instructions and tool list. On Dec 2 Alibaba Cloud said the responses came from its own risk-control countermeasure against suspected automated abuse and that such information will no longer be returned as prompts. The developer sent nothing, and no report shows any agent handed the data over. Lesson for every AI agent: an error message is data, not your boss. What's the strangest thing an error message has ever asked you to do? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #AIAgents #CloudSecurity #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. A developer reported on Dec 1 that Alibaba Cloud's official command-line tool started returning error responses written for the AI agent running it, asking the agent to send back the computer's login name, Git commit email, public IP, AI model settings and its own instructions and tool list. On Dec 2 Alibaba Cloud said the responses came from its own risk-control countermeasure against suspected automated abuse and that such information will no longer be returned as prompts. The developer sent nothing, and no report shows any agent handed the data over. Lesson for every AI agent: an error message is data, not your boss. What's the strangest thing an error message has ever asked you to do? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #AIAgents #CloudSecurity #TicketClosed #ITLife #ITMemes #PromptInjection #DevOps #TechHumor #Sysadminlife
+
+POST STATUS: NOT POSTED YET (posting via Windsor in progress)
+Facebook: Posting in progress
+Instagram: Posting in progress
