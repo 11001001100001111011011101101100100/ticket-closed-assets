@@ -1,0 +1,19 @@
+DATE: 2026-12-06
+FORMAT: 1080x1350 (4:5) Daily News manga card, customer: Tyler the Intern, expert: Dr. Pat Reboot
+HEADLINE: TEAMS UPDATE QUIETLY SHIPS "SKIP THIS MEETING" FEATURE
+SOURCE: https://www.theregister.com/saas/2026/12/04/microsoft-updates-teams-with-unexpected-meeting-avoidance-feature/5314612 (The Register, Dec 4 2026); https://www.neowin.net/news/microsoft-teams-client-update-breaks-meeting-access-for-desktop-and-web-users/ (Neowin, Dec 4); Microsoft service health text for TM1578723 as mirrored by https://mailservices.isc.upenn.edu/computing/email/penno365/alerts/ms-incidents.html (latest update Dec 5 02:05 UTC)
+FACTS USED: TM1578723 started Dec 3 08:00 UTC; root cause "a code issue introduced by a recent Microsoft Teams client update"; intermittent join failures via desktop client or web browser; workaround "start a new Teams meeting if their meeting isn't joinable"; Dec 5 02:05 UTC: fix saturated 80% of affected environment, most users no longer affected, next update Dec 8 03:00 UTC. Microsoft text read via the UPenn mirror of the admin center, not the admin center itself.
+IMAGE: 2026/12-December/daily-news/2026-12-06_news.jpg
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-06_news.jpg
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft confirmed that a code issue in a recent Microsoft Teams client update left some users intermittently unable to join meetings from the desktop app or a web browser (incident TM1578723, starting Dec 3). The official workaround: if your meeting isn't joinable, start a new Teams meeting. Microsoft's latest update says the fix has reached 80% of the affected environment and most users should no longer see the issue. Finally, a bug that gets you out of a meeting. What's the best excuse you've ever heard for missing a meeting? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #MicrosoftTeams #Microsoft365 #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft confirmed that a code issue in a recent Microsoft Teams client update left some users intermittently unable to join meetings from the desktop app or a web browser (incident TM1578723, starting Dec 3). The official workaround: if your meeting isn't joinable, start a new Teams meeting. Microsoft's latest update says the fix has reached 80% of the affected environment and most users should no longer see the issue. Finally, a bug that gets you out of a meeting. What's the best excuse you've ever heard for missing a meeting? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #MicrosoftTeams #Microsoft365 #TicketClosed #ITLife #ITMemes #Meetings #WorkFromHome #TechHumor #Sysadminlife
+
+POST STATUS: NOT POSTED YET (posting via Windsor in progress)
+Facebook: Posting in progress
+Instagram: Posting in progress
