@@ -14,6 +14,6 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. Microsoft confirmed that a code issue in a recent Microsoft Teams client update left some users intermittently unable to join meetings from the desktop app or a web browser (incident TM1578723, starting Dec 3). The official workaround: if your meeting isn't joinable, start a new Teams meeting. Microsoft's latest update says the fix has reached 80% of the affected environment and most users should no longer see the issue. Finally, a bug that gets you out of a meeting. What's the best excuse you've ever heard for missing a meeting? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #MicrosoftTeams #Microsoft365 #TicketClosed #ITLife #ITMemes #Meetings #WorkFromHome #TechHumor #Sysadminlife
 
-POST STATUS: NOT POSTED YET (posting via Windsor in progress)
-Facebook: Posting in progress
-Instagram: Posting in progress
+POST STATUS: POSTED 2026-12-06 ~6:20 AM ET via Windsor from repo URL (scheduled run, manga look)
+Facebook: POSTED 2026-12-06 (post id 1514255875100332_122116486845552627, photo id 122116486815552627)
+Instagram: POSTED 2026-12-06 (media id 18150598840578617)
