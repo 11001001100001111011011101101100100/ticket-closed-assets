@@ -4,7 +4,7 @@ ScriptName: ticketpost.py
 Author: David
 CreatedDate: 12/07/2026
 LastModified: 12/07/2026
-Version: 1.0
+Version: 1.0.1
 Description: Posts the four daily Ticket Closed slots (6 AM news, 12 PM meme, 2 PM fix, 8 PM Reel) to the Facebook Page
              and Instagram via Graph API v26.0, from the public assets repo (schedule.csv + raw URLs). Duplicate guard
              (local state + live Graph check), status write-back to schedule.csv, Healthchecks.io pings, ntfy alerts.
@@ -47,7 +47,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0"
+VERSION = "1.0.1"
 DEFAULT_CONF = "/etc/ticket-post/ticketpost.conf"
 DEFAULTS = {
     "graph_version": "v26.0", "graph_base": "https://graph.facebook.com", "rupload_base": "https://rupload.facebook.com",
@@ -461,8 +461,11 @@ def remote_find(cfg, platform, slot, day, caption):
                           {"type": "uploaded", "fields": "id,name,created_time,page_story_id", "limit": 30}).get("data", [])
             text_key, id_key = "name", "page_story_id"
         else:
+            # Reels AND normal videos (a fallback video post from Windsor or the box counts as today's Reel).
             items = graph(cfg, "GET", f"{cfg.v['page_id']}/video_reels",
                           {"fields": "id,description,created_time", "limit": 15}).get("data", [])
+            items += graph(cfg, "GET", f"{cfg.v['page_id']}/videos",
+                           {"type": "uploaded", "fields": "id,description,created_time", "limit": 15}).get("data", [])
             text_key, id_key = "description", "id"
         for it in items:
             when = parse_ts(it.get("created_time", "1970-01-01T00:00:00+0000"))
