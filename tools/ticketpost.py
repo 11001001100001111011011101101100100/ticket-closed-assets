@@ -4,7 +4,7 @@ ScriptName: ticketpost.py
 Author: David
 CreatedDate: 12/07/2026
 LastModified: 12/07/2026
-Version: 1.0.1
+Version: 1.0.3
 Description: Posts the four daily Ticket Closed slots (6 AM news, 12 PM meme, 2 PM fix, 8 PM Reel) to the Facebook Page
              and Instagram via Graph API v26.0, from the public assets repo (schedule.csv + raw URLs). Duplicate guard
              (local state + live Graph check), status write-back to schedule.csv, Healthchecks.io pings, ntfy alerts.
@@ -26,6 +26,10 @@ Commands:
   check                                                      token / repo / Healthchecks configuration check, posts nothing
   request-run                                                run the request file written by ticketpost-request (claudeops)
   heartbeat                                                  ping HC_URL_BOX (box alive)
+Reel covers (1.0.3): if daily-reel/YYYY-MM-DD_reel_cover.jpg exists on the repo, Instagram gets it as cover_url and
+  Facebook gets it as the preferred thumbnail (POST /{video_id}/thumbnails) after the Reel publishes. A cover problem
+  never fails or repeats a post: Instagram retries once without the cover, Facebook keeps the auto thumbnail.
+  Switches in ticketpost.conf: reel_cover = yes|no (both platforms), reel_fb_cover = yes|no (Facebook only).
 Exit codes: 0 ok (posted or already posted or dry-run), 75 content not ready yet (retry later), 1 failure, 2 usage.
 """
 import argparse
@@ -47,7 +51,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.1"
+VERSION = "1.0.3"
 DEFAULT_CONF = "/etc/ticket-post/ticketpost.conf"
 DEFAULTS = {
     "graph_version": "v26.0", "graph_base": "https://graph.facebook.com", "rupload_base": "https://rupload.facebook.com",
@@ -57,6 +61,7 @@ DEFAULTS = {
     "timezone": "America/New_York", "platforms": "facebook,instagram",
     "state_dir": "/var/lib/ticket-post", "runner": "HermesBox",
     "status_writeback": "yes", "early_minutes": "15", "reel_fb_fallback_video": "yes",
+    "reel_cover": "yes", "reel_fb_cover": "yes", "fb_cover_tries": "3", "fb_cover_wait_seconds": "20",
     "ig_poll_seconds": "15", "ig_poll_max_seconds": "600", "fb_reel_poll_max_seconds": "300",
 }
 SLOTS = {
@@ -294,6 +299,7 @@ def parse_txt_captions(text):
 
 class Content:
     def __init__(self, slot, day, path, url, captions, row_n, sha, rows, idx, csv_path):
+        self.cover_notes = {}
         self.slot, self.day, self.path, self.url, self.captions = slot, day, path, url, captions
         self.row_n, self.sha, self.rows, self.idx, self.csv_path = row_n, sha, rows, idx, csv_path
 
@@ -532,12 +538,14 @@ def fb_reel(cfg, c):
                  "description": c.captions["facebook"]}, timeout=120)
     if not fin.get("success", False) and not fin.get("post_id"):
         raise ApiError(0, None, None, "reel publish not confirmed")
+    c.fb_video_id = vid
     return fin.get("post_id") or vid
 
 
 def fb_video_fallback(cfg, c):
     r = graph(cfg, "POST", f"{cfg.v['page_id']}/videos",
               {"file_url": c.url, "description": c.captions["facebook"], "published": "true"}, timeout=300)
+    c.fb_video_id = r.get("id")
     return r.get("id")
 
 
@@ -550,6 +558,7 @@ def ig_publish(cfg, c, cover_url=None):
         params.update({"media_type": "REELS", "video_url": c.url, "share_to_feed": "true"})
         if cover_url:
             params["cover_url"] = cover_url
+            c.cover_notes["instagram"] = "cover_url"
     container = None
     for attempt in range(3):  # first fetch from raw.githubusercontent can time out on Meta's side
         try:
@@ -559,6 +568,11 @@ def ig_publish(cfg, c, cover_url=None):
             if e.auth or attempt == 2:
                 raise
             log("warn", "instagram container create failed, retrying", error=str(e), attempt=attempt + 1)
+            if attempt == 1 and "cover_url" in params:
+                # last try goes without the custom cover so a cover problem can never block the Reel
+                params.pop("cover_url")
+                c.cover_notes["instagram"] = "dropped after errors (first frame used)"
+                log("warn", "instagram: last try without cover_url")
             time.sleep(20 * (attempt + 1))
     if not container:
         raise ApiError(0, None, None, "no container id")
@@ -578,12 +592,62 @@ def ig_publish(cfg, c, cover_url=None):
 
 
 def cover_url_for(cfg, c):
-    """Optional Reel cover: <date>_reel_cover.jpg next to the Reel. Used for Instagram cover_url when it exists."""
-    if SLOTS[c.slot][5] != "reel":
+    """Optional Reel cover: <date>_reel_cover.jpg next to the Reel (public raw URL), or None. Checked once per run."""
+    if SLOTS[c.slot][5] != "reel" or not cfg.yes("reel_cover"):
         return None
-    p = c.path.rsplit(".", 1)[0] + "_cover.jpg"
-    st, ctype, _ = head(cfg.raw_url(p))
-    return cfg.raw_url(p) if st == 200 and "jpeg" in ctype else None
+    if not hasattr(c, "_cover"):
+        p = c.path.rsplit(".", 1)[0] + "_cover.jpg"
+        st, ctype, size = head(cfg.raw_url(p))
+        ok = st == 200 and ("jpeg" in ctype or "octet-stream" in ctype) and 0 <= size <= MAX_JPEG
+        c._cover = cfg.raw_url(p) if ok else None
+        if st == 200 and not ok:
+            log("warn", "reel cover present but not usable (type/size); using the default cover", type=ctype, size=size)
+    return c._cover
+
+
+def multipart(fields, files):
+    """multipart/form-data body (stdlib). files: {name: (filename, bytes, content_type)}."""
+    boundary = "----ticketpost" + hashlib.sha1(str(time.time()).encode()).hexdigest()[:16]
+    out = io.BytesIO()
+    for k, v in fields.items():
+        out.write(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    for k, (fn, data, ctype) in files.items():
+        out.write(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"; filename="{fn}"\r\n'
+                  f'Content-Type: {ctype}\r\n\r\n'.encode())
+        out.write(data)
+        out.write(b"\r\n")
+    out.write(f"--{boundary}--\r\n".encode())
+    return out.getvalue(), f"multipart/form-data; boundary={boundary}"
+
+
+def fb_cover(cfg, c, video_id, cover_url):
+    """Best effort: set the Facebook Reel/video thumbnail. Returns a short note; never raises."""
+    try:
+        req = urllib.request.Request(cover_url, headers={"User-Agent": f"ticketpost/{VERSION}"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = r.read(10 * 1024 * 1024 + 1)
+        if len(data) > 10 * 1024 * 1024 or data[:2] != b"\xff\xd8":
+            return "skipped (cover is not a JPEG under 10 MB)"
+    except Exception as e:  # noqa: BLE001 - cover is optional
+        return f"skipped (download failed: {e.__class__.__name__})"
+    url = f"{cfg.v['graph_base'].rstrip('/')}/{cfg.v['graph_version']}/{video_id}/thumbnails"
+    last = ""
+    for k in range(max(1, cfg.i("fb_cover_tries"))):
+        if k:
+            time.sleep(cfg.i("fb_cover_wait_seconds"))  # the video may still be processing
+        body, ctype = multipart({"is_preferred": "true", "access_token": cfg.token},
+                                {"source": (os.path.basename(cover_url), data, "image/jpeg")})
+        try:
+            r = http_json("POST", url, headers={"Content-Type": ctype}, body=body, timeout=120)
+            if r.get("success", True):
+                return "thumbnail set"
+            last = "not confirmed"
+        except ApiError as e:
+            last = str(e)
+            if e.auth:
+                break
+    log("warn", "facebook reel cover not set (auto thumbnail kept)", error=last)
+    return f"not set ({last[:120]})"
 
 
 def publish(cfg, platform, c):
@@ -592,14 +656,21 @@ def publish(cfg, platform, c):
         if kind == "photo":
             return fb_photo(cfg, c), "photo"
         try:
-            return fb_reel(cfg, c), "reel"
+            res = fb_reel(cfg, c), "reel"
         except ApiError as e:
             # Fall back to a normal video post ONLY when the Reel was refused up front (permission/unsupported),
             # never after a possibly-successful publish (that could double-post).
             if cfg.yes("reel_fb_fallback_video") and e.http in (400, 403) and getattr(e, "phase", "") == "start":
                 log("warn", "facebook reel refused, trying normal video post", error=str(e))
-                return fb_video_fallback(cfg, c), "video"
-            raise
+                res = fb_video_fallback(cfg, c), "video"
+            else:
+                raise
+        # The post is already live here: the cover step is best effort and can never fail or repeat the post.
+        cover = cover_url_for(cfg, c)
+        vid = getattr(c, "fb_video_id", None)
+        if cover and vid and cfg.yes("reel_fb_cover"):
+            c.cover_notes["facebook"] = fb_cover(cfg, c, vid, cover)
+        return res
     return ig_publish(cfg, c, cover_url_for(cfg, c)), ("reel" if kind == "reel" else "image")
 
 
@@ -754,7 +825,9 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                     summary["platforms"][p] = "previous attempt pending, not retried yet"
                     continue
             if cfg.dry:
-                summary["platforms"][p] = f"DRY RUN: would post {SLOTS[slot][5]} {c.path}"
+                cov = cover_url_for(cfg, c)
+                summary["platforms"][p] = f"DRY RUN: would post {SLOTS[slot][5]} {c.path}" + (
+                    f" with cover {cov.rsplit('/', 1)[-1]}" if cov else "")
                 continue
             day_st[p] = {"state": "PENDING", "ts": time.time()}
             save_state(cfg, st)
@@ -762,9 +835,11 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                 pid, kind = publish(cfg, p, c)
                 entry = {"state": "POSTED", "id": pid, "kind": kind, "at": cfg.now().isoformat(timespec="seconds"),
                          "at_local": cfg.now().strftime("%Y-%m-%d %I:%M %p ET"), "by": cfg.v["runner"], "source": source}
+                if c.cover_notes.get(p):
+                    entry["cover"] = c.cover_notes[p]
                 day_st[p] = entry
                 results[p] = entry
-                summary["platforms"][p] = f"POSTED ({kind} id {pid})"
+                summary["platforms"][p] = f"POSTED ({kind} id {pid})" + (f", cover: {entry['cover']}" if entry.get("cover") else "")
                 log("info", f"posted {name} to {p}", slot=slot, id=pid)
             except ApiError as e:
                 day_st[p] = {"state": "FAILED" if not e.transient else "PENDING", "ts": time.time(), "error": str(e)[:200]}
