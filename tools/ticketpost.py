@@ -4,7 +4,7 @@ ScriptName: ticketpost.py
 Author: David
 CreatedDate: 12/07/2026
 LastModified: 12/07/2026
-Version: 1.0.2
+Version: 1.0.3
 Description: Posts the four daily Ticket Closed slots (6 AM news, 12 PM meme, 2 PM fix, 8 PM Reel) to the Facebook Page
              and Instagram via Graph API v26.0, from the public assets repo (schedule.csv + raw URLs). Duplicate guard
              (local state + live Graph check), status write-back to schedule.csv, Healthchecks.io pings, ntfy alerts.
@@ -26,7 +26,7 @@ Commands:
   check                                                      token / repo / Healthchecks configuration check, posts nothing
   request-run                                                run the request file written by ticketpost-request (claudeops)
   heartbeat                                                  ping HC_URL_BOX (box alive)
-Reel covers (1.0.2): if daily-reel/YYYY-MM-DD_reel_cover.jpg exists on the repo, Instagram gets it as cover_url and
+Reel covers (1.0.3): if daily-reel/YYYY-MM-DD_reel_cover.jpg exists on the repo, Instagram gets it as cover_url and
   Facebook gets it as the preferred thumbnail (POST /{video_id}/thumbnails) after the Reel publishes. A cover problem
   never fails or repeats a post: Instagram retries once without the cover, Facebook keeps the auto thumbnail.
   Switches in ticketpost.conf: reel_cover = yes|no (both platforms), reel_fb_cover = yes|no (Facebook only).
@@ -51,7 +51,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 DEFAULT_CONF = "/etc/ticket-post/ticketpost.conf"
 DEFAULTS = {
     "graph_version": "v26.0", "graph_base": "https://graph.facebook.com", "rupload_base": "https://rupload.facebook.com",
