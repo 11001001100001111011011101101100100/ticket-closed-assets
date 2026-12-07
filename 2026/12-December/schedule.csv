@@ -244,7 +244,7 @@ Restart-Service -Name Audiosrv -Force
 
 Heads up: Audio may cut out for a second while it restarts. Why it works: the audio service can stall after sleep, a dock change or an update. Ticket closed. (Resolution: sound back.)
 Save this for the next time you need it.
-#Audio #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+#Audio #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed","Posted 2026-12-07 via Windsor (post id 1514255875100332_122117286303552627, photo id 122117286279552627)",Posted 2026-12-07 via Windsor (media id 18121426934599015),Meta scheduler retired 2026-12-04
 2026-12-07,Mon,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-07_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-07_reel.mp4,"Known since forever. 🐛
 
 What's an IT ""known issue"" you've lived with forever? 👇 Follow for daily IT memes!
