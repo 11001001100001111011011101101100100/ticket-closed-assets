@@ -1,0 +1,19 @@
+DATE: 2026-12-07
+FORMAT: 1080x1350 (4:5) Daily News manga card, customer: Gloria, CEO, expert: Dr. Pat Reboot
+HEADLINE: NEW EXCHANGE ZERO-DAY GETS MAY'S FIX, AGAIN
+SOURCE: https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/ (SecurityWeek, Dec 7 2026; Microsoft warning Sunday Dec 6); also reported by BleepingComputer Dec 7 (page not readable from this run)
+FACTS USED: CVE-2026-145693, CVSS 9.3; spoofing/XSS flaw in on-prem Exchange OWA exploited via crafted email, no authentication needed; Exchange SE affected, 2016/2019 unsupported and "permanently vulnerable", Exchange Online not affected; no patch yet, SE security update promised with no date; interim fix is the same mitigation used for May's CVE-2026-42897. Read through a fetch agent (stored copy of SecurityWeek); Microsoft's own advisory not opened. The Dec 6 date is inferred from "on Sunday" in the article.
+IMAGE: 2026/12-December/daily-news/2026-12-07_news.jpg
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-07_news.jpg
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft warned on Dec 6 that attackers are exploiting a new Exchange Server flaw, CVE-2026-145693 (CVSS 9.3), in Outlook Web Access: a crafted email can run JavaScript in a user's OWA session. Exchange Server Subscription Edition is affected, Exchange 2016 and 2019 are out of support, and Exchange Online is not affected. No patch exists yet, and the interim fix is the same mitigation Microsoft used for last May's OWA bug, switched back on. A zero-day with a hand-me-down fix. What's the oldest workaround you've ever had to dust off? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Exchange #Microsoft #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft warned on Dec 6 that attackers are exploiting a new Exchange Server flaw, CVE-2026-145693 (CVSS 9.3), in Outlook Web Access: a crafted email can run JavaScript in a user's OWA session. Exchange Server Subscription Edition is affected, Exchange 2016 and 2019 are out of support, and Exchange Online is not affected. No patch exists yet, and the interim fix is the same mitigation Microsoft used for last May's OWA bug, switched back on. A zero-day with a hand-me-down fix. What's the oldest workaround you've ever had to dust off? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Exchange #Microsoft #TicketClosed #ITLife #ITMemes #ZeroDay #CyberSecurity #TechHumor #Sysadminlife
+
+POST STATUS: NOT POSTED YET (posting via Windsor in progress)
+Facebook: Posting in progress
+Instagram: Posting in progress
