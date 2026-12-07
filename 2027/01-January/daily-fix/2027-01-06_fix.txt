@@ -12,7 +12,10 @@ Open PowerShell and run:
 Get-FileHash .\setup.exe -Algorithm SHA256
 
 Heads up: setup.exe is an example. Only trust a hash from the publisher's own site. Why it works: any change to the file changes the hash completely. Ticket closed. (Resolution: hash verified.)
-#Security #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Do you check the hash on downloads, or is that just for the brave? 👇 Follow for daily IT memes!
+
+#Security #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Compare the file's hash with the one the publisher lists. If they differ, don't run it.
@@ -22,4 +25,7 @@ Get-FileHash .\setup.exe -Algorithm SHA256
 
 Heads up: setup.exe is an example. Only trust a hash from the publisher's own site. Why it works: any change to the file changes the hash completely. Ticket closed. (Resolution: hash verified.)
 Save this for the next time you need it.
-#Security #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Do you check the hash on downloads, or is that just for the brave? 👇 Follow for daily IT memes!
+
+#Security #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

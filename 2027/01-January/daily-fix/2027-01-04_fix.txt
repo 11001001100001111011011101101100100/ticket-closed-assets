@@ -12,7 +12,10 @@ Open PowerShell and run:
 Test-Connection PC01 -Count 2 -Quiet
 
 Heads up: PC01 is an example. Firewalls can block pings, so False isn't proof it's off. Why it works: it sends two pings and returns True or False. Ticket closed. (Resolution: ping answered.)
-#RemoteSupport #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Ping first, or straight to remote in? 👇 Follow for daily IT memes!
+
+#RemoteSupport #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 First Monday back. Before you open a ticket, check whether the machine answers at all.
@@ -22,4 +25,7 @@ Test-Connection PC01 -Count 2 -Quiet
 
 Heads up: PC01 is an example. Firewalls can block pings, so False isn't proof it's off. Why it works: it sends two pings and returns True or False. Ticket closed. (Resolution: ping answered.)
 Save this for the next time you need it.
-#RemoteSupport #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Ping first, or straight to remote in? 👇 Follow for daily IT memes!
+
+#RemoteSupport #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

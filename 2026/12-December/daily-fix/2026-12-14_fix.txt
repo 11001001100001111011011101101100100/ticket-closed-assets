@@ -13,7 +13,10 @@ manage-bde -protectors -get C:
 manage-bde -status C:
 
 Heads up: The output shows a recovery password. Treat it like a password. Never post it. Why it works: the key is usually also stored in AD or your account. Ticket closed. (Resolution: key located.)
-#BitLocker #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Where do you keep BitLocker recovery keys so you're not hunting at 7 AM? 👇 Follow for daily IT memes!
+
+#BitLocker #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Find the key before the prompt becomes a crisis. Check the protectors and the status.
@@ -24,4 +27,7 @@ manage-bde -status C:
 
 Heads up: The output shows a recovery password. Treat it like a password. Never post it. Why it works: the key is usually also stored in AD or your account. Ticket closed. (Resolution: key located.)
 Save this for the next time you need it.
-#BitLocker #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Where do you keep BitLocker recovery keys so you're not hunting at 7 AM? 👇 Follow for daily IT memes!
+
+#BitLocker #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

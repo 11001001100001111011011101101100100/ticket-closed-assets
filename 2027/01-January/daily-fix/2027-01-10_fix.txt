@@ -14,7 +14,10 @@ Set-ItemProperty -Path $p -Name HideFileExt -Value 0
 Stop-Process -Name explorer -Force
 
 Heads up: Explorer restarts and open folder windows close. Save your work first. Why it works: Windows hides known extensions by default, and attackers count on it. Ticket closed. (Resolution: extensions visible.)
-#Security #Phishing #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Do you turn on file extensions on every PC you touch? 👇 Follow for daily IT memes!
+
+#Security #Phishing #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Show the extensions. invoice.pdf.exe looks very different when you can read the .exe.
@@ -26,4 +29,7 @@ Stop-Process -Name explorer -Force
 
 Heads up: Explorer restarts and open folder windows close. Save your work first. Why it works: Windows hides known extensions by default, and attackers count on it. Ticket closed. (Resolution: extensions visible.)
 Save this for the next time you need it.
-#Security #Phishing #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Do you turn on file extensions on every PC you touch? 👇 Follow for daily IT memes!
+
+#Security #Phishing #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

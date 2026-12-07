@@ -14,7 +14,10 @@ Get-Process | Sort-Object WorkingSet64 -Descending |
   @{n='MB'; e={[int]($_.WorkingSet64/1MB)}}
 
 Heads up: Browsers split into many processes. Add up the rows with the same name. Why it works: working set is the memory a process holds right now, shown here in MB. Ticket closed. (Resolution: RAM hog found.)
-#Performance #Memory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Which app is the biggest RAM hog in your office? 👇 Follow for daily IT memes!
+
+#Performance #Memory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Before you blame the hardware, check what's actually holding the memory.
@@ -26,4 +29,7 @@ Get-Process | Sort-Object WorkingSet64 -Descending |
 
 Heads up: Browsers split into many processes. Add up the rows with the same name. Why it works: working set is the memory a process holds right now, shown here in MB. Ticket closed. (Resolution: RAM hog found.)
 Save this for the next time you need it.
-#Performance #Memory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Which app is the biggest RAM hog in your office? 👇 Follow for daily IT memes!
+
+#Performance #Memory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

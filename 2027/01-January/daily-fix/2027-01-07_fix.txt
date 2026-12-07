@@ -12,7 +12,10 @@ Open PowerShell and run:
 Get-Content "$env:SystemRoot\System32\drivers\etc\hosts"
 
 Heads up: Lines starting with # are comments. Back up the file before you edit it as admin. Why it works: a hosts entry beats DNS, so one stale line can break one site. Ticket closed. (Resolution: hosts checked.)
-#Networking #DNS #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Ever found something weird in a hosts file? What was it? 👇 Follow for daily IT memes!
+
+#Networking #DNS #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 One PC can't reach a site the others can? Check the hosts file for a leftover override.
@@ -22,4 +25,7 @@ Get-Content "$env:SystemRoot\System32\drivers\etc\hosts"
 
 Heads up: Lines starting with # are comments. Back up the file before you edit it as admin. Why it works: a hosts entry beats DNS, so one stale line can break one site. Ticket closed. (Resolution: hosts checked.)
 Save this for the next time you need it.
-#Networking #DNS #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Ever found something weird in a hosts file? What was it? 👇 Follow for daily IT memes!
+
+#Networking #DNS #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

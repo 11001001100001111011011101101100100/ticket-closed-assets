@@ -13,7 +13,10 @@ powercfg /requests
 powercfg /lastwake
 
 Heads up: Empty lists mean nothing is blocking sleep right now. Why it works: it names the app, driver or device holding Windows awake. Ticket closed. (Resolution: sleep restored.)
-#Power #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+What's the strangest thing you've caught waking a PC at night? 👇 Follow for daily IT memes!
+
+#Power #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Find out what is keeping it awake, and what woke it last.
@@ -24,4 +27,7 @@ powercfg /lastwake
 
 Heads up: Empty lists mean nothing is blocking sleep right now. Why it works: it names the app, driver or device holding Windows awake. Ticket closed. (Resolution: sleep restored.)
 Save this for the next time you need it.
-#Power #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+What's the strangest thing you've caught waking a PC at night? 👇 Follow for daily IT memes!
+
+#Power #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

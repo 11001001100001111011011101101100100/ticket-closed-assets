@@ -13,7 +13,10 @@ systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
   /C:"System Boot Time" /C:"Total Physical Memory"
 
 Heads up: systeminfo takes a few seconds to run. Output follows your system language. Why it works: findstr keeps just the lines you asked for. Ticket closed. (Resolution: specs listed.)
-#Inventory #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+What's the first spec you check on a ticket? 👇 Follow for daily IT memes!
+
+#Inventory #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 OS, version, boot time and memory in one command, filtered so you don't scroll.
@@ -24,4 +27,7 @@ systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
 
 Heads up: systeminfo takes a few seconds to run. Output follows your system language. Why it works: findstr keeps just the lines you asked for. Ticket closed. (Resolution: specs listed.)
 Save this for the next time you need it.
-#Inventory #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+What's the first spec you check on a ticket? 👇 Follow for daily IT memes!
+
+#Inventory #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

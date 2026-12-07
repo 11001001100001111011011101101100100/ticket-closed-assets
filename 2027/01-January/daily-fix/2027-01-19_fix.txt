@@ -13,7 +13,10 @@ Open PowerShell as Administrator and run:
   -ComputerName PC01).LastBootUpTime
 
 Heads up: PC01 is an example. Needs remote management access and a free firewall path. Why it works: the OS records its last boot time, and CIM can read it remotely. Ticket closed. (Resolution: uptime known.)
-#RemoteSupport #CIM #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+What's the longest uptime you've found on a remote PC? 👇 Follow for daily IT memes!
+
+#RemoteSupport #CIM #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Ask the remote PC when it last started. No need to bother the user.
@@ -24,4 +27,7 @@ Open PowerShell as Administrator and run:
 
 Heads up: PC01 is an example. Needs remote management access and a free firewall path. Why it works: the OS records its last boot time, and CIM can read it remotely. Ticket closed. (Resolution: uptime known.)
 Save this for the next time you need it.
-#RemoteSupport #CIM #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+What's the longest uptime you've found on a remote PC? 👇 Follow for daily IT memes!
+
+#RemoteSupport #CIM #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

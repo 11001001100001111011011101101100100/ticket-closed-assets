@@ -14,7 +14,10 @@ Get-ChildItem C:\Users -Recurse -Filter "*.xlsx" `
   Select-Object -First 20 FullName, LastWriteTime
 
 Heads up: Slow on big drives. Change *.xlsx to the type you need. Why it works: the filter matches the extension while it walks the folders. Ticket closed. (Resolution: file found.)
-#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+What's the most lost file a user swore was "just there yesterday"? 👇 Follow for daily IT memes!
+
+#Productivity #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Month end. Search for it by extension instead of by memory.
@@ -26,4 +29,7 @@ Get-ChildItem C:\Users -Recurse -Filter "*.xlsx" `
 
 Heads up: Slow on big drives. Change *.xlsx to the type you need. Why it works: the filter matches the extension while it walks the folders. Ticket closed. (Resolution: file found.)
 Save this for the next time you need it.
-#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+What's the most lost file a user swore was "just there yesterday"? 👇 Follow for daily IT memes!
+
+#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

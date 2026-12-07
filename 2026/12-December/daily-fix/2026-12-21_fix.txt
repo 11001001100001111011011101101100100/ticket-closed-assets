@@ -13,7 +13,10 @@ powercfg /batteryreport /output "$env:USERPROFILE\battery.html"
 Start-Process "$env:USERPROFILE\battery.html"
 
 Heads up: Laptops only. A big gap between the two numbers means the battery is worn. Why it works: the report tracks health, cycles and recent usage. Ticket closed. (Resolution: battery diagnosed.)
-#Laptop #Battery #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+What's the worst battery health number you've seen in a battery report? 👇 Follow for daily IT memes!
+
+#Laptop #Battery #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Don't guess. Generate the battery report and compare design capacity to full charge capacity.
@@ -24,4 +27,7 @@ Start-Process "$env:USERPROFILE\battery.html"
 
 Heads up: Laptops only. A big gap between the two numbers means the battery is worn. Why it works: the report tracks health, cycles and recent usage. Ticket closed. (Resolution: battery diagnosed.)
 Save this for the next time you need it.
-#Laptop #Battery #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+What's the worst battery health number you've seen in a battery report? 👇 Follow for daily IT memes!
+
+#Laptop #Battery #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

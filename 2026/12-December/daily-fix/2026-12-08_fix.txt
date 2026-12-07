@@ -13,7 +13,10 @@ gpupdate /force
 gpresult /r
 
 Heads up: Some settings only apply after a sign-out or a restart. Why it works: gpresult shows what applied and which policies were filtered out. Ticket closed. (Resolution: policy applied.)
-#GroupPolicy #ActiveDirectory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+gpupdate /force: real fix or ritual? 👇 Follow for daily IT memes!
+
+#GroupPolicy #ActiveDirectory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Force a refresh, then see which policies actually landed.
@@ -24,4 +27,7 @@ gpresult /r
 
 Heads up: Some settings only apply after a sign-out or a restart. Why it works: gpresult shows what applied and which policies were filtered out. Ticket closed. (Resolution: policy applied.)
 Save this for the next time you need it.
-#GroupPolicy #ActiveDirectory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+gpupdate /force: real fix or ritual? 👇 Follow for daily IT memes!
+
+#GroupPolicy #ActiveDirectory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

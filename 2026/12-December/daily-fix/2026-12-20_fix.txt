@@ -13,7 +13,10 @@ Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } |
   Select-Object -First 5 TimeCreated, Id
 
 Heads up: No results means no unexpected restarts were logged. Why it works: Kernel-Power 41 is Windows noting the last shutdown was not clean. Ticket closed. (Resolution: crash explained.)
-#EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+What turned out to be behind your last surprise reboot? 👇 Follow for daily IT memes!
+
+#EventViewer #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Event 41 means it restarted without a clean shutdown. Look at the last five.
@@ -24,4 +27,7 @@ Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } |
 
 Heads up: No results means no unexpected restarts were logged. Why it works: Kernel-Power 41 is Windows noting the last shutdown was not clean. Ticket closed. (Resolution: crash explained.)
 Save this for the next time you need it.
-#EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+What turned out to be behind your last surprise reboot? 👇 Follow for daily IT memes!
+
+#EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

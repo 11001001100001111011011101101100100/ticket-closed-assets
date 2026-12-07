@@ -12,7 +12,10 @@ Open PowerShell and run:
 Get-NetAdapter | Select-Object Name, Status, MacAddress, LinkSpeed
 
 Heads up: Wi-Fi may use a random address per network. That's a privacy feature. Why it works: each adapter reports its physical address and link speed. Ticket closed. (Resolution: MAC found.)
-#Networking #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+How often do you need a MAC address on the job? 👇 Follow for daily IT memes!
+
+#Networking #Inventory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Allow-listing a device? Get the adapter name, status and MAC address.
@@ -22,4 +25,7 @@ Get-NetAdapter | Select-Object Name, Status, MacAddress, LinkSpeed
 
 Heads up: Wi-Fi may use a random address per network. That's a privacy feature. Why it works: each adapter reports its physical address and link speed. Ticket closed. (Resolution: MAC found.)
 Save this for the next time you need it.
-#Networking #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+How often do you need a MAC address on the job? 👇 Follow for daily IT memes!
+
+#Networking #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

@@ -12,7 +12,10 @@ Open PowerShell and run:
 Get-NetIPConfiguration
 
 Heads up: An address starting 169.254 means DHCP failed. Check the cable, Wi-Fi or DHCP server. Why it works: it shows the IP, gateway and DNS for every active adapter. Ticket closed. (Resolution: IP found.)
-#Networking #DHCP #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+How do your users describe "what's your IP address" back to you? 👇 Follow for daily IT memes!
+
+#Networking #DHCP #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Get the address, gateway and DNS in one view. Watch for anything starting with 169.254.
@@ -22,4 +25,7 @@ Get-NetIPConfiguration
 
 Heads up: An address starting 169.254 means DHCP failed. Check the cable, Wi-Fi or DHCP server. Why it works: it shows the IP, gateway and DNS for every active adapter. Ticket closed. (Resolution: IP found.)
 Save this for the next time you need it.
-#Networking #DHCP #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+How do your users describe "what's your IP address" back to you? 👇 Follow for daily IT memes!
+
+#Networking #DHCP #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

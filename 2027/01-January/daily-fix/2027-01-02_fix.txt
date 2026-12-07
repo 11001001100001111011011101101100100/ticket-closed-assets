@@ -12,7 +12,10 @@ Open PowerShell as Administrator and run:
 Get-LocalGroupMember -Group Administrators
 
 Heads up: Unexpected names deserve a closer look. Don't remove anyone until you know why they're there. Why it works: admin sprawl is how small mistakes become big ones. Ticket closed. (Resolution: admins reviewed.)
-#Security #LocalAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+How many surprise local admins did your last audit turn up? 👇 Follow for daily IT memes!
+
+#Security #LocalAdmin #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Know who has the keys. List the members of the local Administrators group.
@@ -22,4 +25,7 @@ Get-LocalGroupMember -Group Administrators
 
 Heads up: Unexpected names deserve a closer look. Don't remove anyone until you know why they're there. Why it works: admin sprawl is how small mistakes become big ones. Ticket closed. (Resolution: admins reviewed.)
 Save this for the next time you need it.
-#Security #LocalAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+How many surprise local admins did your last audit turn up? 👇 Follow for daily IT memes!
+
+#Security #LocalAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

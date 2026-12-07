@@ -13,7 +13,10 @@ Compress-Archive -Path "$env:USERPROFILE\Documents\Project" `
   -DestinationPath "$env:USERPROFILE\Desktop\Project.zip"
 
 Heads up: Example paths. Compress-Archive can fail on files over 2 GB in Windows PowerShell 5.1. Why it works: it packs the whole folder into one compressed file. Ticket closed. (Resolution: zipped.)
-#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Zip it or share a link? How do you send a whole folder? 👇 Follow for daily IT memes!
+
+#Productivity #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Zip the folder from the command line. One file instead of fifty attachments.
@@ -24,4 +27,7 @@ Compress-Archive -Path "$env:USERPROFILE\Documents\Project" `
 
 Heads up: Example paths. Compress-Archive can fail on files over 2 GB in Windows PowerShell 5.1. Why it works: it packs the whole folder into one compressed file. Ticket closed. (Resolution: zipped.)
 Save this for the next time you need it.
-#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Zip it or share a link? How do you send a whole folder? 👇 Follow for daily IT memes!
+
+#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

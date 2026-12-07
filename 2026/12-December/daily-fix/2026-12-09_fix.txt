@@ -14,7 +14,10 @@ Start-MpScan -ScanType QuickScan
 Get-MpThreat
 
 Heads up: Another antivirus in charge? Defender may be in passive mode. Why it works: fresh definitions matter more than the scan itself. Ticket closed. (Resolution: scanned.)
-#Defender #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Quick scan or full scan when a user says "I clicked something"? 👇 Follow for daily IT memes!
+
+#Defender #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Update the definitions, run a quick scan, then list anything it found.
@@ -26,4 +29,7 @@ Get-MpThreat
 
 Heads up: Another antivirus in charge? Defender may be in passive mode. Why it works: fresh definitions matter more than the scan itself. Ticket closed. (Resolution: scanned.)
 Save this for the next time you need it.
-#Defender #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Quick scan or full scan when a user says "I clicked something"? 👇 Follow for daily IT memes!
+
+#Defender #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

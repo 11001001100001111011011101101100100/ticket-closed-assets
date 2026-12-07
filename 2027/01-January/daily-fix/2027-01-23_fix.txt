@@ -13,7 +13,10 @@ Get-PhysicalDisk |
   Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus
 
 Heads up: Healthy here doesn't promise the drive is fine. Keep backups. Why it works: Windows tracks drive health through the storage stack. Ticket closed. (Resolution: disk healthy.)
-#Storage #Hardware #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Have you ever caught a dying drive before it died? 👇 Follow for daily IT memes!
+
+#Storage #Hardware #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Ask Windows what it thinks of the drive. Health and operational status for each disk.
@@ -24,4 +27,7 @@ Get-PhysicalDisk |
 
 Heads up: Healthy here doesn't promise the drive is fine. Keep backups. Why it works: Windows tracks drive health through the storage stack. Ticket closed. (Resolution: disk healthy.)
 Save this for the next time you need it.
-#Storage #Hardware #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Have you ever caught a dying drive before it died? 👇 Follow for daily IT memes!
+
+#Storage #Hardware #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

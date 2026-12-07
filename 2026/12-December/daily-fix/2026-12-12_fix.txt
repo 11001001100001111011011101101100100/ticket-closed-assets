@@ -13,7 +13,10 @@ netsh winsock reset
 netsh int ip reset
 
 Heads up: Custom network settings, including static IPs, may be reset. Note them first. Why it works: VPN clients and security tools can corrupt the network stack. Ticket closed. (Resolution: stack reset.)
-#Winsock #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+When was the last time a Winsock reset saved your day? 👇 Follow for daily IT memes!
+
+#Winsock #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 When nothing else works, reset the Winsock catalog and the IP stack, then reboot.
@@ -24,4 +27,7 @@ netsh int ip reset
 
 Heads up: Custom network settings, including static IPs, may be reset. Note them first. Why it works: VPN clients and security tools can corrupt the network stack. Ticket closed. (Resolution: stack reset.)
 Save this for the next time you need it.
-#Winsock #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+When was the last time a Winsock reset saved your day? 👇 Follow for daily IT memes!
+
+#Winsock #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

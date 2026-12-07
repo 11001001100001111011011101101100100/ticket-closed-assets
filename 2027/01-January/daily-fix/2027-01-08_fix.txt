@@ -15,7 +15,10 @@ Get-ItemProperty "$p\Internet Settings" |
   Select-Object ProxyEnable, ProxyServer
 
 Heads up: ProxyEnable 1 means the user proxy is on. A work PC may need one on purpose. Why it works: WinHTTP and the user settings use different proxy values. Ticket closed. (Resolution: proxy found.)
-#Networking #Proxy #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Has a leftover proxy setting ever wasted your afternoon? 👇 Follow for daily IT memes!
+
+#Networking #Proxy #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 A forgotten proxy setting can break browsing and updates. Check both places.
@@ -28,4 +31,7 @@ Get-ItemProperty "$p\Internet Settings" |
 
 Heads up: ProxyEnable 1 means the user proxy is on. A work PC may need one on purpose. Why it works: WinHTTP and the user settings use different proxy values. Ticket closed. (Resolution: proxy found.)
 Save this for the next time you need it.
-#Networking #Proxy #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Has a leftover proxy setting ever wasted your afternoon? 👇 Follow for daily IT memes!
+
+#Networking #Proxy #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

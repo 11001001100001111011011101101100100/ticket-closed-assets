@@ -14,7 +14,10 @@ Test-Path "$k\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired"
 Test-Path "$k\CurrentVersion\Component Based Servicing\RebootPending"
 
 Heads up: True means a restart is pending. False doesn't rule out every case. Why it works: Windows sets these keys when an install needs a reboot to finish. Ticket closed. (Resolution: reboot checked.)
-#Patching #NewYear #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+How many PCs in your shop are sitting on a pending restart right now? 👇 Follow for daily IT memes!
+
+#Patching #NewYear #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Before the year ends, check whether Windows is waiting for a restart.
@@ -26,4 +29,7 @@ Test-Path "$k\CurrentVersion\Component Based Servicing\RebootPending"
 
 Heads up: True means a restart is pending. False doesn't rule out every case. Why it works: Windows sets these keys when an install needs a reboot to finish. Ticket closed. (Resolution: reboot checked.)
 Save this for the next time you need it.
-#Patching #NewYear #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+How many PCs in your shop are sitting on a pending restart right now? 👇 Follow for daily IT memes!
+
+#Patching #NewYear #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

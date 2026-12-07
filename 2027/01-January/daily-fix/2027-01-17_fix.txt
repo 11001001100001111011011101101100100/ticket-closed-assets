@@ -12,7 +12,10 @@ Open PowerShell as Administrator and run:
 Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ResetServerAddresses
 
 Heads up: Don't use this on a PC that needs static DNS. Check the adapter name first. Why it works: it clears the manual servers so DHCP supplies them again. Ticket closed. (Resolution: DNS reset.)
-#DNS #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Ever found a PC still pointing at a DNS server that died years ago? 👇 Follow for daily IT memes!
+
+#DNS #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Hard-coded DNS from an old fix? Put the adapter back to getting DNS automatically.
@@ -22,4 +25,7 @@ Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ResetServerAddresses
 
 Heads up: Don't use this on a PC that needs static DNS. Check the adapter name first. Why it works: it clears the manual servers so DHCP supplies them again. Ticket closed. (Resolution: DNS reset.)
 Save this for the next time you need it.
-#DNS #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Ever found a PC still pointing at a DNS server that died years ago? 👇 Follow for daily IT memes!
+
+#DNS #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

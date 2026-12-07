@@ -13,7 +13,10 @@ Get-HotFix | Sort-Object InstalledOn -Descending |
   Select-Object -First 10 HotFixID, InstalledOn
 
 Heads up: Not every update type shows up here. Check Update history for the full list. Why it works: it reads the installed update log, newest first. Ticket closed. (Resolution: patches listed.)
-#Patching #Audit #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+How do you check which updates a PC actually has? 👇 Follow for daily IT memes!
+
+#Patching #Audit #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Year-end audit. List the ten most recent updates and when each one landed.
@@ -24,4 +27,7 @@ Get-HotFix | Sort-Object InstalledOn -Descending |
 
 Heads up: Not every update type shows up here. Check Update history for the full list. Why it works: it reads the installed update log, newest first. Ticket closed. (Resolution: patches listed.)
 Save this for the next time you need it.
-#Patching #Audit #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+How do you check which updates a PC actually has? 👇 Follow for daily IT memes!
+
+#Patching #Audit #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

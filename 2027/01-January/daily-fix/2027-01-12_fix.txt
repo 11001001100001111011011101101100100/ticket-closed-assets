@@ -12,7 +12,10 @@ Open Command Prompt as Administrator and run:
 wusa /uninstall /kb:1234567 /quiet /norestart
 
 Heads up: 1234567 is a placeholder. Check the KB number first. Removing a security update leaves the PC exposed. Why it works: wusa removes one installed update by its KB number. Ticket closed. (Resolution: update removed.)
-#PatchTuesday #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Which Patch Tuesday update did you have to roll back last? 👇 Follow for daily IT memes!
+
+#PatchTuesday #Patching #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Find the KB that landed before the problem started. If you must, remove that one update.
@@ -22,4 +25,7 @@ wusa /uninstall /kb:1234567 /quiet /norestart
 
 Heads up: 1234567 is a placeholder. Check the KB number first. Removing a security update leaves the PC exposed. Why it works: wusa removes one installed update by its KB number. Ticket closed. (Resolution: update removed.)
 Save this for the next time you need it.
-#PatchTuesday #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Which Patch Tuesday update did you have to roll back last? 👇 Follow for daily IT memes!
+
+#PatchTuesday #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

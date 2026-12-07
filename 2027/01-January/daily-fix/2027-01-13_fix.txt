@@ -14,7 +14,10 @@ $f = @{ LogName='System'; Level=2;
 Get-WinEvent -FilterHashtable $f -MaxEvents 10
 
 Heads up: No errors in the window? PowerShell says no events were found. That's good news. Why it works: Level 2 means Error, and the filter keeps only the last hour. Ticket closed. (Resolution: errors found.)
-#EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Event Viewer: first stop or last resort? 👇 Follow for daily IT memes!
+
+#EventViewer #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Pull the last ten system errors from the past hour. That is usually where the story starts.
@@ -26,4 +29,7 @@ Get-WinEvent -FilterHashtable $f -MaxEvents 10
 
 Heads up: No errors in the window? PowerShell says no events were found. That's good news. Why it works: Level 2 means Error, and the filter keeps only the last hour. Ticket closed. (Resolution: errors found.)
 Save this for the next time you need it.
-#EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Event Viewer: first stop or last resort? 👇 Follow for daily IT memes!
+
+#EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

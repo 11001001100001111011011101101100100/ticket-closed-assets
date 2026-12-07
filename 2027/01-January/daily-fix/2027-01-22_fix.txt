@@ -14,7 +14,10 @@ winget upgrade
 winget upgrade --all
 
 Heads up: Review the list first. Some apps close or restart during updates. Why it works: winget checks each installed app against its source. Ticket closed. (Resolution: apps updated.)
-#Winget #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+winget upgrade --all: brave or reckless? 👇 Follow for daily IT memes!
+
+#Winget #Patching #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 See what's out of date first. If the list looks right, update everything.
@@ -26,4 +29,7 @@ winget upgrade --all
 
 Heads up: Review the list first. Some apps close or restart during updates. Why it works: winget checks each installed app against its source. Ticket closed. (Resolution: apps updated.)
 Save this for the next time you need it.
-#Winget #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+winget upgrade --all: brave or reckless? 👇 Follow for daily IT memes!
+
+#Winget #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

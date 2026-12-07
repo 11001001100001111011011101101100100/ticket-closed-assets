@@ -14,7 +14,10 @@ Get-ChildItem "$env:USERPROFILE\Documents" -Recurse -File |
   Select-Object FullName, LastWriteTime
 
 Heads up: Slow on big folders. Change the path to check another location. Why it works: every file records when it was last written. Ticket closed. (Resolution: changes found.)
-#Troubleshooting #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+What did the user "not change" last time? 👇 Follow for daily IT memes!
+
+#Troubleshooting #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 List the files in Documents that changed in the last day. The logs and the file system agree more often than people do.
@@ -26,4 +29,7 @@ Get-ChildItem "$env:USERPROFILE\Documents" -Recurse -File |
 
 Heads up: Slow on big folders. Change the path to check another location. Why it works: every file records when it was last written. Ticket closed. (Resolution: changes found.)
 Save this for the next time you need it.
-#Troubleshooting #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+What did the user "not change" last time? 👇 Follow for daily IT memes!
+
+#Troubleshooting #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

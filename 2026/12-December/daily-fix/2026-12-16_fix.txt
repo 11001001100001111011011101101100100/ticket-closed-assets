@@ -13,7 +13,10 @@ Test-ComputerSecureChannel -Verbose
 Test-ComputerSecureChannel -Repair -Credential (Get-Credential)
 
 Heads up: Needs a network path to a domain controller and rights to reset the account. Why it works: the PC's password with the domain drifted, and this resets it. Ticket closed. (Resolution: trust restored.)
-#ActiveDirectory #Domain #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Reset the secure channel or rejoin the domain? Which do you reach for? 👇 Follow for daily IT memes!
+
+#ActiveDirectory #Domain #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 "The trust relationship failed." Test the secure channel first. Repair it if it's broken.
@@ -24,4 +27,7 @@ Test-ComputerSecureChannel -Repair -Credential (Get-Credential)
 
 Heads up: Needs a network path to a domain controller and rights to reset the account. Why it works: the PC's password with the domain drifted, and this resets it. Ticket closed. (Resolution: trust restored.)
 Save this for the next time you need it.
-#ActiveDirectory #Domain #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Reset the secure channel or rejoin the domain? Which do you reach for? 👇 Follow for daily IT memes!
+
+#ActiveDirectory #Domain #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

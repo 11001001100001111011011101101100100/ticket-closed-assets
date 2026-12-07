@@ -13,7 +13,10 @@ Get-ComputerInfo |
   Select-Object WindowsProductName, WindowsVersion, OsBuildNumber
 
 Heads up: Get-ComputerInfo can take ten seconds the first time you run it. Why it works: the build number is what update and support pages ask for. Ticket closed. (Resolution: version known.)
-#Windows11 #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+winver, Settings or PowerShell: how do you check the Windows version? 👇 Follow for daily IT memes!
+
+#Windows11 #Inventory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Don't guess the version. Ask Windows for the edition, version and build number in one go.
@@ -24,4 +27,7 @@ Get-ComputerInfo |
 
 Heads up: Get-ComputerInfo can take ten seconds the first time you run it. Why it works: the build number is what update and support pages ask for. Ticket closed. (Resolution: version known.)
 Save this for the next time you need it.
-#Windows11 #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+winver, Settings or PowerShell: how do you check the Windows version? 👇 Follow for daily IT memes!
+
+#Windows11 #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

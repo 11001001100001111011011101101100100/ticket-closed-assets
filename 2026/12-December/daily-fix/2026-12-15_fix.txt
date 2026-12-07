@@ -13,7 +13,10 @@ Search-ADAccount -LockedOut | Select-Object Name, SamAccountName
 Unlock-ADAccount -Identity jsmith
 
 Heads up: jsmith is an example. Old saved passwords on phones are a top cause. Why it works: a stale saved password somewhere keeps retrying and re-locks the account. Ticket closed. (Resolution: unlocked.)
-#ActiveDirectory #Helpdesk #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+What's the record number of lockouts for one user in a day where you work? 👇 Follow for daily IT memes!
+
+#ActiveDirectory #AccountLockout #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Find who is locked, then unlock them. Check why before it happens again.
@@ -24,4 +27,7 @@ Unlock-ADAccount -Identity jsmith
 
 Heads up: jsmith is an example. Old saved passwords on phones are a top cause. Why it works: a stale saved password somewhere keeps retrying and re-locks the account. Ticket closed. (Resolution: unlocked.)
 Save this for the next time you need it.
-#ActiveDirectory #Helpdesk #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+What's the record number of lockouts for one user in a day where you work? 👇 Follow for daily IT memes!
+
+#ActiveDirectory #AccountLockout #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

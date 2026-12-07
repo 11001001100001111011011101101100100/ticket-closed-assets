@@ -14,7 +14,10 @@ Get-CimInstance Win32_PnPSignedDriver |
   Select-Object -First 10 DeviceName, DriverVersion, DriverDate
 
 Heads up: Old doesn't mean broken. Update from the maker's site, not a driver tool. Why it works: each driver records its version and release date. Ticket closed. (Resolution: drivers listed.)
-#Drivers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+How old is the oldest driver you've found still running? 👇 Follow for daily IT memes!
+
+#Drivers #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Sort the installed drivers by date and look at the oldest ones first.
@@ -26,4 +29,7 @@ Get-CimInstance Win32_PnPSignedDriver |
 
 Heads up: Old doesn't mean broken. Update from the maker's site, not a driver tool. Why it works: each driver records its version and release date. Ticket closed. (Resolution: drivers listed.)
 Save this for the next time you need it.
-#Drivers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+How old is the oldest driver you've found still running? 👇 Follow for daily IT memes!
+
+#Drivers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

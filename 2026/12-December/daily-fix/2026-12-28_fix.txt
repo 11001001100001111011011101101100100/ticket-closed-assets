@@ -12,7 +12,10 @@ Open Command Prompt and run:
 cscript //nologo %windir%\system32\slmgr.vbs /xpr
 
 Heads up: Volume-licensed PCs may show an expiry date. That is normal for KMS. Why it works: slmgr reads the license state straight from Windows. Ticket closed. (Resolution: activation checked.)
-#Licensing #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Ever found an "activated" PC that wasn't? 👇 Follow for daily IT memes!
+
+#Licensing #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Skip the settings maze. One command reports the activation status and expiry.
@@ -22,4 +25,7 @@ cscript //nologo %windir%\system32\slmgr.vbs /xpr
 
 Heads up: Volume-licensed PCs may show an expiry date. That is normal for KMS. Why it works: slmgr reads the license state straight from Windows. Ticket closed. (Resolution: activation checked.)
 Save this for the next time you need it.
-#Licensing #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Ever found an "activated" PC that wasn't? 👇 Follow for daily IT memes!
+
+#Licensing #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

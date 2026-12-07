@@ -13,7 +13,10 @@ Get-CimInstance Win32_StartupCommand |
   Select-Object Name, Command, Location
 
 Heads up: This only lists them. Turn items off in Task Manager under Startup apps. Why it works: every item here starts at sign-in and competes for resources. Ticket closed. (Resolution: startup trimmed.)
-#Startup #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+How many startup apps did the last slow PC you fixed have? 👇 Follow for daily IT memes!
+
+#Startup #Performance #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
@@ -24,4 +27,7 @@ Get-CimInstance Win32_StartupCommand |
 
 Heads up: This only lists them. Turn items off in Task Manager under Startup apps. Why it works: every item here starts at sign-in and competes for resources. Ticket closed. (Resolution: startup trimmed.)
 Save this for the next time you need it.
-#Startup #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+How many startup apps did the last slow PC you fixed have? 👇 Follow for daily IT memes!
+
+#Startup #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

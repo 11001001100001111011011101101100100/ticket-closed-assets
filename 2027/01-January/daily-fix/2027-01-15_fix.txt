@@ -12,7 +12,10 @@ Press Win+R and run:
 wsreset.exe
 
 Heads up: A blank window opens for a moment, then the Store relaunches. Give it a minute. Why it works: a corrupt Store cache causes most update and download failures. Ticket closed. (Resolution: store reset.)
-#Windows11 #Store #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+What's your go-to fix when the Store won't open? 👇 Follow for daily IT memes!
+
+#Windows11 #Store #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Before you reinstall anything, reset the Microsoft Store cache. Press Win+R and run it.
@@ -22,4 +25,7 @@ wsreset.exe
 
 Heads up: A blank window opens for a moment, then the Store relaunches. Give it a minute. Why it works: a corrupt Store cache causes most update and download failures. Ticket closed. (Resolution: store reset.)
 Save this for the next time you need it.
-#Windows11 #Store #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+What's your go-to fix when the Store won't open? 👇 Follow for daily IT memes!
+
+#Windows11 #Store #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

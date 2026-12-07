@@ -14,7 +14,10 @@ quser /server:PC01
 # Shows user, session, state and idle time
 
 Heads up: PC01 is an example. A firewall may block remote queries. Why it works: restarting a PC someone is using is a good way to make a new ticket. Ticket closed. (Resolution: session found.)
-#RemoteSupport #Helpdesk #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+How do you check who's signed in before you remote in? 👇 Follow for daily IT memes!
+
+#RemoteSupport #UserSessions #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Before you restart it, check who's on it. A quick look at the sessions.
@@ -26,4 +29,7 @@ quser /server:PC01
 
 Heads up: PC01 is an example. A firewall may block remote queries. Why it works: restarting a PC someone is using is a good way to make a new ticket. Ticket closed. (Resolution: session found.)
 Save this for the next time you need it.
-#RemoteSupport #Helpdesk #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+How do you check who's signed in before you remote in? 👇 Follow for daily IT memes!
+
+#RemoteSupport #UserSessions #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

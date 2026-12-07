@@ -12,7 +12,10 @@ Open PowerShell and run:
 Clear-RecycleBin -Force
 
 Heads up: This is permanent and covers every drive. Check what's in it first. Why it works: deleted files still use space until the bin is emptied. Ticket closed. (Resolution: bin emptied.)
-#DiskSpace #Cleanup #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+What's the biggest Recycle Bin you've ever emptied? 👇 Follow for daily IT memes!
+
+#DiskSpace #Cleanup #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Open it and check first. Then empty it from the command line.
@@ -22,4 +25,7 @@ Clear-RecycleBin -Force
 
 Heads up: This is permanent and covers every drive. Check what's in it first. Why it works: deleted files still use space until the bin is emptied. Ticket closed. (Resolution: bin emptied.)
 Save this for the next time you need it.
-#DiskSpace #Cleanup #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+What's the biggest Recycle Bin you've ever emptied? 👇 Follow for daily IT memes!
+
+#DiskSpace #Cleanup #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

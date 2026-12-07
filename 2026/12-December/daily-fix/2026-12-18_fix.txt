@@ -14,7 +14,10 @@ shutdown /r /t 300 /m \\PC01 /c "IT restart in 5 minutes. Save your work."
 shutdown /a /m \\PC01
 
 Heads up: PC01 is an example. 300 is seconds. Why it works: the timer gives users a warning, and /a cancels it. Ticket closed. (Resolution: restart announced.)
-#RemoteSupport #SysAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+How much warning do you give users before a remote restart? 👇 Follow for daily IT memes!
+
+#RemoteSupport #Shutdown #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Give people a five-minute warning and a message. Changed your mind? Abort it.
@@ -26,4 +29,7 @@ shutdown /a /m \\PC01
 
 Heads up: PC01 is an example. 300 is seconds. Why it works: the timer gives users a warning, and /a cancels it. Ticket closed. (Resolution: restart announced.)
 Save this for the next time you need it.
-#RemoteSupport #SysAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+How much warning do you give users before a remote restart? 👇 Follow for daily IT memes!
+
+#RemoteSupport #Shutdown #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

@@ -14,7 +14,10 @@ Get-CimInstance Win32_ComputerSystem |
   Select-Object Manufacturer, Model
 
 Heads up: Some custom builds return a blank or placeholder serial. Why it works: the BIOS stores it, so Windows can read it without a screwdriver. Ticket closed. (Resolution: serial found.)
-#AssetManagement #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Where's the strangest place you've found a serial number sticker? 👇 Follow for daily IT memes!
+
+#AssetManagement #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 No flipping the laptop over. Ask Windows for the serial number, make and model.
@@ -26,4 +29,7 @@ Get-CimInstance Win32_ComputerSystem |
 
 Heads up: Some custom builds return a blank or placeholder serial. Why it works: the BIOS stores it, so Windows can read it without a screwdriver. Ticket closed. (Resolution: serial found.)
 Save this for the next time you need it.
-#AssetManagement #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Where's the strangest place you've found a serial number sticker? 👇 Follow for daily IT memes!
+
+#AssetManagement #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

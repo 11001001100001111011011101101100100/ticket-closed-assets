@@ -14,7 +14,10 @@ Get-Service |
   Select-Object Name, Status
 
 Heads up: Some automatic services stop on purpose after finishing their job. Why it works: it filters to services that should be running and aren't. Ticket closed. (Resolution: services found.)
-#Services #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+Which service gives you the most trouble after a reboot? 👇 Follow for daily IT memes!
+
+#Services #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 List the services set to Automatic that aren't running. Not every one is a problem, but this is the shortlist.
@@ -26,4 +29,7 @@ Get-Service |
 
 Heads up: Some automatic services stop on purpose after finishing their job. Why it works: it filters to services that should be running and aren't. Ticket closed. (Resolution: services found.)
 Save this for the next time you need it.
-#Services #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+Which service gives you the most trouble after a reboot? 👇 Follow for daily IT memes!
+
+#Services #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

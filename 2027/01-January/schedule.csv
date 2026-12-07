@@ -18,7 +18,10 @@ Get-PSDrive -PSProvider FileSystem |
   @{n='FreeGB'; e={[math]::Round($_.Free/1GB,1)}}
 
 Heads up: Network drives can show blank values. Look at the local ones. Why it works: it reads the drive's used and free bytes and converts them to GB. Ticket closed. (Resolution: space known.)
-#DiskSpace #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","New year, check the disk before it checks you. Free and used space per drive.
+
+What's your lowest-free-space warning threshold? 👇 Follow for daily IT memes!
+
+#DiskSpace #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","New year, check the disk before it checks you. Free and used space per drive.
 
 Open PowerShell and run:
 Get-PSDrive -PSProvider FileSystem |
@@ -28,7 +31,10 @@ Get-PSDrive -PSProvider FileSystem |
 
 Heads up: Network drives can show blank values. Look at the local ones. Why it works: it reads the drive's used and free bytes and converts them to GB. Ticket closed. (Resolution: space known.)
 Save this for the next time you need it.
-#DiskSpace #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+What's your lowest-free-space warning threshold? 👇 Follow for daily IT memes!
+
+#DiskSpace #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-01,Fri,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-01_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-01_reel.mp4,"Fresh start, same habits. 🔐
 
 What's the most predictable password change you've seen? 👇 Follow for daily IT memes!
@@ -54,14 +60,20 @@ Open PowerShell as Administrator and run:
 Get-LocalGroupMember -Group Administrators
 
 Heads up: Unexpected names deserve a closer look. Don't remove anyone until you know why they're there. Why it works: admin sprawl is how small mistakes become big ones. Ticket closed. (Resolution: admins reviewed.)
-#Security #LocalAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Know who has the keys. List the members of the local Administrators group.
+
+How many surprise local admins did your last audit turn up? 👇 Follow for daily IT memes!
+
+#Security #LocalAdmin #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Know who has the keys. List the members of the local Administrators group.
 
 Open PowerShell as Administrator and run:
 Get-LocalGroupMember -Group Administrators
 
 Heads up: Unexpected names deserve a closer look. Don't remove anyone until you know why they're there. Why it works: admin sprawl is how small mistakes become big ones. Ticket closed. (Resolution: admins reviewed.)
 Save this for the next time you need it.
-#Security #LocalAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+How many surprise local admins did your last audit turn up? 👇 Follow for daily IT memes!
+
+#Security #LocalAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-02,Sat,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-02_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-02_reel.mp4,"Every January, every file. 📅
 
 How many files still say 2026 on your desktop? 👇 Follow for daily IT memes!
@@ -89,7 +101,10 @@ Get-ChildItem ""$env:USERPROFILE\Documents"" -Recurse -File |
   Select-Object FullName, LastWriteTime
 
 Heads up: Slow on big folders. Change the path to check another location. Why it works: every file records when it was last written. Ticket closed. (Resolution: changes found.)
-#Troubleshooting #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","List the files in Documents that changed in the last day. The logs and the file system agree more often than people do.
+
+What did the user ""not change"" last time? 👇 Follow for daily IT memes!
+
+#Troubleshooting #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","List the files in Documents that changed in the last day. The logs and the file system agree more often than people do.
 
 Open PowerShell and run:
 Get-ChildItem ""$env:USERPROFILE\Documents"" -Recurse -File |
@@ -98,7 +113,10 @@ Get-ChildItem ""$env:USERPROFILE\Documents"" -Recurse -File |
 
 Heads up: Slow on big folders. Change the path to check another location. Why it works: every file records when it was last written. Ticket closed. (Resolution: changes found.)
 Save this for the next time you need it.
-#Troubleshooting #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+What did the user ""not change"" last time? 👇 Follow for daily IT memes!
+
+#Troubleshooting #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-03,Sun,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-03_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-03_reel.mp4,"The sentence of the decade. 🎤
 
 How many times have you said it this week? 👇 Follow for daily IT memes!
@@ -124,14 +142,20 @@ Open PowerShell and run:
 Test-Connection PC01 -Count 2 -Quiet
 
 Heads up: PC01 is an example. Firewalls can block pings, so False isn't proof it's off. Why it works: it sends two pings and returns True or False. Ticket closed. (Resolution: ping answered.)
-#RemoteSupport #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","First Monday back. Before you open a ticket, check whether the machine answers at all.
+
+Ping first, or straight to remote in? 👇 Follow for daily IT memes!
+
+#RemoteSupport #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","First Monday back. Before you open a ticket, check whether the machine answers at all.
 
 Open PowerShell and run:
 Test-Connection PC01 -Count 2 -Quiet
 
 Heads up: PC01 is an example. Firewalls can block pings, so False isn't proof it's off. Why it works: it sends two pings and returns True or False. Ticket closed. (Resolution: ping answered.)
 Save this for the next time you need it.
-#RemoteSupport #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Ping first, or straight to remote in? 👇 Follow for daily IT memes!
+
+#RemoteSupport #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-04,Mon,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-04_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-04_reel.mp4,"Welcome back to the queue. ☕
 
 How big was your first-Monday ticket pile? 👇 Follow for daily IT memes!
@@ -157,14 +181,20 @@ Open PowerShell and run:
 Get-Printer | Select-Object Name, DriverName, PortName
 
 Heads up: To remove one, use Remove-Printer with the exact name. Check the list first. Why it works: you see the driver and port behind each printer. Ticket closed. (Resolution: printers listed.)
-#Printers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Wrong printer, ghost printer, three of the same printer? List what's actually installed.
+
+How many printers does your average PC think it has? 👇 Follow for daily IT memes!
+
+#Printers #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Wrong printer, ghost printer, three of the same printer? List what's actually installed.
 
 Open PowerShell and run:
 Get-Printer | Select-Object Name, DriverName, PortName
 
 Heads up: To remove one, use Remove-Printer with the exact name. Check the list first. Why it works: you see the driver and port behind each printer. Ticket closed. (Resolution: printers listed.)
 Save this for the next time you need it.
-#Printers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+How many printers does your average PC think it has? 👇 Follow for daily IT memes!
+
+#Printers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-05,Tue,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-05_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-05_reel.mp4,"The MFA surprise. 📱
 
 Ever reset MFA for someone who lost their phone? 👇 Follow for daily IT memes!
@@ -190,14 +220,20 @@ Open PowerShell and run:
 Get-FileHash .\setup.exe -Algorithm SHA256
 
 Heads up: setup.exe is an example. Only trust a hash from the publisher's own site. Why it works: any change to the file changes the hash completely. Ticket closed. (Resolution: hash verified.)
-#Security #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Compare the file's hash with the one the publisher lists. If they differ, don't run it.
+
+Do you check the hash on downloads, or is that just for the brave? 👇 Follow for daily IT memes!
+
+#Security #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Compare the file's hash with the one the publisher lists. If they differ, don't run it.
 
 Open PowerShell and run:
 Get-FileHash .\setup.exe -Algorithm SHA256
 
 Heads up: setup.exe is an example. Only trust a hash from the publisher's own site. Why it works: any change to the file changes the hash completely. Ticket closed. (Resolution: hash verified.)
 Save this for the next time you need it.
-#Security #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Do you check the hash on downloads, or is that just for the brave? 👇 Follow for daily IT memes!
+
+#Security #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-06,Wed,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-06_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-06_reel.mp4,"Share the window, not the whole desktop. 🖥️
 
 What's the most surprising thing you've seen on a shared screen? 👇 Follow for daily IT memes!
@@ -223,14 +259,20 @@ Open PowerShell and run:
 Get-Content ""$env:SystemRoot\System32\drivers\etc\hosts""
 
 Heads up: Lines starting with # are comments. Back up the file before you edit it as admin. Why it works: a hosts entry beats DNS, so one stale line can break one site. Ticket closed. (Resolution: hosts checked.)
-#Networking #DNS #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","One PC can't reach a site the others can? Check the hosts file for a leftover override.
+
+Ever found something weird in a hosts file? What was it? 👇 Follow for daily IT memes!
+
+#Networking #DNS #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","One PC can't reach a site the others can? Check the hosts file for a leftover override.
 
 Open PowerShell and run:
 Get-Content ""$env:SystemRoot\System32\drivers\etc\hosts""
 
 Heads up: Lines starting with # are comments. Back up the file before you edit it as admin. Why it works: a hosts entry beats DNS, so one stale line can break one site. Ticket closed. (Resolution: hosts checked.)
 Save this for the next time you need it.
-#Networking #DNS #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Ever found something weird in a hosts file? What was it? 👇 Follow for daily IT memes!
+
+#Networking #DNS #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-07,Thu,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-07_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-07_reel.mp4,"Where files go to hide. ☁️
 
 How many places did you check before you found it? 👇 Follow for daily IT memes!
@@ -259,7 +301,10 @@ Get-ItemProperty ""$p\Internet Settings"" |
   Select-Object ProxyEnable, ProxyServer
 
 Heads up: ProxyEnable 1 means the user proxy is on. A work PC may need one on purpose. Why it works: WinHTTP and the user settings use different proxy values. Ticket closed. (Resolution: proxy found.)
-#Networking #Proxy #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","A forgotten proxy setting can break browsing and updates. Check both places.
+
+Has a leftover proxy setting ever wasted your afternoon? 👇 Follow for daily IT memes!
+
+#Networking #Proxy #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","A forgotten proxy setting can break browsing and updates. Check both places.
 
 Open PowerShell and run:
 netsh winhttp show proxy
@@ -269,7 +314,10 @@ Get-ItemProperty ""$p\Internet Settings"" |
 
 Heads up: ProxyEnable 1 means the user proxy is on. A work PC may need one on purpose. Why it works: WinHTTP and the user settings use different proxy values. Ticket closed. (Resolution: proxy found.)
 Save this for the next time you need it.
-#Networking #Proxy #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Has a leftover proxy setting ever wasted your afternoon? 👇 Follow for daily IT memes!
+
+#Networking #Proxy #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-08,Fri,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-08_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-08_reel.mp4,"Retirement planning for laptops. 💻
 
 What's the oldest laptop still in service near you? 👇 Follow for daily IT memes!
@@ -296,7 +344,10 @@ Get-TimeZone
 Set-TimeZone -Id ""Eastern Standard Time""
 
 Heads up: Eastern is an example. See every ID with Get-TimeZone -ListAvailable. Why it works: meetings, logs and Kerberos all depend on the right zone. Ticket closed. (Resolution: zone fixed.)
-#TimeSync #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Calendar invites off by an hour? Check the time zone, then set the right one.
+
+What's the wildest time zone you've found a PC set to? 👇 Follow for daily IT memes!
+
+#TimeSync #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Calendar invites off by an hour? Check the time zone, then set the right one.
 
 Open PowerShell as Administrator and run:
 Get-TimeZone
@@ -304,7 +355,10 @@ Set-TimeZone -Id ""Eastern Standard Time""
 
 Heads up: Eastern is an example. See every ID with Get-TimeZone -ListAvailable. Why it works: meetings, logs and Kerberos all depend on the right zone. Ticket closed. (Resolution: zone fixed.)
 Save this for the next time you need it.
-#TimeSync #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+What's the wildest time zone you've found a PC set to? 👇 Follow for daily IT memes!
+
+#TimeSync #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-09,Sat,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-09_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-09_reel.mp4,"The 2 AM alert club. 🚨
 
 What's the strangest alert that ever woke you up? 👇 Follow for daily IT memes!
@@ -332,7 +386,10 @@ Set-ItemProperty -Path $p -Name HideFileExt -Value 0
 Stop-Process -Name explorer -Force
 
 Heads up: Explorer restarts and open folder windows close. Save your work first. Why it works: Windows hides known extensions by default, and attackers count on it. Ticket closed. (Resolution: extensions visible.)
-#Security #Phishing #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Show the extensions. invoice.pdf.exe looks very different when you can read the .exe.
+
+Do you turn on file extensions on every PC you touch? 👇 Follow for daily IT memes!
+
+#Security #Phishing #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Show the extensions. invoice.pdf.exe looks very different when you can read the .exe.
 
 Open PowerShell and run:
 $p = ""HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced""
@@ -341,7 +398,10 @@ Stop-Process -Name explorer -Force
 
 Heads up: Explorer restarts and open folder windows close. Save your work first. Why it works: Windows hides known extensions by default, and attackers count on it. Ticket closed. (Resolution: extensions visible.)
 Save this for the next time you need it.
-#Security #Phishing #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Do you turn on file extensions on every PC you touch? 👇 Follow for daily IT memes!
+
+#Security #Phishing #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-10,Sun,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-10_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-10_reel.mp4,"Please use Win+Shift+S. 📸
 
 What's the worst screenshot you've ever received? 👇 Follow for daily IT memes!
@@ -369,7 +429,10 @@ Get-Service |
   Select-Object Name, Status
 
 Heads up: Some automatic services stop on purpose after finishing their job. Why it works: it filters to services that should be running and aren't. Ticket closed. (Resolution: services found.)
-#Services #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","List the services set to Automatic that aren't running. Not every one is a problem, but this is the shortlist.
+
+Which service gives you the most trouble after a reboot? 👇 Follow for daily IT memes!
+
+#Services #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","List the services set to Automatic that aren't running. Not every one is a problem, but this is the shortlist.
 
 Open PowerShell and run:
 Get-Service |
@@ -378,7 +441,10 @@ Get-Service |
 
 Heads up: Some automatic services stop on purpose after finishing their job. Why it works: it filters to services that should be running and aren't. Ticket closed. (Resolution: services found.)
 Save this for the next time you need it.
-#Services #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Which service gives you the most trouble after a reboot? 👇 Follow for daily IT memes!
+
+#Services #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-11,Mon,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-11_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-11_reel.mp4,"Lockout threshold reached. 🔒
 
 How many tries is your lockout set to? 👇 Follow for daily IT memes!
@@ -404,14 +470,20 @@ Open Command Prompt as Administrator and run:
 wusa /uninstall /kb:1234567 /quiet /norestart
 
 Heads up: 1234567 is a placeholder. Check the KB number first. Removing a security update leaves the PC exposed. Why it works: wusa removes one installed update by its KB number. Ticket closed. (Resolution: update removed.)
-#PatchTuesday #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Find the KB that landed before the problem started. If you must, remove that one update.
+
+Which Patch Tuesday update did you have to roll back last? 👇 Follow for daily IT memes!
+
+#PatchTuesday #Patching #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Find the KB that landed before the problem started. If you must, remove that one update.
 
 Open Command Prompt as Administrator and run:
 wusa /uninstall /kb:1234567 /quiet /norestart
 
 Heads up: 1234567 is a placeholder. Check the KB number first. Removing a security update leaves the PC exposed. Why it works: wusa removes one installed update by its KB number. Ticket closed. (Resolution: update removed.)
 Save this for the next time you need it.
-#PatchTuesday #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Which Patch Tuesday update did you have to roll back last? 👇 Follow for daily IT memes!
+
+#PatchTuesday #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-12,Tue,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-12_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-12_reel.mp4,"Patch Tuesday, translated. 🩹
 
 What's your Patch Tuesday survival tip? 👇 Follow for daily IT memes!
@@ -439,7 +511,10 @@ $f = @{ LogName='System'; Level=2;
 Get-WinEvent -FilterHashtable $f -MaxEvents 10
 
 Heads up: No errors in the window? PowerShell says no events were found. That's good news. Why it works: Level 2 means Error, and the filter keeps only the last hour. Ticket closed. (Resolution: errors found.)
-#EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Pull the last ten system errors from the past hour. That is usually where the story starts.
+
+Event Viewer: first stop or last resort? 👇 Follow for daily IT memes!
+
+#EventViewer #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Pull the last ten system errors from the past hour. That is usually where the story starts.
 
 Open PowerShell and run:
 $f = @{ LogName='System'; Level=2;
@@ -448,7 +523,10 @@ Get-WinEvent -FilterHashtable $f -MaxEvents 10
 
 Heads up: No errors in the window? PowerShell says no events were found. That's good news. Why it works: Level 2 means Error, and the filter keeps only the last hour. Ticket closed. (Resolution: errors found.)
 Save this for the next time you need it.
-#EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Event Viewer: first stop or last resort? 👇 Follow for daily IT memes!
+
+#EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-13,Wed,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-13_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-13_reel.mp4,"The blue screen sequel. 💙
 
 What's the most memorable blue screen you've seen? 👇 Follow for daily IT memes!
@@ -476,7 +554,10 @@ Get-CimInstance Win32_PnPSignedDriver |
   Select-Object -First 10 DeviceName, DriverVersion, DriverDate
 
 Heads up: Old doesn't mean broken. Update from the maker's site, not a driver tool. Why it works: each driver records its version and release date. Ticket closed. (Resolution: drivers listed.)
-#Drivers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Sort the installed drivers by date and look at the oldest ones first.
+
+How old is the oldest driver you've found still running? 👇 Follow for daily IT memes!
+
+#Drivers #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Sort the installed drivers by date and look at the oldest ones first.
 
 Open PowerShell and run:
 Get-CimInstance Win32_PnPSignedDriver |
@@ -485,7 +566,10 @@ Get-CimInstance Win32_PnPSignedDriver |
 
 Heads up: Old doesn't mean broken. Update from the maker's site, not a driver tool. Why it works: each driver records its version and release date. Ticket closed. (Resolution: drivers listed.)
 Save this for the next time you need it.
-#Drivers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+How old is the oldest driver you've found still running? 👇 Follow for daily IT memes!
+
+#Drivers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-14,Thu,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-14_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-14_reel.mp4,"Free download, expensive ticket. 🛑
 
 What's the worst ""free tool"" request you've received? 👇 Follow for daily IT memes!
@@ -511,14 +595,20 @@ Press Win+R and run:
 wsreset.exe
 
 Heads up: A blank window opens for a moment, then the Store relaunches. Give it a minute. Why it works: a corrupt Store cache causes most update and download failures. Ticket closed. (Resolution: store reset.)
-#Windows11 #Store #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Before you reinstall anything, reset the Microsoft Store cache. Press Win+R and run it.
+
+What's your go-to fix when the Store won't open? 👇 Follow for daily IT memes!
+
+#Windows11 #Store #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Before you reinstall anything, reset the Microsoft Store cache. Press Win+R and run it.
 
 Press Win+R and run:
 wsreset.exe
 
 Heads up: A blank window opens for a moment, then the Store relaunches. Give it a minute. Why it works: a corrupt Store cache causes most update and download failures. Ticket closed. (Resolution: store reset.)
 Save this for the next time you need it.
-#Windows11 #Store #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+What's your go-to fix when the Store won't open? 👇 Follow for daily IT memes!
+
+#Windows11 #Store #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-15,Fri,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-15_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-15_reel.mp4,"It's usually the dock. 🔌
 
 How often is the dock the culprit? 👇 Follow for daily IT memes!
@@ -544,14 +634,20 @@ Open Command Prompt and run:
 whoami /groups
 
 Heads up: New group memberships only show after you sign out and back in. Why it works: access is decided by the groups in your sign-in token. Ticket closed. (Resolution: groups checked.)
-#Access #ActiveDirectory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Before you ask for access, see which groups your account is actually in.
+
+How many ""access denied"" tickets turned out to be a missing group? 👇 Follow for daily IT memes!
+
+#Access #ActiveDirectory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Before you ask for access, see which groups your account is actually in.
 
 Open Command Prompt and run:
 whoami /groups
 
 Heads up: New group memberships only show after you sign out and back in. Why it works: access is decided by the groups in your sign-in token. Ticket closed. (Resolution: groups checked.)
 Save this for the next time you need it.
-#Access #ActiveDirectory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+How many ""access denied"" tickets turned out to be a missing group? 👇 Follow for daily IT memes!
+
+#Access #ActiveDirectory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-16,Sat,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-16_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-16_reel.mp4,"Classic. Still undefeated. ⌨️
 
 How often does Caps Lock win? 👇 Follow for daily IT memes!
@@ -577,14 +673,20 @@ Open PowerShell as Administrator and run:
 Set-DnsClientServerAddress -InterfaceAlias ""Wi-Fi"" -ResetServerAddresses
 
 Heads up: Don't use this on a PC that needs static DNS. Check the adapter name first. Why it works: it clears the manual servers so DHCP supplies them again. Ticket closed. (Resolution: DNS reset.)
-#DNS #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Hard-coded DNS from an old fix? Put the adapter back to getting DNS automatically.
+
+Ever found a PC still pointing at a DNS server that died years ago? 👇 Follow for daily IT memes!
+
+#DNS #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Hard-coded DNS from an old fix? Put the adapter back to getting DNS automatically.
 
 Open PowerShell as Administrator and run:
 Set-DnsClientServerAddress -InterfaceAlias ""Wi-Fi"" -ResetServerAddresses
 
 Heads up: Don't use this on a PC that needs static DNS. Check the adapter name first. Why it works: it clears the manual servers so DHCP supplies them again. Ticket closed. (Resolution: DNS reset.)
 Save this for the next time you need it.
-#DNS #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Ever found a PC still pointing at a DNS server that died years ago? 👇 Follow for daily IT memes!
+
+#DNS #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-17,Sun,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-17_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-17_reel.mp4,"Settings, now with sliders. 🔆
 
 Which setting do your users find least? 👇 Follow for daily IT memes!
@@ -610,14 +712,20 @@ Open PowerShell and run:
 Clear-RecycleBin -Force
 
 Heads up: This is permanent and covers every drive. Check what's in it first. Why it works: deleted files still use space until the bin is emptied. Ticket closed. (Resolution: bin emptied.)
-#DiskSpace #Cleanup #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Open it and check first. Then empty it from the command line.
+
+What's the biggest Recycle Bin you've ever emptied? 👇 Follow for daily IT memes!
+
+#DiskSpace #Cleanup #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Open it and check first. Then empty it from the command line.
 
 Open PowerShell and run:
 Clear-RecycleBin -Force
 
 Heads up: This is permanent and covers every drive. Check what's in it first. Why it works: deleted files still use space until the bin is emptied. Ticket closed. (Resolution: bin emptied.)
 Save this for the next time you need it.
-#DiskSpace #Cleanup #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+What's the biggest Recycle Bin you've ever emptied? 👇 Follow for daily IT memes!
+
+#DiskSpace #Cleanup #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-18,Mon,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-18_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-18_reel.mp4,"Check the date on the invite. 📆
 
 How many old meeting links have you reused by accident? 👇 Follow for daily IT memes!
@@ -644,7 +752,10 @@ Open PowerShell as Administrator and run:
   -ComputerName PC01).LastBootUpTime
 
 Heads up: PC01 is an example. Needs remote management access and a free firewall path. Why it works: the OS records its last boot time, and CIM can read it remotely. Ticket closed. (Resolution: uptime known.)
-#RemoteSupport #CIM #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Ask the remote PC when it last started. No need to bother the user.
+
+What's the longest uptime you've found on a remote PC? 👇 Follow for daily IT memes!
+
+#RemoteSupport #CIM #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Ask the remote PC when it last started. No need to bother the user.
 
 Open PowerShell as Administrator and run:
 (Get-CimInstance Win32_OperatingSystem `
@@ -652,7 +763,10 @@ Open PowerShell as Administrator and run:
 
 Heads up: PC01 is an example. Needs remote management access and a free firewall path. Why it works: the OS records its last boot time, and CIM can read it remotely. Ticket closed. (Resolution: uptime known.)
 Save this for the next time you need it.
-#RemoteSupport #CIM #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+What's the longest uptime you've found on a remote PC? 👇 Follow for daily IT memes!
+
+#RemoteSupport #CIM #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-19,Tue,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-19_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-19_reel.mp4,"Delete one. Please. 🎞️
 
 What's taking up the most space on your PC? 👇 Follow for daily IT memes!
@@ -679,7 +793,10 @@ Restart-Service -Name bthserv
 Get-Service -Name bthserv
 
 Heads up: Connected devices may drop for a few seconds while it restarts. Why it works: the service can stall after sleep or a driver change. Ticket closed. (Resolution: Bluetooth restarted.)
-#Bluetooth #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Before you re-pair anything, restart the Bluetooth service.
+
+Bluetooth: restart the service or toggle it off and on? 👇 Follow for daily IT memes!
+
+#Bluetooth #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Before you re-pair anything, restart the Bluetooth service.
 
 Open PowerShell as Administrator and run:
 Restart-Service -Name bthserv
@@ -687,7 +804,10 @@ Get-Service -Name bthserv
 
 Heads up: Connected devices may drop for a few seconds while it restarts. Why it works: the service can stall after sleep or a driver change. Ticket closed. (Resolution: Bluetooth restarted.)
 Save this for the next time you need it.
-#Bluetooth #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Bluetooth: restart the service or toggle it off and on? 👇 Follow for daily IT memes!
+
+#Bluetooth #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-20,Wed,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-20_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-20_reel.mp4,"Bluetooth, the great mystery. 🎧
 
 Where did your headphones last connect by mistake? 👇 Follow for daily IT memes!
@@ -714,7 +834,10 @@ Confirm-SecureBootUEFI
 Get-Tpm
 
 Heads up: Confirm-SecureBootUEFI errors on older BIOS-mode PCs. That result is useful too. Why it works: Windows 11 needs both Secure Boot capability and a TPM. Ticket closed. (Resolution: Windows 11 ready.)
-#Windows11 #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Two things block most upgrades. Check Secure Boot and the TPM.
+
+What's blocking your last few PCs from Windows 11? 👇 Follow for daily IT memes!
+
+#Windows11 #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Two things block most upgrades. Check Secure Boot and the TPM.
 
 Open PowerShell as Administrator and run:
 Confirm-SecureBootUEFI
@@ -722,7 +845,10 @@ Get-Tpm
 
 Heads up: Confirm-SecureBootUEFI errors on older BIOS-mode PCs. That result is useful too. Why it works: Windows 11 needs both Secure Boot capability and a TPM. Ticket closed. (Resolution: Windows 11 ready.)
 Save this for the next time you need it.
-#Windows11 #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+What's blocking your last few PCs from Windows 11? 👇 Follow for daily IT memes!
+
+#Windows11 #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-21,Thu,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-21_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-21_reel.mp4,"Later is not a plan. 🔁
 
 What's the longest uptime you've seen on a user PC? 👇 Follow for daily IT memes!
@@ -750,7 +876,10 @@ winget upgrade
 winget upgrade --all
 
 Heads up: Review the list first. Some apps close or restart during updates. Why it works: winget checks each installed app against its source. Ticket closed. (Resolution: apps updated.)
-#Winget #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","See what's out of date first. If the list looks right, update everything.
+
+winget upgrade --all: brave or reckless? 👇 Follow for daily IT memes!
+
+#Winget #Patching #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","See what's out of date first. If the list looks right, update everything.
 
 Open PowerShell and run:
 winget upgrade
@@ -759,7 +888,10 @@ winget upgrade --all
 
 Heads up: Review the list first. Some apps close or restart during updates. Why it works: winget checks each installed app against its source. Ticket closed. (Resolution: apps updated.)
 Save this for the next time you need it.
-#Winget #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+winget upgrade --all: brave or reckless? 👇 Follow for daily IT memes!
+
+#Winget #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-22,Fri,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-22_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-22_reel.mp4,"Asset tags exist for a reason. 🏷️
 
 How does your team track its laptops? 👇 Follow for daily IT memes!
@@ -786,7 +918,10 @@ Get-PhysicalDisk |
   Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus
 
 Heads up: Healthy here doesn't promise the drive is fine. Keep backups. Why it works: Windows tracks drive health through the storage stack. Ticket closed. (Resolution: disk healthy.)
-#Storage #Hardware #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Ask Windows what it thinks of the drive. Health and operational status for each disk.
+
+Have you ever caught a dying drive before it died? 👇 Follow for daily IT memes!
+
+#Storage #Hardware #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Ask Windows what it thinks of the drive. Health and operational status for each disk.
 
 Open PowerShell as Administrator and run:
 Get-PhysicalDisk |
@@ -794,7 +929,10 @@ Get-PhysicalDisk |
 
 Heads up: Healthy here doesn't promise the drive is fine. Keep backups. Why it works: Windows tracks drive health through the storage stack. Ticket closed. (Resolution: disk healthy.)
 Save this for the next time you need it.
-#Storage #Hardware #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Have you ever caught a dying drive before it died? 👇 Follow for daily IT memes!
+
+#Storage #Hardware #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-23,Sat,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-23_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-23_reel.mp4,"Worth it, mostly. ⚙️
 
 What's the longest you've spent automating a 2-minute task? 👇 Follow for daily IT memes!
@@ -821,7 +959,10 @@ powercfg /list
 powercfg /setactive SCHEME_BALANCED
 
 Heads up: SCHEME_BALANCED is the built-in Balanced plan. Check the list first. Why it works: the power plan caps how hard the CPU is allowed to work. Ticket closed. (Resolution: plan set.)
-#Power #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","List the power plans, then switch to Balanced.
+
+How many slow laptops turned out to be on Power saver? 👇 Follow for daily IT memes!
+
+#Power #Performance #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","List the power plans, then switch to Balanced.
 
 Open Command Prompt and run:
 powercfg /list
@@ -829,7 +970,10 @@ powercfg /setactive SCHEME_BALANCED
 
 Heads up: SCHEME_BALANCED is the built-in Balanced plan. Check the list first. Why it works: the power plan caps how hard the CPU is allowed to work. Ticket closed. (Resolution: plan set.)
 Save this for the next time you need it.
-#Power #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+How many slow laptops turned out to be on Power saver? 👇 Follow for daily IT memes!
+
+#Power #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-24,Sun,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-24_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-24_reel.mp4,"Please stop daisy-chaining. ⚡
 
 What's the most chained power setup you've seen? 👇 Follow for daily IT memes!
@@ -856,7 +1000,10 @@ Compress-Archive -Path ""$env:USERPROFILE\Documents\Project"" `
   -DestinationPath ""$env:USERPROFILE\Desktop\Project.zip""
 
 Heads up: Example paths. Compress-Archive can fail on files over 2 GB in Windows PowerShell 5.1. Why it works: it packs the whole folder into one compressed file. Ticket closed. (Resolution: zipped.)
-#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Zip the folder from the command line. One file instead of fifty attachments.
+
+Zip it or share a link? How do you send a whole folder? 👇 Follow for daily IT memes!
+
+#Productivity #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Zip the folder from the command line. One file instead of fifty attachments.
 
 Open PowerShell and run:
 Compress-Archive -Path ""$env:USERPROFILE\Documents\Project"" `
@@ -864,7 +1011,10 @@ Compress-Archive -Path ""$env:USERPROFILE\Documents\Project"" `
 
 Heads up: Example paths. Compress-Archive can fail on files over 2 GB in Windows PowerShell 5.1. Why it works: it packs the whole folder into one compressed file. Ticket closed. (Resolution: zipped.)
 Save this for the next time you need it.
-#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Zip it or share a link? How do you send a whole folder? 👇 Follow for daily IT memes!
+
+#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-25,Mon,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-25_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-25_reel.mp4,"Check the sync icon first. 🔄
 
 What's the saddest ""it didn't sync"" story you know? 👇 Follow for daily IT memes!
@@ -890,14 +1040,20 @@ Open PowerShell and run:
 Test-NetConnection 8.8.8.8 -TraceRoute
 
 Heads up: A timeout partway doesn't always mean a problem. Look at where it truly ends. Why it works: it lists each hop between your PC and the target. Ticket closed. (Resolution: path traced.)
-#Networking #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Trace the route. The hop where it stops tells you which side to blame.
+
+tracert or pathping? Which one do you run first? 👇 Follow for daily IT memes!
+
+#Networking #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Trace the route. The hop where it stops tells you which side to blame.
 
 Open PowerShell and run:
 Test-NetConnection 8.8.8.8 -TraceRoute
 
 Heads up: A timeout partway doesn't always mean a problem. Look at where it truly ends. Why it works: it lists each hop between your PC and the target. Ticket closed. (Resolution: path traced.)
 Save this for the next time you need it.
-#Networking #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+tracert or pathping? Which one do you run first? 👇 Follow for daily IT memes!
+
+#Networking #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-26,Tue,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-26_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-26_reel.mp4,"The chain of efficiency. 📧
 
 What's the last meeting that should have been an email? 👇 Follow for daily IT memes!
@@ -923,14 +1079,20 @@ Open PowerShell and run:
 Get-NetIPConfiguration
 
 Heads up: An address starting 169.254 means DHCP failed. Check the cable, Wi-Fi or DHCP server. Why it works: it shows the IP, gateway and DNS for every active adapter. Ticket closed. (Resolution: IP found.)
-#Networking #DHCP #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Get the address, gateway and DNS in one view. Watch for anything starting with 169.254.
+
+How do your users describe ""what's your IP address"" back to you? 👇 Follow for daily IT memes!
+
+#Networking #DHCP #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Get the address, gateway and DNS in one view. Watch for anything starting with 169.254.
 
 Open PowerShell and run:
 Get-NetIPConfiguration
 
 Heads up: An address starting 169.254 means DHCP failed. Check the cable, Wi-Fi or DHCP server. Why it works: it shows the IP, gateway and DNS for every active adapter. Ticket closed. (Resolution: IP found.)
 Save this for the next time you need it.
-#Networking #DHCP #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+How do your users describe ""what's your IP address"" back to you? 👇 Follow for daily IT memes!
+
+#Networking #DHCP #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-27,Wed,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-27_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-27_reel.mp4,"Length beats cleverness. 🔑
 
 What's your best tip for a password people remember? 👇 Follow for daily IT memes!
@@ -957,7 +1119,10 @@ rundll32.exe user32.dll,LockWorkStation
 # Or press Win + L
 
 Heads up: Win + L is faster. Use the command in a script or shortcut. Why it works: an unlocked PC is open to anyone who walks past. Ticket closed. (Resolution: PC locked.)
-#DataPrivacyDay #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Happy Data Privacy Day. Locking takes a second and keeps your session yours.
+
+Win+L habit or sticky-note reminder? How do you get users to lock their PCs? 👇 Follow for daily IT memes!
+
+#DataPrivacyDay #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Happy Data Privacy Day. Locking takes a second and keeps your session yours.
 
 Open Command Prompt and run:
 rundll32.exe user32.dll,LockWorkStation
@@ -965,7 +1130,10 @@ rundll32.exe user32.dll,LockWorkStation
 
 Heads up: Win + L is faster. Use the command in a script or shortcut. Why it works: an unlocked PC is open to anyone who walks past. Ticket closed. (Resolution: PC locked.)
 Save this for the next time you need it.
-#DataPrivacyDay #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+Win+L habit or sticky-note reminder? How do you get users to lock their PCs? 👇 Follow for daily IT memes!
+
+#DataPrivacyDay #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-28,Thu,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-28_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-28_reel.mp4,"Happy Data Privacy Day. 🔒
 
 What's on your screen you'd rather not share? 👇 Follow for daily IT memes!
@@ -992,7 +1160,10 @@ systeminfo | findstr /B /C:""OS Name"" /C:""OS Version""
   /C:""System Boot Time"" /C:""Total Physical Memory""
 
 Heads up: systeminfo takes a few seconds to run. Output follows your system language. Why it works: findstr keeps just the lines you asked for. Ticket closed. (Resolution: specs listed.)
-#Inventory #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","OS, version, boot time and memory in one command, filtered so you don't scroll.
+
+What's the first spec you check on a ticket? 👇 Follow for daily IT memes!
+
+#Inventory #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","OS, version, boot time and memory in one command, filtered so you don't scroll.
 
 Open Command Prompt and run:
 systeminfo | findstr /B /C:""OS Name"" /C:""OS Version""
@@ -1000,7 +1171,10 @@ systeminfo | findstr /B /C:""OS Name"" /C:""OS Version""
 
 Heads up: systeminfo takes a few seconds to run. Output follows your system language. Why it works: findstr keeps just the lines you asked for. Ticket closed. (Resolution: specs listed.)
 Save this for the next time you need it.
-#Inventory #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+What's the first spec you check on a ticket? 👇 Follow for daily IT memes!
+
+#Inventory #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-29,Fri,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-29_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-29_reel.mp4,"Hold with care. 🔘
 
 What did you lose to a forced shutdown? 👇 Follow for daily IT memes!
@@ -1026,14 +1200,20 @@ Open PowerShell and run:
 Get-NetAdapter | Select-Object Name, Status, MacAddress, LinkSpeed
 
 Heads up: Wi-Fi may use a random address per network. That's a privacy feature. Why it works: each adapter reports its physical address and link speed. Ticket closed. (Resolution: MAC found.)
-#Networking #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Allow-listing a device? Get the adapter name, status and MAC address.
+
+How often do you need a MAC address on the job? 👇 Follow for daily IT memes!
+
+#Networking #Inventory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Allow-listing a device? Get the adapter name, status and MAC address.
 
 Open PowerShell and run:
 Get-NetAdapter | Select-Object Name, Status, MacAddress, LinkSpeed
 
 Heads up: Wi-Fi may use a random address per network. That's a privacy feature. Why it works: each adapter reports its physical address and link speed. Ticket closed. (Resolution: MAC found.)
 Save this for the next time you need it.
-#Networking #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+How often do you need a MAC address on the job? 👇 Follow for daily IT memes!
+
+#Networking #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-30,Sat,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-30_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-30_reel.mp4,"One issue, five tickets. 🎫
 
 What's your record for duplicate tickets on one issue? 👇 Follow for daily IT memes!
@@ -1061,7 +1241,10 @@ Get-ChildItem C:\Users -Recurse -Filter ""*.xlsx"" `
   Select-Object -First 20 FullName, LastWriteTime
 
 Heads up: Slow on big drives. Change *.xlsx to the type you need. Why it works: the filter matches the extension while it walks the folders. Ticket closed. (Resolution: file found.)
-#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed","Month end. Search for it by extension instead of by memory.
+
+What's the most lost file a user swore was ""just there yesterday""? 👇 Follow for daily IT memes!
+
+#Productivity #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Month end. Search for it by extension instead of by memory.
 
 Open PowerShell and run:
 Get-ChildItem C:\Users -Recurse -Filter ""*.xlsx"" `
@@ -1070,7 +1253,10 @@ Get-ChildItem C:\Users -Recurse -Filter ""*.xlsx"" `
 
 Heads up: Slow on big drives. Change *.xlsx to the type you need. Why it works: the filter matches the extension while it walks the folders. Ticket closed. (Resolution: file found.)
 Save this for the next time you need it.
-#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
+
+What's the most lost file a user swore was ""just there yesterday""? 👇 Follow for daily IT memes!
+
+#Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-31,Sun,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-31_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-31_reel.mp4,"Let's not check the dashboard. 📊
 
 How was your January ticket volume? 👇 Follow for daily IT memes!

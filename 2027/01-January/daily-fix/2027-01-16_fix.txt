@@ -12,7 +12,10 @@ Open Command Prompt and run:
 whoami /groups
 
 Heads up: New group memberships only show after you sign out and back in. Why it works: access is decided by the groups in your sign-in token. Ticket closed. (Resolution: groups checked.)
-#Access #ActiveDirectory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #TicketClosed
+
+How many "access denied" tickets turned out to be a missing group? 👇 Follow for daily IT memes!
+
+#Access #ActiveDirectory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
 Before you ask for access, see which groups your account is actually in.
@@ -22,4 +25,7 @@ whoami /groups
 
 Heads up: New group memberships only show after you sign out and back in. Why it works: access is decided by the groups in your sign-in token. Ticket closed. (Resolution: groups checked.)
 Save this for the next time you need it.
-#Access #ActiveDirectory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #TicketClosed
+
+How many "access denied" tickets turned out to be a missing group? 👇 Follow for daily IT memes!
+
+#Access #ActiveDirectory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed
