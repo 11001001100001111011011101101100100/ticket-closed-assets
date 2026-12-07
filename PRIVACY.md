@@ -1,0 +1,2 @@
+# Privacy Policy - Ticket Closed: IT Memes tools
+This app is used only by the owner of the Ticket Closed: IT Memes Page to publish the Page's own posts, read comments on those posts, draft replies the owner approves, and read Page/Instagram statistics. It does not sell or share data. Comment text is kept only on the owner's private server for review and is deleted within 45 days. No commenter names are stored in reports. To ask for deletion, message the Page.
