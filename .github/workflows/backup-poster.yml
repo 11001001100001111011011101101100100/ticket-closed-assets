@@ -1,0 +1,62 @@
+# .github/workflows/backup-poster.yml (v1.0, 12/07/2026)
+# FREE BACKUP for the Ticket Closed daily posts. Runs ~50 minutes after each slot (6 AM, 12 PM, 2 PM, 8 PM ET; both EST
+# and EDT hours are listed, the script works out which slots are due in ET). It posts a slot ONLY if a live Graph API check
+# shows today's post is missing on that platform (the box, Windsor or a manual post all count). Posts nothing otherwise.
+# Safety: no pull_request triggers (secrets never reach fork code), no third-party actions, token only in env, never echoed.
+# Kill switch: repository variable BACKUP_POSTER_ENABLED must be "true" for scheduled runs.
+name: Backup poster
+
+on:
+  schedule:
+    - cron: "50 10,11,16,17,18,19 * * *"
+    - cron: "50 0,1 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "due = every missing slot; or one slot"
+        type: choice
+        options: [due, news, meme, fix, reel]
+        default: due
+      dry_run:
+        description: "Dry run (check only, post nothing)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # status write-back to schedule.csv only
+
+concurrency:
+  group: backup-poster
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.event_name == 'workflow_dispatch' || vars.BACKUP_POSTER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: tools/ticketpost.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Post missing slots
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GH_STATUS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HC_URL_NEWS: ${{ secrets.HC_URL_NEWS }}
+          HC_URL_MEME: ${{ secrets.HC_URL_MEME }}
+          HC_URL_FIX: ${{ secrets.HC_URL_FIX }}
+          HC_URL_REEL: ${{ secrets.HC_URL_REEL }}
+          FB_NTFY_URL: ${{ secrets.FB_NTFY_URL }}
+          TP_RUNNER: GitHubActions
+          TP_CONF: /dev/null
+          SLOT: ${{ inputs.slot || 'due' }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          export TP_STATE_DIR="$RUNNER_TEMP/tp"
+          if [ "$SLOT" = "due" ]; then
+            python3 tools/ticketpost.py due --min-age-min 40 --max-age-hours 6 $DRY
+          else
+            python3 tools/ticketpost.py run --slot "$SLOT" $DRY
+          fi
