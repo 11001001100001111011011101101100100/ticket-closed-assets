@@ -14,6 +14,6 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. Microsoft warned on Dec 6 that attackers are exploiting a new Exchange Server flaw, CVE-2026-145693 (CVSS 9.3), in Outlook Web Access: a crafted email can run JavaScript in a user's OWA session. Exchange Server Subscription Edition is affected, Exchange 2016 and 2019 are out of support, and Exchange Online is not affected. No patch exists yet, and the interim fix is the same mitigation Microsoft used for last May's OWA bug, switched back on. A zero-day with a hand-me-down fix. What's the oldest workaround you've ever had to dust off? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #Exchange #Microsoft #TicketClosed #ITLife #ITMemes #ZeroDay #CyberSecurity #TechHumor #Sysadminlife
 
-POST STATUS: NOT POSTED YET (posting via Windsor in progress)
-Facebook: Posting in progress
-Instagram: Posting in progress
+POST STATUS: POSTED 2026-12-07 ~6:20 AM ET via Windsor from repo URL (scheduled run, manga look)
+Facebook: POSTED 2026-12-07 (post id 1514255875100332_122117078139552627, photo id 122117078109552627)
+Instagram: POSTED 2026-12-07 (media id 18167309089501028)
