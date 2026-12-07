@@ -1,12 +1,12 @@
 TICKET CLOSED: IT MEMES - PHOTO MEME - 2026-12-08 (Tuesday)
 POST TIME: 12:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer sam, rebuilt 2026-12-04
+STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer brenda, Patch Tuesday special (swapped in 2026-12-07; old admin-rights pair moved to 2027-02-01)
 POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
 IMAGE: 2026-12-08_meme.jpg (1080x1350, 4:5), PNG master 2026-12-08_meme.png
 
 CAPTION (Facebook and Instagram):
-The answer is always no. 🔒
+Patch Tuesday: now at 30%, still at 30%. 🩹
 
-What's the funniest reason someone asked you for admin rights? 👇 Follow for daily IT memes!
+How long has your PC sat at 30% on Patch Tuesday? 👇 Follow for daily IT memes!
 
-#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife
+#PatchTuesday #ITSupport #HelpDesk #SysAdminLife #TechHumor

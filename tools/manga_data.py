@@ -26,10 +26,10 @@ _RAW = [
       "It's on the known issues list. Page one. Since 2019.",
       "(Resolution: still a known issue. Now with a ticket number.)", "SINCE 2019", None, "KNOWN ISSUE",
       '"It\'s a known issue"', "What's an IT \"known issue\" you've lived with forever?"),
-    E("2026-12-08", "sam", "Can I get admin rights? I just need to install one thing.",
-      "Translation: a free PDF tool, three toolbars, and something that mines crypto.",
-      "(Resolution: request denied. IT installed the approved tool.)", "ADMIN?!", None, "DENIED",
-      "Admin rights, please?", "What's the funniest reason someone asked you for admin rights?"),
+    E("2026-12-08", "brenda", "It says \"Working on updates, 30%.\" I have a meeting!",
+      "It's Patch Tuesday. It said 30% an hour ago. It will say 30% for another hour.",
+      "(Resolution: update finished. Meeting started late.)", "30%", None, "UPDATED",
+      "Patch Tuesday, stuck at 30%", "How long has your PC sat at 30% on Patch Tuesday?"),
     E("2026-12-09", "brenda", "Is there a guide for this anywhere?",
       "It's pinned in the team chat, linked in the email, and taped to your monitor.",
       "(Resolution: sent the link. Again.)", "PAGE 1", None, "LINK SENT",
@@ -203,6 +203,10 @@ _RAW = [
     E("2027-01-31", "chad", "January was quiet, right?",
       "I haven't checked the ticket count. I'm not going to.",
       "(Resolution: dashboard left closed.)", "JAN 31", None, "DON'T LOOK"),
+    E("2027-02-01", "sam", "Can I get admin rights? I just need to install one thing.",
+      "Translation: a free PDF tool, three toolbars, and something that mines crypto.",
+      "(Resolution: request denied. IT installed the approved tool.)", "ADMIN?!", None, "DENIED",
+      "Admin rights, please?", "What's the funniest reason someone asked you for admin rights?"),
 ]
 
 

@@ -1,13 +1,13 @@
 TICKET CLOSED: IT MEMES - REEL - 2026-12-08 (Tuesday)
 POST TIME: 8:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer sam, rebuilt 2026-12-04
+STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer brenda, Patch Tuesday special (swapped in 2026-12-07; old admin-rights pair moved to 2027-02-01)
 POSTING: Auto-post via Windsor (Claude scheduled job), Instagram create_video_post + Facebook create_reel
 VIDEO: 2026-12-08_reel.mp4 (1080x1920, about 11 s, original built-in sound: Ticket Closed intro/outro sting + effects)
-TITLE: Admin rights, please?
+TITLE: Patch Tuesday, stuck at 30%
 
 CAPTION (Facebook and Instagram):
-The answer is always no. 🔒
+Patch Tuesday: now at 30%, still at 30%. 🩹
 
-What's the funniest reason someone asked you for admin rights? 👇 Follow for daily IT memes!
+How long has your PC sat at 30% on Patch Tuesday? 👇 Follow for daily IT memes!
 
-#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife
+#PatchTuesday #ITSupport #HelpDesk #SysAdminLife #TechHumor

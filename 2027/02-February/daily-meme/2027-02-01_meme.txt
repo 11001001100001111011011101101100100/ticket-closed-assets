@@ -1,0 +1,12 @@
+TICKET CLOSED: IT MEMES - PHOTO MEME - 2027-02-01 (Monday)
+POST TIME: 12:00 PM ET
+STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer sam (moved here from 2026-12-08 on 2026-12-07)
+POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
+IMAGE: 2027-02-01_meme.jpg (1080x1350, 4:5), PNG master 2027-02-01_meme.png
+
+CAPTION (Facebook and Instagram):
+The answer is always no. 🔒
+
+What's the funniest reason someone asked you for admin rights? 👇 Follow for daily IT memes!
+
+#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife
