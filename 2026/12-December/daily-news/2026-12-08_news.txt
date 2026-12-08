@@ -14,6 +14,6 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. Google announced on Dec 3 that, as of March 15, 2027, Chrome intends to stop trusting certificate authority keys that use ECDSA P-256. Sites whose certificate chains include a P-256 CA key will need a new certificate from a CA that doesn't, or Chrome will show users a full-page warning. Google says it has contacted the affected CAs and that site operators should check their chains and replace certificates before the deadline. Certificate expiry used to be a surprise. Now it comes with a calendar invite. How many certificates are you tracking on a spreadsheet right now? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #Chrome #Certificates #TicketClosed #ITLife #ITMemes #TLS #PKI #TechHumor #Sysadminlife
 
-POST STATUS: NOT POSTED YET (posting via Windsor in progress)
-Facebook: Posting in progress
-Instagram: Posting in progress
+POST STATUS: POSTED 2026-12-08 ~6:20 AM ET via Windsor from repo URL (scheduled run, manga look)
+Facebook: POSTED 2026-12-08 (post id 1514255875100332_122117558631552627, photo id 122117558583552627)
+Instagram: POSTED 2026-12-08 (media id 18650374030013988)
