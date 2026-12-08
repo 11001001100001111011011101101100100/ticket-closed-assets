@@ -1,0 +1,19 @@
+DATE: 2026-12-08
+FORMAT: 1080x1350 (4:5) Daily News manga card, customer: Sam from Sales, expert: Dr. Pat Reboot
+HEADLINE: CHROME PUTS A DATE ON YOUR CERTIFICATE TO-DO LIST
+SOURCE: https://blog.google/security/keeping-https-connections-safe-in-chrome/ (Google Chrome Security Team, Dec 3 2026); also https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o (Chrome Root Program note, Dec 4) and https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/ (BleepingComputer, Dec 4)
+FACTS USED: Per Google's blog (read via search excerpts): as of March 15, 2027 Chrome intends to stop trusting CA keys using ECDSA P-256; sites chaining to a P-256 CA need a new certificate from a CA without a P-256 key; Chrome shows a full-page interstitial after that date; Google has communicated with all affected CAs; operators should check chains and replace before the date. The card does not claim any link to the separate reports about an undisclosed cryptography weakness, which Google did not state.
+IMAGE: 2026/12-December/daily-news/2026-12-08_news.jpg
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-08_news.jpg
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Google announced on Dec 3 that, as of March 15, 2027, Chrome intends to stop trusting certificate authority keys that use ECDSA P-256. Sites whose certificate chains include a P-256 CA key will need a new certificate from a CA that doesn't, or Chrome will show users a full-page warning. Google says it has contacted the affected CAs and that site operators should check their chains and replace certificates before the deadline. Certificate expiry used to be a surprise. Now it comes with a calendar invite. How many certificates are you tracking on a spreadsheet right now? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Chrome #Certificates #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Google announced on Dec 3 that, as of March 15, 2027, Chrome intends to stop trusting certificate authority keys that use ECDSA P-256. Sites whose certificate chains include a P-256 CA key will need a new certificate from a CA that doesn't, or Chrome will show users a full-page warning. Google says it has contacted the affected CAs and that site operators should check their chains and replace certificates before the deadline. Certificate expiry used to be a surprise. Now it comes with a calendar invite. How many certificates are you tracking on a spreadsheet right now? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Chrome #Certificates #TicketClosed #ITLife #ITMemes #TLS #PKI #TechHumor #Sysadminlife
+
+POST STATUS: NOT POSTED YET (posting via Windsor in progress)
+Facebook: Posting in progress
+Instagram: Posting in progress
