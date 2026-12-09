@@ -14,6 +14,6 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. Microsoft's December 2026 Patch Tuesday release notes list 1,329 CVEs, 811 of them in Windows. Two are marked as exploited: CVE-2026-139934 in Azure API Management, where Microsoft says affected customers should rotate secrets, and CVE-2026-145693 in Exchange Server, where Microsoft's fix is an emergency mitigation rather than a permanent update. Reports from different outlets give different totals, so this uses Microsoft's own count. A holiday gift every admin wanted to unwrap during a change freeze. How do you decide which patches go first when everything says critical? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #PatchTuesday #Microsoft #TicketClosed #ITLife #ITMemes #Patching #WindowsAdmin #TechHumor #Sysadminlife
 
-POST STATUS: NOT POSTED YET (posting via Windsor in progress)
-Facebook: Posting in progress
-Instagram: Posting in progress
+POST STATUS: POSTED 2026-12-09 ~6:20 AM ET via Windsor from repo URL (scheduled run, manga look)
+Facebook: POSTED 2026-12-09 (post id 1514255875100332_122118002331552627, photo id 122118002295552627)
+Instagram: POSTED 2026-12-09 (media id 18121600624812706)
