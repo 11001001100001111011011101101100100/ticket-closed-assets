@@ -1,0 +1,19 @@
+DATE: 2026-12-10
+FORMAT: 1080x1350 (4:5) Daily News manga card, customer: Chad, expert: Dr. Pat Reboot
+HEADLINE: AI AGENTS TAKE A 5-HOUR BREAK, FIX IS 'GO BACK'
+SOURCE: https://isdown.app/status/salesforce/incidents/706905-feature-disruption (mirror of Salesforce status page incident updates, Dec 8 2026)
+FACTS USED: Salesforce Agentforce service disruption Dec 8 2026, about 5.3 hours, instances USA9002/USA9008/USA9014/USA9402: new Agentforce sessions could not start, Prompt Builder and generative models affected. Salesforce suspected a routing component deployment, rolled it back, rolled the environment back to the previous release, and deployed an expedited fix. Read via a status aggregator page (AI summary plus Salesforce's own update text), not Salesforce's own page. The card says 'suspects', matching Salesforce's wording.
+IMAGE: 2026/12-December/daily-news/2026-12-10_news.jpg
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-10_news.jpg
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. On Dec 8, Salesforce reported a major Agentforce disruption lasting about five hours: customers on some instances couldn't start new Agentforce sessions, and some couldn't open Prompt Builder or view generative models. Salesforce suspected a recent routing component deployment, rolled that back, rolled the affected environment back to the previous release, and rolled out a fix. The oldest fix in IT still works. Does your team have a rollback plan for the AI tools you just deployed? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Salesforce #AI #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. On Dec 8, Salesforce reported a major Agentforce disruption lasting about five hours: customers on some instances couldn't start new Agentforce sessions, and some couldn't open Prompt Builder or view generative models. Salesforce suspected a recent routing component deployment, rolled that back, rolled the affected environment back to the previous release, and rolled out a fix. The oldest fix in IT still works. Does your team have a rollback plan for the AI tools you just deployed? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Salesforce #AI #TicketClosed #ITLife #ITMemes #Rollback #DevOps #TechHumor #Sysadminlife
+
+POST STATUS: PENDING
+Facebook: PENDING
+Instagram: PENDING
