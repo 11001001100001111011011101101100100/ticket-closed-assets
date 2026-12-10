@@ -1,12 +1,13 @@
 TICKET CLOSED: IT MEMES - PHOTO MEME - 2027-01-18 (Monday)
 POST TIME: 12:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer sam, rebuilt 2026-12-04
+STYLE: manga USER vs. IT, NEW noon format (tools/noon_factory.py + noon_data.py), customer brenda, built 2026-12-10
+TOPIC: Everything is tiny on the new monitor
 POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
 IMAGE: 2027-01-18_meme.jpg (1080x1350, 4:5), PNG master 2027-01-18_meme.png
 
 CAPTION (Facebook and Instagram):
-Check the date on the invite. 📆
+4K at 100% is a vision test. 🔎
 
-How many old meeting links have you reused by accident? 👇 Follow for daily IT memes!
+What scaling do you run on your monitor? 👇 Follow for daily IT memes!
 
-#ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk
+#ITHumor #Windows #HelpDesk #TechSupport #ITLife

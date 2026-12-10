@@ -1,12 +1,13 @@
 TICKET CLOSED: IT MEMES - PHOTO MEME - 2026-12-25 (Friday)
 POST TIME: 12:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer tyler, rebuilt 2026-12-04
+STYLE: manga USER vs. IT, NEW noon format (tools/noon_factory.py + noon_data.py), customer pat, built 2026-12-10
+TOPIC: The Christmas laptop setup
 POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
 IMAGE: 2026-12-25_meme.jpg (1080x1350, 4:5), PNG master 2026-12-25_meme.png
 
 CAPTION (Facebook and Instagram):
-Merry Christmas from the help desk. 🎁
+Family IT never takes a holiday. 🎁
 
-Did anyone hand you a tech problem today? 👇 Follow for daily IT memes!
+Did you do any family tech support today? 👇 Follow for daily IT memes!
 
-#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife
+#ITHumor #FamilyTechSupport #Christmas #TechSupport #ITLife

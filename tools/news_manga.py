@@ -10,7 +10,7 @@ Run: python news_manga.py <manga_dir> <char_dir> <logo_png> <out_png> [entry.jso
   manga_dir = folder with manga_factory.py (repo tools/); char_dir = folder with <key>_character.png|PNG for david + customer;
   logo_png = ticket_closed_logo.png (repo tools/); writes out_png and the same name as .jpg (quality 92).
   entry.json keys: dateline ("DEC 5"), headline, sub (<= ~70 chars), customer (brenda|chad|tyler|gloria|sam),
-  customer_line, david_line (match Sir/Ma'am to the customer), quote (<= ~45 chars), quote_by, stamp_sub (short, e.g. "PUSHED AGAIN"), res.
+  customer_line, david_line (address the customer by character name, never Sir/Ma'am (David's rule, Dec 6 2026)), quote (<= ~45 chars), quote_by, stamp_sub (short, e.g. "PUSHED AGAIN"), res.
   Without entry.json it rebuilds the 2026-12-04 sample.
 """
 import os, sys
