@@ -1,12 +1,13 @@
 TICKET CLOSED: IT MEMES - PHOTO MEME - 2026-12-11 (Friday)
 POST TIME: 12:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer tyler, rebuilt 2026-12-04
+STYLE: manga USER vs. IT, NEW noon format (tools/noon_factory.py + noon_data.py), customer gloria, built 2026-12-10
+TOPIC: "I'm the only user!" (OS idea #8, Dec 9 page review)
 POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
 IMAGE: 2026-12-11_meme.jpg (1080x1350, 4:5), PNG master 2026-12-11_meme.png
 
 CAPTION (Facebook and Instagram):
-The logs never lie. 📜
+Only user ≠ admin. 🔒
 
-What's the most-denied thing you've found in the logs? 👇 Follow for daily IT memes!
+Who's really the admin on your PC: you, or the PC? 👇 Follow for daily IT memes!
 
-#ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife
+#ITHumor #SysAdmin #HelpDesk #TechSupport #ITLife
