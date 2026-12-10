@@ -1,12 +1,13 @@
 TICKET CLOSED: IT MEMES - PHOTO MEME - 2027-01-14 (Thursday)
 POST TIME: 12:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer sam, rebuilt 2026-12-04
+STYLE: manga USER vs. IT, NEW noon format (tools/noon_factory.py + noon_data.py), customer tyler, built 2026-12-10
+TOPIC: Downloaded more RAM
 POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
 IMAGE: 2027-01-14_meme.jpg (1080x1350, 4:5), PNG master 2027-01-14_meme.png
 
 CAPTION (Facebook and Instagram):
-Free download, expensive ticket. 🛑
+You can't download RAM. Still. 💾
 
-What's the worst "free tool" request you've received? 👇 Follow for daily IT memes!
+What's the most useless "PC booster" you've removed? 👇 Follow for daily IT memes!
 
-#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife
+#ITHumor #TechSupport #HelpDesk #PCRepair #ITLife

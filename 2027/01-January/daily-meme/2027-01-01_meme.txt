@@ -1,12 +1,13 @@
 TICKET CLOSED: IT MEMES - PHOTO MEME - 2027-01-01 (Friday)
 POST TIME: 12:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer sam, rebuilt 2026-12-04
+STYLE: manga USER vs. IT, NEW noon format (tools/noon_factory.py + noon_data.py), customer pat, built 2026-12-10
+TOPIC: The new year's resolution
 POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
 IMAGE: 2027-01-01_meme.jpg (1080x1350, 4:5), PNG master 2027-01-01_meme.png
 
 CAPTION (Facebook and Instagram):
-Fresh start, same habits. 🔐
+New year, same ticket. 🥂
 
-What's the most predictable password change you've seen? 👇 Follow for daily IT memes!
+How long do your new year's resolutions usually last? 👇 Follow for daily IT memes!
 
-#HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife
+#ITHumor #NewYear #HelpDesk #TechSupport #ITLife

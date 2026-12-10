@@ -1,12 +1,13 @@
 TICKET CLOSED: IT MEMES - PHOTO MEME - 2027-01-11 (Monday)
 POST TIME: 12:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer brenda, rebuilt 2026-12-04
+STYLE: manga USER vs. IT, NEW noon format (tools/noon_factory.py + noon_data.py), customer chad, built 2026-12-10
+TOPIC: Away while at my desk
 POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
 IMAGE: 2027-01-11_meme.jpg (1080x1350, 4:5), PNG master 2027-01-11_meme.png
 
 CAPTION (Facebook and Instagram):
-Lockout threshold reached. 🔒
+The status light knows. 🟡
 
-How many tries is your lockout set to? 👇 Follow for daily IT memes!
+Does your chat status ever lie about you? 👇 Follow for daily IT memes!
 
-#HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife
+#ITHumor #RemoteWork #HelpDesk #OfficeLife #TechSupport

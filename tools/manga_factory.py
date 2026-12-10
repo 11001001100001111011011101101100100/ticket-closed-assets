@@ -8,7 +8,7 @@ Reel: panels wipe in one by one, stamp lands, then the question + follow end car
 (original intro/outro sting + whooshes/ticks/thud, all synthesized, nothing licensed).
 
 Characters: <key>_character.png (white background) in char_dir: david, brenda, chad, gloria, pat, sam, tyler.
-Data: manga_data.py (one entry per day = meme + Reel). Run: python manga_factory.py <repo_root> <char_dir> [YYYY-MM-DD ...]
+Data: manga_data.py (one entry per day = Reel; also the noon meme before 2026-12-10). Noon memes from 2026-12-10: noon_factory.py. Run: python manga_factory.py <repo_root> <char_dir> [YYYY-MM-DD ...]
 """
 import math, os, random, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
@@ -381,10 +381,11 @@ def month_dir(root, iso):
     return os.path.join(root, str(d.year), d.strftime("%m-%B"))
 
 
-def build_day(e, root, char_dir, logo, reel=True):
+def build_day(e, root, char_dir, logo, reel=True, meme=True):
     md = month_dir(root, e["date"])
     iso = e["date"]
-    build_meme(e, os.path.join(md, "daily-meme", f"{iso}_meme.png"), os.path.join(md, "daily-meme", f"{iso}_meme.jpg"), char_dir, logo)
+    if meme:
+            build_meme(e, os.path.join(md, "daily-meme", f"{iso}_meme.png"), os.path.join(md, "daily-meme", f"{iso}_meme.jpg"), char_dir, logo)
     if reel:
         build_reel(e, os.path.join(md, "daily-reel", f"{iso}_reel.mp4"), char_dir, logo)
 
@@ -392,11 +393,13 @@ def build_day(e, root, char_dir, logo, reel=True):
 if __name__ == "__main__":
     sys.path.insert(0, HERE)
     from manga_data import ENTRIES
+    from noon_data import NOON  # since 2026-12-10 the noon meme comes from noon_factory.py; never overwrite it here
+    noon_dates = {n["date"] for n in NOON}
     root, char_dir = sys.argv[1], sys.argv[2]
     only = set(sys.argv[3:])
     logo = Image.open(os.path.join(char_dir, "ticket_closed_logo.png")).convert("RGB")
     for e in ENTRIES:
         if only and e["date"] not in only:
             continue
-        build_day(e, root, char_dir, logo)
+        build_day(e, root, char_dir, logo, meme=e["date"] not in noon_dates)
         print("built", e["date"], flush=True)
