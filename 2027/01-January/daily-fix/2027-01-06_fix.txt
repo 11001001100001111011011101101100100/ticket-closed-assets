@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-06 (Wednesday)
 POST TIME: 2:00 PM ET
-TITLE: DOWNLOAD LOOK SUSPICIOUS?
+TITLE: CHECK IF A DOWNLOAD WAS TAMPERED WITH
 HOST: David (IT)
 IMAGE: 2027-01-06_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Check if a download was tampered with
+
 Compare the file's hash with the one the publisher lists. If they differ, don't run it.
 
 Open PowerShell and run:
@@ -18,6 +20,8 @@ Do you check the hash on downloads, or is that just for the brave? 👇 Follow f
 #Security #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Check if a download was tampered with
+
 Compare the file's hash with the one the publisher lists. If they differ, don't run it.
 
 Open PowerShell and run:

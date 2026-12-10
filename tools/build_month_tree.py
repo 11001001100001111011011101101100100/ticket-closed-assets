@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from PIL import Image
 from meme_data import MEMES, fb_caption
-from fix_data import FIXES, caption as fix_caption
+from fix_data import FIXES, caption as fix_caption, title as fix_title
 from fix_data_new import FIXES_NEW
 from fix_card import build_fix_card
 from meme_factory import build_meme, build_reel
@@ -169,7 +169,7 @@ def run(root, src, stage):
                 os.remove(tmp)
             tested = "command logic reviewed, not run on a live endpoint"
             write(os.path.join(fdir, f"{iso}_fix.txt"),
-                  f"TICKET CLOSED: FIX OF THE DAY - {iso} ({d.strftime('%A')})\nPOST TIME: 2:00 PM ET\nTITLE: {f['problem']}\nHOST: David (IT)\nIMAGE: {iso}_fix.jpg (1080x1350)\n"
+                  f"TICKET CLOSED: FIX OF THE DAY - {iso} ({d.strftime('%A')})\nPOST TIME: 2:00 PM ET\nTITLE: {fix_title(f)}\nHOST: David (IT)\nIMAGE: {iso}_fix.jpg (1080x1350)\n"
                   f"TESTED: {tested}.\n\nFACEBOOK CAPTION:\n{fix_caption(f)}\n\nINSTAGRAM CAPTION:\n{fix_caption(f, True)}\n")
         print("fix cards ok", len(ALL_FIXES))
         for i, m in enumerate(MEMES):

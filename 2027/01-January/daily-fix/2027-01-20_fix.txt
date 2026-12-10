@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-20 (Wednesday)
 POST TIME: 2:00 PM ET
-TITLE: BLUETOOTH DEVICE VANISHED?
+TITLE: BLUETOOTH GONE? TRY THIS FIRST.
 HOST: David (IT)
 IMAGE: 2027-01-20_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Bluetooth gone? Try this first.
+
 Before you re-pair anything, restart the Bluetooth service.
 
 Open PowerShell as Administrator and run:
@@ -19,6 +21,8 @@ Bluetooth: restart the service or toggle it off and on? 👇 Follow for daily IT
 #Bluetooth #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Bluetooth gone? Try this first.
+
 Before you re-pair anything, restart the Bluetooth service.
 
 Open PowerShell as Administrator and run:

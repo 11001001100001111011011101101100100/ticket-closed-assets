@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-31 (Sunday)
 POST TIME: 2:00 PM ET
-TITLE: CAN'T FIND THAT FILE?
+TITLE: LOST A SPREADSHEET? FIND IT FAST.
 HOST: David (IT)
 IMAGE: 2027-01-31_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Lost a spreadsheet? Find it fast.
+
 Month end. Search for it by extension instead of by memory.
 
 Open PowerShell and run:
@@ -20,6 +22,8 @@ What's the most lost file a user swore was "just there yesterday"? 👇 Follow f
 #Productivity #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Lost a spreadsheet? Find it fast.
+
 Month end. Search for it by extension instead of by memory.
 
 Open PowerShell and run:

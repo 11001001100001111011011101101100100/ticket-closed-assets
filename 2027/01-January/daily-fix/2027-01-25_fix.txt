@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-25 (Monday)
 POST TIME: 2:00 PM ET
-TITLE: NEED TO SEND A WHOLE FOLDER?
+TITLE: TURN 50 ATTACHMENTS INTO 1 ZIP FILE
 HOST: David (IT)
 IMAGE: 2027-01-25_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Turn 50 attachments into 1 zip file
+
 Zip the folder from the command line. One file instead of fifty attachments.
 
 Open PowerShell and run:
@@ -19,6 +21,8 @@ Zip it or share a link? How do you send a whole folder? 👇 Follow for daily IT
 #Productivity #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Turn 50 attachments into 1 zip file
+
 Zip the folder from the command line. One file instead of fifty attachments.
 
 Open PowerShell and run:

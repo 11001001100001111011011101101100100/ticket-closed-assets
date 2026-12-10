@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-28 (Monday)
 POST TIME: 2:00 PM ET
-TITLE: IS WINDOWS ACTIVATED?
+TITLE: REALLY ACTIVATED? 1 COMMAND TELLS YOU.
 HOST: David (IT)
 IMAGE: 2026-12-28_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Really activated? 1 command tells you.
+
 Skip the settings maze. One command reports the activation status and expiry.
 
 Open Command Prompt and run:
@@ -18,6 +20,8 @@ Ever found an "activated" PC that wasn't? 👇 Follow for daily IT memes!
 #Licensing #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Really activated? 1 command tells you.
+
 Skip the settings maze. One command reports the activation status and expiry.
 
 Open Command Prompt and run:

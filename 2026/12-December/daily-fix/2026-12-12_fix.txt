@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-12 (Saturday)
 POST TIME: 2:00 PM ET
-TITLE: NETWORK STACK TOTALLY CONFUSED?
+TITLE: NETWORK BROKEN? TRY THESE 2 COMMANDS
 HOST: David (IT)
 IMAGE: 2026-12-12_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Network broken? Try these 2 commands
+
 When nothing else works, reset the Winsock catalog and the IP stack, then reboot.
 
 Open Command Prompt as Administrator and run:
@@ -19,6 +21,8 @@ When was the last time a Winsock reset saved your day? 👇 Follow for daily IT 
 #Winsock #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Network broken? Try these 2 commands
+
 When nothing else works, reset the Winsock catalog and the IP stack, then reboot.
 
 Open Command Prompt as Administrator and run:

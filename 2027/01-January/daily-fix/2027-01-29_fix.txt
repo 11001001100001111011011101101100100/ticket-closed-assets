@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-29 (Friday)
 POST TIME: 2:00 PM ET
-TITLE: NEED THE PC'S BASICS FAST?
+TITLE: YOUR PC'S SPECS IN 1 COMMAND
 HOST: David (IT)
 IMAGE: 2027-01-29_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Your PC's specs in 1 command
+
 OS, version, boot time and memory in one command, filtered so you don't scroll.
 
 Open Command Prompt and run:
@@ -19,6 +21,8 @@ What's the first spec you check on a ticket? 👇 Follow for daily IT memes!
 #Inventory #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Your PC's specs in 1 command
+
 OS, version, boot time and memory in one command, filtered so you don't scroll.
 
 Open Command Prompt and run:

@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-30 (Wednesday)
 POST TIME: 2:00 PM ET
-TITLE: WHAT UPDATES ARE INSTALLED?
+TITLE: SEE YOUR LAST 10 UPDATES IN 5 SECONDS
 HOST: David (IT)
 IMAGE: 2026-12-30_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+See your last 10 updates in 5 seconds
+
 Year-end audit. List the ten most recent updates and when each one landed.
 
 Open PowerShell and run:
@@ -19,6 +21,8 @@ How do you check which updates a PC actually has? 👇 Follow for daily IT memes
 #Patching #Audit #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+See your last 10 updates in 5 seconds
+
 Year-end audit. List the ten most recent updates and when each one landed.
 
 Open PowerShell and run:

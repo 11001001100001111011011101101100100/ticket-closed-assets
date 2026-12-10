@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-14 (Monday)
 POST TIME: 2:00 PM ET
-TITLE: BITLOCKER ASKING FOR A RECOVERY KEY?
+TITLE: FIND YOUR BITLOCKER KEY FIRST
 HOST: David (IT)
 IMAGE: 2026-12-14_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Find your BitLocker key first
+
 Find the key before the prompt becomes a crisis. Check the protectors and the status.
 
 Open Command Prompt as Administrator and run:
@@ -19,6 +21,8 @@ Where do you keep BitLocker recovery keys so you're not hunting at 7 AM? 👇 Fo
 #BitLocker #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Find your BitLocker key first
+
 Find the key before the prompt becomes a crisis. Check the protectors and the status.
 
 Open Command Prompt as Administrator and run:

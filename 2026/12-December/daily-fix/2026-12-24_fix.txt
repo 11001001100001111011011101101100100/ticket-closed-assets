@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-24 (Thursday)
 POST TIME: 2:00 PM ET
-TITLE: SLOW BOOT? CHECK STARTUP PROGRAMS.
+TITLE: SEE WHAT LAUNCHES EVERY TIME YOU SIGN IN
 HOST: David (IT)
 IMAGE: 2026-12-24_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+See what launches every time you sign in
+
 Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
 
 Open PowerShell and run:
@@ -19,6 +21,8 @@ How many startup apps did the last slow PC you fixed have? 👇 Follow for daily
 #Startup #Performance #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+See what launches every time you sign in
+
 Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
 
 Open PowerShell and run:

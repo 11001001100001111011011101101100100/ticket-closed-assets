@@ -6,6 +6,8 @@ IMAGE: 2027-01-16_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Access denied? Check your groups.
+
 Before you ask for access, see which groups your account is actually in.
 
 Open Command Prompt and run:
@@ -18,6 +20,8 @@ How many "access denied" tickets turned out to be a missing group? 👇 Follow f
 #Access #ActiveDirectory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Access denied? Check your groups.
+
 Before you ask for access, see which groups your account is actually in.
 
 Open Command Prompt and run:

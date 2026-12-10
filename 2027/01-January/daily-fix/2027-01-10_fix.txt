@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-10 (Sunday)
 POST TIME: 2:00 PM ET
-TITLE: CAN'T SEE FILE EXTENSIONS?
+TITLE: SPOT INVOICE.PDF.EXE BEFORE YOU CLICK IT
 HOST: David (IT)
 IMAGE: 2027-01-10_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Spot invoice.pdf.exe before you click it
+
 Show the extensions. invoice.pdf.exe looks very different when you can read the .exe.
 
 Open PowerShell and run:
@@ -20,6 +22,8 @@ Do you turn on file extensions on every PC you touch? 👇 Follow for daily IT m
 #Security #Phishing #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Spot invoice.pdf.exe before you click it
+
 Show the extensions. invoice.pdf.exe looks very different when you can read the .exe.
 
 Open PowerShell and run:

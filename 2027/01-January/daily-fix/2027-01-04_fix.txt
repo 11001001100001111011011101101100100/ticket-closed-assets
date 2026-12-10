@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-04 (Monday)
 POST TIME: 2:00 PM ET
-TITLE: IS THE PC EVEN ONLINE?
+TITLE: IS THAT PC EVEN ONLINE?
 HOST: David (IT)
 IMAGE: 2027-01-04_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Is that PC even online?
+
 First Monday back. Before you open a ticket, check whether the machine answers at all.
 
 Open PowerShell and run:
@@ -18,6 +20,8 @@ Ping first, or straight to remote in? 👇 Follow for daily IT memes!
 #RemoteSupport #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Is that PC even online?
+
 First Monday back. Before you open a ticket, check whether the machine answers at all.
 
 Open PowerShell and run:

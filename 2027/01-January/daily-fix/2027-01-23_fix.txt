@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-23 (Saturday)
 POST TIME: 2:00 PM ET
-TITLE: IS THE DRIVE HEALTHY?
+TITLE: IS YOUR DRIVE DYING? ASK WINDOWS.
 HOST: David (IT)
 IMAGE: 2027-01-23_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Is your drive dying? Ask Windows.
+
 Ask Windows what it thinks of the drive. Health and operational status for each disk.
 
 Open PowerShell as Administrator and run:
@@ -19,6 +21,8 @@ Have you ever caught a dying drive before it died? 👇 Follow for daily IT meme
 #Storage #Hardware #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Is your drive dying? Ask Windows.
+
 Ask Windows what it thinks of the drive. Health and operational status for each disk.
 
 Open PowerShell as Administrator and run:

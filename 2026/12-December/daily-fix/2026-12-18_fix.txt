@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-18 (Friday)
 POST TIME: 2:00 PM ET
-TITLE: NEED TO RESTART A REMOTE PC POLITELY?
+TITLE: THE POLITE WAY TO RESTART A REMOTE PC
 HOST: David (IT)
 IMAGE: 2026-12-18_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+The polite way to restart a remote PC
+
 Give people a five-minute warning and a message. Changed your mind? Abort it.
 
 Open Command Prompt as Administrator and run:
@@ -20,6 +22,8 @@ How much warning do you give users before a remote restart? 👇 Follow for dail
 #RemoteSupport #Shutdown #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+The polite way to restart a remote PC
+
 Give people a five-minute warning and a message. Changed your mind? Abort it.
 
 Open Command Prompt as Administrator and run:

@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-15 (Tuesday)
 POST TIME: 2:00 PM ET
-TITLE: USER LOCKED OUT AGAIN?
+TITLE: UNLOCK A LOCKED-OUT USER IN 2 LINES
 HOST: David (IT)
 IMAGE: 2026-12-15_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Unlock a locked-out user in 2 lines
+
 Find who is locked, then unlock them. Check why before it happens again.
 
 Open PowerShell as Administrator and run:
@@ -19,6 +21,8 @@ What's the record number of lockouts for one user in a day where you work? 👇 
 #ActiveDirectory #AccountLockout #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Unlock a locked-out user in 2 lines
+
 Find who is locked, then unlock them. Check why before it happens again.
 
 Open PowerShell as Administrator and run:

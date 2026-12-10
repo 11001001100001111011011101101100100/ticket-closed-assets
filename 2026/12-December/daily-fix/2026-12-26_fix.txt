@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-26 (Saturday)
 POST TIME: 2:00 PM ET
-TITLE: NEW LAPTOP? WHICH WINDOWS IS IT?
+TITLE: YOUR EXACT WINDOWS BUILD IN 1 LINE
 HOST: David (IT)
 IMAGE: 2026-12-26_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Your exact Windows build in 1 line
+
 Don't guess the version. Ask Windows for the edition, version and build number in one go.
 
 Open PowerShell and run:
@@ -19,6 +21,8 @@ winver, Settings or PowerShell: how do you check the Windows version? 👇 Follo
 #Windows11 #Inventory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Your exact Windows build in 1 line
+
 Don't guess the version. Ask Windows for the edition, version and build number in one go.
 
 Open PowerShell and run:

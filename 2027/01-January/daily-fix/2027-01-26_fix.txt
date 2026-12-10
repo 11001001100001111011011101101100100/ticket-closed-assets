@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-26 (Tuesday)
 POST TIME: 2:00 PM ET
-TITLE: WHERE DOES THE CONNECTION STOP?
+TITLE: FIND EXACTLY WHERE YOUR CONNECTION DIES
 HOST: David (IT)
 IMAGE: 2027-01-26_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Find exactly where your connection dies
+
 Trace the route. The hop where it stops tells you which side to blame.
 
 Open PowerShell and run:
@@ -18,6 +20,8 @@ tracert or pathping? Which one do you run first? 👇 Follow for daily IT memes!
 #Networking #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Find exactly where your connection dies
+
 Trace the route. The hop where it stops tells you which side to blame.
 
 Open PowerShell and run:

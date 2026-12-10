@@ -1,14 +1,16 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-11 (Friday)
 POST TIME: 2:00 PM ET
-TITLE: WHAT IS EATING THE DISK?
+TITLE: WHAT'S SECRETLY EATING YOUR DISK?
 HOST: David (IT)
 IMAGE: 2026-12-11_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+What's secretly eating your disk?
+
 Find the ten biggest files under Users before you delete anything.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-ChildItem C:\Users -Recurse -File -ErrorAction SilentlyContinue |
   Sort-Object Length -Descending |
   Select-Object -First 10 FullName, Length
@@ -20,9 +22,11 @@ What's the biggest space hog you've found hiding on a user's drive? 👇 Follow 
 #DiskSpace #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+What's secretly eating your disk?
+
 Find the ten biggest files under Users before you delete anything.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-ChildItem C:\Users -Recurse -File -ErrorAction SilentlyContinue |
   Sort-Object Length -Descending |
   Select-Object -First 10 FullName, Length

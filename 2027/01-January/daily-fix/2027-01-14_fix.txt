@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-14 (Thursday)
 POST TIME: 2:00 PM ET
-TITLE: WONDERING WHICH DRIVERS ARE OLD?
+TITLE: FIND THE OLDEST DRIVERS ON YOUR PC
 HOST: David (IT)
 IMAGE: 2027-01-14_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Find the oldest drivers on your PC
+
 Sort the installed drivers by date and look at the oldest ones first.
 
 Open PowerShell and run:
@@ -20,6 +22,8 @@ How old is the oldest driver you've found still running? 👇 Follow for daily I
 #Drivers #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Find the oldest drivers on your PC
+
 Sort the installed drivers by date and look at the oldest ones first.
 
 Open PowerShell and run:
