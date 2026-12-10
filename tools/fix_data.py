@@ -141,7 +141,7 @@ FIXES = [
  dict(date="2026-12-10", res="serial found", q="Where's the strangest place you've found a serial number sticker?", problem="SUPPORT WANTS THE SERIAL NUMBER?",
   sub="Windows 10 and 11. No admin needed. Takes 5 seconds.",
   david="No flipping the laptop over. Ask Windows for the serial number, make and model.",
-  runin=PS, code=["Get-CimInstance Win32_BIOS | Select-Object SerialNumber",
+  runin=PSU, code=["Get-CimInstance Win32_BIOS | Select-Object SerialNumber",
    "Get-CimInstance Win32_ComputerSystem |", "  Select-Object Manufacturer, Model"],
   warn="Some custom builds return a blank or placeholder serial.",
   why="the BIOS stores it, so Windows can read it without a screwdriver.", tags="#AssetManagement #PowerShell"),

@@ -8,7 +8,7 @@ TESTED: command logic reviewed, not run on a live endpoint.
 FACEBOOK CAPTION:
 No flipping the laptop over. Ask Windows for the serial number, make and model.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-CimInstance Win32_BIOS | Select-Object SerialNumber
 Get-CimInstance Win32_ComputerSystem |
   Select-Object Manufacturer, Model
@@ -22,7 +22,7 @@ Where's the strangest place you've found a serial number sticker? 👇 Follow fo
 INSTAGRAM CAPTION:
 No flipping the laptop over. Ask Windows for the serial number, make and model.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-CimInstance Win32_BIOS | Select-Object SerialNumber
 Get-CimInstance Win32_ComputerSystem |
   Select-Object Manufacturer, Model

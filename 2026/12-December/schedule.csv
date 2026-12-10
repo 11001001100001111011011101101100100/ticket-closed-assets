@@ -354,7 +354,7 @@ What's the simplest fix you've ever dressed up as a pro move? 👇 Follow for da
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04"
 2026-12-10,Thu,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-10_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-10_fix.jpg,"No flipping the laptop over. Ask Windows for the serial number, make and model.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-CimInstance Win32_BIOS | Select-Object SerialNumber
 Get-CimInstance Win32_ComputerSystem |
   Select-Object Manufacturer, Model
@@ -365,7 +365,7 @@ Where's the strangest place you've found a serial number sticker? 👇 Follow fo
 
 #AssetManagement #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","No flipping the laptop over. Ask Windows for the serial number, make and model.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-CimInstance Win32_BIOS | Select-Object SerialNumber
 Get-CimInstance Win32_ComputerSystem |
   Select-Object Manufacturer, Model
