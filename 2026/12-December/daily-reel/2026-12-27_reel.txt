@@ -6,7 +6,7 @@ VIDEO: 2026-12-27_reel.mp4 (1080x1920, about 11 s, original built-in sound: Tick
 TITLE: That's sleep, not shutdown
 
 CAPTION (Facebook and Instagram):
-Closing the lid is not a shutdown. 💤
+Uptime: 14 days. The lid closed every night. 💤
 
 How long has your PC gone without a real restart? 👇 Follow for daily IT memes!
 
