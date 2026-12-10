@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-22 (Friday)
 POST TIME: 2:00 PM ET
-TITLE: UPDATE APPS FROM THE COMMAND LINE?
+TITLE: UPDATE YOUR APPS WITH 1 COMMAND
 HOST: David (IT)
 IMAGE: 2027-01-22_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Update your apps with 1 command
+
 See what's out of date first. If the list looks right, update everything.
 
 Open PowerShell and run:
@@ -20,6 +22,8 @@ winget upgrade --all: brave or reckless? 👇 Follow for daily IT memes!
 #Winget #Patching #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Update your apps with 1 command
+
 See what's out of date first. If the list looks right, update everything.
 
 Open PowerShell and run:

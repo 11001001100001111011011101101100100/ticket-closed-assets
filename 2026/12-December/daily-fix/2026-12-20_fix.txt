@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-20 (Sunday)
 POST TIME: 2:00 PM ET
-TITLE: PC REBOOTED ON ITS OWN?
+TITLE: DID YOUR PC REBOOT ITSELF? CHECK.
 HOST: David (IT)
 IMAGE: 2026-12-20_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Did your PC reboot itself? Check.
+
 Event 41 means it restarted without a clean shutdown. Look at the last five.
 
 Open PowerShell as Administrator and run:
@@ -19,6 +21,8 @@ What turned out to be behind your last surprise reboot? 👇 Follow for daily IT
 #EventViewer #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Did your PC reboot itself? Check.
+
 Event 41 means it restarted without a clean shutdown. Look at the last five.
 
 Open PowerShell as Administrator and run:

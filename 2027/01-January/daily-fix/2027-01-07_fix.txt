@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-07 (Thursday)
 POST TIME: 2:00 PM ET
-TITLE: WEBSITE WON'T LOAD ON ONE PC?
+TITLE: ONE SITE BROKEN? CHECK THIS FILE.
 HOST: David (IT)
 IMAGE: 2027-01-07_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+One site broken? Check this file.
+
 One PC can't reach a site the others can? Check the hosts file for a leftover override.
 
 Open PowerShell and run:
@@ -18,6 +20,8 @@ Ever found something weird in a hosts file? What was it? 👇 Follow for daily I
 #Networking #DNS #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+One site broken? Check this file.
+
 One PC can't reach a site the others can? Check the hosts file for a leftover override.
 
 Open PowerShell and run:

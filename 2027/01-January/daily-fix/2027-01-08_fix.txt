@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-08 (Friday)
 POST TIME: 2:00 PM ET
-TITLE: SLOW OR BLOCKED? CHECK THE PROXY.
+TITLE: THE PROXY SETTING THAT BREAKS BROWSING
 HOST: David (IT)
 IMAGE: 2027-01-08_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+The proxy setting that breaks browsing
+
 A forgotten proxy setting can break browsing and updates. Check both places.
 
 Open PowerShell and run:
@@ -21,6 +23,8 @@ Has a leftover proxy setting ever wasted your afternoon? 👇 Follow for daily I
 #Networking #Proxy #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+The proxy setting that breaks browsing
+
 A forgotten proxy setting can break browsing and updates. Check both places.
 
 Open PowerShell and run:

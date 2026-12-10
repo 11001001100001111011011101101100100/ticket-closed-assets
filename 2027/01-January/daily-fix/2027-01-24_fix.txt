@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-24 (Sunday)
 POST TIME: 2:00 PM ET
-TITLE: LAPTOP SLOW ON POWER SAVER?
+TITLE: IS POWER SAVER SLOWING YOUR LAPTOP?
 HOST: David (IT)
 IMAGE: 2027-01-24_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Is Power Saver slowing your laptop?
+
 List the power plans, then switch to Balanced.
 
 Open Command Prompt and run:
@@ -19,6 +21,8 @@ How many slow laptops turned out to be on Power saver? 👇 Follow for daily IT 
 #Power #Performance #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Is Power Saver slowing your laptop?
+
 List the power plans, then switch to Balanced.
 
 Open Command Prompt and run:

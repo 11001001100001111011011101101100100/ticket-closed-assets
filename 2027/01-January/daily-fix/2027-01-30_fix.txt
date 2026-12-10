@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-30 (Saturday)
 POST TIME: 2:00 PM ET
-TITLE: NEED THE MAC ADDRESS?
+TITLE: FIND THE MAC ADDRESS IN 5 SECONDS
 HOST: David (IT)
 IMAGE: 2027-01-30_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Find the MAC address in 5 seconds
+
 Allow-listing a device? Get the adapter name, status and MAC address.
 
 Open PowerShell and run:
@@ -18,6 +20,8 @@ How often do you need a MAC address on the job? 👇 Follow for daily IT memes!
 #Networking #Inventory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Find the MAC address in 5 seconds
+
 Allow-listing a device? Get the adapter name, status and MAC address.
 
 Open PowerShell and run:

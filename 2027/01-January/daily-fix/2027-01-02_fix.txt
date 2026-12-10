@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-02 (Saturday)
 POST TIME: 2:00 PM ET
-TITLE: WHO ARE THE LOCAL ADMINS?
+TITLE: WHO REALLY HAS ADMIN ON THIS PC?
 HOST: David (IT)
 IMAGE: 2027-01-02_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Who really has admin on this PC?
+
 Know who has the keys. List the members of the local Administrators group.
 
 Open PowerShell as Administrator and run:
@@ -18,6 +20,8 @@ How many surprise local admins did your last audit turn up? 👇 Follow for dail
 #Security #LocalAdmin #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Who really has admin on this PC?
+
 Know who has the keys. List the members of the local Administrators group.
 
 Open PowerShell as Administrator and run:

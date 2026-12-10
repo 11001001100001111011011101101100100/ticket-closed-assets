@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-16 (Wednesday)
 POST TIME: 2:00 PM ET
-TITLE: TRUST RELATIONSHIP FAILED?
+TITLE: FIX A BROKEN DOMAIN TRUST, NO REJOIN
 HOST: David (IT)
 IMAGE: 2026-12-16_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Fix a broken domain trust, no rejoin
+
 "The trust relationship failed." Test the secure channel first. Repair it if it's broken.
 
 Open PowerShell as Administrator and run:
@@ -19,6 +21,8 @@ Reset the secure channel or rejoin the domain? Which do you reach for? 👇 Foll
 #ActiveDirectory #Domain #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Fix a broken domain trust, no rejoin
+
 "The trust relationship failed." Test the secure channel first. Repair it if it's broken.
 
 Open PowerShell as Administrator and run:

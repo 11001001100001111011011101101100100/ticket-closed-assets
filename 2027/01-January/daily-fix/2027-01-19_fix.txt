@@ -6,6 +6,8 @@ IMAGE: 2027-01-19_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+When did that remote PC last reboot?
+
 Ask the remote PC when it last started. No need to bother the user.
 
 Open PowerShell as Administrator and run:
@@ -19,6 +21,8 @@ What's the longest uptime you've found on a remote PC? 👇 Follow for daily IT 
 #RemoteSupport #CIM #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+When did that remote PC last reboot?
+
 Ask the remote PC when it last started. No need to bother the user.
 
 Open PowerShell as Administrator and run:

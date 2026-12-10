@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-13 (Wednesday)
 POST TIME: 2:00 PM ET
-TITLE: WHAT WENT WRONG IN THE LAST HOUR?
+TITLE: LAST HOUR'S ERRORS IN 1 COMMAND
 HOST: David (IT)
 IMAGE: 2027-01-13_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Last hour's errors in 1 command
+
 Pull the last ten system errors from the past hour. That is usually where the story starts.
 
 Open PowerShell and run:
@@ -20,6 +22,8 @@ Event Viewer: first stop or last resort? 👇 Follow for daily IT memes!
 #EventViewer #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Last hour's errors in 1 command
+
 Pull the last ten system errors from the past hour. That is usually where the story starts.
 
 Open PowerShell and run:

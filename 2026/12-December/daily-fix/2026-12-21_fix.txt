@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-21 (Monday)
 POST TIME: 2:00 PM ET
-TITLE: LAPTOP BATTERY DIES IN AN HOUR?
+TITLE: IS YOUR BATTERY WORN OUT? ASK WINDOWS.
 HOST: David (IT)
 IMAGE: 2026-12-21_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Is your battery worn out? Ask Windows.
+
 Don't guess. Generate the battery report and compare design capacity to full charge capacity.
 
 Open PowerShell as Administrator and run:
@@ -19,6 +21,8 @@ What's the worst battery health number you've seen in a battery report? 👇 Fol
 #Laptop #Battery #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Is your battery worn out? Ask Windows.
+
 Don't guess. Generate the battery report and compare design capacity to full charge capacity.
 
 Open PowerShell as Administrator and run:

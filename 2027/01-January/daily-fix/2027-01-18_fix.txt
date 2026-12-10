@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-18 (Monday)
 POST TIME: 2:00 PM ET
-TITLE: RECYCLE BIN FULL AND DISK TIGHT?
+TITLE: EMPTY THE RECYCLE BIN IN 1 COMMAND
 HOST: David (IT)
 IMAGE: 2027-01-18_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Empty the Recycle Bin in 1 command
+
 Open it and check first. Then empty it from the command line.
 
 Open PowerShell and run:
@@ -18,6 +20,8 @@ What's the biggest Recycle Bin you've ever emptied? 👇 Follow for daily IT mem
 #DiskSpace #Cleanup #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Empty the Recycle Bin in 1 command
+
 Open it and check first. Then empty it from the command line.
 
 Open PowerShell and run:

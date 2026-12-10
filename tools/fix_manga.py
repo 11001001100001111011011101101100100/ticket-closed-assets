@@ -60,7 +60,8 @@ def panel_fix(e, dav, poly):
     im.paste(dv, (dx, bot_r - dh), dv)
     d = ImageDraw.Draw(im)
     pf = mf.F(48, italic=True)
-    lines = mf.wrap(d, e["problem"], pf, int(W * 0.58))
+    from fix_data import title
+    lines = mf.wrap(d, title(e), pf, int(W * 0.58))
     yy = top + 76
     for ln in lines:
         d.text((52, yy), ln, font=pf, fill="white", stroke_width=6, stroke_fill=mf.INK); yy += pf.size + 8

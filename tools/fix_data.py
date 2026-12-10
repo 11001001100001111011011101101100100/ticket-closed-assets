@@ -1,5 +1,7 @@
 """Fix of the Day: Nov 22 2026 to Jan 31 2027, posted 2 PM ET. Edit here, then run build_month_tree.py.
-Each entry needs q= (the comment question). caption() adds it plus "Follow for daily IT memes!" (fixed 2026-12-07)."""
+Each entry needs q= (the comment question). caption() adds it plus "Follow for daily IT memes!" (fixed 2026-12-07).
+Optional hook= (added 2026-12-10, Dec 11 on): short curiosity-gap title. It is the card's manga shout (upper case),
+the TITLE line and the first line of both captions. problem= stays as the plain problem statement (fallback title)."""
 PS = "Open PowerShell as Administrator and run:"
 PSU = "Open PowerShell and run:"
 CMD = "Open Command Prompt as Administrator and run:"
@@ -146,7 +148,7 @@ FIXES = [
   warn="Some custom builds return a blank or placeholder serial.",
   why="the BIOS stores it, so Windows can read it without a screwdriver.", tags="#AssetManagement #PowerShell"),
 
- dict(date="2026-12-11", res="space reclaimed", q="What's the biggest space hog you've found hiding on a user's drive?", problem="WHAT IS EATING THE DISK?",
+ dict(date="2026-12-11", hook="What's secretly eating your disk?", res="space reclaimed", q="What's the biggest space hog you've found hiding on a user's drive?", problem="WHAT IS EATING THE DISK?",
   sub="Windows 10 and 11. No admin needed for your own files.",
   david="Find the ten biggest files under Users before you delete anything.",
   runin=PS, code=["Get-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue |",
@@ -154,49 +156,49 @@ FIXES = [
   warn="Slow on big drives. Don't delete anything you haven't checked.",
   why="Length is in bytes, sorted largest first.", tags="#DiskSpace #PowerShell"),
 
- dict(date="2026-12-12", res="stack reset", q="When was the last time a Winsock reset saved your day?", problem="NETWORK STACK TOTALLY CONFUSED?",
+ dict(date="2026-12-12", hook="Network broken? Try these 2 commands", res="stack reset", q="When was the last time a Winsock reset saved your day?", problem="NETWORK STACK TOTALLY CONFUSED?",
   sub="Windows 10 and 11. Needs admin. Restart afterward.",
   david="When nothing else works, reset the Winsock catalog and the IP stack, then reboot.",
   runin=CMD, code=["# Run Command Prompt as Administrator", "netsh winsock reset", "netsh int ip reset"],
   warn="Custom network settings, including static IPs, may be reset. Note them first.",
   why="VPN clients and security tools can corrupt the network stack.", tags="#Winsock #Networking"),
 
- dict(date="2026-12-13", res="port freed", q="Which app keeps grabbing the port you need?", problem="PORT ALREADY IN USE?",
+ dict(date="2026-12-13", hook="Which app stole your port?", res="port freed", q="Which app keeps grabbing the port you need?", problem="PORT ALREADY IN USE?",
   sub="Windows 10 and 11. No admin needed to look.",
   david="Find the process that owns the port before you start killing things.",
   runin=PS, code=["$conn = Get-NetTCPConnection -LocalPort 8080 -State Listen", "Get-Process -Id $conn.OwningProcess"],
   warn="8080 is an example. Use your port. Don't kill system processes.",
   why="the connection shows which process ID is listening.", tags="#Networking #DevOps"),
 
- dict(date="2026-12-14", res="key located", q="Where do you keep BitLocker recovery keys so you're not hunting at 7 AM?", problem="BITLOCKER ASKING FOR A RECOVERY KEY?",
+ dict(date="2026-12-14", hook="Find your BitLocker key first", res="key located", q="Where do you keep BitLocker recovery keys so you're not hunting at 7 AM?", problem="BITLOCKER ASKING FOR A RECOVERY KEY?",
   sub="Windows 10 and 11 Pro and up. Needs admin.",
   david="Find the key before the prompt becomes a crisis. Check the protectors and the status.",
   runin=CMD, code=["# Run Command Prompt as Administrator", "manage-bde -protectors -get C:", "manage-bde -status C:"],
   warn="The output shows a recovery password. Treat it like a password. Never post it.",
   why="the key is usually also stored in AD or your account.", tags="#BitLocker #Security"),
 
- dict(date="2026-12-15", res="unlocked", q="What's the record number of lockouts for one user in a day where you work?", problem="USER LOCKED OUT AGAIN?",
+ dict(date="2026-12-15", hook="Unlock a locked-out user in 2 lines", res="unlocked", q="What's the record number of lockouts for one user in a day where you work?", problem="USER LOCKED OUT AGAIN?",
   sub="Needs RSAT Active Directory tools and unlock rights.",
   david="Find who is locked, then unlock them. Check why before it happens again.",
   runin=PS, code=["Search-ADAccount -LockedOut | Select-Object Name, SamAccountName", "Unlock-ADAccount -Identity jsmith"],
   warn="jsmith is an example. Old saved passwords on phones are a top cause.",
   why="a stale saved password somewhere keeps retrying and re-locks the account.", tags="#ActiveDirectory #AccountLockout"),
 
- dict(date="2026-12-16", res="trust restored", q="Reset the secure channel or rejoin the domain? Which do you reach for?", problem="TRUST RELATIONSHIP FAILED?",
+ dict(date="2026-12-16", hook="Fix a broken domain trust, no rejoin", res="trust restored", q="Reset the secure channel or rejoin the domain? Which do you reach for?", problem="TRUST RELATIONSHIP FAILED?",
   sub="Domain-joined PCs. Run on the affected PC. Needs domain credentials.",
   david="\"The trust relationship failed.\" Test the secure channel first. Repair it if it's broken.",
   runin=PS, code=["Test-ComputerSecureChannel -Verbose", "Test-ComputerSecureChannel -Repair -Credential (Get-Credential)"],
   warn="Needs a network path to a domain controller and rights to reset the account.",
   why="the PC's password with the domain drifted, and this resets it.", tags="#ActiveDirectory #Domain"),
 
- dict(date="2026-12-17", res="session found", q="How do you check who's signed in before you remote in?", problem="WHO IS SIGNED IN ON THAT PC?",
+ dict(date="2026-12-17", hook="Who's signed in? Check before restart", res="session found", q="How do you check who's signed in before you remote in?", problem="WHO IS SIGNED IN ON THAT PC?",
   sub="Needs admin rights on the target PC.",
   david="Before you restart it, check who's on it. A quick look at the sessions.",
   runin=CMD, code=["# Who is signed in on PC01?", "quser /server:PC01", "# Shows user, session, state and idle time"],
   warn="PC01 is an example. A firewall may block remote queries.",
   why="restarting a PC someone is using is a good way to make a new ticket.", tags="#RemoteSupport #UserSessions"),
 
- dict(date="2026-12-18", res="restart announced", q="How much warning do you give users before a remote restart?", problem="NEED TO RESTART A REMOTE PC POLITELY?",
+ dict(date="2026-12-18", hook="The polite way to restart a remote PC", res="restart announced", q="How much warning do you give users before a remote restart?", problem="NEED TO RESTART A REMOTE PC POLITELY?",
   sub="Needs admin rights on the target PC. Cancel option included.",
   david="Give people a five-minute warning and a message. Changed your mind? Abort it.",
   runin=CMD, code=["shutdown /r /t 300 /m \\\\PC01 /c \"IT restart in 5 minutes. Save your work.\"",
@@ -204,21 +206,21 @@ FIXES = [
   warn="PC01 is an example. 300 is seconds.",
   why="the timer gives users a warning, and /a cancels it.", tags="#RemoteSupport #Shutdown"),
 
- dict(date="2026-12-19", res="adapter restarted", q="Restart the adapter or restart the PC? What's your go-to?", problem="NETWORK ADAPTER STUCK?",
+ dict(date="2026-12-19", hook="Fix a stuck adapter, no reboot", res="adapter restarted", q="Restart the adapter or restart the PC? What's your go-to?", problem="NETWORK ADAPTER STUCK?",
   sub="Windows 10 and 11. Needs admin.",
   david="List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.",
   runin=PS, code=["Get-NetAdapter", "Restart-NetAdapter -Name \"Wi-Fi\""],
   warn="Drops that connection briefly. Don't do it over a remote session on that adapter.",
   why="it resets the driver and link without a reboot.", tags="#Networking #WiFi"),
 
- dict(date="2026-12-20", res="crash explained", q="What turned out to be behind your last surprise reboot?", problem="PC REBOOTED ON ITS OWN?",
+ dict(date="2026-12-20", hook="Did your PC reboot itself? Check.", res="crash explained", q="What turned out to be behind your last surprise reboot?", problem="PC REBOOTED ON ITS OWN?",
   sub="Windows 10 and 11. No admin needed to read the log.",
   david="Event 41 means it restarted without a clean shutdown. Look at the last five.",
   runin=PS, code=["Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } |", "  Select-Object -First 5 TimeCreated, Id"],
   warn="No results means no unexpected restarts were logged.",
   why="Kernel-Power 41 is Windows noting the last shutdown was not clean.", tags="#EventViewer #Troubleshooting"),
 
- dict(date="2026-12-21", res="battery diagnosed", q="What's the worst battery health number you've seen in a battery report?", problem="LAPTOP BATTERY DIES IN AN HOUR?",
+ dict(date="2026-12-21", hook="Is your battery worn out? Ask Windows.", res="battery diagnosed", q="What's the worst battery health number you've seen in a battery report?", problem="LAPTOP BATTERY DIES IN AN HOUR?",
   sub="Windows 10 and 11 laptops. No admin needed.",
   david="Don't guess. Generate the battery report and compare design capacity to full charge capacity.",
   runin=PS, code=["powercfg /batteryreport /output \"$env:USERPROFILE\\battery.html\"", "Start-Process \"$env:USERPROFILE\\battery.html\""],
@@ -233,11 +235,18 @@ FOLLOW = "Follow for daily IT memes!"
 DEFAULT_Q = "How would you have closed this ticket?"
 
 
+def title(f):
+    """Card shout / TITLE line: the hook (upper case) when set, else the problem statement."""
+    return f["hook"].upper() if f.get("hook") else f["problem"]
+
+
 def caption(f, ig=False):
     """Caption = fix + Heads up/Why/Resolution, then a comment question + follow CTA, then hashtags.
     Every fix carries its own q= question; DEFAULT_Q is only a fallback for new entries missing one."""
     code = "\n".join(l for l in f["code"] if not l.startswith("# Run "))
     lead = f["david"]
+    if f.get("hook"):
+        lead = f["hook"].strip() + "\n\n" + lead
     cap = f"{lead}\n\n{f['runin']}\n{code}\n\nHeads up: {f['warn']} Why it works: {f['why']} Ticket closed. (Resolution: {f['res']}.)"
     if ig:
         cap += "\nSave this for the next time you need it."

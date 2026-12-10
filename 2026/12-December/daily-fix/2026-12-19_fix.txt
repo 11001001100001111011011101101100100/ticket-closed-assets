@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-19 (Saturday)
 POST TIME: 2:00 PM ET
-TITLE: NETWORK ADAPTER STUCK?
+TITLE: FIX A STUCK ADAPTER, NO REBOOT
 HOST: David (IT)
 IMAGE: 2026-12-19_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Fix a stuck adapter, no reboot
+
 List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
 
 Open PowerShell as Administrator and run:
@@ -19,6 +21,8 @@ Restart the adapter or restart the PC? What's your go-to? 👇 Follow for daily 
 #Networking #WiFi #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Fix a stuck adapter, no reboot
+
 List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
 
 Open PowerShell as Administrator and run:

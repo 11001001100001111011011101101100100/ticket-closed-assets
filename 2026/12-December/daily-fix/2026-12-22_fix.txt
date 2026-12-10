@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-22 (Tuesday)
 POST TIME: 2:00 PM ET
-TITLE: WHAT IS EATING YOUR CPU?
+TITLE: FIND WHAT'S EATING YOUR CPU IN 5 SECONDS
 HOST: David (IT)
 IMAGE: 2026-12-22_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Find what's eating your CPU in 5 seconds
+
 Slow PC? Rank the processes by how much processor time they've used. The top one is usually the answer.
 
 Open PowerShell and run:
@@ -19,6 +21,8 @@ What's the sneakiest process you've caught eating a CPU? 👇 Follow for daily I
 #Performance #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Find what's eating your CPU in 5 seconds
+
 Slow PC? Rank the processes by how much processor time they've used. The top one is usually the answer.
 
 Open PowerShell and run:

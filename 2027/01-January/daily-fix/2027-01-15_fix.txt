@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-15 (Friday)
 POST TIME: 2:00 PM ET
-TITLE: STORE APP WON'T OPEN OR UPDATE?
+TITLE: FIX A STUCK MICROSOFT STORE IN 1 COMMAND
 HOST: David (IT)
 IMAGE: 2027-01-15_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Fix a stuck Microsoft Store in 1 command
+
 Before you reinstall anything, reset the Microsoft Store cache. Press Win+R and run it.
 
 Press Win+R and run:
@@ -18,6 +20,8 @@ What's your go-to fix when the Store won't open? 👇 Follow for daily IT memes!
 #Windows11 #Store #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Fix a stuck Microsoft Store in 1 command
+
 Before you reinstall anything, reset the Microsoft Store cache. Press Win+R and run it.
 
 Press Win+R and run:

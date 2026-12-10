@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-17 (Thursday)
 POST TIME: 2:00 PM ET
-TITLE: WHO IS SIGNED IN ON THAT PC?
+TITLE: WHO'S SIGNED IN? CHECK BEFORE RESTART
 HOST: David (IT)
 IMAGE: 2026-12-17_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Who's signed in? Check before restart
+
 Before you restart it, check who's on it. A quick look at the sessions.
 
 Open Command Prompt as Administrator and run:
@@ -20,6 +22,8 @@ How do you check who's signed in before you remote in? 👇 Follow for daily IT 
 #RemoteSupport #UserSessions #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Who's signed in? Check before restart
+
 Before you restart it, check who's on it. A quick look at the sessions.
 
 Open Command Prompt as Administrator and run:

@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-05 (Tuesday)
 POST TIME: 2:00 PM ET
-TITLE: WHICH PRINTERS DOES THIS PC SEE?
+TITLE: SEE EVERY PRINTER THIS PC KNOWS ABOUT
 HOST: David (IT)
 IMAGE: 2027-01-05_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+See every printer this PC knows about
+
 Wrong printer, ghost printer, three of the same printer? List what's actually installed.
 
 Open PowerShell and run:
@@ -18,6 +20,8 @@ How many printers does your average PC think it has? 👇 Follow for daily IT me
 #Printers #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+See every printer this PC knows about
+
 Wrong printer, ghost printer, three of the same printer? List what's actually installed.
 
 Open PowerShell and run:

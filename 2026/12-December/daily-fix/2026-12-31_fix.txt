@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-31 (Thursday)
 POST TIME: 2:00 PM ET
-TITLE: IS A RESTART WAITING TO HAPPEN?
+TITLE: IS WINDOWS WAITING TO RESTART?
 HOST: David (IT)
 IMAGE: 2026-12-31_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Is Windows waiting to restart?
+
 Before the year ends, check whether Windows is waiting for a restart.
 
 Open PowerShell as Administrator and run:
@@ -20,6 +22,8 @@ How many PCs in your shop are sitting on a pending restart right now? 👇 Follo
 #Patching #NewYear #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Is Windows waiting to restart?
+
 Before the year ends, check whether Windows is waiting for a restart.
 
 Open PowerShell as Administrator and run:

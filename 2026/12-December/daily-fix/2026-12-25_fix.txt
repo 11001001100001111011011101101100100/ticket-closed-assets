@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-25 (Friday)
 POST TIME: 2:00 PM ET
-TITLE: FORGOT THE WI-FI PASSWORD?
+TITLE: FORGOT THE WI-FI? WINDOWS DIDN'T.
 HOST: David (IT)
 IMAGE: 2026-12-25_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Forgot the Wi-Fi? Windows didn't.
+
 Merry Christmas. If this PC has joined the network before, Windows still has the key. List it, then show it.
 
 Open Command Prompt as Administrator and run:
@@ -19,6 +21,8 @@ How many times a year do you get asked for the Wi-Fi password? 👇 Follow for d
 #WiFi #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Forgot the Wi-Fi? Windows didn't.
+
 Merry Christmas. If this PC has joined the network before, Windows still has the key. List it, then show it.
 
 Open Command Prompt as Administrator and run:

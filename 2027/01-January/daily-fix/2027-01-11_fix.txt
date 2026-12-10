@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-11 (Monday)
 POST TIME: 2:00 PM ET
-TITLE: A SERVICE DIDN'T START?
+TITLE: WHICH AUTO SERVICES AREN'T RUNNING?
 HOST: David (IT)
 IMAGE: 2027-01-11_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Which auto services aren't running?
+
 List the services set to Automatic that aren't running. Not every one is a problem, but this is the shortlist.
 
 Open PowerShell and run:
@@ -20,6 +22,8 @@ Which service gives you the most trouble after a reboot? 👇 Follow for daily I
 #Services #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Which auto services aren't running?
+
 List the services set to Automatic that aren't running. Not every one is a problem, but this is the shortlist.
 
 Open PowerShell and run:

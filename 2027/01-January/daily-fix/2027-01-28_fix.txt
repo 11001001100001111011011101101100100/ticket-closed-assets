@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-28 (Thursday)
 POST TIME: 2:00 PM ET
-TITLE: WALKING AWAY? LOCK THE PC.
+TITLE: LOCK YOUR PC IN 1 SECOND
 HOST: David (IT)
 IMAGE: 2027-01-28_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Lock your PC in 1 second
+
 Happy Data Privacy Day. Locking takes a second and keeps your session yours.
 
 Open Command Prompt and run:
@@ -19,6 +21,8 @@ Win+L habit or sticky-note reminder? How do you get users to lock their PCs? ðŸ‘
 #DataPrivacyDay #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Lock your PC in 1 second
+
 Happy Data Privacy Day. Locking takes a second and keeps your session yours.
 
 Open Command Prompt and run:

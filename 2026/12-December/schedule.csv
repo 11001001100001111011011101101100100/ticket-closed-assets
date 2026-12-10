@@ -395,7 +395,9 @@ Who's really the admin on your PC: you, or the PC? 👇 Follow for daily IT meme
 Who's really the admin on your PC: you, or the PC? 👇 Follow for daily IT memes!
 
 #ITHumor #SysAdmin #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-11,Fri,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-11_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-11_fix.jpg,"Find the ten biggest files under Users before you delete anything.
+2026-12-11,Fri,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-11_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-11_fix.jpg,"What's secretly eating your disk?
+
+Find the ten biggest files under Users before you delete anything.
 
 Open PowerShell as Administrator and run:
 Get-ChildItem C:\Users -Recurse -File -ErrorAction SilentlyContinue |
@@ -406,7 +408,9 @@ Heads up: Slow on big drives. Don't delete anything you haven't checked. Why it 
 
 What's the biggest space hog you've found hiding on a user's drive? 👇 Follow for daily IT memes!
 
-#DiskSpace #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Find the ten biggest files under Users before you delete anything.
+#DiskSpace #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","What's secretly eating your disk?
+
+Find the ten biggest files under Users before you delete anything.
 
 Open PowerShell as Administrator and run:
 Get-ChildItem C:\Users -Recurse -File -ErrorAction SilentlyContinue |
@@ -438,7 +442,9 @@ What do you do when the thing that fixes frozen things is frozen? 👇 Follow fo
 What do you do when the thing that fixes frozen things is frozen? 👇 Follow for daily IT memes!
 
 #ITHumor #TaskManager #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-12,Sat,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-12_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-12_fix.jpg,"When nothing else works, reset the Winsock catalog and the IP stack, then reboot.
+2026-12-12,Sat,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-12_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-12_fix.jpg,"Network broken? Try these 2 commands
+
+When nothing else works, reset the Winsock catalog and the IP stack, then reboot.
 
 Open Command Prompt as Administrator and run:
 netsh winsock reset
@@ -448,7 +454,9 @@ Heads up: Custom network settings, including static IPs, may be reset. Note them
 
 When was the last time a Winsock reset saved your day? 👇 Follow for daily IT memes!
 
-#Winsock #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","When nothing else works, reset the Winsock catalog and the IP stack, then reboot.
+#Winsock #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Network broken? Try these 2 commands
+
+When nothing else works, reset the Winsock catalog and the IP stack, then reboot.
 
 Open Command Prompt as Administrator and run:
 netsh winsock reset
@@ -479,7 +487,9 @@ Taskbar in the middle or on the left? 👇 Follow for daily IT memes!
 Taskbar in the middle or on the left? 👇 Follow for daily IT memes!
 
 #ITHumor #Windows #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-13,Sun,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-13_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-13_fix.jpg,"Find the process that owns the port before you start killing things.
+2026-12-13,Sun,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-13_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-13_fix.jpg,"Which app stole your port?
+
+Find the process that owns the port before you start killing things.
 
 Open PowerShell as Administrator and run:
 $conn = Get-NetTCPConnection -LocalPort 8080 -State Listen
@@ -489,7 +499,9 @@ Heads up: 8080 is an example. Use your port. Don't kill system processes. Why it
 
 Which app keeps grabbing the port you need? 👇 Follow for daily IT memes!
 
-#Networking #DevOps #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Find the process that owns the port before you start killing things.
+#Networking #DevOps #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Which app stole your port?
+
+Find the process that owns the port before you start killing things.
 
 Open PowerShell as Administrator and run:
 $conn = Get-NetTCPConnection -LocalPort 8080 -State Listen
@@ -520,7 +532,9 @@ What's the weirdest thing search found instead of your file? 👇 Follow for dai
 What's the weirdest thing search found instead of your file? 👇 Follow for daily IT memes!
 
 #ITHumor #Windows #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-14,Mon,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-14_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-14_fix.jpg,"Find the key before the prompt becomes a crisis. Check the protectors and the status.
+2026-12-14,Mon,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-14_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-14_fix.jpg,"Find your BitLocker key first
+
+Find the key before the prompt becomes a crisis. Check the protectors and the status.
 
 Open Command Prompt as Administrator and run:
 manage-bde -protectors -get C:
@@ -530,7 +544,9 @@ Heads up: The output shows a recovery password. Treat it like a password. Never 
 
 Where do you keep BitLocker recovery keys so you're not hunting at 7 AM? 👇 Follow for daily IT memes!
 
-#BitLocker #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Find the key before the prompt becomes a crisis. Check the protectors and the status.
+#BitLocker #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Find your BitLocker key first
+
+Find the key before the prompt becomes a crisis. Check the protectors and the status.
 
 Open Command Prompt as Administrator and run:
 manage-bde -protectors -get C:
@@ -561,7 +577,9 @@ What's the first thing you check when it says connected but nothing loads? 👇 
 What's the first thing you check when it says connected but nothing loads? 👇 Follow for daily IT memes!
 
 #ITHumor #WiFi #HelpDesk #TechSupport #NetworkAdmin",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-15,Tue,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-15_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-15_fix.jpg,"Find who is locked, then unlock them. Check why before it happens again.
+2026-12-15,Tue,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-15_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-15_fix.jpg,"Unlock a locked-out user in 2 lines
+
+Find who is locked, then unlock them. Check why before it happens again.
 
 Open PowerShell as Administrator and run:
 Search-ADAccount -LockedOut | Select-Object Name, SamAccountName
@@ -571,7 +589,9 @@ Heads up: jsmith is an example. Old saved passwords on phones are a top cause. W
 
 What's the record number of lockouts for one user in a day where you work? 👇 Follow for daily IT memes!
 
-#ActiveDirectory #AccountLockout #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Find who is locked, then unlock them. Check why before it happens again.
+#ActiveDirectory #AccountLockout #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Unlock a locked-out user in 2 lines
+
+Find who is locked, then unlock them. Check why before it happens again.
 
 Open PowerShell as Administrator and run:
 Search-ADAccount -LockedOut | Select-Object Name, SamAccountName
@@ -602,7 +622,9 @@ How many items are in your right-click menu right now? 👇 Follow for daily IT 
 How many items are in your right-click menu right now? 👇 Follow for daily IT memes!
 
 #ITHumor #Windows #HelpDesk #TechSupport #SysAdmin",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-16,Wed,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-16_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-16_fix.jpg,"""The trust relationship failed."" Test the secure channel first. Repair it if it's broken.
+2026-12-16,Wed,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-16_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-16_fix.jpg,"Fix a broken domain trust, no rejoin
+
+""The trust relationship failed."" Test the secure channel first. Repair it if it's broken.
 
 Open PowerShell as Administrator and run:
 Test-ComputerSecureChannel -Verbose
@@ -612,7 +634,9 @@ Heads up: Needs a network path to a domain controller and rights to reset the ac
 
 Reset the secure channel or rejoin the domain? Which do you reach for? 👇 Follow for daily IT memes!
 
-#ActiveDirectory #Domain #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","""The trust relationship failed."" Test the secure channel first. Repair it if it's broken.
+#ActiveDirectory #Domain #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix a broken domain trust, no rejoin
+
+""The trust relationship failed."" Test the secure channel first. Repair it if it's broken.
 
 Open PowerShell as Administrator and run:
 Test-ComputerSecureChannel -Verbose
@@ -643,7 +667,9 @@ Which crash screen have you seen most this year? 👇 Follow for daily IT memes!
 Which crash screen have you seen most this year? 👇 Follow for daily IT memes!
 
 #ITHumor #BSOD #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-17,Thu,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-17_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-17_fix.jpg,"Before you restart it, check who's on it. A quick look at the sessions.
+2026-12-17,Thu,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-17_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-17_fix.jpg,"Who's signed in? Check before restart
+
+Before you restart it, check who's on it. A quick look at the sessions.
 
 Open Command Prompt as Administrator and run:
 # Who is signed in on PC01?
@@ -654,7 +680,9 @@ Heads up: PC01 is an example. A firewall may block remote queries. Why it works:
 
 How do you check who's signed in before you remote in? 👇 Follow for daily IT memes!
 
-#RemoteSupport #UserSessions #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Before you restart it, check who's on it. A quick look at the sessions.
+#RemoteSupport #UserSessions #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Who's signed in? Check before restart
+
+Before you restart it, check who's on it. A quick look at the sessions.
 
 Open Command Prompt as Administrator and run:
 # Who is signed in on PC01?
@@ -686,7 +714,9 @@ What's the most dramatic printer in your office? 👇 Follow for daily IT memes!
 What's the most dramatic printer in your office? 👇 Follow for daily IT memes!
 
 #ITHumor #Printer #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-18,Fri,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-18_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-18_fix.jpg,"Give people a five-minute warning and a message. Changed your mind? Abort it.
+2026-12-18,Fri,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-18_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-18_fix.jpg,"The polite way to restart a remote PC
+
+Give people a five-minute warning and a message. Changed your mind? Abort it.
 
 Open Command Prompt as Administrator and run:
 shutdown /r /t 300 /m \\PC01 /c ""IT restart in 5 minutes. Save your work.""
@@ -697,7 +727,9 @@ Heads up: PC01 is an example. 300 is seconds. Why it works: the timer gives user
 
 How much warning do you give users before a remote restart? 👇 Follow for daily IT memes!
 
-#RemoteSupport #Shutdown #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Give people a five-minute warning and a message. Changed your mind? Abort it.
+#RemoteSupport #Shutdown #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","The polite way to restart a remote PC
+
+Give people a five-minute warning and a message. Changed your mind? Abort it.
 
 Open Command Prompt as Administrator and run:
 shutdown /r /t 300 /m \\PC01 /c ""IT restart in 5 minutes. Save your work.""
@@ -729,7 +761,9 @@ What's the worst ""free"" download you've cleaned off a PC? 👇 Follow for dail
 What's the worst ""free"" download you've cleaned off a PC? 👇 Follow for daily IT memes!
 
 #ITHumor #FamilyTechSupport #TechSupport #HelpDesk #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-19,Sat,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-19_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-19_fix.jpg,"List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
+2026-12-19,Sat,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-19_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-19_fix.jpg,"Fix a stuck adapter, no reboot
+
+List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
 
 Open PowerShell as Administrator and run:
 Get-NetAdapter
@@ -739,7 +773,9 @@ Heads up: Drops that connection briefly. Don't do it over a remote session on th
 
 Restart the adapter or restart the PC? What's your go-to? 👇 Follow for daily IT memes!
 
-#Networking #WiFi #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
+#Networking #WiFi #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix a stuck adapter, no reboot
+
+List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
 
 Open PowerShell as Administrator and run:
 Get-NetAdapter
@@ -770,7 +806,9 @@ Do you use clipboard history, or live dangerously? 👇 Follow for daily IT meme
 Do you use clipboard history, or live dangerously? 👇 Follow for daily IT memes!
 
 #ITHumor #Windows #ProductivityTips #HelpDesk #TechSupport",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-20,Sun,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-20_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-20_fix.jpg,"Event 41 means it restarted without a clean shutdown. Look at the last five.
+2026-12-20,Sun,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-20_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-20_fix.jpg,"Did your PC reboot itself? Check.
+
+Event 41 means it restarted without a clean shutdown. Look at the last five.
 
 Open PowerShell as Administrator and run:
 Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } |
@@ -780,7 +818,9 @@ Heads up: No results means no unexpected restarts were logged. Why it works: Ker
 
 What turned out to be behind your last surprise reboot? 👇 Follow for daily IT memes!
 
-#EventViewer #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Event 41 means it restarted without a clean shutdown. Look at the last five.
+#EventViewer #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Did your PC reboot itself? Check.
+
+Event 41 means it restarted without a clean shutdown. Look at the last five.
 
 Open PowerShell as Administrator and run:
 Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } |
@@ -811,7 +851,9 @@ What's the wildest place you've found company files? 👇 Follow for daily IT me
 What's the wildest place you've found company files? 👇 Follow for daily IT memes!
 
 #ITHumor #CyberSecurity #ShadowIT #HelpDesk #SysAdmin",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-21,Mon,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-21_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-21_fix.jpg,"Don't guess. Generate the battery report and compare design capacity to full charge capacity.
+2026-12-21,Mon,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-21_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-21_fix.jpg,"Is your battery worn out? Ask Windows.
+
+Don't guess. Generate the battery report and compare design capacity to full charge capacity.
 
 Open PowerShell as Administrator and run:
 powercfg /batteryreport /output ""$env:USERPROFILE\battery.html""
@@ -821,7 +863,9 @@ Heads up: Laptops only. A big gap between the two numbers means the battery is w
 
 What's the worst battery health number you've seen in a battery report? 👇 Follow for daily IT memes!
 
-#Laptop #Battery #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Don't guess. Generate the battery report and compare design capacity to full charge capacity.
+#Laptop #Battery #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Is your battery worn out? Ask Windows.
+
+Don't guess. Generate the battery report and compare design capacity to full charge capacity.
 
 Open PowerShell as Administrator and run:
 powercfg /batteryreport /output ""$env:USERPROFILE\battery.html""
@@ -852,7 +896,9 @@ What's the most convincing phishing email you've seen? 👇 Follow for daily IT 
 What's the most convincing phishing email you've seen? 👇 Follow for daily IT memes!
 
 #ITHumor #Phishing #CyberSecurity #HelpDesk #SecurityAwareness",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-22,Tue,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-22_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-22_fix.jpg,"Slow PC? Rank the processes by how much processor time they've used. The top one is usually the answer.
+2026-12-22,Tue,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-22_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-22_fix.jpg,"Find what's eating your CPU in 5 seconds
+
+Slow PC? Rank the processes by how much processor time they've used. The top one is usually the answer.
 
 Open PowerShell and run:
 Get-Process | Sort-Object CPU -Descending |
@@ -862,7 +908,9 @@ Heads up: CPU here is total seconds used, not live percent. Run it twice and com
 
 What's the sneakiest process you've caught eating a CPU? 👇 Follow for daily IT memes!
 
-#Performance #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Slow PC? Rank the processes by how much processor time they've used. The top one is usually the answer.
+#Performance #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Find what's eating your CPU in 5 seconds
+
+Slow PC? Rank the processes by how much processor time they've used. The top one is usually the answer.
 
 Open PowerShell and run:
 Get-Process | Sort-Object CPU -Descending |
@@ -893,7 +941,9 @@ Ever found an out-of-office reply that was years old? 👇 Follow for daily IT m
 Ever found an out-of-office reply that was years old? 👇 Follow for daily IT memes!
 
 #ITHumor #Email #HelpDesk #TechSupport #OfficeLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-23,Wed,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-23_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-23_fix.jpg,"Before you blame the hardware, check what's actually holding the memory.
+2026-12-23,Wed,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-23_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-23_fix.jpg,"Catch the app hogging your RAM
+
+Before you blame the hardware, check what's actually holding the memory.
 
 Open PowerShell and run:
 Get-Process | Sort-Object WorkingSet64 -Descending |
@@ -904,7 +954,9 @@ Heads up: Browsers split into many processes. Add up the rows with the same name
 
 Which app is the biggest RAM hog in your office? 👇 Follow for daily IT memes!
 
-#Performance #Memory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Before you blame the hardware, check what's actually holding the memory.
+#Performance #Memory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Catch the app hogging your RAM
+
+Before you blame the hardware, check what's actually holding the memory.
 
 Open PowerShell and run:
 Get-Process | Sort-Object WorkingSet64 -Descending |
@@ -936,7 +988,9 @@ What's the strangest device someone tried to put on your network? 👇 Follow fo
 What's the strangest device someone tried to put on your network? 👇 Follow for daily IT memes!
 
 #ITHumor #NetworkSecurity #HelpDesk #ITLife #HolidayIT",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-24,Thu,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-24_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-24_fix.jpg,"Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
+2026-12-24,Thu,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-24_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-24_fix.jpg,"See what launches every time you sign in
+
+Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
 
 Open PowerShell and run:
 Get-CimInstance Win32_StartupCommand |
@@ -946,7 +1000,9 @@ Heads up: This only lists them. Turn items off in Task Manager under Startup app
 
 How many startup apps did the last slow PC you fixed have? 👇 Follow for daily IT memes!
 
-#Startup #Performance #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
+#Startup #Performance #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","See what launches every time you sign in
+
+Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
 
 Open PowerShell and run:
 Get-CimInstance Win32_StartupCommand |
@@ -977,7 +1033,9 @@ Did you do any family tech support today? 👇 Follow for daily IT memes!
 Did you do any family tech support today? 👇 Follow for daily IT memes!
 
 #ITHumor #FamilyTechSupport #Christmas #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-25,Fri,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-25_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-25_fix.jpg,"Merry Christmas. If this PC has joined the network before, Windows still has the key. List it, then show it.
+2026-12-25,Fri,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-25_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-25_fix.jpg,"Forgot the Wi-Fi? Windows didn't.
+
+Merry Christmas. If this PC has joined the network before, Windows still has the key. List it, then show it.
 
 Open Command Prompt as Administrator and run:
 netsh wlan show profiles
@@ -987,7 +1045,9 @@ Heads up: HomeWiFi is an example. The password shows in plain text. Use it on yo
 
 How many times a year do you get asked for the Wi-Fi password? 👇 Follow for daily IT memes!
 
-#WiFi #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Merry Christmas. If this PC has joined the network before, Windows still has the key. List it, then show it.
+#WiFi #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Forgot the Wi-Fi? Windows didn't.
+
+Merry Christmas. If this PC has joined the network before, Windows still has the key. List it, then show it.
 
 Open Command Prompt as Administrator and run:
 netsh wlan show profiles
@@ -1018,7 +1078,9 @@ What's living in your Downloads folder right now? 👇 Follow for daily IT memes
 What's living in your Downloads folder right now? 👇 Follow for daily IT memes!
 
 #ITHumor #Backups #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-26,Sat,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-26_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-26_fix.jpg,"Don't guess the version. Ask Windows for the edition, version and build number in one go.
+2026-12-26,Sat,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-26_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-26_fix.jpg,"Your exact Windows build in 1 line
+
+Don't guess the version. Ask Windows for the edition, version and build number in one go.
 
 Open PowerShell and run:
 Get-ComputerInfo |
@@ -1028,7 +1090,9 @@ Heads up: Get-ComputerInfo can take ten seconds the first time you run it. Why i
 
 winver, Settings or PowerShell: how do you check the Windows version? 👇 Follow for daily IT memes!
 
-#Windows11 #Inventory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Don't guess the version. Ask Windows for the edition, version and build number in one go.
+#Windows11 #Inventory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Your exact Windows build in 1 line
+
+Don't guess the version. Ask Windows for the edition, version and build number in one go.
 
 Open PowerShell and run:
 Get-ComputerInfo |
@@ -1059,7 +1123,9 @@ What's the sketchiest file name you've seen get blocked? 👇 Follow for daily I
 What's the sketchiest file name you've seen get blocked? 👇 Follow for daily IT memes!
 
 #ITHumor #CyberSecurity #HelpDesk #SysAdmin #TechSupport",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-27,Sun,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-27_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-27_fix.jpg,"Find out what is keeping it awake, and what woke it last.
+2026-12-27,Sun,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-27_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-27_fix.jpg,"Find out what keeps waking your PC
+
+Find out what is keeping it awake, and what woke it last.
 
 Open Command Prompt as Administrator and run:
 powercfg /requests
@@ -1069,7 +1135,9 @@ Heads up: Empty lists mean nothing is blocking sleep right now. Why it works: it
 
 What's the strangest thing you've caught waking a PC at night? 👇 Follow for daily IT memes!
 
-#Power #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Find out what is keeping it awake, and what woke it last.
+#Power #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Find out what keeps waking your PC
+
+Find out what is keeping it awake, and what woke it last.
 
 Open Command Prompt as Administrator and run:
 powercfg /requests
@@ -1100,7 +1168,9 @@ What's the funniest file ""conversion"" you've seen? 👇 Follow for daily IT me
 What's the funniest file ""conversion"" you've seen? 👇 Follow for daily IT memes!
 
 #ITHumor #HelpDesk #TechSupport #OfficeLife #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-28,Mon,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-28_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-28_fix.jpg,"Skip the settings maze. One command reports the activation status and expiry.
+2026-12-28,Mon,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-28_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-28_fix.jpg,"Really activated? 1 command tells you.
+
+Skip the settings maze. One command reports the activation status and expiry.
 
 Open Command Prompt and run:
 cscript //nologo %windir%\system32\slmgr.vbs /xpr
@@ -1109,7 +1179,9 @@ Heads up: Volume-licensed PCs may show an expiry date. That is normal for KMS. W
 
 Ever found an ""activated"" PC that wasn't? 👇 Follow for daily IT memes!
 
-#Licensing #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Skip the settings maze. One command reports the activation status and expiry.
+#Licensing #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Really activated? 1 command tells you.
+
+Skip the settings maze. One command reports the activation status and expiry.
 
 Open Command Prompt and run:
 cscript //nologo %windir%\system32\slmgr.vbs /xpr
@@ -1139,7 +1211,9 @@ Ever lost your mouse pointer on a screen that wasn't there? 👇 Follow for dail
 Ever lost your mouse pointer on a screen that wasn't there? 👇 Follow for daily IT memes!
 
 #ITHumor #DualMonitors #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-29,Tue,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-29_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-29_fix.jpg,"Don't trust the green icon. Check the service, real-time protection and when the definitions last updated.
+2026-12-29,Tue,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-29_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-29_fix.jpg,"Don't trust the green icon. Check Defender.
+
+Don't trust the green icon. Check the service, real-time protection and when the definitions last updated.
 
 Open PowerShell as Administrator and run:
 Get-MpComputerStatus |
@@ -1150,7 +1224,9 @@ Heads up: Another antivirus can put Defender in passive mode. Check which one is
 
 How often do you double-check that Defender is really on? 👇 Follow for daily IT memes!
 
-#Defender #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Don't trust the green icon. Check the service, real-time protection and when the definitions last updated.
+#Defender #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Don't trust the green icon. Check Defender.
+
+Don't trust the green icon. Check the service, real-time protection and when the definitions last updated.
 
 Open PowerShell as Administrator and run:
 Get-MpComputerStatus |
@@ -1182,7 +1258,9 @@ What would your most common ticket of 2026 be? 👇 Follow for daily IT memes!
 What would your most common ticket of 2026 be? 👇 Follow for daily IT memes!
 
 #ITHumor #HelpDesk #YearInReview #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-30,Wed,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-30_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-30_fix.jpg,"Year-end audit. List the ten most recent updates and when each one landed.
+2026-12-30,Wed,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-30_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-30_fix.jpg,"See your last 10 updates in 5 seconds
+
+Year-end audit. List the ten most recent updates and when each one landed.
 
 Open PowerShell and run:
 Get-HotFix | Sort-Object InstalledOn -Descending |
@@ -1192,7 +1270,9 @@ Heads up: Not every update type shows up here. Check Update history for the full
 
 How do you check which updates a PC actually has? 👇 Follow for daily IT memes!
 
-#Patching #Audit #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Year-end audit. List the ten most recent updates and when each one landed.
+#Patching #Audit #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","See your last 10 updates in 5 seconds
+
+Year-end audit. List the ten most recent updates and when each one landed.
 
 Open PowerShell and run:
 Get-HotFix | Sort-Object InstalledOn -Descending |
@@ -1223,7 +1303,9 @@ Ever worked a maintenance window on a holiday? 👇 Follow for daily IT memes!
 Ever worked a maintenance window on a holiday? 👇 Follow for daily IT memes!
 
 #ITHumor #SysAdmin #NewYearsEve #HelpDesk #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-10; replaces the old meme, 8 PM Reel unchanged"
-2026-12-31,Thu,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-31_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-31_fix.jpg,"Before the year ends, check whether Windows is waiting for a restart.
+2026-12-31,Thu,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-31_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-31_fix.jpg,"Is Windows waiting to restart?
+
+Before the year ends, check whether Windows is waiting for a restart.
 
 Open PowerShell as Administrator and run:
 $k = ""HKLM:\SOFTWARE\Microsoft\Windows""
@@ -1234,7 +1316,9 @@ Heads up: True means a restart is pending. False doesn't rule out every case. Wh
 
 How many PCs in your shop are sitting on a pending restart right now? 👇 Follow for daily IT memes!
 
-#Patching #NewYear #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Before the year ends, check whether Windows is waiting for a restart.
+#Patching #NewYear #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Is Windows waiting to restart?
+
+Before the year ends, check whether Windows is waiting for a restart.
 
 Open PowerShell as Administrator and run:
 $k = ""HKLM:\SOFTWARE\Microsoft\Windows""

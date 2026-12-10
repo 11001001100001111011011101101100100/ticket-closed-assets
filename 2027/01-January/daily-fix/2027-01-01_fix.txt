@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-01 (Friday)
 POST TIME: 2:00 PM ET
-TITLE: HOW FULL IS THE DISK?
+TITLE: FREE SPACE ON EVERY DRIVE AT ONCE
 HOST: David (IT)
 IMAGE: 2027-01-01_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Free space on every drive at once
+
 New year, check the disk before it checks you. Free and used space per drive.
 
 Open PowerShell and run:
@@ -21,6 +23,8 @@ What's your lowest-free-space warning threshold? 👇 Follow for daily IT memes!
 #DiskSpace #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Free space on every drive at once
+
 New year, check the disk before it checks you. Free and used space per drive.
 
 Open PowerShell and run:

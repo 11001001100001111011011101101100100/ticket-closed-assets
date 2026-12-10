@@ -1,11 +1,13 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-09 (Saturday)
 POST TIME: 2:00 PM ET
-TITLE: PC SHOWS THE WRONG TIME ZONE?
+TITLE: MEETINGS OFF BY AN HOUR? CHECK THIS.
 HOST: David (IT)
 IMAGE: 2027-01-09_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
+Meetings off by an hour? Check this.
+
 Calendar invites off by an hour? Check the time zone, then set the right one.
 
 Open PowerShell as Administrator and run:
@@ -19,6 +21,8 @@ What's the wildest time zone you've found a PC set to? 👇 Follow for daily IT 
 #TimeSync #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
+Meetings off by an hour? Check this.
+
 Calendar invites off by an hour? Check the time zone, then set the right one.
 
 Open PowerShell as Administrator and run:
