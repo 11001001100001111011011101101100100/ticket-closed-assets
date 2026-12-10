@@ -6,7 +6,7 @@ VIDEO: 2026-12-30_reel.mp4 (1080x1920, about 11 s, original built-in sound: Tick
 TITLE: The year in documentation
 
 CAPTION (Facebook and Instagram):
-Documentation: a year in review. 📝
+Last year's documentation: one sticky note. 📝
 
 Where does your team really keep its procedures? 👇 Follow for daily IT memes!
 
