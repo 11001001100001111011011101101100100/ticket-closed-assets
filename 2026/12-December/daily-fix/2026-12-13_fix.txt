@@ -10,7 +10,7 @@ Which app stole your port?
 
 Find the process that owns the port before you start killing things.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 $conn = Get-NetTCPConnection -LocalPort 8080 -State Listen
 Get-Process -Id $conn.OwningProcess
 
@@ -25,7 +25,7 @@ Which app stole your port?
 
 Find the process that owns the port before you start killing things.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 $conn = Get-NetTCPConnection -LocalPort 8080 -State Listen
 Get-Process -Id $conn.OwningProcess
 

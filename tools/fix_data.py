@@ -149,9 +149,9 @@ FIXES = [
   why="the BIOS stores it, so Windows can read it without a screwdriver.", tags="#AssetManagement #PowerShell"),
 
  dict(date="2026-12-11", hook="What's secretly eating your disk?", res="space reclaimed", q="What's the biggest space hog you've found hiding on a user's drive?", problem="WHAT IS EATING THE DISK?",
-  sub="Windows 10 and 11. No admin needed for your own files.",
+  sub="Windows 10 and 11. No admin needed for your own files. Admin to scan every profile.",
   david="Find the ten biggest files under Users before you delete anything.",
-  runin=PS, code=["Get-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue |",
+  runin=PSU, code=["Get-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue |",
    "  Sort-Object Length -Descending |", "  Select-Object -First 10 FullName, Length"],
   warn="Slow on big drives. Don't delete anything you haven't checked.",
   why="Length is in bytes, sorted largest first.", tags="#DiskSpace #PowerShell"),
@@ -166,7 +166,7 @@ FIXES = [
  dict(date="2026-12-13", hook="Which app stole your port?", res="port freed", q="Which app keeps grabbing the port you need?", problem="PORT ALREADY IN USE?",
   sub="Windows 10 and 11. No admin needed to look.",
   david="Find the process that owns the port before you start killing things.",
-  runin=PS, code=["$conn = Get-NetTCPConnection -LocalPort 8080 -State Listen", "Get-Process -Id $conn.OwningProcess"],
+  runin=PSU, code=["$conn = Get-NetTCPConnection -LocalPort 8080 -State Listen", "Get-Process -Id $conn.OwningProcess"],
   warn="8080 is an example. Use your port. Don't kill system processes.",
   why="the connection shows which process ID is listening.", tags="#Networking #DevOps"),
 
@@ -216,14 +216,14 @@ FIXES = [
  dict(date="2026-12-20", hook="Did your PC reboot itself? Check.", res="crash explained", q="What turned out to be behind your last surprise reboot?", problem="PC REBOOTED ON ITS OWN?",
   sub="Windows 10 and 11. No admin needed to read the log.",
   david="Event 41 means it restarted without a clean shutdown. Look at the last five.",
-  runin=PS, code=["Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } |", "  Select-Object -First 5 TimeCreated, Id"],
+  runin=PSU, code=["Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } |", "  Select-Object -First 5 TimeCreated, Id"],
   warn="No results means no unexpected restarts were logged.",
   why="Kernel-Power 41 is Windows noting the last shutdown was not clean.", tags="#EventViewer #Troubleshooting"),
 
  dict(date="2026-12-21", hook="Is your battery worn out? Ask Windows.", res="battery diagnosed", q="What's the worst battery health number you've seen in a battery report?", problem="LAPTOP BATTERY DIES IN AN HOUR?",
   sub="Windows 10 and 11 laptops. No admin needed.",
   david="Don't guess. Generate the battery report and compare design capacity to full charge capacity.",
-  runin=PS, code=["powercfg /batteryreport /output \"$env:USERPROFILE\\battery.html\"", "Start-Process \"$env:USERPROFILE\\battery.html\""],
+  runin=PSU, code=["powercfg /batteryreport /output \"$env:USERPROFILE\\battery.html\"", "Start-Process \"$env:USERPROFILE\\battery.html\""],
   warn="Laptops only. A big gap between the two numbers means the battery is worn.",
   why="the report tracks health, cycles and recent usage.", tags="#Laptop #Battery"),
 ]

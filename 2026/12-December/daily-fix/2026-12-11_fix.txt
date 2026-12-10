@@ -10,7 +10,7 @@ What's secretly eating your disk?
 
 Find the ten biggest files under Users before you delete anything.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-ChildItem C:\Users -Recurse -File -ErrorAction SilentlyContinue |
   Sort-Object Length -Descending |
   Select-Object -First 10 FullName, Length
@@ -26,7 +26,7 @@ What's secretly eating your disk?
 
 Find the ten biggest files under Users before you delete anything.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-ChildItem C:\Users -Recurse -File -ErrorAction SilentlyContinue |
   Sort-Object Length -Descending |
   Select-Object -First 10 FullName, Length

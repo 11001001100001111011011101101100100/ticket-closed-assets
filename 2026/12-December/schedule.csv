@@ -399,7 +399,7 @@ Who's really the admin on your PC: you, or the PC? 👇 Follow for daily IT meme
 
 Find the ten biggest files under Users before you delete anything.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-ChildItem C:\Users -Recurse -File -ErrorAction SilentlyContinue |
   Sort-Object Length -Descending |
   Select-Object -First 10 FullName, Length
@@ -412,7 +412,7 @@ What's the biggest space hog you've found hiding on a user's drive? 👇 Follow 
 
 Find the ten biggest files under Users before you delete anything.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-ChildItem C:\Users -Recurse -File -ErrorAction SilentlyContinue |
   Sort-Object Length -Descending |
   Select-Object -First 10 FullName, Length
@@ -491,7 +491,7 @@ Taskbar in the middle or on the left? 👇 Follow for daily IT memes!
 
 Find the process that owns the port before you start killing things.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 $conn = Get-NetTCPConnection -LocalPort 8080 -State Listen
 Get-Process -Id $conn.OwningProcess
 
@@ -503,7 +503,7 @@ Which app keeps grabbing the port you need? 👇 Follow for daily IT memes!
 
 Find the process that owns the port before you start killing things.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 $conn = Get-NetTCPConnection -LocalPort 8080 -State Listen
 Get-Process -Id $conn.OwningProcess
 
@@ -810,7 +810,7 @@ Do you use clipboard history, or live dangerously? 👇 Follow for daily IT meme
 
 Event 41 means it restarted without a clean shutdown. Look at the last five.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } |
   Select-Object -First 5 TimeCreated, Id
 
@@ -822,7 +822,7 @@ What turned out to be behind your last surprise reboot? 👇 Follow for daily IT
 
 Event 41 means it restarted without a clean shutdown. Look at the last five.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } |
   Select-Object -First 5 TimeCreated, Id
 
@@ -855,7 +855,7 @@ What's the wildest place you've found company files? 👇 Follow for daily IT me
 
 Don't guess. Generate the battery report and compare design capacity to full charge capacity.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 powercfg /batteryreport /output ""$env:USERPROFILE\battery.html""
 Start-Process ""$env:USERPROFILE\battery.html""
 
@@ -867,7 +867,7 @@ What's the worst battery health number you've seen in a battery report? 👇 Fol
 
 Don't guess. Generate the battery report and compare design capacity to full charge capacity.
 
-Open PowerShell as Administrator and run:
+Open PowerShell and run:
 powercfg /batteryreport /output ""$env:USERPROFILE\battery.html""
 Start-Process ""$env:USERPROFILE\battery.html""
 
