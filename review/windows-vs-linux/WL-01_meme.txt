@@ -1,0 +1,12 @@
+TICKET CLOSED: IT MEMES - REVIEW DRAFT WL-01 (Windows vs Linux set)
+STATUS: NOT SCHEDULED, NOT POSTED (built 2026-12-10 for David's review)
+STYLE: manga USER vs. IT (tools/winlinux_factory.py + winlinux_data.py), customer chad
+TOPIC: Windows Update ate Linux | JOKE ENGINE: collide: dual boot vs roommates
+IMAGE: WL-01_meme.jpg (1080x1350, 4:5), PNG master WL-01_meme.png
+
+CAPTION (Facebook and Instagram):
+Two roommates. One lock. 🔑
+
+Dual-booters: has an update ever kicked the other OS out? 👇 Follow for daily IT memes!
+
+#ITHumor #Linux #Windows #DualBoot #SysAdmin

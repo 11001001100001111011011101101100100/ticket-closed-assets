@@ -1,0 +1,12 @@
+TICKET CLOSED: IT MEMES - REVIEW DRAFT WL-03 (Windows vs Linux set)
+STATUS: NOT SCHEDULED, NOT POSTED (built 2026-12-10 for David's review)
+STYLE: manga USER vs. IT (tools/winlinux_factory.py + winlinux_data.py), customer sam
+TOPIC: sudo is not "please" | JOKE ENGINE: literal term: sudo as a magic word
+IMAGE: WL-03_meme.jpg (1080x1350, 4:5), PNG master WL-03_meme.png
+
+CAPTION (Facebook and Instagram):
+Saying please doesn't make you root. 🙏
+
+What's the politest thing you've ever typed into a terminal? 👇 Follow for daily IT memes!
+
+#ITHumor #Linux #SysAdmin #HelpDesk #TechSupport
