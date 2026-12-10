@@ -14,6 +14,6 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. On Dec 8, Salesforce reported a major Agentforce disruption lasting about five hours: customers on some instances couldn't start new Agentforce sessions, and some couldn't open Prompt Builder or view generative models. Salesforce suspected a recent routing component deployment, rolled that back, rolled the affected environment back to the previous release, and rolled out a fix. The oldest fix in IT still works. Does your team have a rollback plan for the AI tools you just deployed? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #Salesforce #AI #TicketClosed #ITLife #ITMemes #Rollback #DevOps #TechHumor #Sysadminlife
 
-POST STATUS: PENDING
-Facebook: PENDING
-Instagram: PENDING
+POST STATUS: POSTED to Facebook and Instagram, 2026-12-10, via Windsor from the repo URL
+Facebook: POSTED 2026-12-10 via Windsor create_photo_post, post id 1514255875100332_122118532899552627 (photo 122118532869552627)
+Instagram: POSTED 2026-12-10 via Windsor create_image_post, media id 18114642883917075
