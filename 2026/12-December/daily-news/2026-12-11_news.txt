@@ -14,6 +14,6 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. On Dec 9, Cisco disclosed CVE-2026-131530 in the Anti-Spam engine of Secure Email Gateway: code hidden in SMTP email headers can give an unauthenticated attacker root on the appliance, and Cisco says it is being actively exploited. There is no workaround. The fix is Anti-Spam engine 3.13.3-118 or later, which installs without a restart. The spam filter read the spam, and the spam read back. Do you know which version your mail gateway's filter engine is on right now? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #Cisco #Cybersecurity #TicketClosed #ITLife #ITMemes #Patching #EmailSecurity #TechHumor #Sysadminlife
 
-POST STATUS: PENDING
-Facebook: PENDING
-Instagram: PENDING
+POST STATUS: POSTED to Facebook and Instagram, 2026-12-11, via Windsor from the repo URL
+Facebook: POSTED 2026-12-11 via Windsor create_photo_post, post id 1514255875100332_122119089531552627 (photo 122119089489552627)
+Instagram: POSTED 2026-12-11 via Windsor create_image_post, media id 18018477329767865
