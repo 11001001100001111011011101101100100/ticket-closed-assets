@@ -3,8 +3,8 @@
 ScriptName: ticketpost.py
 Author: David
 CreatedDate: 12/07/2026
-LastModified: 12/07/2026
-Version: 1.0.3
+LastModified: 12/11/2026
+Version: 1.0.4
 Description: Posts the four daily Ticket Closed slots (6 AM news, 12 PM meme, 2 PM fix, 8 PM Reel) to the Facebook Page
              and Instagram via Graph API v26.0, from the public assets repo (schedule.csv + raw URLs). Duplicate guard
              (local state + live Graph check), status write-back to schedule.csv, Healthchecks.io pings, ntfy alerts.
@@ -30,6 +30,11 @@ Reel covers (1.0.3): if daily-reel/YYYY-MM-DD_reel_cover.jpg exists on the repo,
   Facebook gets it as the preferred thumbnail (POST /{video_id}/thumbnails) after the Reel publishes. A cover problem
   never fails or repeats a post: Instagram retries once without the cover, Facebook keeps the auto thumbnail.
   Switches in ticketpost.conf: reel_cover = yes|no (both platforms), reel_fb_cover = yes|no (Facebook only).
+Fix as video (1.0.4): the "fix" slot posts daily-fix/YYYY-MM-DD_fix.mp4 as a Reel when it exists (schedule.csv File
+  column or the file on the repo), else the _fix.jpg card. Its duplicate guard counts a photo, Reel or video posted
+  today as the fix being done, so the card is never posted after the video (or the video after the card). The
+  "reel" slot ignores a time-window-only hit inside the fix window (13:45-18:00 ET) so a fix video is not mistaken
+  for the 8 PM Reel (a caption match still counts).
 Exit codes: 0 ok (posted or already posted or dry-run), 75 content not ready yet (retry later), 1 failure, 2 usage.
 """
 import argparse
@@ -51,7 +56,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 DEFAULT_CONF = "/etc/ticket-post/ticketpost.conf"
 DEFAULTS = {
     "graph_version": "v26.0", "graph_base": "https://graph.facebook.com", "rupload_base": "https://rupload.facebook.com",
@@ -302,6 +307,8 @@ class Content:
         self.cover_notes = {}
         self.slot, self.day, self.path, self.url, self.captions = slot, day, path, url, captions
         self.row_n, self.sha, self.rows, self.idx, self.csv_path = row_n, sha, rows, idx, csv_path
+        # 1.0.4: what is actually posted (the fix slot can be a photo card or a video Reel)
+        self.kind = "reel" if path.lower().endswith(".mp4") else SLOTS[slot][5]
 
 
 class NotReady(Exception):
@@ -334,6 +341,12 @@ def load_content(cfg, slot, day):
     missing = [p for p in cfg.platforms() if not caps.get(p)]
     if missing:
         raise NotReady(f"no caption yet for {','.join(missing)} ({name} {day})")
+    if slot == "fix" and not path.lower().endswith(".mp4"):
+        # 1.0.4: a fix video next to the card wins even if schedule.csv still names the jpg
+        vid = f"{month_dir(day)}/{folder}/{day.isoformat()}_fix.mp4"
+        if head(cfg.raw_url(vid))[0] == 200:
+            log("info", "fix video found, posting it as a Reel instead of the card", path=vid)
+            path = vid
     if path.startswith("/") or ".." in path:
         raise ValueError("unsafe media path in schedule.csv")
     return Content(slot, day, path, cfg.raw_url(path), caps, row_n, sha, rows, idx, csv_path)
@@ -341,7 +354,7 @@ def load_content(cfg, slot, day):
 
 def check_media(cfg, c):
     status, ctype, size = head(c.url)
-    kind = SLOTS[c.slot][5]
+    kind = c.kind
     if status == 404:
         raise NotReady(f"media not in repo yet: {c.path}")
     if status != 200:
@@ -458,43 +471,54 @@ def in_window(cfg, when, day, slot):
 
 def remote_find(cfg, platform, slot, day, caption):
     """Return (id, how) if today's post for this slot is already on the platform, else (None, None). Raises on API errors
-    (callers fail CLOSED: no post when we cannot check)."""
-    kind = SLOTS[slot][5]
+    (callers fail CLOSED: no post when we cannot check).
+    1.0.4: the fix slot counts BOTH kinds (card photo or video Reel), so the card is never posted after the video.
+    The reel slot ignores a time-window-only hit inside the fix window, where a fix video now can sit."""
+    kinds = ("photo", "reel") if slot == "fix" else (SLOTS[slot][5],)
+    fix_a, fix_b = SLOTS["fix"][6]
+
+    def window_ok(when):
+        if not in_window(cfg, when, day, slot):
+            return False
+        if slot == "reel" and slot_dt(cfg, day, fix_a) <= when.astimezone(cfg.tz) <= slot_dt(cfg, day, fix_b):
+            return False
+        return True
+
     window_hit = None
     if platform == "facebook":
-        if kind == "photo":
-            items = graph(cfg, "GET", f"{cfg.v['page_id']}/photos",
-                          {"type": "uploaded", "fields": "id,name,created_time,page_story_id", "limit": 30}).get("data", [])
-            text_key, id_key = "name", "page_story_id"
-        else:
+        items = []   # (item, text_key, id_key)
+        if "photo" in kinds:
+            items += [(it, "name", "page_story_id") for it in graph(cfg, "GET", f"{cfg.v['page_id']}/photos",
+                      {"type": "uploaded", "fields": "id,name,created_time,page_story_id", "limit": 30}).get("data", [])]
+        if "reel" in kinds:
             # Reels AND normal videos (a fallback video post from Windsor or the box counts as today's Reel).
-            items = graph(cfg, "GET", f"{cfg.v['page_id']}/video_reels",
-                          {"fields": "id,description,created_time", "limit": 15}).get("data", [])
-            items += graph(cfg, "GET", f"{cfg.v['page_id']}/videos",
-                           {"type": "uploaded", "fields": "id,description,created_time", "limit": 15}).get("data", [])
-            text_key, id_key = "description", "id"
-        for it in items:
+            items += [(it, "description", "id") for it in graph(cfg, "GET", f"{cfg.v['page_id']}/video_reels",
+                      {"fields": "id,description,created_time", "limit": 15}).get("data", [])]
+            items += [(it, "description", "id") for it in graph(cfg, "GET", f"{cfg.v['page_id']}/videos",
+                      {"type": "uploaded", "fields": "id,description,created_time", "limit": 15}).get("data", [])]
+        for it, text_key, id_key in items:
             when = parse_ts(it.get("created_time", "1970-01-01T00:00:00+0000"))
             if when.astimezone(cfg.tz).date() != day:
                 continue
             pid = it.get(id_key) or it.get("id")
             if caption_match(it.get(text_key, ""), caption):
                 return pid, "caption"
-            if in_window(cfg, when, day, slot) and not window_hit:
+            if window_ok(when) and not window_hit:
                 window_hit = pid
     else:
         items = graph(cfg, "GET", f"{cfg.v['ig_user_id']}/media",
                       {"fields": "id,caption,timestamp,media_type,media_product_type", "limit": 30}).get("data", [])
         for it in items:
-            is_reel = it.get("media_product_type") == "REELS"
-            if (kind == "reel") != is_reel or (kind == "photo" and it.get("media_type") not in ("IMAGE", None)):
+            is_reel = it.get("media_product_type") == "REELS" or it.get("media_type") == "VIDEO"
+            is_photo = not is_reel and it.get("media_type") in ("IMAGE", None)
+            if not ((is_reel and "reel" in kinds) or (is_photo and "photo" in kinds)):
                 continue
             when = parse_ts(it.get("timestamp", "1970-01-01T00:00:00+0000"))
             if when.astimezone(cfg.tz).date() != day:
                 continue
             if caption_match(it.get("caption", ""), caption):
                 return it.get("id"), "caption"
-            if in_window(cfg, when, day, slot) and not window_hit:
+            if window_ok(when) and not window_hit:
                 window_hit = it.get("id")
     if window_hit:
         return window_hit, "time-window"   # same type posted in this slot's window today: treat as posted (fail safe)
@@ -550,7 +574,7 @@ def fb_video_fallback(cfg, c):
 
 
 def ig_publish(cfg, c, cover_url=None):
-    kind = SLOTS[c.slot][5]
+    kind = c.kind
     params = {"caption": c.captions["instagram"]}
     if kind == "photo":
         params["image_url"] = c.url
@@ -593,7 +617,7 @@ def ig_publish(cfg, c, cover_url=None):
 
 def cover_url_for(cfg, c):
     """Optional Reel cover: <date>_reel_cover.jpg next to the Reel (public raw URL), or None. Checked once per run."""
-    if SLOTS[c.slot][5] != "reel" or not cfg.yes("reel_cover"):
+    if c.kind != "reel" or not cfg.yes("reel_cover"):
         return None
     if not hasattr(c, "_cover"):
         p = c.path.rsplit(".", 1)[0] + "_cover.jpg"
@@ -651,7 +675,7 @@ def fb_cover(cfg, c, video_id, cover_url):
 
 
 def publish(cfg, platform, c):
-    kind = SLOTS[c.slot][5]
+    kind = c.kind
     if platform == "facebook":
         if kind == "photo":
             return fb_photo(cfg, c), "photo"
@@ -826,7 +850,7 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                     continue
             if cfg.dry:
                 cov = cover_url_for(cfg, c)
-                summary["platforms"][p] = f"DRY RUN: would post {SLOTS[slot][5]} {c.path}" + (
+                summary["platforms"][p] = f"DRY RUN: would post {c.kind} {c.path}" + (
                     f" with cover {cov.rsplit('/', 1)[-1]}" if cov else "")
                 continue
             day_st[p] = {"state": "PENDING", "ts": time.time()}
