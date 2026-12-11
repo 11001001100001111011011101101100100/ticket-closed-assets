@@ -2,7 +2,7 @@ TICKET CLOSED: FIX OF THE DAY - 2026-12-11 (Friday)
 POST TIME: 2:00 PM ET
 TITLE: WHAT'S SECRETLY EATING YOUR DISK?
 HOST: David (IT)
-IMAGE: 2026-12-11_fix.jpg (1080x1350)
+VIDEO: 2026-12-11_fix.mp4 (720x1280 Reel, replaces 2026-12-11_fix.jpg)
 TESTED: command logic reviewed, not run on a live endpoint.
 
 FACEBOOK CAPTION:
