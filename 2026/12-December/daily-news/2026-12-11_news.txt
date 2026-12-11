@@ -1,0 +1,19 @@
+DATE: 2026-12-11
+FORMAT: 1080x1350 (4:5) Daily News manga card, customer: Tyler, expert: Dr. Pat Reboot
+HEADLINE: THE SPAM FILTER NEEDS ITS OWN SPAM FILTER
+SOURCE: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW (Cisco advisory cisco-sa-esa-code-inj-8zUTerfW, first published 2026-12-09); context: https://galacticsecurity.com/blog/threat-thursday-december-10-2026
+FACTS USED: Cisco advisory (fetched): CVE-2026-131530, Anti-Spam engine of Secure Email Gateway, code hidden in SMTP headers gives unauthenticated root command execution, no workarounds, fixed in Anti-Spam 3.13.3-118+, update needs no restart or software upgrade, Cisco PSIRT aware of active exploitation in Dec 2026. Not stated on the card: 'third exploited flaw since September' (secondary sources only).
+IMAGE: 2026/12-December/daily-news/2026-12-11_news.jpg
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-11_news.jpg
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. On Dec 9, Cisco disclosed CVE-2026-131530 in the Anti-Spam engine of Secure Email Gateway: code hidden in SMTP email headers can give an unauthenticated attacker root on the appliance, and Cisco says it is being actively exploited. There is no workaround. The fix is Anti-Spam engine 3.13.3-118 or later, which installs without a restart. The spam filter read the spam, and the spam read back. Do you know which version your mail gateway's filter engine is on right now? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Cisco #Cybersecurity #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. On Dec 9, Cisco disclosed CVE-2026-131530 in the Anti-Spam engine of Secure Email Gateway: code hidden in SMTP email headers can give an unauthenticated attacker root on the appliance, and Cisco says it is being actively exploited. There is no workaround. The fix is Anti-Spam engine 3.13.3-118 or later, which installs without a restart. The spam filter read the spam, and the spam read back. Do you know which version your mail gateway's filter engine is on right now? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Cisco #Cybersecurity #TicketClosed #ITLife #ITMemes #Patching #EmailSecurity #TechHumor #Sysadminlife
+
+POST STATUS: PENDING
+Facebook: PENDING
+Instagram: PENDING
