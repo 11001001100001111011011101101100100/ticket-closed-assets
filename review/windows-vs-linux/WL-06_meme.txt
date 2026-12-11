@@ -1,0 +1,12 @@
+TICKET CLOSED: IT MEMES - REVIEW DRAFT WL-06 (Windows vs Linux set)
+STATUS: NOT SCHEDULED, NOT POSTED (built 2026-12-10 for David's review)
+STYLE: manga USER vs. IT (tools/winlinux_factory.py + winlinux_data.py), customer pat
+TOPIC: Parade vs. ninja updates | JOKE ENGINE: collide: OS updates vs ninja and parade
+IMAGE: WL-06_meme.jpg (1080x1350, 4:5), PNG master WL-06_meme.png
+
+CAPTION (Facebook and Instagram):
+One sneaks. One throws a parade. 🥷
+
+Which OS update has wasted more of your mornings? 👇 Follow for daily IT memes!
+
+#ITHumor #Linux #WindowsUpdate #SysAdmin #ITLife

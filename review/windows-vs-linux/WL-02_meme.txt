@@ -1,0 +1,12 @@
+TICKET CLOSED: IT MEMES - REVIEW DRAFT WL-02 (Windows vs Linux set)
+STATUS: NOT SCHEDULED, NOT POSTED (built 2026-12-10 for David's review)
+STYLE: manga USER vs. IT (tools/winlinux_factory.py + winlinux_data.py), customer gloria
+TOPIC: Wine is not a beverage | JOKE ENGINE: literal term: Wine
+IMAGE: WL-02_meme.jpg (1080x1350, 4:5), PNG master WL-02_meme.png
+
+CAPTION (Facebook and Instagram):
+Wrong kind of Wine. 🍷
+
+What's the most literal way you've seen someone follow IT instructions? 👇 Follow for daily IT memes!
+
+#ITHumor #Linux #Windows #HelpDesk #TechSupport
