@@ -22,4 +22,7 @@ Follow for daily IT memes!
 
 #ITHumor #HelpDesk #MerryChristmas #ITLife #TicketClosed
 
-POST STATUS: NOT POSTED (pending)
+POST STATUS: POSTED 2026-12-11 ~10:40 AM ET via Windsor
+- Facebook create_photo_post: post id 1514255875100332_122119194927552627 (photo 122119194903552627)
+- Instagram create_image_post: media id 18090626264708215
+Image URL used: commit-pinned raw URL (0617f6d) because the main raw URL was still cached as 404 right after push.
