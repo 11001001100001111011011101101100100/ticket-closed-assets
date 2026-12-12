@@ -1,0 +1,19 @@
+DATE: 2026-12-12
+FORMAT: 1080x1350 (4:5) Daily News manga card, customer: Gloria, expert: Dr. Pat Reboot
+HEADLINE: "INSTALLED" AND "RESTARTED" STILL AREN'T THE SAME WORD
+SOURCE: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748 (Microsoft, released Dec 8 2026); https://huntress.com/blog/nemesiis-exploitation-iis-aspnet (updated Dec 10)
+FACTS USED: MSRC (fetched): CVE-2026-142748, .NET Framework RCE, critical, unauthenticated crafted request, install the .NET Framework security updates and restart; .NET 5+/Core not affected. Huntress (fetched): exploitation observed starting Dec 9; advises that a reboot matters and not to trust a tool showing installed while a reboot is pending. The card does not state host/victim counts.
+IMAGE: 2026/12-December/daily-news/2026-12-12_news.jpg
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-12_news.jpg
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft's Dec 8 .NET Framework updates fix CVE-2026-142748 (nicknamed NemesIIS), a critical flaw in ASP.NET under IIS that lets an unauthenticated attacker run code with a crafted web request. Microsoft's guidance: install the updates, then restart the systems. Security firm Huntress reports exploitation began Dec 9, and warns not to trust a patch tool that says installed while a reboot is still pending. Installed is not restarted. How many of your servers are sitting on pending reboot right now? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Microsoft #Patching #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft's Dec 8 .NET Framework updates fix CVE-2026-142748 (nicknamed NemesIIS), a critical flaw in ASP.NET under IIS that lets an unauthenticated attacker run code with a crafted web request. Microsoft's guidance: install the updates, then restart the systems. Security firm Huntress reports exploitation began Dec 9, and warns not to trust a patch tool that says installed while a reboot is still pending. Installed is not restarted. How many of your servers are sitting on pending reboot right now? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Microsoft #Patching #TicketClosed #ITLife #ITMemes #WindowsServer #IIS #TechHumor #Sysadminlife
+
+POST STATUS: PENDING
+Facebook: PENDING
+Instagram: PENDING
