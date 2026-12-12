@@ -14,6 +14,6 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. Microsoft's Dec 8 .NET Framework updates fix CVE-2026-142748 (nicknamed NemesIIS), a critical flaw in ASP.NET under IIS that lets an unauthenticated attacker run code with a crafted web request. Microsoft's guidance: install the updates, then restart the systems. Security firm Huntress reports exploitation began Dec 9, and warns not to trust a patch tool that says installed while a reboot is still pending. Installed is not restarted. How many of your servers are sitting on pending reboot right now? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #Microsoft #Patching #TicketClosed #ITLife #ITMemes #WindowsServer #IIS #TechHumor #Sysadminlife
 
-POST STATUS: PENDING
-Facebook: PENDING
-Instagram: PENDING
+POST STATUS: POSTED to Facebook and Instagram, 2026-12-12, via Windsor from the repo URL
+Facebook: POSTED 2026-12-12 via Windsor create_photo_post, post id 1514255875100332_122119454625552627 (photo 122119454589552627)
+Instagram: POSTED 2026-12-12 via Windsor create_image_post, media id 18141618997711602
