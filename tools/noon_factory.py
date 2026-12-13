@@ -5,6 +5,8 @@ Writes, per date: <year>/<MM-Month>/daily-meme/YYYY-MM-DD_meme.png|jpg|txt and u
 "Photo meme" row (captions + Notes; status columns untouched). Reels are NOT touched (they still come from manga_data.py).
 Run from anywhere: python tools/noon_factory.py <repo_root> <char_dir> [YYYY-MM-DD ...]
 <char_dir> holds <key>_character.png/PNG for the cast + ticket_closed_logo.png (same as manga_factory.py).
+2026-12-13: add --video to also write YYYY-MM-DD_meme.mp4 (1080x1920, ~11 s, same animation and sound as the 8 PM
+Reel, red tag "TODAY'S TICKET"). Without --video nothing changes.
 """
 import csv, datetime, io, os, sys
 from PIL import Image
@@ -58,8 +60,10 @@ def update_csv(md, done, built):
 
 
 if __name__ == "__main__":
-    root, char_dir = sys.argv[1], sys.argv[2]
-    only = set(sys.argv[3:])
+    video = "--video" in sys.argv
+    argv = [a for a in sys.argv if a != "--video"]
+    root, char_dir = argv[1], argv[2]
+    only = set(argv[3:])
     built = datetime.date.today().isoformat()
     logo = Image.open(os.path.join(char_dir, "ticket_closed_logo.png")).convert("RGB")
     by_month = {}
@@ -69,6 +73,8 @@ if __name__ == "__main__":
         md = mf.month_dir(root, e["date"])
         base = os.path.join(md, "daily-meme", e["date"] + "_meme")
         mf.build_meme(e, base + ".png", base + ".jpg", char_dir, logo)
+        if video:
+            mf.build_reel(e, base + ".mp4", char_dir, logo, tag_when="TODAY'S")
         write_txt(base + ".txt", e, built)
         by_month.setdefault(md, {})[e["date"]] = e
         print("built", e["date"], e["title"], flush=True)

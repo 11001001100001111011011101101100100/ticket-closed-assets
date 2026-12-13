@@ -12,6 +12,9 @@ Run: python news_manga.py <manga_dir> <char_dir> <logo_png> <out_png> [entry.jso
   entry.json keys: dateline ("DEC 5"), headline, sub (<= ~70 chars), customer (brenda|chad|tyler|gloria|sam),
   customer_line, david_line (address the customer by character name, never Sir/Ma'am (David's rule, Dec 6 2026)), quote (<= ~45 chars), quote_by, stamp_sub (short, e.g. "PUSHED AGAIN"), res.
   Without entry.json it rebuilds the 2026-12-04 sample.
+2026-12-13 (v1.1): panel labels show the character names (SAM / DAVID) in place of THE CUSTOMER / DAVID, IT
+  (David's ask). Optional entry key "name" overrides the label. render(..., stage) draws the card part by part
+  for news_to_video.py (0 headline only, 1 + customer panel, 2 + David panel, 3 = full card).
 """
 import os, sys
 from PIL import Image, ImageDraw
@@ -28,7 +31,9 @@ def mask(poly):
     return m
 
 
-def build(mf, e, char_dir, logo, out_png):
+def render(mf, e, char_dir, logo, stage=3):
+    """The card as a PIL image. stage 0 = header + headline with empty panels, 1 = + customer panel,
+    2 = + David panel, 3 = full card (expert reaction, stamp, resolution)."""
     img = Image.new("RGB", (W, H), mf.NAVY)
     d = ImageDraw.Draw(img)
     # header + red BREAKING NEWS tag (with date)
@@ -63,7 +68,10 @@ def build(mf, e, char_dir, logo, out_png):
     ld = ImageDraw.Draw(left)
     # tail points at the top of the head so the bubble never crosses the face
     mf.speech_bubble(ld, (46, SCENE_T + 70, 548, SCENE_T + 226), (cx + int(cv.width * 0.74), SCENE_B - ch + 70), e["customer_line"], 34)
-    img.paste(left, (0, 0), mask(LEFT))
+    if stage >= 1:
+        img.paste(left, (0, 0), mask(LEFT))
+    else:
+        ImageDraw.Draw(img).polygon(LEFT, fill=(8, 34, 92))
 
     # right panel: David on navy halftone + speed lines
     right = mf.screentone((W, H), step=12, r=2.0, color=(20, 52, 120), bg=mf.NAVY)
@@ -74,14 +82,25 @@ def build(mf, e, char_dir, logo, out_png):
     right.paste(dv, (dx, SCENE_B - ch + 10), dv)
     rd = ImageDraw.Draw(right)
     mf.speech_bubble(rd, (556, SCENE_T + 70, 1042, SCENE_T + 226), (dx + int(dv.width * 0.28), SCENE_B - ch + 70), e["david_line"], 34)
-    img.paste(right, (0, 0), mask(RIGHT))
+    if stage >= 2:
+        img.paste(right, (0, 0), mask(RIGHT))
+    else:
+        ImageDraw.Draw(img).polygon(RIGHT, fill=(8, 34, 92))
 
     d = ImageDraw.Draw(img)
     d.line(LEFT + [LEFT[0]], fill="white", width=7, joint="curve")
     d.line(RIGHT + [RIGHT[0]], fill="white", width=7, joint="curve")
-    mf.caption_box(d, (48, SCENE_T + 16), "THE CUSTOMER", mf.F(24), mf.ORANGE)
     cb = mf.F(24)
-    mf.caption_box(d, (1032 - d.textlength("DAVID, IT", font=cb) - 36, SCENE_T + 16), "DAVID, IT", cb, mf.GREEN)
+    if stage >= 1:
+        mf.caption_box(d, (48, SCENE_T + 16), mf.cast_name(e), cb, mf.ORANGE)
+    if stage >= 2:
+        mf.caption_box(d, (1032 - d.textlength("DAVID", font=cb) - 36, SCENE_T + 16), "DAVID", cb, mf.GREEN)
+
+    if stage < 3:
+        y0 = 1166
+        d.rectangle([0, y0, W, 1262], fill=(0, 18, 55))
+        _footer(mf, d, img, logo)
+        return img
 
     # expert reaction strip
     ey = 1018
@@ -105,12 +124,20 @@ def build(mf, e, char_dir, logo, out_png):
     for ln in rl:
         d.text((st.width + 30, ry), ln, font=rf, fill="white"); ry += rf.size + 8
 
-    # footer
+    _footer(mf, d, img, logo)
+    return img
+
+
+def _footer(mf, d, img, logo):
     fy = 1262
     ls = H - fy - 30
     img.paste(logo.resize((ls, ls), Image.LANCZOS), (40, fy + 15))
     d.text((40 + ls + 16, fy + (H - fy) / 2), "TICKET CLOSED: DAILY NEWS", font=mf.F(30), fill="white", anchor="lm")
     d.text((W - 40, fy + (H - fy) / 2), "Satire. Follow for daily IT news!", font=mf.F(22, False), fill=mf.MUTED, anchor="rm")
+
+
+def build(mf, e, char_dir, logo, out_png):
+    img = render(mf, e, char_dir, logo, 3)
     img.save(out_png, optimize=True)
     img.convert("RGB").save(out_png[:-4] + ".jpg", quality=92, optimize=True)
     return out_png
@@ -122,7 +149,7 @@ SAMPLE = dict(  # same content as the posted 2026-12-04 card, for a before/after
     sub="Cascading failure ate some push events; the fix is to push again.",
     customer="brenda",
     customer_line="My report never ran! I pushed the button. Nothing happened!",
-    david_line="Ma'am, the vendor's official fix is: push it again.",
+    david_line="Brenda, the vendor's official fix is: push it again.",
     quote="Some events cannot be replayed. You can.",
     quote_by="Dr. Pat Reboot, Institute of Turning It Off and On Again",
     stamp_sub="PUSHED AGAIN",

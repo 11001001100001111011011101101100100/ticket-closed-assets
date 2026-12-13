@@ -2,10 +2,13 @@
 Ticket Closed: manga-style "USER vs. IT" memes (12 PM, 1080x1350) and Reels (8 PM, 1080x1920, with sound).
 Pillow + numpy + ffmpeg. Approved by David 2026-12-04.
 
-Page: header "TICKET CLOSED: USER vs. IT" + red topic tag, top panel "WHAT THE USER SAYS" (customer + speech bubble),
+Page: header "TICKET CLOSED: <NAME> vs. DAVID" + red topic tag, top panel "WHAT <NAME> SAYS" (customer + speech bubble),
 bottom panel "WHAT DAVID HEARS" (David + cloud thought bubble), green TICKET CLOSED stamp, resolution line, footer.
 Reel: panels wipe in one by one, stamp lands, then the question + follow end card. Sound from reel_audio.py
 (original intro/outro sting + whooshes/ticks/thud, all synthesized, nothing licensed).
+2026-12-13 (v1.1): character names in place of USER / IT (David's ask): header "BRENDA vs. DAVID", caption
+"WHAT BRENDA SAYS". Name = entry "name" if given, else the customer key in capitals. build_reel(tag_when="TODAY'S")
+turns a noon entry into a 1080x1920 video with the same timing and sound as the 8 PM Reel.
 
 Characters: <key>_character.png (white background) in char_dir: david, brenda, chad, gloria, pat, sam, tyler.
 Data: manga_data.py (one entry per day = Reel; also the noon meme before 2026-12-10). Noon memes from 2026-12-10: noon_factory.py. Run: python manga_factory.py <repo_root> <char_dir> [YYYY-MM-DD ...]
@@ -39,6 +42,11 @@ def wrap(d, text, font, maxw):
 
 
 # ---------------- characters ----------------
+def cast_name(e):
+    """Display name for the customer on a card: entry "name", else the character key in capitals (brenda -> BRENDA)."""
+    return (e.get("name") or e["customer"]).upper()
+
+
 def cut_white_bg(im, tol=14):
     """Near-white studio background -> transparent (flood fill from top and upper sides)."""
     im = im.convert("RGB")
@@ -270,17 +278,21 @@ def panel_david(L, e, dav):
     return im
 
 
-def render(L, e, stage, cust, dav, logo):
+def render(L, e, stage, cust, dav, logo, tag_when=None):
     W, H, s = L["W"], L["H"], L["s"]
     img = Image.new("RGB", (W, H), NAVY)
     d = ImageDraw.Draw(img)
-    f1 = F(56 * s / 0.85 if L is LAYOUTS["meme"] else 56)
+    name = cast_name(e)
+    vs = name + " vs. DAVID"
     f1 = F(56 if L["H"] > 1500 else 46)
+    while d.textlength("TICKET CLOSED:", font=f1) + 14 + d.textlength(vs, font=f1) > W - 80 and f1.size > 30:
+        f1 = F(f1.size - 2)
     hy = int((L["header"] - f1.size) / 2) + 4
     d.text((40, hy), "TICKET CLOSED:", font=f1, fill="white")
-    d.text((40 + d.textlength("TICKET CLOSED:", font=f1) + 14, hy), "USER vs. IT", font=f1, fill=GREEN)
+    d.text((40 + d.textlength("TICKET CLOSED:", font=f1) + 14, hy), vs, font=f1, fill=GREEN)
     tf = F(32 if L["H"] > 1500 else 26)
-    tag = "TONIGHT'S TICKET: " + e["title"].upper() if L["H"] > 1500 else "TODAY'S TICKET: " + e["title"].upper()
+    when = tag_when or ("TONIGHT'S" if L["H"] > 1500 else "TODAY'S")
+    tag = when + " TICKET: " + e["title"].upper()
     while d.textlength(tag, font=tf) > W - 90 and tf.size > 18:
         tf = F(tf.size - 1)
     d.rectangle([0, L["tag_y"], 40 + d.textlength(tag, font=tf) + 16, L["tag_y"] + tf.size + 28], fill=RED)
@@ -295,7 +307,7 @@ def render(L, e, stage, cust, dav, logo):
     d = ImageDraw.Draw(img)
     cf = F(34 * max(s, 0.8))
     if stage >= 1:
-        caption_box(d, (L["P1"][0][0] + 24, L["P1"][0][1] + 22), "WHAT THE USER SAYS", cf, ORANGE)
+        caption_box(d, (L["P1"][0][0] + 24, L["P1"][0][1] + 22), "WHAT " + name + " SAYS", cf, ORANGE)
     if stage >= 2:
         caption_box(d, (int(W * 0.555), L["P2"][1][1] + 22), "WHAT DAVID HEARS", cf, GREEN)
     y0, y1 = L["strip"]
@@ -343,7 +355,7 @@ def build_meme(e, out_png, out_jpg, char_dir, logo):
     img.save(out_jpg, quality=92, optimize=True)
 
 
-def build_reel(e, out_mp4, char_dir, logo):
+def build_reel(e, out_mp4, char_dir, logo, tag_when=None):
     import reel_audio as ra
     L = LAYOUTS["reel"]
     tmp = tempfile.mkdtemp(prefix="manga_")
@@ -351,7 +363,7 @@ def build_reel(e, out_mp4, char_dir, logo):
         cust, dav = portrait(e["customer"], char_dir), portrait("david", char_dir)
         frames = []
         for st in range(4):
-            p = os.path.join(tmp, f"s{st}.png"); render(L, e, st, cust, dav, logo).save(p); frames.append(p)
+            p = os.path.join(tmp, f"s{st}.png"); render(L, e, st, cust, dav, logo, tag_when).save(p); frames.append(p)
         p = os.path.join(tmp, "s4.png"); end_card(e, logo).save(p); frames.append(p)
         total = sum(DURS) + FADE
         t1, t2, t3, t4 = DURS[0], sum(DURS[:2]), sum(DURS[:3]), sum(DURS[:4])

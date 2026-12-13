@@ -1,5 +1,5 @@
 """
-Ticket Closed: Reel cover frames (manga "USER vs. IT" look). Added 2026-12-07, version 1.0.
+Ticket Closed: Reel cover frames (manga "<NAME> vs. DAVID" look). Added 2026-12-07, version 1.1 (2026-12-13: character names in place of USER / IT).
 
 One cover per daily Reel: <year>/<MM-Month>/daily-reel/YYYY-MM-DD_reel_cover.jpg (1080x1920 JPEG, under 8 MB).
 Posting picks it up automatically when the file exists on main:
@@ -68,10 +68,15 @@ def render_cover(e, cust, dav, logo):
     # ---- header band (9:16 only) ----
     d.rectangle([0, 0, W, 232], fill=mf.NAVY)
     hf = mf.F(64)
-    tw = d.textlength("TICKET CLOSED: ", font=hf) + d.textlength("USER vs. IT", font=hf)
+    name = mf.cast_name(e)
+    vs = name + " vs. DAVID"
+    while d.textlength("TICKET CLOSED: ", font=hf) + d.textlength(vs, font=hf) > W - 80 and hf.size > 36:
+        hf = mf.F(hf.size - 2)
+    tw = d.textlength("TICKET CLOSED: ", font=hf) + d.textlength(vs, font=hf)
     x0 = (W - tw) / 2
-    d.text((x0, 70), "TICKET CLOSED: ", font=hf, fill="white")
-    d.text((x0 + d.textlength("TICKET CLOSED: ", font=hf), 70), "USER vs. IT", font=hf, fill=mf.GREEN)
+    hy = 70 + (64 - hf.size) // 2
+    d.text((x0, hy), "TICKET CLOSED: ", font=hf, fill="white")
+    d.text((x0 + d.textlength("TICKET CLOSED: ", font=hf), hy), vs, font=hf, fill=mf.GREEN)
     d.rectangle([0, 226, W, 232], fill=mf.GREEN)
 
     # ---- red tag (inside grid crop) ----
@@ -110,9 +115,9 @@ def render_cover(e, cust, dav, logo):
     d = ImageDraw.Draw(img)
     # labels
     lf = mf.F(34)
-    mf.caption_box(d, (40, base - ch_h + 10), "USER", lf, mf.ORANGE)
-    lw = d.textlength("IT (DAVID)", font=lf) + 36
-    mf.caption_box(d, (W - 40 - lw, base - ch_h + 10), "IT (DAVID)", lf, mf.GREEN)
+    mf.caption_box(d, (40, base - ch_h + 10), name, lf, mf.ORANGE)
+    lw = d.textlength("DAVID", font=lf) + 36
+    mf.caption_box(d, (W - 40 - lw, base - ch_h + 10), "DAVID", lf, mf.GREEN)
 
     # ---- VS burst ----
     burst(d, (W // 2, 1130), 150, 98, 12, YELLOW, seed=_seed(e["date"]) % 101)

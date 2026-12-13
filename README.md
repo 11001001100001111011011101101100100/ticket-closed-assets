@@ -6,16 +6,16 @@ Public host for post media so Windsor.ai can fetch it by URL. Raw URL:
 ## Layout
 `<year>/<MM-Month>/{daily-news,daily-meme,daily-fix,daily-reel}/` plus `schedule.csv` in each month.
 Nov 2026 to Dec 2027. Files are named date first:
-- `YYYY-MM-DD_news.txt|png|jpg` 6:00 AM satire card (made that morning); manga look from Dec 5 2026 (tools/news_manga.py)
-- `YYYY-MM-DD_meme.png|jpg|txt` 12:00 PM, 1080x1350 manga "USER vs. IT" (1080x1080 navy style before Dec 4 2026; use the JPG for Instagram)
-- `YYYY-MM-DD_fix.jpg|txt` 2:00 PM, 1080x1350, FB and IG captions in the txt; manga "DAVID'S FIX" look from Dec 4 2026 (tools/fix_manga.py)
-- `YYYY-MM-DD_reel.mp4|txt` 8:00 PM, 1080x1920, about 11 s, manga "USER vs. IT" with original built-in sound from Dec 4 2026
+- `YYYY-MM-DD_news.txt|png|jpg|mp4` 6:00 AM satire card (made that morning); manga look from Dec 5 2026 (tools/news_manga.py). From Dec 14 2026 also a 1080x1920 ~13 s video (tools/news_to_video.py) that David posts by hand
+- `YYYY-MM-DD_meme.png|jpg|txt|mp4` 12:00 PM, 1080x1350 manga "<NAME> vs. DAVID" (1080x1080 navy style before Dec 4 2026). From Dec 14 2026 the noon job posts the 1080x1920 ~11 s video `_meme.mp4` (noon_factory.py --video)
+- `YYYY-MM-DD_fix.jpg|txt|mp4` 2:00 PM, 1080x1350, FB and IG captions in the txt; manga "DAVID'S FIX" look from Dec 4 2026 (tools/fix_manga.py). `_fix.mp4` 1080x1920 12 s video (tools/fix_to_video.py) from Dec 14 2026
+- `YYYY-MM-DD_reel.mp4|txt` 8:00 PM, 1080x1920, about 11 s, manga look with original built-in sound from Dec 4 2026; customer shown by character name ("BRENDA vs. DAVID") from Dec 14 2026
 - `YYYY-MM-DD_reel_cover.jpg` Reel cover, 1080x1920 (title, faces and stamp inside the IG 3:4 grid crop), from Dec 8 2026 (tools/reel_cover.py). Used as IG `cover_url` and FB Reel thumbnail when present
 
 `schedule.csv` columns: Date, Day, Time, Slot, File, Raw URL, FB caption, IG caption, FB status, IG status, Notes.
 
 ## Status
-Memes/Reels made through 2027-01-31 (Nov 19 on), Fix of the Day through 2027-01-31. Feb to Dec 2027 are empty skeleton rows.
+Memes/Reels made through 2027-01-31 (Nov 19 on), Fix of the Day through 2027-01-31. Dec 14 2026 to Jan 31 2027 rebuilt Dec 13 2026 with character names, plus meme and fix videos. Feb to Dec 2027 are empty skeleton rows.
 `tools/` holds the generators: manga_factory + manga_data + reel_audio (current memes/Reels, Dec 4 2026 on), reel_cover (Reel covers), manga_update_records, news_manga (current Daily News look, from Dec 5 2026), fix_manga (current Fix of the Day look) + fix_card (old look) + fix data, build_month_tree, and the retired meme_factory.
 
 Posting: since 2026-12-04 every slot is posted by Claude scheduled jobs via Windsor (Meta Business Suite scheduler retired). Do not put private files here: the repo is public.
