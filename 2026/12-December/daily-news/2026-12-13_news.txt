@@ -1,0 +1,19 @@
+DATE: 2026-12-13
+FORMAT: 1080x1350 (4:5) Daily News manga card, customer: Sam, expert: Dr. Pat Reboot
+HEADLINE: WINDOWS PAIRS WITH YOUR PHONE, FORGETS HOW TO CALL
+SOURCE: https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2 (Microsoft release health, issue opened 2026-12-09, resolved 2026-12-11); https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates (Dec 10)
+FACTS USED: Microsoft release health (fetched): after KB5135566 (Dec 8) Bluetooth Hands-Free Profile calling might fail; pairing succeeds; Phone Link shows 'We couldn't connect to your mobile device' or no dial pad; Bluetooth speakers/headphones not impacted; client Windows 11 24H2-26H2, no server; resolved Dec 11 by KB5143899 and later; mitigation for older updates via Microsoft Support for business.
+IMAGE: 2026/12-December/daily-news/2026-12-13_news.jpg
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-13_news.jpg
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft's Windows release health page lists a known issue after the Dec 8 Windows 11 security update KB5135566: Bluetooth pairing succeeds, but Hands-Free Profile calling can fail, so apps like Phone Link may show "We couldn't connect to your mobile device" or no dial pad. Regular Bluetooth speakers and headphones are not affected. Microsoft marked it resolved on Dec 11 with update KB5143899 and later; admins on older updates can contact Microsoft Support for a temporary mitigation. The phone paired fine. It just forgot it was a phone. Did the Dec update break anything on your fleet? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Windows11 #Microsoft #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft's Windows release health page lists a known issue after the Dec 8 Windows 11 security update KB5135566: Bluetooth pairing succeeds, but Hands-Free Profile calling can fail, so apps like Phone Link may show "We couldn't connect to your mobile device" or no dial pad. Regular Bluetooth speakers and headphones are not affected. Microsoft marked it resolved on Dec 11 with update KB5143899 and later; admins on older updates can contact Microsoft Support for a temporary mitigation. The phone paired fine. It just forgot it was a phone. Did the Dec update break anything on your fleet? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Windows11 #Microsoft #TicketClosed #ITLife #ITMemes #Bluetooth #PatchTuesday #TechHumor #Sysadminlife
+
+POST STATUS: PENDING
+Facebook: PENDING
+Instagram: PENDING
