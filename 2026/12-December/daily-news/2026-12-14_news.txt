@@ -14,7 +14,7 @@ IG CAPTION:
 Satire from Ticket Closed: Daily News. On Dec 13, Microsoft said a subset of Azure Storage infrastructure across multiple regions became unavailable, taking down dependent services like Virtual Machines, SQL Database, Key Vault and Web Apps. Microsoft traced it to the Host Agent that manages the storage servers, which was unexpectedly terminating or failing to start, with indications of memory corruption, possibly tied to a recent change it had not yet confirmed. Its initial analysis found no evidence of a cybersecurity event, and it recovered servers with a procedure that restarted the agent without a full reboot. Even the cloud needs a restart. Does your DR plan survive a storage outage? Follow for daily IT memes!
 #ITHumor #HelpDesk #SysAdmin #Azure #Microsoft #TicketClosed #ITLife #ITMemes #CloudComputing #Outage #TechHumor #Sysadminlife
 
-POST STATUS: PENDING
-Facebook: Pending
-Instagram: Pending
+POST STATUS: POSTED to Facebook and Instagram as video, 2026-12-14, via Windsor from the repo URL
+Facebook: Posted 2026-12-14 video via Windsor create_reel, post id 1514255875100332_122120198001552627 (video 2506578193078992)
+Instagram: Posted 2026-12-14 video via Windsor create_video_post (Reel), media id 18067310369799199
 TikTok: manual (David)
