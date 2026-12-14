@@ -1,0 +1,20 @@
+DATE: 2026-12-14
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Brenda, expert: Dr. Pat Reboot
+HEADLINE: AZURE'S STORAGE AGENT QUIT. THE FIX: RESTART IT.
+SOURCE: https://azure.status.microsoft/en-us/status (Microsoft Azure status, incident 'Azure Storage experiencing issues across multiple regions', Dec 13 2026); quoted via https://theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267
+FACTS USED: Microsoft status text: from about 17:30 UTC Dec 13 a subset of Azure Storage infrastructure across multiple regions unavailable; dependent services affected (VMs, SQL DB, Key Vault, Web Apps, etc.); Host Agent (RDAgent) unexpectedly terminating or failing to start; indications of memory corruption; possibly associated with a recent software/configuration change, not confirmed; initial analysis found no evidence of a cybersecurity event; recovery procedure fixes the agent without a reboot. Card/caption do not state a mitigation time or name affected customers (aggregators put broad mitigation near 04:30 UTC Dec 14, not primary-verified). Primary status page fetched only for the early impact statement; later wording via The Register's quotes of it.
+CARD: 2026-12-14_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-14_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-14_news.mp4
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. On Dec 13, Microsoft said a subset of Azure Storage infrastructure across multiple regions became unavailable, taking down dependent services like Virtual Machines, SQL Database, Key Vault and Web Apps. Microsoft traced it to the Host Agent that manages the storage servers, which was unexpectedly terminating or failing to start, with indications of memory corruption, possibly tied to a recent change it had not yet confirmed. Its initial analysis found no evidence of a cybersecurity event, and it recovered servers with a procedure that restarted the agent without a full reboot. Even the cloud needs a restart. Does your DR plan survive a storage outage? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Azure #Microsoft #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. On Dec 13, Microsoft said a subset of Azure Storage infrastructure across multiple regions became unavailable, taking down dependent services like Virtual Machines, SQL Database, Key Vault and Web Apps. Microsoft traced it to the Host Agent that manages the storage servers, which was unexpectedly terminating or failing to start, with indications of memory corruption, possibly tied to a recent change it had not yet confirmed. Its initial analysis found no evidence of a cybersecurity event, and it recovered servers with a procedure that restarted the agent without a full reboot. Even the cloud needs a restart. Does your DR plan survive a storage outage? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #Azure #Microsoft #TicketClosed #ITLife #ITMemes #CloudComputing #Outage #TechHumor #Sysadminlife
+
+POST STATUS: PENDING
+Facebook: Pending
+Instagram: Pending
+TikTok: manual (David)
