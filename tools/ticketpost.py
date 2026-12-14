@@ -3,8 +3,8 @@
 ScriptName: ticketpost.py
 Author: David
 CreatedDate: 12/07/2026
-LastModified: 12/11/2026
-Version: 1.0.4
+LastModified: 12/14/2026
+Version: 1.0.5
 Description: Posts the four daily Ticket Closed slots (6 AM news, 12 PM meme, 2 PM fix, 8 PM Reel) to the Facebook Page
              and Instagram via Graph API v26.0, from the public assets repo (schedule.csv + raw URLs). Duplicate guard
              (local state + live Graph check), status write-back to schedule.csv, Healthchecks.io pings, ntfy alerts.
@@ -35,6 +35,17 @@ Fix as video (1.0.4): the "fix" slot posts daily-fix/YYYY-MM-DD_fix.mp4 as a Ree
   today as the fix being done, so the card is never posted after the video (or the video after the card). The
   "reel" slot ignores a time-window-only hit inside the fix window (13:45-18:00 ET) so a fix video is not mistaken
   for the 8 PM Reel (a caption match still counts).
+Video slots + main-poster mode (1.0.5): news, meme and fix post <date>_<slot>.mp4 as a Reel when it exists (File column
+  or the file on the repo), else the jpg card. A slot listed in video_slots WAITS for the mp4 (exit 75, retried by the
+  timer) until video_wait_<slot> minutes after the slot time (news 240 = until 10:00 AM, meme 30, fix 0), then falls
+  back to the jpg card. Duplicate guard for news/meme/fix counts a photo OR a Reel/video posted today in the slot's
+  window. The 8 PM reel window is now 18:00-23:59, so morning/noon videos are never taken for the Reel.
+  Cross-runner claim: before posting, a runner writes "POSTING since <time> via <runner>" into the slot's status cells of
+  schedule.csv (GitHub Contents API, sha compare-and-swap). Other runners (home box, GitHub Actions) skip a platform
+  with a fresh claim (claim_ttl_minutes, default 40) and retry later. A row that already says POSTED counts as posted.
+  role = primary (default) or backup (from TP_ROLE, ticketpost.conf "role", or /etc/ticket-post/mode written by the
+  installer). A backup runner posts only after it has written its own claim (fails closed if GitHub can't be written).
+  slots = news,meme,fix,reel: a slot not listed is switched off on this runner (exit 0, nothing posted).
 Exit codes: 0 ok (posted or already posted or dry-run), 75 content not ready yet (retry later), 1 failure, 2 usage.
 """
 import argparse
@@ -56,7 +67,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 DEFAULT_CONF = "/etc/ticket-post/ticketpost.conf"
 DEFAULTS = {
     "graph_version": "v26.0", "graph_base": "https://graph.facebook.com", "rupload_base": "https://rupload.facebook.com",
@@ -68,13 +79,17 @@ DEFAULTS = {
     "status_writeback": "yes", "early_minutes": "15", "reel_fb_fallback_video": "yes",
     "reel_cover": "yes", "reel_fb_cover": "yes", "fb_cover_tries": "3", "fb_cover_wait_seconds": "20",
     "ig_poll_seconds": "15", "ig_poll_max_seconds": "600", "fb_reel_poll_max_seconds": "300",
+    # 1.0.5
+    "slots": "news,meme,fix,reel", "video_slots": "news,meme,fix",
+    "video_wait_news": "240", "video_wait_meme": "30", "video_wait_fix": "0",
+    "claim": "yes", "claim_ttl_minutes": "40", "role": "",
 }
 SLOTS = {
     # key: (CSV Slot name, HH:MM ET, folder, media suffix, txt suffix, kind, (window start, window end) for the time-window guard)
     "news": ("Daily News", "06:00", "daily-news", "_news.jpg", "_news.txt", "photo", ("04:00", "11:00")),
     "meme": ("Photo meme", "12:00", "daily-meme", "_meme.jpg", "_meme.txt", "photo", ("11:00", "13:45")),
     "fix": ("Fix of the Day", "14:00", "daily-fix", "_fix.jpg", "_fix.txt", "photo", ("13:45", "18:00")),
-    "reel": ("Reel", "20:00", "daily-reel", "_reel.mp4", "_reel.txt", "reel", ("00:00", "23:59")),
+    "reel": ("Reel", "20:00", "daily-reel", "_reel.mp4", "_reel.txt", "reel", ("18:00", "23:59")),
 }
 PLATFORMS = ("facebook", "instagram")
 STATUS_COL = {"facebook": "Facebook status", "instagram": "Instagram status"}
@@ -119,9 +134,16 @@ class Cfg:
             self.v.update({k: v.strip() for k, v in cp["ticketpost"].items()})
         for env, key in (("TP_STATE_DIR", "state_dir"), ("TP_RUNNER", "runner"), ("TP_GRAPH_BASE", "graph_base"),
                          ("TP_RUPLOAD_BASE", "rupload_base"), ("TP_GITHUB_API", "github_api"), ("TP_PLATFORMS", "platforms"),
-                         ("TP_STATUS_WRITEBACK", "status_writeback"), ("TP_RAW_BASE", "raw_base")):
+                         ("TP_STATUS_WRITEBACK", "status_writeback"), ("TP_RAW_BASE", "raw_base"),
+                         ("TP_ROLE", "role"), ("TP_SLOTS", "slots")):
             if os.environ.get(env):
                 self.v[key] = os.environ[env]
+        if not self.v.get("role"):
+            # 1.0.5: the installer writes /etc/ticket-post/mode (backup|primary) next to ticketpost.conf
+            with contextlib.suppress(OSError, TypeError):
+                with open(os.path.join(os.path.dirname(path or ""), "mode"), encoding="ascii") as fh:
+                    self.v["role"] = fh.read(20).strip()
+        self.v["role"] = self.v["role"].strip().lower() if self.v.get("role", "").strip().lower() in ("primary", "backup") else "primary"
         self.dry = dry
         self.tz = ZoneInfo(self.v["timezone"])
         self.token = os.environ.get("FB_PAGE_TOKEN", "")
@@ -136,6 +158,9 @@ class Cfg:
 
     def yes(self, k):
         return self.v.get(k, "").strip().lower() in ("1", "yes", "true", "on")
+
+    def listed(self, k):
+        return [x.strip().lower() for x in self.v.get(k, "").split(",") if x.strip()]
 
     def platforms(self):
         return [p for p in (x.strip().lower() for x in self.v["platforms"].split(",")) if p in PLATFORMS]
@@ -303,8 +328,9 @@ def parse_txt_captions(text):
 
 
 class Content:
-    def __init__(self, slot, day, path, url, captions, row_n, sha, rows, idx, csv_path):
+    def __init__(self, slot, day, path, url, captions, row_n, sha, rows, idx, csv_path, row=None):
         self.cover_notes = {}
+        self.row = row or {}
         self.slot, self.day, self.path, self.url, self.captions = slot, day, path, url, captions
         self.row_n, self.sha, self.rows, self.idx, self.csv_path = row_n, sha, rows, idx, csv_path
         # 1.0.4: what is actually posted (the fix slot can be a photo card or a video Reel)
@@ -341,15 +367,22 @@ def load_content(cfg, slot, day):
     missing = [p for p in cfg.platforms() if not caps.get(p)]
     if missing:
         raise NotReady(f"no caption yet for {','.join(missing)} ({name} {day})")
-    if slot == "fix" and not path.lower().endswith(".mp4"):
-        # 1.0.4: a fix video next to the card wins even if schedule.csv still names the jpg
-        vid = f"{month_dir(day)}/{folder}/{day.isoformat()}_fix.mp4"
+    if slot in cfg.listed("video_slots") and slot != "reel" and not path.lower().endswith(".mp4"):
+        # 1.0.4 (fix) / 1.0.5 (news, meme): a video next to the card wins even if schedule.csv still names the jpg.
+        vid = f"{month_dir(day)}/{folder}/{day.isoformat()}_{slot}.mp4"
         if head(cfg.raw_url(vid))[0] == 200:
-            log("info", "fix video found, posting it as a Reel instead of the card", path=vid)
+            log("info", f"{slot} video found, posting it as a Reel instead of the card", path=vid)
             path = vid
+        else:
+            wait = int(cfg.v.get(f"video_wait_{slot}", "0") or 0)
+            until = slot_dt(cfg, day, SLOTS[slot][1]) + dt.timedelta(minutes=wait)
+            if wait > 0 and cfg.now() < until:
+                raise NotReady(f"waiting for {vid} until {until.strftime('%H:%M')} ET, then the card is posted")
+            if wait > 0:
+                log("warn", f"{slot} video still missing after {wait} min: posting the card instead", path=path)
     if path.startswith("/") or ".." in path:
         raise ValueError("unsafe media path in schedule.csv")
-    return Content(slot, day, path, cfg.raw_url(path), caps, row_n, sha, rows, idx, csv_path)
+    return Content(slot, day, path, cfg.raw_url(path), caps, row_n, sha, rows, idx, csv_path, row)
 
 
 def check_media(cfg, c):
@@ -472,9 +505,10 @@ def in_window(cfg, when, day, slot):
 def remote_find(cfg, platform, slot, day, caption):
     """Return (id, how) if today's post for this slot is already on the platform, else (None, None). Raises on API errors
     (callers fail CLOSED: no post when we cannot check).
-    1.0.4: the fix slot counts BOTH kinds (card photo or video Reel), so the card is never posted after the video.
+    1.0.4/1.0.5: news, meme and fix count BOTH kinds (card photo or video Reel), so the card is never posted after the
+    video (or the other way round).
     The reel slot ignores a time-window-only hit inside the fix window, where a fix video now can sit."""
-    kinds = ("photo", "reel") if slot == "fix" else (SLOTS[slot][5],)
+    kinds = ("photo", "reel") if slot in ("news", "meme", "fix") else (SLOTS[slot][5],)
     fix_a, fix_b = SLOTS["fix"][6]
 
     def window_ok(when):
@@ -728,7 +762,78 @@ def hc_ping(cfg, key, what="", body=""):
 def status_text(cfg, entry):
     if entry.get("state") == "POSTED":
         return f"POSTED {entry['at_local']} via {cfg.v['runner']} Graph API ({entry['kind']} id {entry['id']})"
+    if entry.get("state") == "FAILED":   # 1.0.5: replaces our own claim so other runners don't wait for the TTL
+        return f"FAILED {entry.get('at_local', '')} via {cfg.v['runner']}: {str(entry.get('error', ''))[:120]}"
     return None
+
+
+# ------------------------------------------------------------------ 1.0.5 cross-runner claim in schedule.csv
+CLAIM_RE = re.compile(r"^POSTING since (\S+) via (\S+)")
+
+
+def claim_state(cfg, cell):
+    """('posted', None) | ('claimed', runner) for a fresh claim by ANOTHER runner | ('free', None)."""
+    cur = (cell or "").strip()
+    if cur.upper().startswith("POSTED"):
+        return "posted", None
+    m = CLAIM_RE.match(cur)
+    if m and m.group(2) != cfg.v["runner"]:
+        with contextlib.suppress(ValueError):
+            age = (cfg.now() - dt.datetime.fromisoformat(m.group(1))).total_seconds() / 60
+            if -5 <= age < cfg.i("claim_ttl_minutes"):
+                return "claimed", m.group(2)
+    return "free", None
+
+
+def claim(cfg, c, plats):
+    """Write 'POSTING since <now> via <runner>' for plats in one compare-and-swap commit.
+    Returns (owned, others, note): owned = platforms we may post now, others = {platform: 'posted' | runner}."""
+    if not cfg.yes("claim") or not cfg.yes("status_writeback") or not cfg.gh_token or c.row_n is None:
+        if cfg.v["role"] == "backup":
+            return [], {p: "no claim possible (backup fails closed)" for p in plats}, "no-claim"
+        return list(plats), {}, "claims off"
+    for attempt in range(4):
+        try:
+            data, sha = gh_get_file(cfg, c.csv_path)
+            rows = parse_csv(data)
+            n, row, idx = find_row(rows, c.day, c.slot)
+            if n is None:
+                return list(plats), {}, "row not found"
+            owned, others = [], {}
+            for p in plats:
+                col = idx.get(STATUS_COL[p])
+                cell = rows[n][col] if col is not None and col < len(rows[n]) else ""
+                state, who = claim_state(cfg, cell)
+                if state == "posted":
+                    others[p] = "posted"
+                elif state == "claimed":
+                    others[p] = who
+                else:
+                    owned.append(p)
+            if not owned:
+                return [], others, "nothing to claim"
+            stamp = cfg.now().isoformat(timespec="seconds")
+            for p in owned:
+                col = idx.get(STATUS_COL[p])
+                if col is None:
+                    continue
+                while len(rows[n]) <= col:
+                    rows[n].append("")
+                rows[n][col] = f"POSTING since {stamp} via {cfg.v['runner']}"
+            gh_put_file(cfg, c.csv_path, dump_csv(rows), sha,
+                        f"claim: {c.day} {SLOTS[c.slot][0]} posting ({cfg.v['runner']})")
+            return owned, others, "claimed"
+        except ApiError as e:
+            if e.http in (409, 422) and attempt < 3:   # someone else committed: re-read and decide again
+                time.sleep(2 + attempt * 2)
+                continue
+            log("warn", "claim write failed", error=str(e))
+            if cfg.v["role"] == "backup":
+                return [], {p: "claim failed (backup fails closed)" for p in plats}, f"failed: {e.http}"
+            return list(plats), {}, f"claim failed ({e.http}), primary posts anyway"
+    if cfg.v["role"] == "backup":
+        return [], {p: "claim conflicts (backup fails closed)" for p in plats}, "conflicts"
+    return list(plats), {}, "claim conflicts, primary posts anyway"
 
 
 def writeback(cfg, c, results):
@@ -750,6 +855,10 @@ def writeback(cfg, c, results):
                 cur = rows[n][col] if col < len(rows[n]) else ""
                 if cur.strip().upper().startswith("POSTED"):
                     continue   # never overwrite an existing POSTED record
+                if entry.get("state") == "FAILED":
+                    m = CLAIM_RE.match(cur.strip())
+                    if not (m and m.group(2) == cfg.v["runner"]):
+                        continue   # FAILED only replaces OUR OWN claim, never other text
                 while len(rows[n]) <= col:
                     rows[n].append("")
                 rows[n][col] = txt
@@ -757,7 +866,7 @@ def writeback(cfg, c, results):
             if not changed:
                 return "nothing to change"
             gh_put_file(cfg, c.csv_path, dump_csv(rows), sha,
-                        f"status: {c.day} {SLOTS[c.slot][0]} posted ({cfg.v['runner']})")
+                        f"status: {c.day} {SLOTS[c.slot][0]} {'/'.join(sorted({e.get('state', '').lower() for e in results.values()}))} ({cfg.v['runner']})")
             return "written"
         except ApiError as e:
             if e.http in (409, 422) and attempt < 3:   # someone else committed: re-read and re-apply
@@ -775,6 +884,10 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
     name, hhmm = SLOTS[slot][0], SLOTS[slot][1]
     due = slot_dt(cfg, day, hhmm)
     summary = {"slot": slot, "date": day.isoformat(), "source": source, "dry_run": cfg.dry, "platforms": {}}
+    if slot not in cfg.listed("slots"):
+        log("info", f"{name} is switched off on this runner (slots = {cfg.v['slots']}): nothing posted", slot=slot)
+        summary["error"] = "slot switched off"
+        return EXIT_OK, summary
     if not cfg.dry:
         if day != cfg.now().date():
             log("error", "real posts are allowed for today's slots only", slot=slot, date=day.isoformat())
@@ -814,7 +927,8 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
             notify(cfg, f"Ticket Closed: {name} NOT posted", f"{day} {name}: content check failed: {scrub(e)}", "warning")
             write_status(cfg, st, summary)
             return EXIT_FAIL, summary
-        results, failures = {}, []
+        results, failures, todo, deferred = {}, [], [], []
+        # Pass 1: guard every platform (local state, caption, csv POSTED, live Graph)
         for p in platforms:
             prev = day_st.get(p, {})
             if prev.get("state") in ("POSTED", "ALREADY"):
@@ -848,33 +962,71 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                     failures.append(f"{p}: previous attempt still settling ({int(age)} s), retry later")
                     summary["platforms"][p] = "previous attempt pending, not retried yet"
                     continue
+            if c.row and claim_state(cfg, c.row.get(STATUS_COL[p], ""))[0] != "free":
+                state, who = claim_state(cfg, c.row.get(STATUS_COL[p], ""))
+                if state == "posted":
+                    entry = {"state": "ALREADY", "id": "csv", "how": "schedule.csv POSTED",
+                             "at": cfg.now().isoformat(timespec="seconds")}
+                    day_st[p] = entry
+                    results[p] = entry
+                    summary["platforms"][p] = "already POSTED per schedule.csv (live check found nothing yet)"
+                else:
+                    deferred.append(p)
+                    summary["platforms"][p] = f"{who} is posting it now (claim in schedule.csv); retry later"
+                continue
             if cfg.dry:
                 cov = cover_url_for(cfg, c)
-                summary["platforms"][p] = f"DRY RUN: would post {c.kind} {c.path}" + (
+                summary["platforms"][p] = f"DRY RUN ({cfg.v['role']}): would claim + post {c.kind} {c.path}" + (
                     f" with cover {cov.rsplit('/', 1)[-1]}" if cov else "")
                 continue
-            day_st[p] = {"state": "PENDING", "ts": time.time()}
-            save_state(cfg, st)
-            try:
-                pid, kind = publish(cfg, p, c)
-                entry = {"state": "POSTED", "id": pid, "kind": kind, "at": cfg.now().isoformat(timespec="seconds"),
-                         "at_local": cfg.now().strftime("%Y-%m-%d %I:%M %p ET"), "by": cfg.v["runner"], "source": source}
-                if c.cover_notes.get(p):
-                    entry["cover"] = c.cover_notes[p]
-                day_st[p] = entry
-                results[p] = entry
-                summary["platforms"][p] = f"POSTED ({kind} id {pid})" + (f", cover: {entry['cover']}" if entry.get("cover") else "")
-                log("info", f"posted {name} to {p}", slot=slot, id=pid)
-            except ApiError as e:
-                day_st[p] = {"state": "FAILED" if not e.transient else "PENDING", "ts": time.time(), "error": str(e)[:200]}
-                failures.append(f"{p}: {e}")
-                summary["platforms"][p] = f"FAILED: {e}"
-                log("error", f"post to {p} failed", slot=slot, error=str(e))
-            save_state(cfg, st)
-        summary["writeback"] = writeback(cfg, c, {p: r for p, r in results.items() if r.get("state") == "POSTED"})
+            todo.append(p)
+        # Pass 2: claim in schedule.csv (one compare-and-swap commit), then post what we own
+        if todo:
+            owned, others, note = claim(cfg, c, todo)
+            summary["claim"] = note
+            for p, who in others.items():
+                if who == "posted":
+                    entry = {"state": "ALREADY", "id": "csv", "how": "schedule.csv POSTED",
+                             "at": cfg.now().isoformat(timespec="seconds")}
+                    day_st[p] = entry
+                    results[p] = entry
+                    summary["platforms"][p] = "already POSTED per schedule.csv"
+                else:
+                    deferred.append(p)
+                    summary["platforms"][p] = f"not posted: {who}"
+            for p in owned:
+                day_st[p] = {"state": "PENDING", "ts": time.time()}
+                save_state(cfg, st)
+                try:
+                    pid, kind = publish(cfg, p, c)
+                    entry = {"state": "POSTED", "id": pid, "kind": kind, "at": cfg.now().isoformat(timespec="seconds"),
+                             "at_local": cfg.now().strftime("%Y-%m-%d %I:%M %p ET"), "by": cfg.v["runner"],
+                             "source": source}
+                    if c.cover_notes.get(p):
+                        entry["cover"] = c.cover_notes[p]
+                    day_st[p] = entry
+                    results[p] = entry
+                    summary["platforms"][p] = f"POSTED ({kind} id {pid})" + (
+                        f", cover: {entry['cover']}" if entry.get("cover") else "")
+                    log("info", f"posted {name} to {p}", slot=slot, id=pid)
+                except ApiError as e:
+                    day_st[p] = {"state": "FAILED" if not e.transient else "PENDING", "ts": time.time(),
+                                 "error": str(e)[:200]}
+                    if not e.transient:
+                        # a definite refusal: release our claim so the backup can try (transient = keep the claim)
+                        results[p] = {"state": "FAILED", "error": str(e)[:120],
+                                      "at_local": cfg.now().strftime("%Y-%m-%d %I:%M %p ET")}
+                    failures.append(f"{p}: {e}")
+                    summary["platforms"][p] = f"FAILED: {e}"
+                    log("error", f"post to {p} failed", slot=slot, error=str(e))
+                save_state(cfg, st)
+        summary["writeback"] = writeback(cfg, c, {p: r for p, r in results.items() if r.get("state") in ("POSTED", "FAILED")})
         save_state(cfg, st)
         write_status(cfg, st, summary)
     lines = [f"{p}: {v}" for p, v in summary["platforms"].items()]
+    if deferred and not failures:
+        log("info", "another runner holds the claim; this run retries later", slot=slot, platforms=",".join(deferred))
+        return EXIT_NOT_READY, summary
     if failures:
         hc_ping(cfg, slot, "fail", f"{name} {day}\n" + "\n".join(lines))
         notify(cfg, f"Ticket Closed: {name} problem", f"{day} {name} ({cfg.v['runner']})\n" + "\n".join(lines), "warning")
@@ -891,6 +1043,8 @@ def cmd_due(cfg, a):
     now = cfg.now()
     worst = EXIT_OK
     for slot, spec in SLOTS.items():
+        if slot not in cfg.listed("slots"):
+            continue
         due = slot_dt(cfg, now.date(), spec[1])
         age = (now - due).total_seconds() / 60
         win_end = slot_dt(cfg, now.date(), spec[6][1])
@@ -950,7 +1104,10 @@ def cmd_check(cfg, a):
         ok = ok and good
         print(f"[{'OK ' if good else 'BAD'}] {what}{(': ' + detail) if detail else ''}")
 
-    print(f"ticketpost {VERSION} runner={cfg.v['runner']} graph={cfg.v['graph_version']} platforms={','.join(cfg.platforms())}")
+    print(f"ticketpost {VERSION} runner={cfg.v['runner']} role={cfg.v['role']} graph={cfg.v['graph_version']} "
+          f"platforms={','.join(cfg.platforms())}")
+    print(f"      slots={cfg.v['slots']} video_slots={cfg.v['video_slots']} claim={cfg.v['claim']} "
+          f"(ttl {cfg.v['claim_ttl_minutes']} min)")
     line(bool(cfg.token), "FB_PAGE_TOKEN set")
     if cfg.token:
         try:
