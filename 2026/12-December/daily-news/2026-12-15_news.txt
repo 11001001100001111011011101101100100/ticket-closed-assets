@@ -1,0 +1,20 @@
+DATE: 2026-12-15
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Chad, expert: Dr. Pat Reboot
+HEADLINE: IT WAS DNS. AZURE EDITION.
+SOURCE: https://azure.status.microsoft/en-us/statushistoryapi?s (Microsoft Azure status history, 'Mitigated - Azure DNS experiencing issues primarily in West Europe', Tracking ID JR7S-M18, Dec 14 2026; fetched)
+FACTS USED: Microsoft Azure status history (fetched): 10:55-16:00 UTC Dec 14 a subset of customers using Azure DNS incl. Private DNS zones saw intermittent resolution failures/timeouts, primarily West Europe; impacted services included Azure DNS, Databricks, Front Door, managed identities, Microsoft Entra ID, Microsoft Graph; cause so far: some backend nodes of the DNS resolver infrastructure serving West Europe became unhealthy after reaching operational thresholds; unhealthy infrastructure isolated at 14:00 UTC and traffic redirected to healthy resolvers; other contributing factors still under investigation. The card says about 5 hours (10:55 to 16:00 UTC) and does not name affected customers.
+CARD: 2026-12-15_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-15_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-15_news.mp4
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft's Azure status history says that between 10:55 and 16:00 UTC on Dec 14, a subset of customers using Azure DNS, including Private DNS zones, saw intermittent DNS resolution failures and timeouts, primarily in West Europe. Services that depend on DNS, including Microsoft Entra ID, Microsoft Graph and Azure Front Door, were among those affected. Microsoft says some DNS resolver backend nodes became unhealthy after reaching operational thresholds; it isolated them from rotation and shifted traffic to healthy resolvers, and it is still investigating other contributing factors. It was DNS. Of course it was DNS. Did DNS ruin your Monday too? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #DNS #Azure #TicketClosed
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft's Azure status history says that between 10:55 and 16:00 UTC on Dec 14, a subset of customers using Azure DNS, including Private DNS zones, saw intermittent DNS resolution failures and timeouts, primarily in West Europe. Services that depend on DNS, including Microsoft Entra ID, Microsoft Graph and Azure Front Door, were among those affected. Microsoft says some DNS resolver backend nodes became unhealthy after reaching operational thresholds; it isolated them from rotation and shifted traffic to healthy resolvers, and it is still investigating other contributing factors. It was DNS. Of course it was DNS. Did DNS ruin your Monday too? Follow for daily IT memes!
+#ITHumor #HelpDesk #SysAdmin #DNS #Azure #TicketClosed #ITLife #ITMemes #ItsAlwaysDNS #Microsoft #TechHumor #Sysadminlife
+
+POST STATUS: PENDING
+Facebook: Pending
+Instagram: Pending
+TikTok: manual (David)
