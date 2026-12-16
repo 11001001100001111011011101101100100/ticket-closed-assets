@@ -1,0 +1,28 @@
+DATE: 2026-12-16
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Tyler, expert: Dr. Pat Reboot
+HEADLINE: MICROSOFT 365 LET PHISHERS WEAR 100+ BRAND NAMES
+SOURCE: https://bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/ (fetched Dec 16; Microsoft advisory ADV260002 Dec 10, Guardio report)
+FACTS USED: Reported to MSRC Nov 9; Microsoft deployed a fix Dec 6 and published ADV260002 Dec 10; technique let mail from an attacker-controlled M365 tenant appear to come from a domain the attacker does not own; under certain inbound connector configs messages could pass SPF/DMARC; Microsoft says no customer action needed, recommends DKIM-signing outbound mail and DMARC quarantine/reject. No victims named.
+CARD: 2026-12-16_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-16_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-16_news.mp4
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft disclosed a 365 flaw (ADV260002, nicknamed SoftSeal by researchers at Guardio) that let attackers send mail that appeared to come from domains they don't own, and under certain connector setups it passed SPF and DMARC. Phishing impersonating 100+ brands got through. Microsoft says it deployed a fix Dec 6 and customers need no action; it still recommends DKIM-signing outbound mail and DMARC quarantine or reject. David: "Tyler, Microsoft patched it. Sign your mail, set DMARC to reject." Ticket closed.
+
+Is your DMARC set to reject yet?
+Follow for daily IT memes!
+
+#TicketClosed #ITMemes #Microsoft365 #DMARC #Phishing #HelpDesk
+
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Microsoft disclosed a 365 flaw (ADV260002, nicknamed SoftSeal by researchers at Guardio) that let attackers send mail that appeared to come from domains they don't own, and under certain connector setups it passed SPF and DMARC. Phishing impersonating 100+ brands got through. Microsoft says it deployed a fix Dec 6 and customers need no action; it still recommends DKIM-signing outbound mail and DMARC quarantine or reject. David: "Tyler, Microsoft patched it. Sign your mail, set DMARC to reject." Ticket closed.
+
+Is your DMARC set to reject yet?
+Follow for daily IT memes!
+
+#TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #DMARC #SPF #Phishing #CyberSecurity #TechHumor #ITLife
+
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David)
