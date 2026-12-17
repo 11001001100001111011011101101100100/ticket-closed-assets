@@ -1,0 +1,28 @@
+DATE: 2026-12-17
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Gloria, expert: Dr. Pat Reboot
+HEADLINE: OFFICE FORGOT WHO YOU ARE. EVERY RESTART.
+SOURCE: https://m365archive.com/health/MO1588495/ (copy of Microsoft 365 service health MO1588495; also Office Watch https://office-watch.com/2026/office-keeps-asking-to-sign-in-microsoft-365-outages/ and Appqora Dec 16; fetched/searched Dec 17)
+FACTS USED: MO1588495 opened Dec 11; Windows users only, incl. Office 2024; asked to sign in again after each Office app restart; Microsoft blamed a recent service-side update that put a code error in a shared authentication component; fix validated and release started Dec 14 (ET evening), fixed builds listed (e.g. 2611 build 16.0.20625.20232), incremental release expected to reach all users by Dec 16; incident still open at last update seen. No victims named.
+CARD: 2026-12-17_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-17_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-17_news.mp4
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Since Dec 11, Microsoft 365 apps on Windows (Word, Excel, PowerPoint, Outlook) have asked some users to sign in again every time the app restarts (Microsoft incident MO1588495). Microsoft blamed a code error from a recent service-side update in a shared authentication component, and says fixed Office builds started rolling out Dec 14 and were expected to reach everyone by Dec 16. David: "Gloria, Microsoft's update broke it. Install the fixed build." Ticket closed.
+
+How many sign-in prompts did you answer?
+Follow for daily IT memes!
+
+#TicketClosed #ITMemes #Microsoft365 #Office #HelpDesk #Windows
+
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Since Dec 11, Microsoft 365 apps on Windows (Word, Excel, PowerPoint, Outlook) have asked some users to sign in again every time the app restarts (Microsoft incident MO1588495). Microsoft blamed a code error from a recent service-side update in a shared authentication component, and says fixed Office builds started rolling out Dec 14 and were expected to reach everyone by Dec 16. David: "Gloria, Microsoft's update broke it. Install the fixed build." Ticket closed.
+
+How many sign-in prompts did you answer?
+Follow for daily IT memes!
+
+#TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #Office365 #Outlook #Windows #TechSupport #TechHumor #ITLife
+
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David)
