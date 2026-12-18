@@ -3,8 +3,8 @@
 ScriptName: ticketpost.py
 Author: David
 CreatedDate: 12/07/2026
-LastModified: 12/14/2026
-Version: 1.0.5
+LastModified: 12/18/2026
+Version: 1.0.6
 Description: Posts the four daily Ticket Closed slots (6 AM news, 12 PM meme, 2 PM fix, 8 PM Reel) to the Facebook Page
              and Instagram via Graph API v26.0, from the public assets repo (schedule.csv + raw URLs). Duplicate guard
              (local state + live Graph check), status write-back to schedule.csv, Healthchecks.io pings, ntfy alerts.
@@ -25,10 +25,15 @@ Commands:
   status [--date] [--json] [--remote]                        read-only view of today's slots
   check                                                      token / repo / Healthchecks configuration check, posts nothing
   request-run                                                run the request file written by ticketpost-request (claudeops)
+  resolve --slot S --platform facebook|instagram (--posted ID | --repost) [--date] [--dry-run]
+                                                             David's answer to a NEEDS_REVIEW alert (run it on the runner named in the alert)
   heartbeat                                                  ping HC_URL_BOX (box alive)
 Reel covers (1.0.3): if daily-reel/YYYY-MM-DD_reel_cover.jpg exists on the repo, Instagram gets it as cover_url and
   Facebook gets it as the preferred thumbnail (POST /{video_id}/thumbnails) after the Reel publishes. A cover problem
   never fails or repeats a post: Instagram retries once without the cover, Facebook keeps the auto thumbnail.
+  Log lines (1.0.6): one JSON object per line with ts, level, component, run, runner, op, msg (+ slot, result, rc on
+  "run finished"). run = TP_RUN_ID, else systemd INVOCATION_ID[:12], else "gh"+GITHUB_RUN_ID, else random. Secrets
+  are scrubbed from every line.
   Switches in ticketpost.conf: reel_cover = yes|no (both platforms), reel_fb_cover = yes|no (Facebook only).
 Fix as video (1.0.4): the "fix" slot posts daily-fix/YYYY-MM-DD_fix.mp4 as a Reel when it exists (schedule.csv File
   column or the file on the repo), else the _fix.jpg card. Its duplicate guard counts a photo, Reel or video posted
@@ -46,6 +51,17 @@ Video slots + main-poster mode (1.0.5): news, meme and fix post <date>_<slot>.mp
   role = primary (default) or backup (from TP_ROLE, ticketpost.conf "role", or /etc/ticket-post/mode written by the
   installer). A backup runner posts only after it has written its own claim (fails closed if GitHub can't be written).
   slots = news,meme,fix,reel: a slot not listed is switched off on this runner (exit 0, nothing posted).
+Uncertain outcomes (1.0.6): the publish call itself (FB photo, Reel finish, video post, IG media_publish) can end
+  without a clear answer: a timeout or dropped connection after the request was sent, an HTTP 5xx, Graph error code 1/2,
+  an unreadable 200, or a 200 with no post id. That is UNKNOWN, never FAILED and never retried blindly. The runner writes
+  "UNKNOWN since <time> via <runner>" into the status cell (blocks every runner, itself included), then each later run
+  reconciles with the live duplicate guard: found -> POSTED (live check) in schedule.csv; still not found after
+  unknown_review_minutes (default 30) -> NEEDS_REVIEW + one ntfy/Healthchecks alert, and nothing is reposted until David
+  runs `ticketpost resolve`. A run that stopped between publish and the state write (crash, kill, reboot) leaves a
+  PENDING entry with no outcome; it is treated the same way. Errors before the request reached Meta (DNS, connect,
+  rate limit) and errors before the publish call stay safe retries; a clear 4xx refusal stays FAILED (releases the claim).
+  Status write-back never overwrites POSTED or another runner's fresh claim (fencing); FAILED only replaces our own
+  claim with the same stamp.
 Exit codes: 0 ok (posted or already posted or dry-run), 75 content not ready yet (retry later), 1 failure, 2 usage.
 """
 import argparse
@@ -56,6 +72,7 @@ import csv
 import datetime as dt
 import fcntl
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -67,7 +84,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.5"
+VERSION = "1.0.6"
 DEFAULT_CONF = "/etc/ticket-post/ticketpost.conf"
 DEFAULTS = {
     "graph_version": "v26.0", "graph_base": "https://graph.facebook.com", "rupload_base": "https://rupload.facebook.com",
@@ -83,6 +100,8 @@ DEFAULTS = {
     "slots": "news,meme,fix,reel", "video_slots": "news,meme,fix",
     "video_wait_news": "240", "video_wait_meme": "30", "video_wait_fix": "0",
     "claim": "yes", "claim_ttl_minutes": "40", "role": "",
+    # 1.0.6
+    "unknown_review_minutes": "30", "publish_timeout_seconds": "120",
 }
 SLOTS = {
     # key: (CSV Slot name, HH:MM ET, folder, media suffix, txt suffix, kind, (window start, window end) for the time-window guard)
@@ -117,8 +136,14 @@ def scrub(text):
     return s
 
 
+# 1.0.6 (Phase 2 C1): every log line carries component, run (correlation id for one invocation), runner and op.
+LOGCTX = {"component": "ticketpost"}
+RESULT = {EXIT_OK: "ok", EXIT_FAIL: "fail", EXIT_USAGE: "usage", EXIT_NOT_READY: "retry_later"}
+
+
 def log(level, msg, **kv):
-    rec = {"ts": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "level": level, "msg": scrub(msg)}
+    rec = {"ts": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "level": level, **LOGCTX,
+           "msg": scrub(msg)}
     rec.update({k: scrub(v) if isinstance(v, str) else v for k, v in kv.items()})
     print(json.dumps(rec, ensure_ascii=False), file=sys.stderr if level in ("warn", "error") else sys.stdout, flush=True)
 
@@ -187,9 +212,12 @@ def slot_dt(cfg, day, hhmm):
 
 # ------------------------------------------------------------------ HTTP helpers (token never in logs)
 class ApiError(Exception):
-    def __init__(self, http, code, sub, msg, transient=False):
+    def __init__(self, http, code, sub, msg, transient=False, outcome=None, publish_step=False):
         super().__init__(msg)
         self.http, self.code, self.sub, self.msg, self.transient = http, code, sub, msg, transient
+        # 1.0.6 outcome: "refused" (clear no), "not_sent" (never reached Meta / rate limited: safe to retry),
+        # "unknown" (the request may have been carried out). publish_step = raised by the call that makes a post public.
+        self.outcome, self.publish_step = outcome, publish_step
 
     def __str__(self):
         return scrub(f"http={self.http} code={self.code} sub={self.sub} {self.msg}")
@@ -214,7 +242,10 @@ def http_json(verb, url, params=None, headers=None, body=None, timeout=60):
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             raw = r.read().decode("utf-8")
-            return json.loads(raw) if raw.strip() else {}
+            try:
+                return json.loads(raw) if raw.strip() else {}
+            except ValueError:
+                raise ApiError(r.status, None, None, "unreadable response body", transient=True, outcome="unknown") from None
     except urllib.error.HTTPError as e:
         err = {}
         with contextlib.suppress(Exception):
@@ -222,10 +253,26 @@ def http_json(verb, url, params=None, headers=None, body=None, timeout=60):
             err = j.get("error", j) if isinstance(j, dict) else {}
         if not isinstance(err, dict):
             err = {"message": str(err)}
-        raise ApiError(e.code, err.get("code"), err.get("error_subcode"), str(err.get("message", "HTTP error"))[:300],
-                       transient=e.code >= 500 or err.get("is_transient") is True or err.get("code") in (1, 2, 4, 17, 32, 613))
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
-        raise ApiError(0, None, None, f"network error: {e.__class__.__name__}", transient=True)
+        code = err.get("code")
+        if code in (4, 17, 32, 613):
+            outcome = "not_sent"      # rate limited: Meta refused before doing anything
+        elif e.code >= 500 or code in (1, 2) or err.get("is_transient") is True:
+            outcome = "unknown"       # server-side trouble: the action may or may not have happened
+        else:
+            outcome = "refused"
+        raise ApiError(e.code, code, err.get("error_subcode"), str(err.get("message", "HTTP error"))[:300],
+                       transient=e.code >= 500 or err.get("is_transient") is True or code in (1, 2, 4, 17, 32, 613),
+                       outcome=outcome)
+    except urllib.error.URLError as e:
+        # raised while connecting / sending (DNS, refused, TLS, connect timeout): the request never got an answer
+        # path, so Meta did not act on it
+        raise ApiError(0, None, None, f"network error before the request was answered: {e.__class__.__name__}",
+                       transient=True, outcome="not_sent")
+    except (TimeoutError, OSError, http.client.HTTPException) as e:
+        # raised while waiting for / reading the answer (read timeout, dropped connection, cut-off body):
+        # the request was sent and may have been carried out
+        raise ApiError(0, None, None, f"no clear answer after the request was sent: {e.__class__.__name__}",
+                       transient=True, outcome="unknown")
 
 
 def graph(cfg, verb, path, params=None, retries=2, timeout=60):
@@ -245,15 +292,22 @@ def graph(cfg, verb, path, params=None, retries=2, timeout=60):
             raise
 
 
-def head(url, timeout=30):
+def head(url, timeout=30, retries=1):
     req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": f"ticketpost/{VERSION}"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, r.headers.get("Content-Type", ""), int(r.headers.get("Content-Length") or 0)
-    except urllib.error.HTTPError as e:
-        return e.code, "", 0
-    except (urllib.error.URLError, TimeoutError, OSError):
-        return 0, "", 0
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.status, r.headers.get("Content-Type", ""), int(r.headers.get("Content-Length") or 0)
+        except urllib.error.HTTPError as e:
+            if e.code >= 500 and attempt < retries:
+                time.sleep(3)
+                continue
+            return e.code, "", 0
+        except (urllib.error.URLError, TimeoutError, OSError):
+            if attempt < retries:   # 1.0.6 (12/18): one retry on a network error, HEAD is safe to repeat
+                time.sleep(3)
+                continue
+            return 0, "", 0
 
 
 # ------------------------------------------------------------------ GitHub (schedule.csv + txt read, status write-back)
@@ -267,12 +321,18 @@ def gh_headers(cfg):
 def gh_get_file(cfg, path):
     """Returns (bytes, sha) or (None, None) if missing. Uses the API (fresh) not the raw CDN (cached ~5 min)."""
     url = f"{cfg.v['github_api'].rstrip('/')}/repos/{cfg.v['repo']}/contents/{urllib.parse.quote(path)}"
-    try:
-        j = http_json("GET", url, params={"ref": cfg.v["branch"]}, headers=gh_headers(cfg), timeout=30)
-    except ApiError as e:
-        if e.http == 404:
-            return None, None
-        raise
+    for attempt in range(3):
+        try:
+            j = http_json("GET", url, params={"ref": cfg.v["branch"]}, headers=gh_headers(cfg), timeout=30)
+            break
+        except ApiError as e:
+            if e.http == 404:
+                return None, None
+            # 1.0.6 (12/18): a read is safe to repeat; one network blip should not fail the slot (Dec 17 Reel alert)
+            if e.transient and attempt < 2:
+                time.sleep(3 * (attempt + 1))
+                continue
+            raise
     content = j.get("content")
     if content is None or j.get("encoding") != "base64":
         # Files over 1 MB come back without content: fetch raw.
@@ -494,6 +554,12 @@ def parse_ts(s):
     return dt.datetime.fromisoformat(s)
 
 
+def cell_time(cfg, s):
+    """Time from a status cell or state entry; a hand-typed time with no offset is read as local (cfg timezone)."""
+    t = parse_ts(s)
+    return t if t.tzinfo else t.replace(tzinfo=cfg.tz)
+
+
 def in_window(cfg, when, day, slot):
     loc = when.astimezone(cfg.tz)
     if loc.date() != day:
@@ -560,9 +626,29 @@ def remote_find(cfg, platform, slot, day, caption):
 
 
 # ------------------------------------------------------------------ publishing
+def publish_call(cfg, path, params, ok, timeout=None):
+    """1.0.6: the ONE Graph POST that makes a post public. Any error from it is marked publish_step, and a 200 that does
+    not confirm the post is UNKNOWN (never FAILED: the post may be live)."""
+    try:
+        r = graph(cfg, "POST", path, params, timeout=timeout or cfg.i("publish_timeout_seconds"))
+    except ApiError as e:
+        e.publish_step = True
+        raise
+    if not ok(r):
+        raise ApiError(200, None, None, f"publish answer did not confirm the post ({path.rsplit('/', 1)[-1]})",
+                       transient=True, outcome="unknown", publish_step=True)
+    return r
+
+
+def is_uncertain(e):
+    """True when a failed publish call may still have made the post public."""
+    return getattr(e, "publish_step", False) and getattr(e, "outcome", None) not in ("refused", "not_sent")
+
+
 def fb_photo(cfg, c):
-    r = graph(cfg, "POST", f"{cfg.v['page_id']}/photos",
-              {"url": c.url, "caption": c.captions["facebook"], "published": "true"}, timeout=120)
+    r = publish_call(cfg, f"{cfg.v['page_id']}/photos",
+                     {"url": c.url, "caption": c.captions["facebook"], "published": "true"},
+                     ok=lambda r: r.get("post_id") or r.get("id"))
     return r.get("post_id") or r.get("id")
 
 
@@ -591,18 +677,18 @@ def fb_reel(cfg, c):
         if vs in ("ready", "upload_complete", "processing") or up_phase == "complete":
             break
         time.sleep(10)
-    fin = graph(cfg, "POST", f"{cfg.v['page_id']}/video_reels",
-                {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-                 "description": c.captions["facebook"]}, timeout=120)
-    if not fin.get("success", False) and not fin.get("post_id"):
-        raise ApiError(0, None, None, "reel publish not confirmed")
     c.fb_video_id = vid
+    fin = publish_call(cfg, f"{cfg.v['page_id']}/video_reels",
+                       {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+                        "description": c.captions["facebook"]},
+                       ok=lambda r: r.get("success", False) or r.get("post_id"))
     return fin.get("post_id") or vid
 
 
 def fb_video_fallback(cfg, c):
-    r = graph(cfg, "POST", f"{cfg.v['page_id']}/videos",
-              {"file_url": c.url, "description": c.captions["facebook"], "published": "true"}, timeout=300)
+    r = publish_call(cfg, f"{cfg.v['page_id']}/videos",
+                     {"file_url": c.url, "description": c.captions["facebook"], "published": "true"},
+                     ok=lambda r: r.get("id"), timeout=cfg.i("publish_timeout_seconds") * 5 // 2)
     c.fb_video_id = r.get("id")
     return r.get("id")
 
@@ -645,7 +731,7 @@ def ig_publish(cfg, c, cover_url=None):
         time.sleep(cfg.i("ig_poll_seconds"))
     if status != "FINISHED":
         raise ApiError(0, None, None, f"instagram container not ready in time ({status or 'no status'})", transient=True)
-    r = graph(cfg, "POST", f"{cfg.v['ig_user_id']}/media_publish", {"creation_id": container}, timeout=120)
+    r = publish_call(cfg, f"{cfg.v['ig_user_id']}/media_publish", {"creation_id": container}, ok=lambda r: r.get("id"))
     return r.get("id")
 
 
@@ -759,27 +845,46 @@ def hc_ping(cfg, key, what="", body=""):
 
 
 # ------------------------------------------------------------------ status write-back to schedule.csv
+def local_time(cfg):
+    return cfg.now().strftime("%Y-%m-%d %I:%M %p ET")
+
+
 def status_text(cfg, entry):
-    if entry.get("state") == "POSTED":
+    s = entry.get("state")
+    if s == "POSTED":
         return f"POSTED {entry['at_local']} via {cfg.v['runner']} Graph API ({entry['kind']} id {entry['id']})"
-    if entry.get("state") == "FAILED":   # 1.0.5: replaces our own claim so other runners don't wait for the TTL
+    if s == "ALREADY" and entry.get("id") not in (None, "csv"):   # 1.0.6: reconciled by the live check
+        return f"POSTED {entry.get('at_local', '')} via {cfg.v['runner']} live check ({entry.get('how')}, id {entry['id']})"
+    if s == "FAILED":   # 1.0.5: replaces our own claim so other runners don't wait for the TTL
         return f"FAILED {entry.get('at_local', '')} via {cfg.v['runner']}: {str(entry.get('error', ''))[:120]}"
+    if s == "UNKNOWN":
+        return f"UNKNOWN since {entry['since']} via {cfg.v['runner']}: {str(entry.get('error', ''))[:100]}"
+    if s == "NEEDS_REVIEW":
+        return (f"NEEDS_REVIEW since {entry['since']} via {cfg.v['runner']}: not found on the page after "
+                f"{entry.get('age', '?')} min; not reposted")
+    if s == "CLEAR":      # ticketpost resolve --repost
+        return ""
     return None
 
 
 # ------------------------------------------------------------------ 1.0.5 cross-runner claim in schedule.csv
 CLAIM_RE = re.compile(r"^POSTING since (\S+) via (\S+)")
+UNC_RE = re.compile(r"^(UNKNOWN|NEEDS_REVIEW) since (\S+) via (\S+)")
 
 
 def claim_state(cfg, cell):
-    """('posted', None) | ('claimed', runner) for a fresh claim by ANOTHER runner | ('free', None)."""
+    """('posted', None) | ('claimed', runner) for a fresh claim by ANOTHER runner |
+    ('uncertain', (UNKNOWN|NEEDS_REVIEW, since, runner)) for any runner, ourselves included | ('free', None)."""
     cur = (cell or "").strip()
     if cur.upper().startswith("POSTED"):
         return "posted", None
+    u = UNC_RE.match(cur)
+    if u:
+        return "uncertain", (u.group(1), u.group(2), u.group(3))
     m = CLAIM_RE.match(cur)
     if m and m.group(2) != cfg.v["runner"]:
         with contextlib.suppress(ValueError):
-            age = (cfg.now() - dt.datetime.fromisoformat(m.group(1))).total_seconds() / 60
+            age = (cfg.now() - cell_time(cfg, m.group(1))).total_seconds() / 60
             if -5 <= age < cfg.i("claim_ttl_minutes"):
                 return "claimed", m.group(2)
     return "free", None
@@ -808,6 +913,8 @@ def claim(cfg, c, plats):
                     others[p] = "posted"
                 elif state == "claimed":
                     others[p] = who
+                elif state == "uncertain":
+                    others[p] = f"{who[0]} in schedule.csv ({who[2]}); not posting until it is resolved"
                 else:
                     owned.append(p)
             if not owned:
@@ -822,6 +929,7 @@ def claim(cfg, c, plats):
                 rows[n][col] = f"POSTING since {stamp} via {cfg.v['runner']}"
             gh_put_file(cfg, c.csv_path, dump_csv(rows), sha,
                         f"claim: {c.day} {SLOTS[c.slot][0]} posting ({cfg.v['runner']})")
+            c.claim_stamp = stamp   # 1.0.6 fencing token: write-back replaces only this exact claim with FAILED
             return owned, others, "claimed"
         except ApiError as e:
             if e.http in (409, 422) and attempt < 3:   # someone else committed: re-read and decide again
@@ -836,9 +944,43 @@ def claim(cfg, c, plats):
     return list(plats), {}, "claim conflicts, primary posts anyway"
 
 
+def may_replace(cfg, cur, entry, stamp=None):
+    """1.0.6 fencing for status write-back. Returns (ok, reason).
+    Never over POSTED. Never over another runner's FRESH claim (it may be posting right now; a late answer of ours must
+    not erase it). FAILED only replaces our own claim (same stamp when we know it). CLEAR (resolve --repost) only
+    replaces UNKNOWN / NEEDS_REVIEW or our own claim. POSTED, live-check POSTED, UNKNOWN and NEEDS_REVIEW may replace
+    anything else (empty, our claim, an expired claim, UNKNOWN, NEEDS_REVIEW, other text)."""
+    cur = (cur or "").strip()
+    state = entry.get("state")
+    if cur.upper().startswith("POSTED"):
+        return False, "already POSTED"
+    m = CLAIM_RE.match(cur)
+    own = bool(m and m.group(2) == cfg.v["runner"])
+    if m and not own and claim_state(cfg, cur)[0] == "claimed":
+        return False, f"newer claim by {m.group(2)} since {m.group(1)}"
+    if state == "FAILED":
+        return (own and (not stamp or m.group(1) == stamp)), "FAILED only replaces our own claim"
+    if state == "CLEAR":
+        return (own or bool(UNC_RE.match(cur))), "clear only replaces UNKNOWN/NEEDS_REVIEW or our claim"
+    return True, ""
+
+
 def writeback(cfg, c, results):
     if cfg.dry or not cfg.yes("status_writeback") or not cfg.gh_token or c.row_n is None:
         return "skipped"
+    kept = []
+    try:
+        return _writeback(cfg, c, results, kept)
+    finally:
+        if kept:
+            # our post went out but another runner holds a newer claim: possible double post, tell David
+            log("warn", "posted, but another runner holds a newer claim; status cell left as is", detail="; ".join(kept))
+            notify(cfg, f"Ticket Closed: check {SLOTS[c.slot][0]} for a double post",
+                   f"{c.day} {SLOTS[c.slot][0]}: {cfg.v['runner']} posted, but " + "; ".join(kept) +
+                   ". If both posted, delete one in the app.", "warning")
+
+
+def _writeback(cfg, c, results, kept):
     for attempt in range(4):
         try:
             data, sha = gh_get_file(cfg, c.csv_path)
@@ -853,24 +995,24 @@ def writeback(cfg, c, results):
                 if txt is None or col is None:
                     continue
                 cur = rows[n][col] if col < len(rows[n]) else ""
-                if cur.strip().upper().startswith("POSTED"):
-                    continue   # never overwrite an existing POSTED record
-                if entry.get("state") == "FAILED":
-                    m = CLAIM_RE.match(cur.strip())
-                    if not (m and m.group(2) == cfg.v["runner"]):
-                        continue   # FAILED only replaces OUR OWN claim, never other text
+                ok, why = may_replace(cfg, cur, entry, getattr(c, "claim_stamp", None))
+                if not ok:
+                    if why.startswith("newer claim") and entry.get("state") == "POSTED":
+                        kept.append(f"{p}: {why}")
+                    continue
                 while len(rows[n]) <= col:
                     rows[n].append("")
                 rows[n][col] = txt
                 changed = True
             if not changed:
-                return "nothing to change"
+                return "nothing to change" + (" (kept newer claim)" if kept else "")
             gh_put_file(cfg, c.csv_path, dump_csv(rows), sha,
                         f"status: {c.day} {SLOTS[c.slot][0]} {'/'.join(sorted({e.get('state', '').lower() for e in results.values()}))} ({cfg.v['runner']})")
             return "written"
         except ApiError as e:
             if e.http in (409, 422) and attempt < 3:   # someone else committed: re-read and re-apply
                 time.sleep(3 + attempt * 3)
+                kept.clear()
                 continue
             log("warn", "status write-back failed", error=str(e))
             return f"failed: {e.http}"
@@ -921,6 +1063,15 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
             write_status(cfg, st, summary)
             return EXIT_NOT_READY, summary
         except (ApiError, ValueError) as e:
+            if cfg.v["role"] == "backup" and isinstance(e, ApiError) and e.transient:
+                # 1.0.6 (12/18): a backup that can't reach GitHub/media posts nothing anyway (it fails closed) and
+                # the primary owns the slot's alert. Before this, a backup blip at 21:10 flipped tc-reel DOWN on
+                # Dec 17 although the Reel was already up on both platforms. No ping either way: a slot that is
+                # really missing still goes DOWN when no success ping arrives within the Healthchecks grace.
+                log("warn", f"backup could not run the content check, retrying later, no alert: {e}", slot=slot)
+                summary["error"] = f"not ready (backup, network): {e}"
+                write_status(cfg, st, summary)
+                return EXIT_NOT_READY, summary
             log("error", f"content check failed: {e}", slot=slot)
             summary["error"] = str(e)
             hc_ping(cfg, slot, "fail", f"{name} {day}: content check failed: {e}")
@@ -928,6 +1079,7 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
             write_status(cfg, st, summary)
             return EXIT_FAIL, summary
         results, failures, todo, deferred = {}, [], [], []
+        unknown_wait, review_new, review_open, alert_lines = [], [], [], []   # 1.0.6 uncertain outcomes
         # Pass 1: guard every platform (local state, caption, csv POSTED, live Graph)
         for p in platforms:
             prev = day_st.get(p, {})
@@ -947,7 +1099,11 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                 summary["platforms"][p] = f"duplicate check failed, not posted: {e}"
                 continue
             if found:
-                entry = {"state": "ALREADY", "id": found, "how": how, "at": cfg.now().isoformat(timespec="seconds")}
+                entry = {"state": "ALREADY", "id": found, "how": how, "at": cfg.now().isoformat(timespec="seconds"),
+                         "at_local": local_time(cfg)}
+                if prev.get("state") in ("UNKNOWN", "NEEDS_REVIEW", "PENDING"):
+                    entry["reconciled_from"] = prev.get("state")
+                    log("info", f"{name} on {p}: earlier uncertain attempt is live (reconciled)", slot=slot, id=found)
                 day_st[p] = entry
                 results[p] = entry
                 summary["platforms"][p] = f"already on {p} ({how}, id {found})"
@@ -955,6 +1111,61 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                     notify(cfg, f"Ticket Closed: check {name} on {p}",
                            f"{day} {name}: a post of the same type exists in this slot's window but the caption differs. "
                            f"Not posting again (id {found}). Check it in the app.", "eyes")
+                continue
+            # 1.0.6: schedule.csv POSTED (e.g. ticketpost resolve on another runner) settles an uncertain local entry
+            cell = c.row.get(STATUS_COL[p], "") if c.row else ""
+            cstate, cinfo = claim_state(cfg, cell)
+            local_unc = prev.get("state") in ("UNKNOWN", "NEEDS_REVIEW") or (
+                prev.get("state") == "PENDING" and prev.get("outcome") != "safe")
+            if cstate == "posted" and local_unc:
+                entry = {"state": "ALREADY", "id": "csv", "how": "schedule.csv POSTED",
+                         "at": cfg.now().isoformat(timespec="seconds")}
+                day_st[p] = entry
+                results[p] = entry
+                summary["platforms"][p] = "already POSTED per schedule.csv (earlier uncertain attempt settled there)"
+                continue
+            if local_unc or cstate == "uncertain":
+                # An earlier publish call may have worked and the live check does not show it (yet). Never repost.
+                if local_unc:
+                    since = prev.get("since") or dt.datetime.fromtimestamp(prev.get("ts", 0), cfg.tz).isoformat(
+                        timespec="seconds")
+                    who = cfg.v["runner"]
+                else:
+                    since, who = cinfo[1], cinfo[2]
+                try:
+                    age = (cfg.now() - cell_time(cfg, since)).total_seconds() / 60
+                except (ValueError, TypeError):
+                    age = cfg.i("unknown_review_minutes")
+                flagged = prev.get("state") == "NEEDS_REVIEW" or (cstate == "uncertain" and cinfo[0] == "NEEDS_REVIEW")
+                where = who if who != "GitHubActions" else "tc-gvm or HermesBox"
+                how_fix = (f"run on {where}: sudo ticketpost-admin resolve {slot} {p} --posted <post id> (it is live) "
+                           f"or --repost (it is not)")
+                if flagged:
+                    if prev.get("state") != "NEEDS_REVIEW":
+                        day_st[p] = {"state": "NEEDS_REVIEW", "since": since, "ts": time.time(), "age": int(age)}
+                    review_open.append(p)
+                    summary["platforms"][p] = f"NEEDS_REVIEW (since {since} via {who}); waiting for David. {how_fix}"
+                elif age >= cfg.i("unknown_review_minutes"):
+                    entry = {"state": "NEEDS_REVIEW", "since": since, "ts": time.time(), "age": int(age),
+                             "error": prev.get("error", "")}
+                    day_st[p] = entry
+                    results[p] = entry
+                    review_new.append(p)
+                    summary["platforms"][p] = (f"NEEDS_REVIEW: an attempt at {since} via {who} had no clear answer and "
+                                               f"the post is still not on {p} after {int(age)} min. Not reposting.")
+                    alert_lines.append(f"{p}: not found after {int(age)} min. Check the app, then {how_fix}")
+                else:
+                    if local_unc and prev.get("state") != "UNKNOWN":
+                        # run stopped between publish and the state write: record it as UNKNOWN (blocks other runners)
+                        entry = {"state": "UNKNOWN", "since": since, "ts": time.time(),
+                                 "error": prev.get("error") or "run stopped between the publish call and the state write"}
+                        day_st[p] = entry
+                        results[p] = entry
+                    elif local_unc and not cell.strip().startswith("UNKNOWN"):
+                        results[p] = prev   # re-try writing our UNKNOWN cell (an earlier write-back may have failed)
+                    unknown_wait.append(p)
+                    summary["platforms"][p] = (f"UNKNOWN since {since} via {who}: not on {p} yet; checking again, "
+                                               f"never reposted automatically")
                 continue
             if prev.get("state") == "PENDING":
                 age = time.time() - prev.get("ts", 0)
@@ -995,7 +1206,8 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                     deferred.append(p)
                     summary["platforms"][p] = f"not posted: {who}"
             for p in owned:
-                day_st[p] = {"state": "PENDING", "ts": time.time()}
+                # no "outcome" key: if the run dies before the next save, the next run treats this as UNKNOWN
+                day_st[p] = {"state": "PENDING", "ts": time.time(), "since": cfg.now().isoformat(timespec="seconds")}
                 save_state(cfg, st)
                 try:
                     pid, kind = publish(cfg, p, c)
@@ -1010,8 +1222,23 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                         f", cover: {entry['cover']}" if entry.get("cover") else "")
                     log("info", f"posted {name} to {p}", slot=slot, id=pid)
                 except ApiError as e:
+                    if is_uncertain(e):
+                        since = cfg.now().isoformat(timespec="seconds")
+                        entry = {"state": "UNKNOWN", "since": since, "ts": time.time(), "error": str(e)[:200]}
+                        day_st[p] = entry
+                        results[p] = entry
+                        failures.append(f"{p}: UNKNOWN ({e})")
+                        summary["platforms"][p] = (f"UNKNOWN: {e}. It may be live; the next runs check the page and "
+                                                   f"never repost it automatically")
+                        alert_lines.append(f"{p}: the publish call had no clear answer ({e}). It may be live. "
+                                           f"TicketPost checks the page on its next runs and will not repost it.")
+                        log("error", f"post to {p} has an unknown outcome", slot=slot, error=str(e))
+                        save_state(cfg, st)
+                        continue
                     day_st[p] = {"state": "FAILED" if not e.transient else "PENDING", "ts": time.time(),
                                  "error": str(e)[:200]}
+                    if e.transient:
+                        day_st[p]["outcome"] = "safe"   # failed before anything could go public: a later retry is safe
                     if not e.transient:
                         # a definite refusal: release our claim so the backup can try (transient = keep the claim)
                         results[p] = {"state": "FAILED", "error": str(e)[:120],
@@ -1020,17 +1247,37 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                     summary["platforms"][p] = f"FAILED: {e}"
                     log("error", f"post to {p} failed", slot=slot, error=str(e))
                 save_state(cfg, st)
-        summary["writeback"] = writeback(cfg, c, {p: r for p, r in results.items() if r.get("state") in ("POSTED", "FAILED")})
+        to_write = {p: r for p, r in results.items()
+                    if r.get("state") in ("POSTED", "FAILED", "UNKNOWN", "NEEDS_REVIEW")
+                    or (r.get("state") == "ALREADY" and r.get("id") not in (None, "csv")
+                        and not claim_state(cfg, c.row.get(STATUS_COL[p], "") if c.row else "")[0] == "posted")}
+        summary["writeback"] = writeback(cfg, c, to_write) if to_write else "nothing to change"
+        if not cfg.dry and str(summary["writeback"]).startswith("failed") and any(
+                r.get("state") in ("POSTED", "UNKNOWN", "NEEDS_REVIEW") for r in to_write.values()):
+            # 1.0.6: other runners rely on this cell; without it they only have the live check
+            alert_lines.append(f"schedule.csv status not written ({summary['writeback']}); other runners rely on "
+                               f"the live check only")
+            log("warn", "status write-back failed after a post/uncertain result", slot=slot, detail=summary["writeback"])
         save_state(cfg, st)
         write_status(cfg, st, summary)
     lines = [f"{p}: {v}" for p, v in summary["platforms"].items()]
-    if deferred and not failures:
-        log("info", "another runner holds the claim; this run retries later", slot=slot, platforms=",".join(deferred))
+    failures += [f"{p}: NEEDS_REVIEW" for p in review_new]
+    if (deferred or unknown_wait) and not failures and not review_open:
+        log("info", "waiting (another runner's claim or an unconfirmed earlier attempt); this run retries later",
+            slot=slot, platforms=",".join(deferred + unknown_wait))
+        if alert_lines and not cfg.dry:
+            notify(cfg, f"Ticket Closed: {name} status note", f"{day} {name} ({cfg.v['runner']})\n" + "\n".join(alert_lines), "warning")
         return EXIT_NOT_READY, summary
-    if failures:
+    if failures or review_open:
         hc_ping(cfg, slot, "fail", f"{name} {day}\n" + "\n".join(lines))
-        notify(cfg, f"Ticket Closed: {name} problem", f"{day} {name} ({cfg.v['runner']})\n" + "\n".join(lines), "warning")
+        if failures and not cfg.dry:   # an open NEEDS_REVIEW was already announced once: Healthchecks only
+            title = ("NEEDS REVIEW" if review_new else "outcome unknown" if any("UNKNOWN" in f for f in failures)
+                     else "problem")
+            notify(cfg, f"Ticket Closed: {name} {title}", f"{day} {name} ({cfg.v['runner']})\n" + "\n".join(alert_lines + lines),
+                   "warning")
         return EXIT_FAIL, summary
+    if alert_lines and not cfg.dry:
+        notify(cfg, f"Ticket Closed: {name} status note", f"{day} {name} ({cfg.v['runner']})\n" + "\n".join(alert_lines), "warning")
     hc_ping(cfg, slot, "", f"{name} {day} ok ({cfg.v['runner']})\n" + "\n".join(lines))
     if any(r.get("state") == "POSTED" and r.get("source") == source for r in results.values()):
         notify(cfg, f"Ticket Closed: {name} posted", f"{day} {name} via {cfg.v['runner']}\n" + "\n".join(lines))
@@ -1051,6 +1298,7 @@ def cmd_due(cfg, a):
         if a.min_age_min <= age <= a.max_age_hours * 60 and now <= win_end:
             log("info", f"checking {slot} (due {spec[1]} ET, {int(age)} min ago)")
             rc, summary = run_slot(cfg, slot, source="backup")
+            log("info", "run finished", slot=slot, result=RESULT.get(rc, str(rc)), rc=rc)
             print(json.dumps(summary, indent=1, ensure_ascii=False))
             worst = max(worst, rc if rc != EXIT_NOT_READY else EXIT_OK)
     return worst
@@ -1158,6 +1406,48 @@ def cmd_check(cfg, a):
     return EXIT_OK if ok else EXIT_FAIL
 
 
+def cmd_resolve(cfg, a):
+    """1.0.6: David's answer to NEEDS_REVIEW / UNKNOWN for one slot + platform on THIS runner.
+    --posted ID  the post is live (or David posted/skipped it by hand: use 'manual'): record POSTED, nothing is posted.
+    --repost     it is not live: clear the UNKNOWN/NEEDS_REVIEW entry and status cell so the next run (or
+                 `ticketpost run --slot S --platform P`) posts it behind the normal claim + live duplicate guard."""
+    day = dt.date.fromisoformat(a.date) if a.date else cfg.now().date()
+    p, slot = a.platform, a.slot
+    with locked(cfg):
+        st = load_state(cfg)
+        day_st = st.setdefault(day.isoformat(), {}).setdefault(slot, {})
+        prev = dict(day_st.get(p, {}))
+        try:
+            c = load_content(cfg, slot, day)
+        except (NotReady, ApiError, ValueError) as e:
+            log("error", f"resolve: cannot read the schedule row: {e}", slot=slot)
+            return EXIT_FAIL
+        if a.posted:
+            pid = re.sub(r"[^A-Za-z0-9_.:-]", "", a.posted)[:60] or "manual"
+            entry = {"state": "POSTED", "id": pid, "kind": "resolved", "at": cfg.now().isoformat(timespec="seconds"),
+                     "at_local": local_time(cfg), "by": cfg.v["runner"], "source": "resolve"}
+        else:
+            if prev.get("state") not in ("UNKNOWN", "NEEDS_REVIEW", "PENDING", "FAILED", None):
+                log("error", f"resolve --repost: local state is {prev.get('state')}; nothing to clear", slot=slot)
+                return EXIT_USAGE
+            entry = {"state": "CLEAR"}
+        res = {"slot": slot, "date": day.isoformat(), "platform": p, "was": prev.get("state"),
+               "now": "POSTED" if a.posted else "cleared (next run may post)", "dry_run": cfg.dry}
+        if cfg.dry:
+            print(json.dumps(res, indent=1))
+            return EXIT_OK
+        if a.posted:
+            day_st[p] = entry
+        else:
+            day_st.pop(p, None)
+        save_state(cfg, st)
+        res["writeback"] = writeback(cfg, c, {p: entry})
+        write_status(cfg, st, {"resolve": res})
+        log("info", f"resolve {slot} {p}: {res['now']}", slot=slot)
+        print(json.dumps(res, indent=1))
+    return EXIT_OK
+
+
 REQ_RE = re.compile(r"^slot=(news|meme|fix|reel) dry=([01])(?: platform=(facebook|instagram|both))?$")
 
 
@@ -1220,13 +1510,28 @@ def main(argv=None):
     q.add_argument("--request-file", default="/var/lib/ticket-post-req/request")
     sub.add_parser("heartbeat")
     sub.add_parser("version")
+    rv = sub.add_parser("resolve")
+    rv.add_argument("--slot", required=True, choices=list(SLOTS))
+    rv.add_argument("--platform", required=True, choices=list(PLATFORMS))
+    rv.add_argument("--date")
+    g = rv.add_mutually_exclusive_group(required=True)
+    g.add_argument("--posted", metavar="POST_ID")
+    g.add_argument("--repost", action="store_true")
+    rv.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     cfg = Cfg(a.conf, dry=getattr(a, "dry_run", False))
+    # correlation id: TP_RUN_ID, else systemd's per-start INVOCATION_ID (journalctl _SYSTEMD_INVOCATION_ID=...),
+    # else the GitHub Actions run id, else random
+    rid = (os.environ.get("TP_RUN_ID") or os.environ.get("INVOCATION_ID", "")[:12]
+           or ("gh" + os.environ["GITHUB_RUN_ID"] if os.environ.get("GITHUB_RUN_ID") else ""))
+    LOGCTX.update(run=rid if re.fullmatch(r"[A-Za-z0-9._-]{1,40}", rid) else os.urandom(4).hex(),
+                  runner=cfg.v["runner"], op=a.cmd)
     try:
         if a.cmd == "run":
             day = dt.date.fromisoformat(a.date) if a.date else None
             plats = cfg.platforms() if a.platform == "both" else [a.platform]
             rc, summary = run_slot(cfg, a.slot, day, plats, a.allow_early, source="manual" if sys.stdin.isatty() else "timer")
+            log("info", "run finished", slot=a.slot, result=RESULT.get(rc, str(rc)), rc=rc)
             print(json.dumps(summary, indent=1, ensure_ascii=False))
             return rc
         if a.cmd == "due":
@@ -1237,6 +1542,8 @@ def main(argv=None):
             return cmd_check(cfg, a)
         if a.cmd == "request-run":
             return cmd_request_run(cfg, a)
+        if a.cmd == "resolve":
+            return cmd_resolve(cfg, a)
         if a.cmd == "heartbeat":
             hc_ping(cfg, "box", "", f"ticketpost {VERSION} alive {cfg.now().isoformat(timespec='seconds')}")
             return EXIT_OK
