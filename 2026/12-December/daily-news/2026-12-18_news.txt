@@ -1,0 +1,28 @@
+DATE: 2026-12-18
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Sam, expert: Dr. Pat Reboot
+HEADLINE: THE BACKUP SAID SUCCESS. THE DATA DISAGREED.
+SOURCE: https://status.elastic.co/incidents/jth48zp1stsp (Elastic Cloud status, 'Azure Snapshot Corruption affecting certain Elasticsearch versions', posted Dec 17 2026 17:46 UTC; fetched Dec 18)
+FACTS USED: Elastic status (fetched): snapshots written to an Azure repository on certain versions can report success while stored data is corrupt; may only surface on restore; affected 8.19.22-8.19.26, 9.4.7-9.4.10, 9.5.4-9.5.8; fixed 9.6.0+ (8.19.27 and 9.5.9 coming); upgrading prevents new occurrences but does not repair affected snapshots; treat snapshots from affected versions as unverified. Live index data not affected. No customers named.
+CARD: 2026-12-18_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-18_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-18_news.mp4
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. Elastic warned on Dec 17 that Elasticsearch snapshots written to an Azure repository on certain versions (8.19.22-8.19.26, 9.4.7-9.4.10, 9.5.4-9.5.8) can report success while the stored data is corrupt, and the problem may only show up when you restore. Elastic says 9.6.0 and later are fixed, upgrading prevents new cases but does not repair existing snapshots, and to treat snapshots from affected versions as unverified. David: "Sam, test a restore. Then upgrade Elasticsearch." Ticket closed.
+
+When did you last test a restore?
+Follow for daily IT memes!
+
+#TicketClosed #ITMemes #Backups #Elasticsearch #SysAdmin #Azure
+
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. Elastic warned on Dec 17 that Elasticsearch snapshots written to an Azure repository on certain versions (8.19.22-8.19.26, 9.4.7-9.4.10, 9.5.4-9.5.8) can report success while the stored data is corrupt, and the problem may only show up when you restore. Elastic says 9.6.0 and later are fixed, upgrading prevents new cases but does not repair existing snapshots, and to treat snapshots from affected versions as unverified. David: "Sam, test a restore. Then upgrade Elasticsearch." Ticket closed.
+
+When did you last test a restore?
+Follow for daily IT memes!
+
+#TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Backups #DisasterRecovery #Elasticsearch #Azure #DevOps #TechHumor #ITLife
+
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David)

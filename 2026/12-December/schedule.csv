@@ -753,7 +753,19 @@ What's the longest update you've ever waited through? 👇 Follow for daily IT m
 What's the longest update you've ever waited through? 👇 Follow for daily IT memes!
 
 #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",POSTED 2026-12-17 08:00 PM ET via GoogleVM Graph API (reel id 122121603099552627),POSTED 2026-12-17 08:01 PM ET via GoogleVM Graph API (reel id 18107857247643673),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2026-12-17_reel_cover.jpg (IG cover_url, FB thumbnail)"
-2026-12-18,Fri,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
+2026-12-18,Fri,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-18_news.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-18_news.mp4,"Satire from Ticket Closed: Daily News. Elastic warned on Dec 17 that Elasticsearch snapshots written to an Azure repository on certain versions (8.19.22-8.19.26, 9.4.7-9.4.10, 9.5.4-9.5.8) can report success while the stored data is corrupt, and the problem may only show up when you restore. Elastic says 9.6.0 and later are fixed, upgrading prevents new cases but does not repair existing snapshots, and to treat snapshots from affected versions as unverified. David: ""Sam, test a restore. Then upgrade Elasticsearch."" Ticket closed.
+
+When did you last test a restore?
+Follow for daily IT memes!
+
+#TicketClosed #ITMemes #Backups #Elasticsearch #SysAdmin #Azure
+","Satire from Ticket Closed: Daily News. Elastic warned on Dec 17 that Elasticsearch snapshots written to an Azure repository on certain versions (8.19.22-8.19.26, 9.4.7-9.4.10, 9.5.4-9.5.8) can report success while the stored data is corrupt, and the problem may only show up when you restore. Elastic says 9.6.0 and later are fixed, upgrading prevents new cases but does not repair existing snapshots, and to treat snapshots from affected versions as unverified. David: ""Sam, test a restore. Then upgrade Elasticsearch."" Ticket closed.
+
+When did you last test a restore?
+Follow for daily IT memes!
+
+#TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Backups #DisasterRecovery #Elasticsearch #Azure #DevOps #TechHumor #ITLife
+",Queued for TicketPost,Queued for TicketPost,Manga video; Elastic Azure snapshot corruption advisory
 2026-12-18,Fri,12:00 PM,Photo meme,2026/12-December/daily-meme/2026-12-18_meme.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-meme/2026-12-18_meme.jpg,"Physically present. Digitally absent. 🖨️
 
 What's the most dramatic printer in your office? 👇 Follow for daily IT memes!
