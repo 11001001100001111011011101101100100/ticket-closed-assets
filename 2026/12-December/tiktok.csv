@@ -16,7 +16,7 @@ Follow for daily IT memes.
 
 #TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-13,repo video
 2026-12-14,Mon,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-14_news.mp4,"Satire from Ticket Closed: Daily News. On Dec 13, Microsoft said a subset of Azure Storage infrastructure across multiple regions became unavailable, taking down dependent services like Virtual Machines, SQL Database, Key Vault and Web Apps. Microsoft traced it to the Host Agent that manages the storage servers, which was unexpectedly terminating or failing to start, with indications of memory corruption, possibly tied to a recent change it had not yet confirmed. Its initial analysis found no evidence of a cybersecurity event, and it recovered servers with a procedure that restarted the agent without a full reboot. Even the cloud needs a restart. Does your DR plan survive a storage outage? Follow for daily IT memes!
-#TechTok #ITHumor #HelpDesk #SysAdmin #Azure #Microsoft #TicketClosed #ITLife #ITMemes #CloudComputing #Outage #TechHumor #Sysadminlife","To post on TikTok (missed, post now)","repo video; backfill added 2026-12-18, already on FB and IG"
+#TechTok #ITHumor #HelpDesk #SysAdmin #Azure #Microsoft #TicketClosed #ITLife #ITMemes #CloudComputing #Outage #TechHumor #Sysadminlife",Posted 2026-12-18,"repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-14,Mon,1:45 PM,Fix of the Day,03_2026-12-14_fix.mp4,"Find your BitLocker key first
 
 The command is on screen. Save this for the next ticket.
@@ -34,7 +34,7 @@ Follow for daily IT memes.
 
 #TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-14,repo video
 2026-12-15,Tue,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-15_news.mp4,"Satire from Ticket Closed: Daily News. Microsoft's Azure status history says that between 10:55 and 16:00 UTC on Dec 14, a subset of customers using Azure DNS, including Private DNS zones, saw intermittent DNS resolution failures and timeouts, primarily in West Europe. Services that depend on DNS, including Microsoft Entra ID, Microsoft Graph and Azure Front Door, were among those affected. Microsoft says some DNS resolver backend nodes became unhealthy after reaching operational thresholds; it isolated them from rotation and shifted traffic to healthy resolvers, and it is still investigating other contributing factors. It was DNS. Of course it was DNS. Did DNS ruin your Monday too? Follow for daily IT memes!
-#TechTok #ITHumor #HelpDesk #SysAdmin #DNS #Azure #TicketClosed #ITLife #ITMemes #ItsAlwaysDNS #Microsoft #TechHumor #Sysadminlife","To post on TikTok (missed, post now)","repo video; backfill added 2026-12-18, already on FB and IG"
+#TechTok #ITHumor #HelpDesk #SysAdmin #DNS #Azure #TicketClosed #ITLife #ITMemes #ItsAlwaysDNS #Microsoft #TechHumor #Sysadminlife",Posted 2026-12-18,"repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-15,Tue,1:45 PM,Fix of the Day,05_2026-12-15_fix.mp4,"Unlock a locked-out user in 2 lines
 
 The command is on screen. Save this for the next ticket.
@@ -56,7 +56,7 @@ Follow for daily IT memes.
 Is your DMARC set to reject yet?
 Follow for daily IT memes!
 
-#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #DMARC #SPF #Phishing #CyberSecurity #TechHumor #ITLife","To post on TikTok (missed, post now)","repo video; backfill added 2026-12-18, already on FB and IG"
+#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #DMARC #SPF #Phishing #CyberSecurity #TechHumor #ITLife",Posted 2026-12-18,"repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-16,Wed,1:45 PM,Fix of the Day,07_2026-12-16_fix.mp4,"Fix a broken domain trust, no rejoin
 
 The command is on screen. Save this for the next ticket.
@@ -78,7 +78,7 @@ Follow for daily IT memes.
 How many sign-in prompts did you answer?
 Follow for daily IT memes!
 
-#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #Office365 #Outlook #Windows #TechSupport #TechHumor #ITLife","To post on TikTok (missed, post now)","repo video; backfill added 2026-12-18, already on FB and IG"
+#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #Office365 #Outlook #Windows #TechSupport #TechHumor #ITLife",Posted 2026-12-18,"repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-17,Thu,1:45 PM,Fix of the Day,09_2026-12-17_fix.mp4,"Who's signed in? Check before restart
 
 The command is on screen. Save this for the next ticket.
@@ -100,7 +100,7 @@ Follow for daily IT memes.
 When did you last test a restore?
 Follow for daily IT memes!
 
-#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Backups #DisasterRecovery #Elasticsearch #Azure #DevOps #TechHumor #ITLife","To post on TikTok (missed, post now)","repo video; backfill added 2026-12-18, already on FB and IG"
+#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Backups #DisasterRecovery #Elasticsearch #Azure #DevOps #TechHumor #ITLife",Posted 2026-12-18,"repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-18,Fri,1:45 PM,Fix of the Day,11_2026-12-18_fix.mp4,"The polite way to restart a remote PC
 
 The command is on screen. Save this for the next ticket.
