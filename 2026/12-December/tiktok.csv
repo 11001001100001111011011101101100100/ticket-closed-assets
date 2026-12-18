@@ -7,14 +7,16 @@ Which app keeps grabbing the port you need? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #Networking #ITSupport #HelpDesk #FixOfTheDay",To schedule in TikTok Studio,made from card
+#TechTok #Networking #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-13,made from card
 2026-12-13,Sun,7:45 PM,Reel,02_2026-12-13_reel.mp4,"2,914 days of uptime. Nobody knows what it does. 🖥️
 
 What's the oldest thing still running in your office? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",To schedule in TikTok Studio,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-13,repo video
+2026-12-14,Mon,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-14_news.mp4,"Satire from Ticket Closed: Daily News. On Dec 13, Microsoft said a subset of Azure Storage infrastructure across multiple regions became unavailable, taking down dependent services like Virtual Machines, SQL Database, Key Vault and Web Apps. Microsoft traced it to the Host Agent that manages the storage servers, which was unexpectedly terminating or failing to start, with indications of memory corruption, possibly tied to a recent change it had not yet confirmed. Its initial analysis found no evidence of a cybersecurity event, and it recovered servers with a procedure that restarted the agent without a full reboot. Even the cloud needs a restart. Does your DR plan survive a storage outage? Follow for daily IT memes!
+#TechTok #ITHumor #HelpDesk #SysAdmin #Azure #Microsoft #TicketClosed #ITLife #ITMemes #CloudComputing #Outage #TechHumor #Sysadminlife","To post on TikTok (missed, post now)","repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-14,Mon,1:45 PM,Fix of the Day,03_2026-12-14_fix.mp4,"Find your BitLocker key first
 
 The command is on screen. Save this for the next ticket.
@@ -23,14 +25,16 @@ Where do you keep BitLocker recovery keys so you're not hunting at 7 AM? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #BitLocker #ITSupport #HelpDesk #FixOfTheDay",To schedule in TikTok Studio,made from card
+#TechTok #BitLocker #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-14,made from card
 2026-12-14,Mon,7:45 PM,Reel,04_2026-12-14_reel.mp4,"The ""broken"" monitor had one problem. 🔘
 
 What's your best ""it wasn't plugged in"" story? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",To schedule in TikTok Studio,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-14,repo video
+2026-12-15,Tue,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-15_news.mp4,"Satire from Ticket Closed: Daily News. Microsoft's Azure status history says that between 10:55 and 16:00 UTC on Dec 14, a subset of customers using Azure DNS, including Private DNS zones, saw intermittent DNS resolution failures and timeouts, primarily in West Europe. Services that depend on DNS, including Microsoft Entra ID, Microsoft Graph and Azure Front Door, were among those affected. Microsoft says some DNS resolver backend nodes became unhealthy after reaching operational thresholds; it isolated them from rotation and shifted traffic to healthy resolvers, and it is still investigating other contributing factors. It was DNS. Of course it was DNS. Did DNS ruin your Monday too? Follow for daily IT memes!
+#TechTok #ITHumor #HelpDesk #SysAdmin #DNS #Azure #TicketClosed #ITLife #ITMemes #ItsAlwaysDNS #Microsoft #TechHumor #Sysadminlife","To post on TikTok (missed, post now)","repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-15,Tue,1:45 PM,Fix of the Day,05_2026-12-15_fix.mp4,"Unlock a locked-out user in 2 lines
 
 The command is on screen. Save this for the next ticket.
@@ -39,14 +43,20 @@ What's the record number of lockouts for one user in a day where you work? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #ActiveDirectory #ITSupport #HelpDesk #FixOfTheDay",To schedule in TikTok Studio,made from card
+#TechTok #ActiveDirectory #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-15,made from card
 2026-12-15,Tue,7:45 PM,Reel,06_2026-12-15_reel.mp4,"This ticket has five words. None of them help. 🙏
 
 What's the most useless ticket description you've ever seen? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",To schedule in TikTok Studio,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-15,repo video
+2026-12-16,Wed,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-16_news.mp4,"Satire from Ticket Closed: Daily News. Microsoft disclosed a 365 flaw (ADV260002, nicknamed SoftSeal by researchers at Guardio) that let attackers send mail that appeared to come from domains they don't own, and under certain connector setups it passed SPF and DMARC. Phishing impersonating 100+ brands got through. Microsoft says it deployed a fix Dec 6 and customers need no action; it still recommends DKIM-signing outbound mail and DMARC quarantine or reject. David: ""Tyler, Microsoft patched it. Sign your mail, set DMARC to reject."" Ticket closed.
+
+Is your DMARC set to reject yet?
+Follow for daily IT memes!
+
+#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #DMARC #SPF #Phishing #CyberSecurity #TechHumor #ITLife","To post on TikTok (missed, post now)","repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-16,Wed,1:45 PM,Fix of the Day,07_2026-12-16_fix.mp4,"Fix a broken domain trust, no rejoin
 
 The command is on screen. Save this for the next ticket.
@@ -55,14 +65,20 @@ Reset the secure channel or rejoin the domain? Which do you reach for? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #ActiveDirectory #ITSupport #HelpDesk #FixOfTheDay",To schedule in TikTok Studio,made from card
+#TechTok #ActiveDirectory #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-16,made from card
 2026-12-16,Wed,7:45 PM,Reel,08_2026-12-16_reel.mp4,"No error code. No screenshot. Still solved. 🔍
 
 What's your favorite error message of all time? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",To schedule in TikTok Studio,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-16,repo video
+2026-12-17,Thu,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-17_news.mp4,"Satire from Ticket Closed: Daily News. Since Dec 11, Microsoft 365 apps on Windows (Word, Excel, PowerPoint, Outlook) have asked some users to sign in again every time the app restarts (Microsoft incident MO1588495). Microsoft blamed a code error from a recent service-side update in a shared authentication component, and says fixed Office builds started rolling out Dec 14 and were expected to reach everyone by Dec 16. David: ""Gloria, Microsoft's update broke it. Install the fixed build."" Ticket closed.
+
+How many sign-in prompts did you answer?
+Follow for daily IT memes!
+
+#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #Office365 #Outlook #Windows #TechSupport #TechHumor #ITLife","To post on TikTok (missed, post now)","repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-17,Thu,1:45 PM,Fix of the Day,09_2026-12-17_fix.mp4,"Who's signed in? Check before restart
 
 The command is on screen. Save this for the next ticket.
@@ -71,14 +87,20 @@ How do you check who's signed in before you remote in? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #RemoteSupport #ITSupport #HelpDesk #FixOfTheDay",To schedule in TikTok Studio,made from card
+#TechTok #RemoteSupport #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-17,made from card
 2026-12-17,Thu,7:45 PM,Reel,10_2026-12-17_reel.mp4,"Windows said 10 minutes. It's been an hour. ⏳
 
 What's the longest update you've ever waited through? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",To schedule in TikTok Studio,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-17,repo video
+2026-12-18,Fri,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-18_news.mp4,"Satire from Ticket Closed: Daily News. Elastic warned on Dec 17 that Elasticsearch snapshots written to an Azure repository on certain versions (8.19.22-8.19.26, 9.4.7-9.4.10, 9.5.4-9.5.8) can report success while the stored data is corrupt, and the problem may only show up when you restore. Elastic says 9.6.0 and later are fixed, upgrading prevents new cases but does not repair existing snapshots, and to treat snapshots from affected versions as unverified. David: ""Sam, test a restore. Then upgrade Elasticsearch."" Ticket closed.
+
+When did you last test a restore?
+Follow for daily IT memes!
+
+#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Backups #DisasterRecovery #Elasticsearch #Azure #DevOps #TechHumor #ITLife","To post on TikTok (missed, post now)","repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-18,Fri,1:45 PM,Fix of the Day,11_2026-12-18_fix.mp4,"The polite way to restart a remote PC
 
 The command is on screen. Save this for the next ticket.
@@ -87,14 +109,14 @@ How much warning do you give users before a remote restart? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #RemoteSupport #ITSupport #HelpDesk #FixOfTheDay",To schedule in TikTok Studio,made from card
+#TechTok #RemoteSupport #ITSupport #HelpDesk #FixOfTheDay",Scheduled in TikTok Studio 2026-12-12,made from card
 2026-12-18,Fri,7:45 PM,Reel,12_2026-12-18_reel.mp4,"412 icons on one desktop. Find the file. 📁
 
 Where do you actually save your files? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",To schedule in TikTok Studio,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-12,repo video
 2026-12-19,Sat,1:45 PM,Fix of the Day,13_2026-12-19_fix.mp4,"Fix a stuck adapter, no reboot
 
 The command is on screen. Save this for the next ticket.
@@ -103,11 +125,11 @@ Restart the adapter or restart the PC? What's your go-to? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #Networking #ITSupport #HelpDesk #FixOfTheDay",To schedule in TikTok Studio,made from card
+#TechTok #Networking #ITSupport #HelpDesk #FixOfTheDay",Scheduled in TikTok Studio 2026-12-12,made from card
 2026-12-19,Sat,7:45 PM,Reel,14_2026-12-19_reel.mp4,"Backed up? Sure. Ever restored? 💾
 
 When did you last test your backups? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",To schedule in TikTok Studio,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-12,repo video
