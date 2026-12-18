@@ -1,0 +1,58 @@
+# .github/workflows/tiktok-news-row.yml (v1.0, 12/18/2026)
+# After the 6 AM job pushes the day's news, add that video to the month's tiktok.csv so Muse posts it to TikTok
+# at 6:30 AM ET. Touches only <year>/<MM-Month>/tiktok.csv. Posts nothing. No secrets, no third-party actions
+# beyond actions/checkout, no pull_request trigger.
+name: TikTok news row
+
+on:
+  push:
+    branches: [main]
+    paths: ["*/*/daily-news/*_news.txt"]
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: "Dates YYYY-MM-DD, space separated (empty = today and yesterday ET)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write   # tiktok.csv only
+
+concurrency:
+  group: tiktok-news-row
+  cancel-in-progress: false
+
+jobs:
+  row:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /tools/tiktok_news_row.py
+            /*/*/daily-news/*_news.txt
+            /*/*/daily-news/*_news.mp4
+            /*/*/tiktok.csv
+          sparse-checkout-cone-mode: false
+      - name: Add the Daily News row
+        env:
+          DATES: ${{ inputs.dates }}
+        run: |
+          set -eu
+          # shellcheck disable=SC2086
+          python3 -I tools/tiktok_news_row.py . $DATES
+          if git diff --quiet -- '*/*/tiktok.csv' && [ -z "$(git ls-files --others --exclude-standard -- '*/*/tiktok.csv')" ]; then
+            echo "Nothing to commit"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*/*/tiktok.csv'
+          git commit -m "tiktok: Daily News row for Muse (6:30 AM ET)"
+          for i in 1 2 3; do
+            if git pull --rebase -q origin main && git push -q origin HEAD:main; then echo "Pushed"; exit 0; fi
+            sleep $((i * 10))
+          done
+          echo "::error::Could not push tiktok.csv"; exit 1
