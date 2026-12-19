@@ -1,12 +1,17 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-26 (Tuesday)
 POST TIME: 2:00 PM ET
 TITLE: FIND EXACTLY WHERE YOUR CONNECTION DIES
+FIX NUMBER: 66
 HOST: David (IT)
 IMAGE: 2027-01-26_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #66. Open PowerShell and run:
+Test-NetConnection 8.8.8.8 -TraceRoute
+
 FACEBOOK CAPTION:
-Find exactly where your connection dies
+Fix #66: Find exactly where your connection dies
 
 Trace the route. The hop where it stops tells you which side to blame.
 
@@ -15,12 +20,12 @@ Test-NetConnection 8.8.8.8 -TraceRoute
 
 Heads up: A timeout partway doesn't always mean a problem. Look at where it truly ends. Why it works: it lists each hop between your PC and the target. Ticket closed. (Resolution: path traced.)
 
-tracert or pathping? Which one do you run first? 👇 Follow for daily IT memes!
+What's the most hops you've counted on a tracert? 👇 Follow for daily IT memes!
 
 #Networking #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Find exactly where your connection dies
+Fix #66: Find exactly where your connection dies
 
 Trace the route. The hop where it stops tells you which side to blame.
 
@@ -30,6 +35,6 @@ Test-NetConnection 8.8.8.8 -TraceRoute
 Heads up: A timeout partway doesn't always mean a problem. Look at where it truly ends. Why it works: it lists each hop between your PC and the target. Ticket closed. (Resolution: path traced.)
 Save this for the next time you need it.
 
-tracert or pathping? Which one do you run first? 👇 Follow for daily IT memes!
+What's the most hops you've counted on a tracert? 👇 Follow for daily IT memes!
 
 #Networking #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

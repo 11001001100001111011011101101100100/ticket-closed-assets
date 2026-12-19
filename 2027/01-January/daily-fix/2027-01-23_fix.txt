@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-23 (Saturday)
 POST TIME: 2:00 PM ET
 TITLE: IS YOUR DRIVE DYING? ASK WINDOWS.
+FIX NUMBER: 63
 HOST: David (IT)
 IMAGE: 2027-01-23_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #63. Open PowerShell as Administrator and run:
+Get-PhysicalDisk |
+  Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus
+
 FACEBOOK CAPTION:
-Is your drive dying? Ask Windows.
+Fix #63: Is your drive dying? Ask Windows.
 
 Ask Windows what it thinks of the drive. Health and operational status for each disk.
 
@@ -16,12 +22,12 @@ Get-PhysicalDisk |
 
 Heads up: Healthy here doesn't promise the drive is fine. Keep backups. Why it works: Windows tracks drive health through the storage stack. Ticket closed. (Resolution: disk healthy.)
 
-Have you ever caught a dying drive before it died? 👇 Follow for daily IT memes!
+What was the first sign the last time a drive was dying? 👇 Follow for daily IT memes!
 
 #Storage #Hardware #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Is your drive dying? Ask Windows.
+Fix #63: Is your drive dying? Ask Windows.
 
 Ask Windows what it thinks of the drive. Health and operational status for each disk.
 
@@ -32,6 +38,6 @@ Get-PhysicalDisk |
 Heads up: Healthy here doesn't promise the drive is fine. Keep backups. Why it works: Windows tracks drive health through the storage stack. Ticket closed. (Resolution: disk healthy.)
 Save this for the next time you need it.
 
-Have you ever caught a dying drive before it died? 👇 Follow for daily IT memes!
+What was the first sign the last time a drive was dying? 👇 Follow for daily IT memes!
 
 #Storage #Hardware #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

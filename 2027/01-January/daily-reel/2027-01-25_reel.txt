@@ -1,12 +1,15 @@
 TICKET CLOSED: IT MEMES - REEL - 2027-01-25 (Monday)
 POST TIME: 8:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer tyler, rebuilt 2026-12-04
+STYLE: manga <NAME> vs. DAVID (tools/manga_factory.py + manga_data.py), customer gloria (cast bible), new format rebuilt 2026-12-18
 POSTING: Auto-post via Windsor (Claude scheduled job), Instagram create_video_post + Facebook create_reel
 VIDEO: 2027-01-25_reel.mp4 (1080x1920, about 11 s, original built-in sound: Ticket Closed intro/outro sting + effects)
 TITLE: "Everything I saved is gone"
 
+PINNED COMMENT:
+What's the saddest "it didn't sync" story you know?
+
 CAPTION (Facebook and Instagram):
-"Everything is gone!" The sync icon is still spinning. 🔄
+GLORIA vs. DAVID: "Everything is gone!" The sync icon is still spinning. 🔄
 
 What's the saddest "it didn't sync" story you know? 👇 Follow for daily IT memes!
 

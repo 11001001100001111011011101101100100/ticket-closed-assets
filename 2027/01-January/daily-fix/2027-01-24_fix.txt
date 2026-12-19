@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-24 (Sunday)
 POST TIME: 2:00 PM ET
 TITLE: IS POWER SAVER SLOWING YOUR LAPTOP?
+FIX NUMBER: 64
 HOST: David (IT)
 IMAGE: 2027-01-24_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #64. Open Command Prompt and run:
+powercfg /list
+powercfg /setactive SCHEME_BALANCED
+
 FACEBOOK CAPTION:
-Is Power Saver slowing your laptop?
+Fix #64: Is Power Saver slowing your laptop?
 
 List the power plans, then switch to Balanced.
 
@@ -21,7 +27,7 @@ How many slow laptops turned out to be on Power saver? 👇 Follow for daily IT 
 #Power #Performance #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Is Power Saver slowing your laptop?
+Fix #64: Is Power Saver slowing your laptop?
 
 List the power plans, then switch to Balanced.
 

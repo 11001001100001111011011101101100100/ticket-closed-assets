@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-25 (Monday)
 POST TIME: 2:00 PM ET
 TITLE: TURN 50 ATTACHMENTS INTO 1 ZIP FILE
+FIX NUMBER: 65
 HOST: David (IT)
 IMAGE: 2027-01-25_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #65. Open PowerShell and run:
+Compress-Archive -Path "$env:USERPROFILE\Documents\Project" `
+  -DestinationPath "$env:USERPROFILE\Desktop\Project.zip"
+
 FACEBOOK CAPTION:
-Turn 50 attachments into 1 zip file
+Fix #65: Turn 50 attachments into 1 zip file
 
 Zip the folder from the command line. One file instead of fifty attachments.
 
@@ -16,12 +22,12 @@ Compress-Archive -Path "$env:USERPROFILE\Documents\Project" `
 
 Heads up: Example paths. Compress-Archive can fail on files over 2 GB in Windows PowerShell 5.1. Why it works: it packs the whole folder into one compressed file. Ticket closed. (Resolution: zipped.)
 
-Zip it or share a link? How do you send a whole folder? 👇 Follow for daily IT memes!
+What's the biggest folder someone has tried to email you? 👇 Follow for daily IT memes!
 
 #Productivity #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Turn 50 attachments into 1 zip file
+Fix #65: Turn 50 attachments into 1 zip file
 
 Zip the folder from the command line. One file instead of fifty attachments.
 
@@ -32,6 +38,6 @@ Compress-Archive -Path "$env:USERPROFILE\Documents\Project" `
 Heads up: Example paths. Compress-Archive can fail on files over 2 GB in Windows PowerShell 5.1. Why it works: it packs the whole folder into one compressed file. Ticket closed. (Resolution: zipped.)
 Save this for the next time you need it.
 
-Zip it or share a link? How do you send a whole folder? 👇 Follow for daily IT memes!
+What's the biggest folder someone has tried to email you? 👇 Follow for daily IT memes!
 
 #Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

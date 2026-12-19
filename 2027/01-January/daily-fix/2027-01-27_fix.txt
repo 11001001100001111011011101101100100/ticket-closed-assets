@@ -1,12 +1,17 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-27 (Wednesday)
 POST TIME: 2:00 PM ET
 TITLE: YOUR IP, GATEWAY AND DNS IN 1 VIEW
+FIX NUMBER: 67
 HOST: David (IT)
 IMAGE: 2027-01-27_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #67. Open PowerShell and run:
+Get-NetIPConfiguration
+
 FACEBOOK CAPTION:
-Your IP, gateway and DNS in 1 view
+Fix #67: Your IP, gateway and DNS in 1 view
 
 Get the address, gateway and DNS in one view. Watch for anything starting with 169.254.
 
@@ -20,7 +25,7 @@ How do your users describe "what's your IP address" back to you? 👇 Follow for
 #Networking #DHCP #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Your IP, gateway and DNS in 1 view
+Fix #67: Your IP, gateway and DNS in 1 view
 
 Get the address, gateway and DNS in one view. Watch for anything starting with 169.254.
 

@@ -1,12 +1,19 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-31 (Sunday)
 POST TIME: 2:00 PM ET
 TITLE: LOST A SPREADSHEET? FIND IT FAST.
+FIX NUMBER: 71
 HOST: David (IT)
 IMAGE: 2027-01-31_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #71. Open PowerShell and run:
+Get-ChildItem C:\Users -Recurse -Filter "*.xlsx" `
+  -ErrorAction SilentlyContinue |
+  Select-Object -First 20 FullName, LastWriteTime
+
 FACEBOOK CAPTION:
-Lost a spreadsheet? Find it fast.
+Fix #71: Lost a spreadsheet? Find it fast.
 
 Month end. Search for it by extension instead of by memory.
 
@@ -22,7 +29,7 @@ What's the most lost file a user swore was "just there yesterday"? 👇 Follow f
 #Productivity #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Lost a spreadsheet? Find it fast.
+Fix #71: Lost a spreadsheet? Find it fast.
 
 Month end. Search for it by extension instead of by memory.
 
