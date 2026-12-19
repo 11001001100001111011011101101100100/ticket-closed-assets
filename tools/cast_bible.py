@@ -10,7 +10,8 @@ Rules (unchanged house rules, repeated here so a builder needs only this file):
   - No pronouns for the customers in captions or bubbles: use the name.
   - The caption names the pairing the same way every time: "BRENDA vs. DAVID" (vs_line), the same words as the card
     header. Reel captions from the new format start "BRENDA vs. DAVID: <hook>" (caption_first_line); Daily News
-    captions put "SAM vs. DAVID." right after "Satire from Ticket Closed: Daily News.".
+    captions open the paragraph after the hook line with "SAM vs. DAVID." (from 2026-12-20; before that it came right
+    after "Satire from Ticket Closed: Daily News.", which now sits before the hashtags, see caption_rules 1.1).
   - Dr. Pat Reboot (white lab coat, the pat_character art) is the fake expert quoted in the News card, not a customer.
     Pat appears as a customer only in content built before the new format; new Reels and News do not use Pat.
 

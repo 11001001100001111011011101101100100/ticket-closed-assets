@@ -8,6 +8,8 @@ Covers: the question rule (item 1), fix numbers (item 2), and that a PINNED COMM
 any caption reader returns: TicketPost / tc-content-check (FB/IG blocks), tiktok_pack (fix and meme/reel captions),
 tiktok_news_row and Muse (IG CAPTION up to POST STATUS), fix_to_video (commands), build_month_tree (schedule rows).
 Item 5 (cast bible) adds its own checks when tools/cast_bible.py is present.
+News caption order (caption_rules 1.1, 12/19/2026): hook first, satire line before the hashtags; every caption reader
+(TicketPost, tiktok_news_row, the closing-question check) still returns the right text.
 """
 import importlib.util, os, re, shutil, sys, tempfile
 
@@ -113,6 +115,37 @@ try:
     ok("http" not in pc.for_news("Patched today", "https://example.com Vendor"), "pinned text drops links")
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
+
+# ---- news caption order (caption_rules 1.1): hook first, satire line right before the hashtags
+NEWS_AFTER = ("An Edge update broke inbound Zoom Contact Center calls. The fix was another Edge update.\n\n"
+              "TYLER vs. DAVID. From Dec 15, some Windows users of Zoom Contact Center could not accept inbound calls. "
+              "David: \"Tyler, Edge WebView2 broke it. Install 159.0.4402.70.\" Ticket closed.\n\n"
+              "How many calls has a bad update made you miss?\nFollow for daily IT memes!\n\n"
+              "Satire from Ticket Closed: Daily News.\n\n#TicketClosed #ITMemes #Zoom #MicrosoftEdge #HelpDesk #Windows")
+ok(cr.news_caption_problems(NEWS_AFTER) == [], f"news: new order passes {cr.news_caption_problems(NEWS_AFTER)}")
+old_path = os.path.join(ROOT, "2026/12-December/daily-news/2026-12-19_news.txt")
+if os.path.isfile(old_path):
+    old_fb = tp.parse_txt_captions(open(old_path, encoding="utf-8").read())["facebook"]
+    ok(any("starts with the satire line" in x for x in cr.news_caption_problems(old_fb)),
+       "news: the old order (Dec 19 caption, satire line first) is flagged")
+ok(any("missing" in x for x in cr.news_caption_problems(NEWS_AFTER.replace("Satire from Ticket Closed: Daily News.\n\n", ""))),
+   "news: a caption without the satire line is flagged")
+ok(any("more than once" in x for x in cr.news_caption_problems("Satire from Ticket Closed: Daily News. " + NEWS_AFTER)),
+   "news: the satire line twice is flagged")
+ok(any("not a hook" in x for x in cr.news_caption_problems(NEWS_AFTER.split("\n\n", 1)[1])), "news: no hook line is flagged")
+ok(cr.closing_question(NEWS_AFTER) == "How many calls has a bad update made you miss?" and
+   cr.caption_question_problems(NEWS_AFTER) == [], "news: the closing question is still found and passes")
+news_txt = ("DATE: 2026-12-20\nHEADLINE: TEST\n\nPINNED COMMENT:\nFixed in 159.0.4402.70. Source: Zoom\n\n"
+            "FB CAPTION:\n" + NEWS_AFTER + "\n\n\nIG CAPTION:\n" + NEWS_AFTER + " #ITSupport #SysAdmin\n\n\n"
+            "POST STATUS: Queued for TicketPost (Google VM)\nTikTok: manual (David)\n")
+caps = tp.parse_txt_captions(news_txt)
+ok(caps.get("facebook") == NEWS_AFTER and caps.get("instagram") == NEWS_AFTER + " #ITSupport #SysAdmin",
+   "news: TicketPost reads both captions whole (hook first, satire line before the hashtags)")
+ok(any("TicketPost" in x for x in cr.news_caption_problems("BREAKING: " + NEWS_AFTER)),
+   "news: a hook that starts 'BREAKING:' is flagged (TicketPost would cut the caption there)")
+tt = tnr.tiktok_caption(tnr.ig_caption(news_txt))
+ok(tt.startswith("An Edge update") and "Satire from Ticket Closed: Daily News." in tt and "#TechTok" in tt.splitlines()[-1],
+   "news: TikTok caption = IG caption + #TechTok, satire line kept before the hashtags")
 
 # ---- item 5: cast bible (when present)
 if os.path.isfile(os.path.join(HERE, "cast_bible.py")):
