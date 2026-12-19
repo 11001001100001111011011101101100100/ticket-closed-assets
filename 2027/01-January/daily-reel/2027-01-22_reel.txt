@@ -1,13 +1,16 @@
 TICKET CLOSED: IT MEMES - REEL - 2027-01-22 (Friday)
 POST TIME: 8:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer brenda, rebuilt 2026-12-04
+STYLE: manga <NAME> vs. DAVID (tools/manga_factory.py + manga_data.py), customer tyler (cast bible), new format rebuilt 2026-12-18
 POSTING: Auto-post via Windsor (Claude scheduled job), Instagram create_video_post + Facebook create_reel
 VIDEO: 2027-01-22_reel.mp4 (1080x1920, about 11 s, original built-in sound: Ticket Closed intro/outro sting + effects)
 TITLE: The laptop on the left
 
-CAPTION (Facebook and Instagram):
-"The laptop on the left." There are 40 on the left. 🏷️
+PINNED COMMENT:
+How long did it take to find the last missing laptop?
 
-How does your team track its laptops? 👇 Follow for daily IT memes!
+CAPTION (Facebook and Instagram):
+TYLER vs. DAVID: "The laptop on the left." There are 40 on the left. 🏷️
+
+How long did it take to find the last missing laptop? 👇 Follow for daily IT memes!
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife

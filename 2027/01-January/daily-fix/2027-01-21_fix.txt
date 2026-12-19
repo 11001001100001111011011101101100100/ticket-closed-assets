@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-21 (Thursday)
 POST TIME: 2:00 PM ET
 TITLE: READY FOR WINDOWS 11? CHECK 2 THINGS.
+FIX NUMBER: 61
 HOST: David (IT)
 IMAGE: 2027-01-21_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #61. Open PowerShell as Administrator and run:
+Confirm-SecureBootUEFI
+Get-Tpm
+
 FACEBOOK CAPTION:
-Ready for Windows 11? Check 2 things.
+Fix #61: Ready for Windows 11? Check 2 things.
 
 Two things block most upgrades. Check Secure Boot and the TPM.
 
@@ -21,7 +27,7 @@ What's blocking your last few PCs from Windows 11? 👇 Follow for daily IT meme
 #Windows11 #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Ready for Windows 11? Check 2 things.
+Fix #61: Ready for Windows 11? Check 2 things.
 
 Two things block most upgrades. Check Secure Boot and the TPM.
 

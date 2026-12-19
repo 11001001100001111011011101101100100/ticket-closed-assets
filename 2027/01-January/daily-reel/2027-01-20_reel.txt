@@ -1,12 +1,15 @@
 TICKET CLOSED: IT MEMES - REEL - 2027-01-20 (Wednesday)
 POST TIME: 8:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer gloria, rebuilt 2026-12-04
+STYLE: manga <NAME> vs. DAVID (tools/manga_factory.py + manga_data.py), customer sam (cast bible), new format rebuilt 2026-12-18
 POSTING: Auto-post via Windsor (Claude scheduled job), Instagram create_video_post + Facebook create_reel
 VIDEO: 2027-01-20_reel.mp4 (1080x1920, about 11 s, original built-in sound: Ticket Closed intro/outro sting + effects)
 TITLE: "My headphones won't connect"
 
+PINNED COMMENT:
+Where did your headphones last connect by mistake?
+
 CAPTION (Facebook and Instagram):
-The headphones are connected. To a phone in the parking lot. 🎧
+SAM vs. DAVID: The headphones are connected. To a phone in the parking lot. 🎧
 
 Where did your headphones last connect by mistake? 👇 Follow for daily IT memes!
 

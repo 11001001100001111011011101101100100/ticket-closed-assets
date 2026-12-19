@@ -1,12 +1,17 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-16 (Saturday)
 POST TIME: 2:00 PM ET
 TITLE: ACCESS DENIED? CHECK YOUR GROUPS.
+FIX NUMBER: 56
 HOST: David (IT)
 IMAGE: 2027-01-16_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #56. Open Command Prompt and run:
+whoami /groups
+
 FACEBOOK CAPTION:
-Access denied? Check your groups.
+Fix #56: Access denied? Check your groups.
 
 Before you ask for access, see which groups your account is actually in.
 
@@ -20,7 +25,7 @@ How many "access denied" tickets turned out to be a missing group? 👇 Follow f
 #Access #ActiveDirectory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Access denied? Check your groups.
+Fix #56: Access denied? Check your groups.
 
 Before you ask for access, see which groups your account is actually in.
 

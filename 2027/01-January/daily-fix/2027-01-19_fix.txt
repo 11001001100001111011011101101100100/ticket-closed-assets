@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-19 (Tuesday)
 POST TIME: 2:00 PM ET
 TITLE: WHEN DID THAT REMOTE PC LAST REBOOT?
+FIX NUMBER: 59
 HOST: David (IT)
 IMAGE: 2027-01-19_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #59. Open PowerShell as Administrator and run:
+(Get-CimInstance Win32_OperatingSystem `
+  -ComputerName PC01).LastBootUpTime
+
 FACEBOOK CAPTION:
-When did that remote PC last reboot?
+Fix #59: When did that remote PC last reboot?
 
 Ask the remote PC when it last started. No need to bother the user.
 
@@ -21,7 +27,7 @@ What's the longest uptime you've found on a remote PC? 👇 Follow for daily IT 
 #RemoteSupport #CIM #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-When did that remote PC last reboot?
+Fix #59: When did that remote PC last reboot?
 
 Ask the remote PC when it last started. No need to bother the user.
 

@@ -1,12 +1,15 @@
 TICKET CLOSED: IT MEMES - REEL - 2027-01-18 (Monday)
 POST TIME: 8:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer sam, rebuilt 2026-12-04
+STYLE: manga <NAME> vs. DAVID (tools/manga_factory.py + manga_data.py), customer tyler (cast bible), new format rebuilt 2026-12-18
 POSTING: Auto-post via Windsor (Claude scheduled job), Instagram create_video_post + Facebook create_reel
 VIDEO: 2027-01-18_reel.mp4 (1080x1920, about 11 s, original built-in sound: Ticket Closed intro/outro sting + effects)
 TITLE: The old meeting link
 
+PINNED COMMENT:
+How many old meeting links have you reused by accident?
+
 CAPTION (Facebook and Instagram):
-The link works fine. The meeting was last Tuesday. 📆
+TYLER vs. DAVID: The link works fine. The meeting was last Tuesday. 📆
 
 How many old meeting links have you reused by accident? 👇 Follow for daily IT memes!
 

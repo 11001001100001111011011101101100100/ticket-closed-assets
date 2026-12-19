@@ -1,12 +1,19 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-22 (Friday)
 POST TIME: 2:00 PM ET
 TITLE: UPDATE YOUR APPS WITH 1 COMMAND
+FIX NUMBER: 62
 HOST: David (IT)
 IMAGE: 2027-01-22_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #62. Open PowerShell and run:
+winget upgrade
+# List looks right? Update all
+winget upgrade --all
+
 FACEBOOK CAPTION:
-Update your apps with 1 command
+Fix #62: Update your apps with 1 command
 
 See what's out of date first. If the list looks right, update everything.
 
@@ -17,12 +24,12 @@ winget upgrade --all
 
 Heads up: Review the list first. Some apps close or restart during updates. Why it works: winget checks each installed app against its source. Ticket closed. (Resolution: apps updated.)
 
-winget upgrade --all: brave or reckless? 👇 Follow for daily IT memes!
+How many apps did your last winget upgrade --all update? 👇 Follow for daily IT memes!
 
 #Winget #Patching #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Update your apps with 1 command
+Fix #62: Update your apps with 1 command
 
 See what's out of date first. If the list looks right, update everything.
 
@@ -34,6 +41,6 @@ winget upgrade --all
 Heads up: Review the list first. Some apps close or restart during updates. Why it works: winget checks each installed app against its source. Ticket closed. (Resolution: apps updated.)
 Save this for the next time you need it.
 
-winget upgrade --all: brave or reckless? 👇 Follow for daily IT memes!
+How many apps did your last winget upgrade --all update? 👇 Follow for daily IT memes!
 
 #Winget #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

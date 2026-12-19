@@ -1,9 +1,12 @@
 TICKET CLOSED: IT MEMES - PHOTO MEME - 2027-01-22 (Friday)
 POST TIME: 12:00 PM ET
-STYLE: manga USER vs. IT, NEW noon format (tools/noon_factory.py + noon_data.py), customer brenda, built 2026-12-13
+STYLE: manga USER vs. IT, NEW noon format (tools/noon_factory.py + noon_data.py), customer brenda, built 2026-12-19
 TOPIC: One small 3 GB attachment
 POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
 IMAGE: 2027-01-22_meme.jpg (1080x1350, 4:5), PNG master 2027-01-22_meme.png
+
+PINNED COMMENT:
+What's the biggest attachment someone tried to email?
 
 CAPTION (Facebook and Instagram):
 Email is not a moving truck. 🚚

@@ -1,12 +1,17 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-17 (Sunday)
 POST TIME: 2:00 PM ET
 TITLE: UNDO A HARD-CODED DNS SETTING IN 1 LINE
+FIX NUMBER: 57
 HOST: David (IT)
 IMAGE: 2027-01-17_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #57. Open PowerShell as Administrator and run:
+Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ResetServerAddresses
+
 FACEBOOK CAPTION:
-Undo a hard-coded DNS setting in 1 line
+Fix #57: Undo a hard-coded DNS setting in 1 line
 
 Hard-coded DNS from an old fix? Put the adapter back to getting DNS automatically.
 
@@ -15,12 +20,12 @@ Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ResetServerAddresses
 
 Heads up: Don't use this on a PC that needs static DNS. Check the adapter name first. Why it works: it clears the manual servers so DHCP supplies them again. Ticket closed. (Resolution: DNS reset.)
 
-Ever found a PC still pointing at a DNS server that died years ago? 👇 Follow for daily IT memes!
+What's the oldest dead DNS server you've found a PC still pointing at? 👇 Follow for daily IT memes!
 
 #DNS #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Undo a hard-coded DNS setting in 1 line
+Fix #57: Undo a hard-coded DNS setting in 1 line
 
 Hard-coded DNS from an old fix? Put the adapter back to getting DNS automatically.
 
@@ -30,6 +35,6 @@ Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ResetServerAddresses
 Heads up: Don't use this on a PC that needs static DNS. Check the adapter name first. Why it works: it clears the manual servers so DHCP supplies them again. Ticket closed. (Resolution: DNS reset.)
 Save this for the next time you need it.
 
-Ever found a PC still pointing at a DNS server that died years ago? 👇 Follow for daily IT memes!
+What's the oldest dead DNS server you've found a PC still pointing at? 👇 Follow for daily IT memes!
 
 #DNS #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed
