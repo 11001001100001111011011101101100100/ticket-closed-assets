@@ -1,6 +1,6 @@
 """
 Ticket Closed: the closing-question rule for every caption (all four slots) and the Daily News caption order.
-Version 1.1 (12/19/2026; 1.0 12/19/2026).
+Version 1.2 (12/19/2026; 1.1, 1.0 12/19/2026).
 Python 3.8+ stdlib only. Imported by the data builders (noon_data, meme_data, manga_data, fix_data_new) and copied as
 a flag-only brand check into tc-content-check 1.5 (ticket-closed-ops). Never rewrites a caption.
 
@@ -40,6 +40,10 @@ golive.NEWS_ORDER_FIRST_DAY the FB and IG news captions run, one part per paragr
   6. Hashtags (unchanged).
   news_caption_problems(caption) -> [] when the order holds. It cannot judge the hook's tone or facts: the build job does.
   python3 -I tools/caption_rules.py news <file with one caption>      prints OK or the problems
+1.2 NEWS HASHTAGS (David, 12/19/2026): #Satire replaces #TechHumor in news captions and sits early in the hashtag line
+(first four tags, before any platform truncation). The tag count stays the same (a swap, not an addition); #ITLife stays.
+An FB caption that never had #TechHumor drops its last, least relevant tag to make room. #TechTok is added later by
+tiktok_news_row.py, unchanged.
 The on-image satire marks (card footer "Satire. Follow for daily IT news!") are not touched by this rule.
 """
 import re
@@ -134,6 +138,14 @@ def news_caption_problems(caption):
     if any(TXT_LABEL.match(ln) for ln in lines):
         out.append('a line starts with a capitals label and a colon (like "BREAKING:"): TicketPost reads that as the '
                    "end of the caption block, so reword it")
+    tags = re.findall(r"#\w+", lines[tag]) if tag is not None else []
+    if tag is not None:
+        if "#TechHumor" in tags:
+            out.append("#TechHumor must be swapped for #Satire in news captions")
+        if "#Satire" not in tags:
+            out.append("#Satire missing from the hashtags")
+        elif tags.index("#Satire") > 3:
+            out.append("#Satire must be one of the first four hashtags (before platform truncation)")
     if n == 1 and body and body[-1] != NEWS_DISCLOSURE:
         out.append("satire line must be its own line, right before the hashtags")
     vs = next((i for i, ln in enumerate(body) if VS_LINE.search(ln)), None)
