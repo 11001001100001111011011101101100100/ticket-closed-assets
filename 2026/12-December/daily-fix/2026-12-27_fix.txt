@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-27 (Sunday)
 POST TIME: 2:00 PM ET
 TITLE: FIND OUT WHAT KEEPS WAKING YOUR PC
+FIX NUMBER: 36
 HOST: David (IT)
 IMAGE: 2026-12-27_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #36. Open Command Prompt as Administrator and run:
+powercfg /requests
+powercfg /lastwake
+
 FACEBOOK CAPTION:
-Find out what keeps waking your PC
+Fix #36: Find out what keeps waking your PC
 
 Find out what is keeping it awake, and what woke it last.
 
@@ -21,7 +27,7 @@ What's the strangest thing you've caught waking a PC at night? 👇 Follow for d
 #Power #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Find out what keeps waking your PC
+Fix #36: Find out what keeps waking your PC
 
 Find out what is keeping it awake, and what woke it last.
 

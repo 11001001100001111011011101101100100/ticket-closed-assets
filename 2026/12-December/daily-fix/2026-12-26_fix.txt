@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-26 (Saturday)
 POST TIME: 2:00 PM ET
 TITLE: YOUR EXACT WINDOWS BUILD IN 1 LINE
+FIX NUMBER: 35
 HOST: David (IT)
 IMAGE: 2026-12-26_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #35. Open PowerShell and run:
+Get-ComputerInfo |
+  Select-Object WindowsProductName, WindowsVersion, OsBuildNumber
+
 FACEBOOK CAPTION:
-Your exact Windows build in 1 line
+Fix #35: Your exact Windows build in 1 line
 
 Don't guess the version. Ask Windows for the edition, version and build number in one go.
 
@@ -16,12 +22,12 @@ Get-ComputerInfo |
 
 Heads up: Get-ComputerInfo can take ten seconds the first time you run it. Why it works: the build number is what update and support pages ask for. Ticket closed. (Resolution: version known.)
 
-winver, Settings or PowerShell: how do you check the Windows version? 👇 Follow for daily IT memes!
+What's the oldest Windows version you've found still running at work? 👇 Follow for daily IT memes!
 
 #Windows11 #Inventory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Your exact Windows build in 1 line
+Fix #35: Your exact Windows build in 1 line
 
 Don't guess the version. Ask Windows for the edition, version and build number in one go.
 
@@ -32,6 +38,6 @@ Get-ComputerInfo |
 Heads up: Get-ComputerInfo can take ten seconds the first time you run it. Why it works: the build number is what update and support pages ask for. Ticket closed. (Resolution: version known.)
 Save this for the next time you need it.
 
-winver, Settings or PowerShell: how do you check the Windows version? 👇 Follow for daily IT memes!
+What's the oldest Windows version you've found still running at work? 👇 Follow for daily IT memes!
 
 #Windows11 #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

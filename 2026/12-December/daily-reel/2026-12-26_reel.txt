@@ -1,12 +1,15 @@
 TICKET CLOSED: IT MEMES - REEL - 2026-12-26 (Saturday)
 POST TIME: 8:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer brenda, rebuilt 2026-12-04
+STYLE: manga <NAME> vs. DAVID (tools/manga_factory.py + manga_data.py), customer brenda (cast bible), new format rebuilt 2026-12-18
 POSTING: Auto-post via Windsor (Claude scheduled job), Instagram create_video_post + Facebook create_reel
 VIDEO: 2026-12-26_reel.mp4 (1080x1920, about 11 s, original built-in sound: Ticket Closed intro/outro sting + effects)
 TITLE: First day back
 
+PINNED COMMENT:
+How many password resets did your first day back bring?
+
 CAPTION (Facebook and Instagram):
-Password reset 1 of 37. Pour the coffee. ☕
+BRENDA vs. DAVID: Password reset 1 of 37. Pour the coffee. ☕
 
 How many password resets did your first day back bring? 👇 Follow for daily IT memes!
 

@@ -1,12 +1,20 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-01 (Friday)
 POST TIME: 2:00 PM ET
 TITLE: FREE SPACE ON EVERY DRIVE AT ONCE
+FIX NUMBER: 41
 HOST: David (IT)
 IMAGE: 2027-01-01_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #41. Open PowerShell and run:
+Get-PSDrive -PSProvider FileSystem |
+  Select-Object Name,
+  @{n='UsedGB'; e={[math]::Round($_.Used/1GB,1)}},
+  @{n='FreeGB'; e={[math]::Round($_.Free/1GB,1)}}
+
 FACEBOOK CAPTION:
-Free space on every drive at once
+Fix #41: Free space on every drive at once
 
 New year, check the disk before it checks you. Free and used space per drive.
 
@@ -18,12 +26,12 @@ Get-PSDrive -PSProvider FileSystem |
 
 Heads up: Network drives can show blank values. Look at the local ones. Why it works: it reads the drive's used and free bytes and converts them to GB. Ticket closed. (Resolution: space known.)
 
-What's your lowest-free-space warning threshold? 👇 Follow for daily IT memes!
+What's the least free space you've found on a C drive? 👇 Follow for daily IT memes!
 
 #DiskSpace #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Free space on every drive at once
+Fix #41: Free space on every drive at once
 
 New year, check the disk before it checks you. Free and used space per drive.
 
@@ -36,6 +44,6 @@ Get-PSDrive -PSProvider FileSystem |
 Heads up: Network drives can show blank values. Look at the local ones. Why it works: it reads the drive's used and free bytes and converts them to GB. Ticket closed. (Resolution: space known.)
 Save this for the next time you need it.
 
-What's your lowest-free-space warning threshold? 👇 Follow for daily IT memes!
+What's the least free space you've found on a C drive? 👇 Follow for daily IT memes!
 
 #DiskSpace #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-30 (Wednesday)
 POST TIME: 2:00 PM ET
 TITLE: SEE YOUR LAST 10 UPDATES IN 5 SECONDS
+FIX NUMBER: 39
 HOST: David (IT)
 IMAGE: 2026-12-30_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #39. Open PowerShell and run:
+Get-HotFix | Sort-Object InstalledOn -Descending |
+  Select-Object -First 10 HotFixID, InstalledOn
+
 FACEBOOK CAPTION:
-See your last 10 updates in 5 seconds
+Fix #39: See your last 10 updates in 5 seconds
 
 Year-end audit. List the ten most recent updates and when each one landed.
 
@@ -16,12 +22,12 @@ Get-HotFix | Sort-Object InstalledOn -Descending |
 
 Heads up: Not every update type shows up here. Check Update history for the full list. Why it works: it reads the installed update log, newest first. Ticket closed. (Resolution: patches listed.)
 
-How do you check which updates a PC actually has? 👇 Follow for daily IT memes!
+How many updates was the last PC you checked missing? 👇 Follow for daily IT memes!
 
 #Patching #Audit #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-See your last 10 updates in 5 seconds
+Fix #39: See your last 10 updates in 5 seconds
 
 Year-end audit. List the ten most recent updates and when each one landed.
 
@@ -32,6 +38,6 @@ Get-HotFix | Sort-Object InstalledOn -Descending |
 Heads up: Not every update type shows up here. Check Update history for the full list. Why it works: it reads the installed update log, newest first. Ticket closed. (Resolution: patches listed.)
 Save this for the next time you need it.
 
-How do you check which updates a PC actually has? 👇 Follow for daily IT memes!
+How many updates was the last PC you checked missing? 👇 Follow for daily IT memes!
 
 #Patching #Audit #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

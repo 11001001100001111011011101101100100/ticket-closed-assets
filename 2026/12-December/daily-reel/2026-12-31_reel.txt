@@ -1,12 +1,15 @@
 TICKET CLOSED: IT MEMES - REEL - 2026-12-31 (Thursday)
 POST TIME: 8:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer chad, rebuilt 2026-12-04
+STYLE: manga <NAME> vs. DAVID (tools/manga_factory.py + manga_data.py), customer sam (cast bible), new format rebuilt 2026-12-18
 POSTING: Auto-post via Windsor (Claude scheduled job), Instagram create_video_post + Facebook create_reel
 VIDEO: 2026-12-31_reel.mp4 (1080x1920, about 11 s, original built-in sound: Ticket Closed intro/outro sting + effects)
 TITLE: Zero tickets by midnight
 
+PINNED COMMENT:
+How many tickets are you taking into the new year?
+
 CAPTION (Facebook and Instagram):
-Three tickets left at 11:59 PM. One is a printer. 🖨️
+SAM vs. DAVID: Three tickets left at 11:59 PM. One is a printer. 🖨️
 
 How many tickets are you taking into the new year? 👇 Follow for daily IT memes!
 

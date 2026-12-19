@@ -1,12 +1,17 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-28 (Monday)
 POST TIME: 2:00 PM ET
 TITLE: REALLY ACTIVATED? 1 COMMAND TELLS YOU.
+FIX NUMBER: 37
 HOST: David (IT)
 IMAGE: 2026-12-28_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #37. Open Command Prompt and run:
+cscript //nologo %windir%\system32\slmgr.vbs /xpr
+
 FACEBOOK CAPTION:
-Really activated? 1 command tells you.
+Fix #37: Really activated? 1 command tells you.
 
 Skip the settings maze. One command reports the activation status and expiry.
 
@@ -15,12 +20,12 @@ cscript //nologo %windir%\system32\slmgr.vbs /xpr
 
 Heads up: Volume-licensed PCs may show an expiry date. That is normal for KMS. Why it works: slmgr reads the license state straight from Windows. Ticket closed. (Resolution: activation checked.)
 
-Ever found an "activated" PC that wasn't? 👇 Follow for daily IT memes!
+What gave it away the last time a PC wasn't really activated? 👇 Follow for daily IT memes!
 
 #Licensing #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Really activated? 1 command tells you.
+Fix #37: Really activated? 1 command tells you.
 
 Skip the settings maze. One command reports the activation status and expiry.
 
@@ -30,6 +35,6 @@ cscript //nologo %windir%\system32\slmgr.vbs /xpr
 Heads up: Volume-licensed PCs may show an expiry date. That is normal for KMS. Why it works: slmgr reads the license state straight from Windows. Ticket closed. (Resolution: activation checked.)
 Save this for the next time you need it.
 
-Ever found an "activated" PC that wasn't? 👇 Follow for daily IT memes!
+What gave it away the last time a PC wasn't really activated? 👇 Follow for daily IT memes!
 
 #Licensing #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed
