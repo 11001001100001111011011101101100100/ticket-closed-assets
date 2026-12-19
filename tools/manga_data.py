@@ -4,7 +4,10 @@ res (resolution, printed after "Ticket closed. "), sfx (corner text, optional), 
 stamp (small text in the TICKET CLOSED stamp). title and q (Reel end-card question) come from meme_data.py for Dec 20 on.
 Captions are NOT here: they stay in each day's _meme.txt / _reel.txt (unchanged from the original schedule).
 q (12/19/2026): from golive.FIRST_NEW_DAY["reel"] on, a lived moment or a number from the viewer's own experience; no
-preference/choice or yes/no questions (tools/caption_rules.py; _fill() raises on a new-format entry that breaks it)."""
+preference/choice or yes/no questions (tools/caption_rules.py; _fill() raises on a new-format entry that breaks it).
+customer (12/19/2026): from golive.FIRST_NEW_DAY["reel"] on, the customer comes from tools/cast_bible.py by ticket
+type: write customer="auto" (resolved from title + user + thought) or the same key cast_bible.pick() gives; any
+other key raises in _fill()."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from caption_rules import require_ok  # noqa: E402
@@ -208,11 +211,24 @@ _RAW = [
     E("2027-01-31", "chad", "January was quiet, right?",
       "I haven't checked the ticket count. I'm not going to.",
       "(Resolution: dashboard left closed.)", "JAN 31", None, "DON'T LOOK"),
-    E("2027-02-01", "sam", "Can I get admin rights? I just need to install one thing.",
+    E("2027-02-01", "auto", "Can I get admin rights? I just need to install one thing.",
       "Translation: a free PDF tool, three toolbars, and something that mines crypto.",
       "(Resolution: request denied. IT installed the approved tool.)", "ADMIN?!", None, "DENIED",
       "Admin rights, please?", "What's the funniest reason someone asked you for admin rights?"),
 ]
+
+
+def _cast(e):
+    """12/19/2026: new-format Reels take the customer from the cast bible by ticket type."""
+    from golive import is_new
+    import cast_bible as cb
+    if e["customer"] == "auto" or is_new("reel", e["date"]):
+        want = cb.pick(" ".join(x for x in (e.get("title"), e["user"], e["thought"]) if x))
+        if e["customer"] == "auto":
+            e["customer"] = want
+        elif e["customer"] != want:
+            raise ValueError(f"reel {e['date']}: customer {e['customer']!r}, but the cast bible gives {want!r} for "
+                             f"this ticket type (use customer=\"auto\")")
 
 
 def _fill():
@@ -226,6 +242,7 @@ def _fill():
         e["stamp"] = e["stamp"].upper()
         assert e["title"] and e["q"], e["date"]
         require_ok("reel", e["date"], e["q"])
+        _cast(e)
         assert len(e["user"]) <= 75 and len(e["thought"]) <= 95, (e["date"], len(e["user"]), len(e["thought"]))
         out.append(e)
     return out
