@@ -1,6 +1,11 @@
 """
 Ticket Closed: turn a Fix of the Day card (1080x1350 JPG) into a vertical video for TikTok, Reels and Shorts.
-Version 1.1 (12/12/2026). Python 3.8+ with Pillow, plus ffmpeg on PATH (both free). numpy only for the sound.
+Version 1.2 (12/19/2026; 1.1 12/12/2026). Python 3.8+ with Pillow, plus ffmpeg on PATH (both free). numpy only for the
+sound.
+1.2 (engagement item 3): with --loop (or automatically when the txt has a "FIX NUMBER:" line, which only new-format
+     fixes get), the video ends on its opening frame (the card, no zoom) with "Fix #N", the command large and
+     "Save this for the next ticket" added (loop_frame.py), held 1 s, then stops so playback loops to frame one.
+     The total is --seconds + 1 s. --no-loop forces the 1.1 ending.
 1.1: two scenes. Scene 1 shows the card nearly full width (3 s). Scene 2 redraws the commands large in a
      code panel so they read on a phone. 1.0 shrank the whole card to 720 px and the code was too small.
 
@@ -11,7 +16,7 @@ the FACEBOOK CAPTION block, plus the "Heads up:" sentence. No .txt or no command
 Sound: the Ticket Closed intro and outro stings from reel_audio.py (original, synthesized, nothing to license).
 If reel_audio.py or numpy is missing, the video gets a silent track instead.
 
-  python fix_to_video.py <card.jpg> <out.mp4> [--seconds 12] [--txt card.txt]
+  python fix_to_video.py <card.jpg> <out.mp4> [--seconds 12] [--txt card.txt] [--loop | --no-loop] [--fix-no N]
 
 Read-only on the card and txt; writes only <out.mp4> (and a temp folder it deletes).
 """
@@ -126,6 +131,16 @@ def draw_code_line(d, x, y, s, f, first_line):
             col = CODE_FG
         d.text((x, y), p, font=f, fill=col)
         x += d.textlength(p, font=f)
+
+
+def fix_number(path):
+    """1.2: N from the txt's "FIX NUMBER: N" line (new-format fixes only), else None."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            m = re.search(r"^FIX NUMBER:\s*(\d+)\s*$", fh.read(), re.M)
+    except OSError:
+        return None
+    return int(m.group(1)) if m else None
 
 
 def parse_txt(path):
@@ -267,6 +282,9 @@ def main():
     ap.add_argument("--seconds", type=float, default=12.0)
     ap.add_argument("--txt", help="fix .txt with the commands (default: card path with .txt)")
     ap.add_argument("--title", help=argparse.SUPPRESS)   # kept so 1.0 command lines still run
+    ap.add_argument("--loop", dest="loop", action="store_true", default=None, help="1.2 loop end frame (held 1 s)")
+    ap.add_argument("--no-loop", dest="loop", action="store_false", help="1.1 ending")
+    ap.add_argument("--fix-no", type=int, help="Fix number for the end frame (default: the txt's FIX NUMBER line)")
     a = ap.parse_args()
     if not 3 <= a.seconds <= 90:
         sys.exit("--seconds must be 3 to 90 (TikTok needs 3+, a Facebook Reel allows up to 90)")
@@ -275,19 +293,32 @@ def main():
     ff = shutil.which("ffmpeg")
     if not ff:
         sys.exit("ffmpeg not found on PATH (Windows: winget install Gyan.FFmpeg, or the portable zip from gyan.dev)")
-    info = parse_txt(a.txt or os.path.splitext(a.card)[0] + ".txt")
+    txt = a.txt or os.path.splitext(a.card)[0] + ".txt"
+    info = parse_txt(txt)
     two = info is not None and a.seconds >= SCENE1 + 3
+    num = a.fix_no or fix_number(txt)
+    loop = a.loop if a.loop is not None else num is not None
+    hold = 0.0
     tmp = tempfile.mkdtemp(prefix="tc_fixvid_")
     try:
-        p1, p2, wav = (os.path.join(tmp, n) for n in ("card.png", "code.png", "audio.wav"))
+        p1, p2, p3, wav = (os.path.join(tmp, n) for n in ("card.png", "code.png", "hold.png", "audio.wav"))
         build_card_frame(a.card, p1)
         size = build_code_frame(info, p2) if two else None
+        if loop:   # 1.2: opening frame + Fix #N + the command + save line
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import loop_frame as lf
+            cmds = info[2] if info else []
+            lf.with_fix_action(Image.open(p1).convert("RGB"), f"Fix #{num}" if num else "", cmds).save(p3)
+            hold = lf.HOLD
+        body = a.seconds
+        a.seconds = body + hold
         has_audio = build_audio(a.seconds, wav)
         n = int(round(a.seconds * FPS))
         cmd = [ff, "-hide_banner", "-loglevel", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", p1]
+        nb = int(round(body * FPS))          # frames before the hold (the 1.1 video)
         if two:
             n1 = int(round((SCENE1 + FADE) * FPS))
-            n2 = n - int(round(SCENE1 * FPS))
+            n2 = nb - int(round(SCENE1 * FPS))
             cmd += ["-loop", "1", "-framerate", str(FPS), "-i", p2]
             ai = 2
             fc = (zoom("0:v", "a", n1, 0.03) + ";" + zoom("1:v", "b", n2, 0.02) + ";"
@@ -295,7 +326,15 @@ def main():
                   f"[a2][b2]xfade=transition=fade:duration={FADE}:offset={SCENE1},format=yuv420p[v]")
         else:
             ai = 1
-            fc = zoom("0:v", "v", n, 0.04)
+            fc = zoom("0:v", "v", nb, 0.04)
+        if loop:   # crossfade (not to black) into the held opening frame, then stop
+            cmd += ["-loop", "1", "-framerate", str(FPS), "-i", p3]
+            hi = ai
+            ai += 1
+            nh = n - nb + int(round(FADE * FPS))
+            fc = (fc.rsplit("[v]", 1)[0] + "[pre];"
+                  f"[{hi}:v]format=yuv420p,setsar=1,trim=end_frame={nh}[h];"
+                  f"[pre][h]xfade=transition=fade:duration={FADE}:offset={body - FADE:.3f},format=yuv420p[v]")
         cmd += ["-i", wav] if has_audio else ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
         cmd += ["-filter_complex", fc, "-map", "[v]", "-map", f"{ai}:a", "-frames:v", str(n), "-t", f"{a.seconds:.3f}",
                 "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "20", "-r", str(FPS),
@@ -303,6 +342,8 @@ def main():
                 "-movflags", "+faststart", a.out]
         subprocess.run(cmd, check=True)
         note = f"card {SCENE1:g} s + commands at {size}px" if two else "card only (no command block found)"
+        if loop:
+            note += f", loop end frame {hold:g} s" + (f" (Fix #{num})" if num else "")
         print(f"OK {a.out} ({W}x{H}, {a.seconds:g} s, {note}, {'stings' if has_audio else 'silent'})")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

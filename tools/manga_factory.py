@@ -9,6 +9,9 @@ Reel: panels wipe in one by one, stamp lands, then the question + follow end car
 2026-12-13 (v1.1): character names in place of USER / IT (David's ask): header "BRENDA vs. DAVID", caption
 "WHAT BRENDA SAYS". Name = entry "name" if given, else the customer key in capitals. build_reel(tag_when="TODAY'S")
 turns a noon entry into a 1080x1920 video with the same timing and sound as the 8 PM Reel.
+2026-12-19 (v1.2, engagement item 3): new-format videos (golive.is_new, 2027-02-01 on, or loop=True) end on the
+opening frame (stage 0) with the closing question added (loop_frame.py), held 1 s, then stop so playback loops to
+frame one. The separate question end card is gone for those. Older dates build exactly as before (loop=False).
 
 Characters: <key>_character.png (white background) in char_dir: david, brenda, chad, gloria, pat, sam, tyler.
 Data: manga_data.py (one entry per day = Reel; also the noon meme before 2026-12-10). Noon memes from 2026-12-10: noon_factory.py. Run: python manga_factory.py <repo_root> <char_dir> [YYYY-MM-DD ...]
@@ -355,8 +358,11 @@ def build_meme(e, out_png, out_jpg, char_dir, logo):
     img.save(out_jpg, quality=92, optimize=True)
 
 
-def build_reel(e, out_mp4, char_dir, logo, tag_when=None):
+def build_reel(e, out_mp4, char_dir, logo, tag_when=None, loop=None):
     import reel_audio as ra
+    if loop is None:   # v1.2: new-format dates end on the opening frame + question (loop_frame.py)
+        from golive import is_new
+        loop = bool(e.get("date")) and is_new("meme" if tag_when == "TODAY'S" else "reel", e["date"])
     L = LAYOUTS["reel"]
     tmp = tempfile.mkdtemp(prefix="manga_")
     try:
@@ -364,19 +370,30 @@ def build_reel(e, out_mp4, char_dir, logo, tag_when=None):
         frames = []
         for st in range(4):
             p = os.path.join(tmp, f"s{st}.png"); render(L, e, st, cust, dav, logo, tag_when).save(p); frames.append(p)
-        p = os.path.join(tmp, "s4.png"); end_card(e, logo).save(p); frames.append(p)
-        total = sum(DURS) + FADE
-        t1, t2, t3, t4 = DURS[0], sum(DURS[:2]), sum(DURS[:3]), sum(DURS[:4])
+        p = os.path.join(tmp, "s4.png")
+        if loop:
+            import loop_frame as lf
+            lf.with_action(Image.open(frames[0]).convert("RGB"), e["q"]).save(p)
+            DURS_ = DURS[:4] + [lf.HOLD]   # 1 s hold replaces the 2.4 s end card
+        else:
+            end_card(e, logo).save(p)
+            DURS_ = DURS
+        frames.append(p)
+        total = sum(DURS_) + FADE
+        t1, t2, t3, t4 = DURS_[0], sum(DURS_[:2]), sum(DURS_[:3]), sum(DURS_[:4])
         wav = os.path.join(tmp, "a.wav")
-        ra.save(wav, ra.reel_mix(total, panel_times=(t1, t2), stamp_at=t3 - 0.1, end_at=t4,
+        end_at = t4
+        if loop:   # the whole outro sting ends on the last frame (the 1 s hold is shorter than the sting)
+            end_at = max(t3 + 0.3, total - len(ra.outro_sting()) / ra.SR - 0.05)
+        ra.save(wav, ra.reel_mix(total, panel_times=(t1, t2), stamp_at=t3 - 0.1, end_at=end_at,
                                  tick_span=(t1 + 0.3, t2 - 0.1) if e.get("clock") else None))
         args = ["ffmpeg", "-v", "error", "-y"]
-        for f, t in zip(frames, DURS):
+        for f, t in zip(frames, DURS_):
             args += ["-loop", "1", "-framerate", "30", "-t", str(t + FADE), "-i", f]
         args += ["-i", wav]
         chain, last, off = [], "[0:v]", 0.0
         for i in range(1, len(frames)):
-            off += DURS[i - 1]
+            off += DURS_[i - 1]
             chain.append(f"{last}[{i}:v]xfade=transition={'wipedown' if i in (1, 2) else 'fade'}:duration={FADE}:offset={off:.2f}[v{i}]")
             last = f"[v{i}]"
         args += ["-filter_complex", ";".join(chain) + f";{last}format=yuv420p[out]", "-map", "[out]", "-map", f"{len(frames)}:a",

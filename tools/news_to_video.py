@@ -1,5 +1,5 @@
 """
-Ticket Closed: Daily News card as a vertical video (TikTok, Instagram Reel, Facebook Reel). Version 1.0 (12/13/2026).
+Ticket Closed: Daily News card as a vertical video (TikTok, Instagram Reel, Facebook Reel). Version 1.1 (12/19/2026; 1.0 12/13/2026).
 Same look as the TikTok Fix videos (card nearly full width on navy with the blue-to-green bars) and the same
 timing and sound as the 8 PM Reels: headline first, then the customer panel wipes in, then David's panel, then
 the expert reaction and the TICKET CLOSED stamp land, then the question end card.
@@ -11,6 +11,9 @@ Needs Pillow, numpy and ffmpeg (same as manga_factory.py). Reads the entry; writ
 
 entry.json = the same keys news_manga.py uses, plus an optional "q" (the end-card question, for example the
 caption's question). Without "q" the end card asks "Did this one hit your desk?".
+1.1 (12/19/2026, engagement item 3): new-format days (entry "date" YYYY-MM-DD on or after golive news day 2026-12-20,
+or "loop": true) end on the opening frame (headline + empty panels) with the one-line fact added (entry "fact", else
+"sub"), held 1 s, then stop so playback loops to frame one. No question end card for those. "loop": false keeps 1.0.
 """
 import json, os, shutil, subprocess, sys, tempfile
 
@@ -63,19 +66,30 @@ def build(tools_dir, char_dir, logo_path, e, out_mp4):
             frame_with_card(nm.render(mf, e, char_dir, logo, st)).save(p)
             frames.append(p)
         p = os.path.join(tmp, "s4.png")
-        mf.end_card(dict(q=e.get("q") or DEFAULT_Q), logo).save(p)
+        loop = e.get("loop")
+        if loop is None:
+            from golive import is_new
+            loop = bool(e.get("date")) and is_new("news", str(e["date"]))
+        if loop:   # 1.1: opening frame + the one-line fact, held 1 s, no end card
+            import loop_frame as lf
+            lf.with_action(Image.open(frames[0]).convert("RGB"), e.get("fact") or e["sub"]).save(p)
+            durs = DURS[:4] + [lf.HOLD]
+        else:
+            mf.end_card(dict(q=e.get("q") or DEFAULT_Q), logo).save(p)
+            durs = DURS
         frames.append(p)
-        total = sum(DURS) + FADE
-        t1, t2, t3, t4 = DURS[0], sum(DURS[:2]), sum(DURS[:3]), sum(DURS[:4])
+        total = sum(durs) + FADE
+        t1, t2, t3, t4 = durs[0], sum(durs[:2]), sum(durs[:3]), sum(durs[:4])
+        end_at = max(t3 + 0.3, total - len(ra.outro_sting()) / ra.SR - 0.05) if loop else t4
         wav = os.path.join(tmp, "a.wav")
-        ra.save(wav, ra.reel_mix(total, panel_times=(t1, t2), stamp_at=t3 - 0.1, end_at=t4))
+        ra.save(wav, ra.reel_mix(total, panel_times=(t1, t2), stamp_at=t3 - 0.1, end_at=end_at))
         args = ["ffmpeg", "-v", "error", "-y"]
-        for f, t in zip(frames, DURS):
+        for f, t in zip(frames, durs):
             args += ["-loop", "1", "-framerate", str(FPS), "-t", str(t + FADE), "-i", f]
         args += ["-i", wav]
         chain, last, off = [], "[0:v]", 0.0
         for i in range(1, len(frames)):
-            off += DURS[i - 1]
+            off += durs[i - 1]
             tr = "wipedown" if i in (1, 2) else "fade"
             chain.append(f"{last}[{i}:v]xfade=transition={tr}:duration={FADE}:offset={off:.2f}[v{i}]")
             last = f"[v{i}]"
