@@ -121,7 +121,7 @@ NEWS_AFTER = ("An Edge update broke inbound Zoom Contact Center calls. The fix w
               "TYLER vs. DAVID. From Dec 15, some Windows users of Zoom Contact Center could not accept inbound calls. "
               "David: \"Tyler, Edge WebView2 broke it. Install 159.0.4402.70.\" Ticket closed.\n\n"
               "How many calls has a bad update made you miss?\nFollow for daily IT memes!\n\n"
-              "Satire from Ticket Closed: Daily News.\n\n#TicketClosed #ITMemes #Zoom #MicrosoftEdge #HelpDesk #Windows")
+              "Satire from Ticket Closed: Daily News.\n\n#TicketClosed #ITMemes #Satire #Zoom #MicrosoftEdge #HelpDesk")
 ok(cr.news_caption_problems(NEWS_AFTER) == [], f"news: new order passes {cr.news_caption_problems(NEWS_AFTER)}")
 old_path = os.path.join(ROOT, "2026/12-December/daily-news/2026-12-19_news.txt")
 if os.path.isfile(old_path):
@@ -141,6 +141,7 @@ news_txt = ("DATE: 2026-12-20\nHEADLINE: TEST\n\nPINNED COMMENT:\nFixed in 159.0
 caps = tp.parse_txt_captions(news_txt)
 ok(caps.get("facebook") == NEWS_AFTER and caps.get("instagram") == NEWS_AFTER + " #ITSupport #SysAdmin",
    "news: TicketPost reads both captions whole (hook first, satire line before the hashtags)")
+ok(any("#Satire missing" in x for x in cr.news_caption_problems(NEWS_AFTER.replace("#Satire ", ""))), "news: missing #Satire flagged")
 ok(any("TicketPost" in x for x in cr.news_caption_problems("BREAKING: " + NEWS_AFTER)),
    "news: a hook that starts 'BREAKING:' is flagged (TicketPost would cut the caption there)")
 tt = tnr.tiktok_caption(tnr.ig_caption(news_txt))
