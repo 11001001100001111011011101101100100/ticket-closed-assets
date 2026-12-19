@@ -56,7 +56,7 @@ def tiktok_caption(slot, txt):
     parts.append("Follow for a daily IT fix." if slot == "Fix of the Day" else "Follow for daily IT memes.")
     tags = list(TT_TAGS[slot])
     if slot == "Fix of the Day":  # first hashtag of the source caption is the fix's topic (#Winsock, #DiskSpace...)
-        topic = re.findall(r"#\w+", src)
+        topic = re.findall(r"#[A-Za-z]\w*", src)   # 12/19/2026: skip "Fix #72" (a number, not a tag)
         if topic and topic[0] not in tags:
             tags.insert(1, topic[0])
     parts.append(" ".join(tags[:5]))

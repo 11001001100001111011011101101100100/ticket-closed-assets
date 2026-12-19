@@ -2,12 +2,14 @@
 For each fix in the date range: rewrites the TITLE line and the FACEBOOK / INSTAGRAM caption blocks of
 <year>/<MM-Month>/daily-fix/<date>_fix.txt, and the Facebook/Instagram caption columns of that day's
 "Fix of the Day" row in the month schedule.csv. Status and Notes columns are kept. Rows already marked POSTED are skipped.
+12/19/2026: on new-format fixes (golive.is_new, 2027-02-01 on) also writes a "FIX NUMBER: N" line after TITLE
+(from fix_numbers.py); older txt files are unchanged.
 Run from the repo root: python tools/fix_update_records.py . 2026-12-11 2027-01-31
 Then rebuild the cards: python tools/fix_manga.py . <char_dir> <dates...>"""
 import calendar, csv, datetime, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fix_data import FIXES, caption, title
+from fix_data import FIXES, caption, title, shown_number
 from fix_data_new import FIXES_NEW
 
 
@@ -19,6 +21,13 @@ def month_dir(root, iso):
 def update_txt(path, f):
     s = open(path, encoding="utf-8").read()
     s = re.sub(r"^TITLE: .*$", lambda m: "TITLE: " + title(f), s, count=1, flags=re.M)
+    num = shown_number(f)
+    if num:
+        line = "FIX NUMBER: " + num.split("#")[1]
+        if re.search(r"^FIX NUMBER: .*$", s, re.M):
+            s = re.sub(r"^FIX NUMBER: .*$", line, s, count=1, flags=re.M)
+        else:
+            s = re.sub(r"^(TITLE: .*)$", lambda m: m.group(1) + "\n" + line, s, count=1, flags=re.M)
     head, sep, _ = s.partition("FACEBOOK CAPTION:\n")
     if not sep:
         raise ValueError(f"no FACEBOOK CAPTION block in {path}")

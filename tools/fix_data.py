@@ -1,7 +1,9 @@
 """Fix of the Day: Nov 22 2026 to Jan 31 2027, posted 2 PM ET. Edit here, then run build_month_tree.py.
 Each entry needs q= (the comment question). caption() adds it plus "Follow for daily IT memes!" (fixed 2026-12-07).
 Optional hook= (added 2026-12-10, Dec 11 on): short curiosity-gap title. It is the card's manga shout (upper case),
-the TITLE line and the first line of both captions. problem= stays as the plain problem statement (fallback title)."""
+the TITLE line and the first line of both captions. problem= stays as the plain problem statement (fallback title).
+Fix #N (12/19/2026): numbers live in fix_numbers.py (single source of truth). On new-format dates
+(golive.is_new("fix", date), 2027-02-01 on) caption() starts with "Fix #N: <hook>"; older dates are unchanged."""
 PS = "Open PowerShell as Administrator and run:"
 PSU = "Open PowerShell and run:"
 CMD = "Open Command Prompt as Administrator and run:"
@@ -240,6 +242,15 @@ def title(f):
     return f["hook"].upper() if f.get("hook") else f["problem"]
 
 
+def shown_number(f):
+    """'Fix #N' when this fix is built in the new format and has a number, else ''."""
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from golive import is_new
+    from fix_numbers import label
+    return label(f["date"]) if is_new("fix", f["date"]) else ""
+
+
 def caption(f, ig=False):
     """Caption = fix + Heads up/Why/Resolution, then a comment question + follow CTA, then hashtags.
     Every fix carries its own q= question; DEFAULT_Q is only a fallback for new entries missing one."""
@@ -247,6 +258,9 @@ def caption(f, ig=False):
     lead = f["david"]
     if f.get("hook"):
         lead = f["hook"].strip() + "\n\n" + lead
+    num = shown_number(f)
+    if num:   # 12/19/2026: "Fix #N: <hook>" as the first line on new-format fixes
+        lead = f"{num}: " + lead
     cap = f"{lead}\n\n{f['runin']}\n{code}\n\nHeads up: {f['warn']} Why it works: {f['why']} Ticket closed. (Resolution: {f['res']}.)"
     if ig:
         cap += "\nSave this for the next time you need it."

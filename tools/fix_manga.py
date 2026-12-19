@@ -5,6 +5,9 @@ navy halftone + speed lines; no user panel), admin + shell/PowerShell-version ba
 HEADS UP burst, why it works, green TICKET CLOSED stamp + "Ticket closed. (Resolution: ...)", footer.
 Reuses helpers from manga_factory.py and the highlighter from fix_card.py; content from fix_data.py + fix_data_new.py.
 
+12/19/2026: new-format fixes (golive.is_new("fix", date), 2027-02-01 on) get a "FIX #N" badge at the right of the red
+tag row (number from fix_numbers.py). Older cards are unchanged.
+
 Run: python fix_manga.py <repo_root> <char_dir> [YYYY-MM-DD ...]
   writes <repo>/<year>/<MM-Month>/daily-fix/<date>_fix.jpg. Captions (.txt) are not touched.
 """
@@ -15,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import manga_factory as mf
 import fix_card as fc
+from fix_data import shown_number
 
 W, H = 1080, 1350
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
@@ -116,8 +120,17 @@ def build(e, char_dir, logo, out_jpg):
     tag = "TODAY'S FIX: " + e["res"].upper()
     while d.textlength(tag, font=tf) > W - 90 and tf.size > 18:
         tf = mf.F(tf.size - 1)
+    num = shown_number(e)
+    if num:   # 12/19/2026: keep the tag clear of the FIX #N badge
+        nf = mf.F(30)
+        nw = d.textlength(num.upper(), font=nf) + 44
+        while d.textlength(tag, font=tf) > W - 130 - nw and tf.size > 18:
+            tf = mf.F(tf.size - 1)
     d.rectangle([0, 100, 40 + d.textlength(tag, font=tf) + 16, 100 + 26 + 28], fill=mf.RED)
     d.text((24, 114), tag, font=tf, fill="white")
+    if num:
+        d.rounded_rectangle([W - 30 - nw, 98, W - 30, 158], radius=12, fill=mf.GREEN, outline="white", width=3)
+        d.text((W - 30 - nw / 2, 128), num.upper(), font=nf, fill="white", anchor="mm")
     # ---- panel
     mask = Image.new("L", (W, H), 0)
     ImageDraw.Draw(mask).polygon(poly, fill=255)
