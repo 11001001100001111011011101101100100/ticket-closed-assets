@@ -1,6 +1,12 @@
 """Fix of the Day: Dec 22 2026 to Jan 31 2027 (41 entries). Appended to FIXES by build_month_tree.py. Each entry needs q= (comment question).
-Commands are standard Windows 10/11 + PowerShell 5.1/7 and were reviewed, not run on a live endpoint."""
-from fix_data import PS, PSU, CMD, CMDU
+Commands are standard Windows 10/11 + PowerShell 5.1/7 and were reviewed, not run on a live endpoint.
+q (12/19/2026): from golive.FIRST_NEW_DAY["fix"] on, q asks about a lived moment or a number from the viewer's own
+experience ("How many times this month has the spooler eaten a print job?"), never "which do you prefer", "A or B" or
+yes/no (tools/caption_rules.py; checked at import for new-format entries)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fix_data import PS, PSU, CMD, CMDU  # noqa: E402
+from caption_rules import require_ok  # noqa: E402
 
 FIXES_NEW = [
  dict(date="2026-12-22", hook="Find what's eating your CPU in 5 seconds", res="culprit found", q="What's the sneakiest process you've caught eating a CPU?", problem="WHAT IS EATING YOUR CPU?",
@@ -304,6 +310,8 @@ FIXES_NEW = [
   warn="Slow on big drives. Change *.xlsx to the type you need.",
   why="the filter matches the extension while it walks the folders.", tags="#Productivity #PowerShell"),
 ]
+for _f in FIXES_NEW:
+    require_ok("fix", _f["date"], _f.get("q", ""))
 
 if __name__ == "__main__":
     import datetime

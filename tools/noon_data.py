@@ -3,11 +3,18 @@ Fields: date, customer (brenda|chad|gloria|pat|sam|tyler), title (red tag), user
 res (printed after "Ticket closed. "), sfx (corner text), clock ((h, m) or None), stamp (small stamp text),
 hook (caption line 1), q (caption question), tags (exactly 5 hashtags), src (optional idea source).
 Rules: original wording; no real people or logos; David addresses customers by name, never Sir/Ma'am; no customer pronouns.
+q (12/19/2026): from golive.FIRST_NEW_DAY["meme"] on, q must ask about a lived moment or a number from the viewer's own
+experience, never a preference/choice or yes/no question (tools/caption_rules.py has the rule and good/bad examples;
+N() raises on a new-format entry that breaks it).
 Build: python tools/noon_factory.py <repo_root> <char_dir> [YYYY-MM-DD ...]"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from caption_rules import require_ok  # noqa: E402
 
 
 def N(date, customer, title, user, thought, res, sfx, stamp, hook, q, tags, clock=None, src=None):
     assert len(tags.split()) == 5, date
+    require_ok("meme", date, q)
     return dict(date=date, customer=customer, title=title, user=user, thought=thought, res=res, sfx=sfx, clock=clock,
                 stamp=stamp, hook=hook, q=q, tags=tags, src=src)
 

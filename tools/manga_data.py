@@ -2,7 +2,12 @@
 Fields: date, customer (brenda|chad|gloria|sam|tyler|pat), user (speech bubble), thought (David's thought bubble),
 res (resolution, printed after "Ticket closed. "), sfx (corner text, optional), clock ((h, m), optional),
 stamp (small text in the TICKET CLOSED stamp). title and q (Reel end-card question) come from meme_data.py for Dec 20 on.
-Captions are NOT here: they stay in each day's _meme.txt / _reel.txt (unchanged from the original schedule)."""
+Captions are NOT here: they stay in each day's _meme.txt / _reel.txt (unchanged from the original schedule).
+q (12/19/2026): from golive.FIRST_NEW_DAY["reel"] on, a lived moment or a number from the viewer's own experience; no
+preference/choice or yes/no questions (tools/caption_rules.py; _fill() raises on a new-format entry that breaks it)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from caption_rules import require_ok  # noqa: E402
 
 
 def E(date, customer, user, thought, res, sfx=None, clock=None, stamp="RESOLVED", title=None, q=None):
@@ -220,6 +225,7 @@ def _fill():
             e["q"] = e["q"] or by[e["date"]]["q"]
         e["stamp"] = e["stamp"].upper()
         assert e["title"] and e["q"], e["date"]
+        require_ok("reel", e["date"], e["q"])
         assert len(e["user"]) <= 75 and len(e["thought"]) <= 95, (e["date"], len(e["user"]), len(e["thought"]))
         out.append(e)
     return out

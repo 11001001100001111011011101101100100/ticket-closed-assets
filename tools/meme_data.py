@@ -1,6 +1,11 @@
 """Memes + Reels for Dec 20 2026 to Jan 31 2027. One entry = one 12 PM photo meme AND one 8 PM Reel (same text).
 Edit here, then run build_month_tree.py. Fields: date, header, l1/t1 (top box), l2/t2 (bottom box), c2 (orange|green),
-hook (caption line 1), q (comment-bait question, also the Reel end card), title (Reel title), tags (optional override)."""
+hook (caption line 1), q (comment-bait question, also the Reel end card), title (Reel title), tags (optional override).
+q (12/19/2026): from golive.FIRST_NEW_DAY on, a lived moment or a number from the viewer's own experience; no preference/
+choice or yes/no questions (tools/caption_rules.py; M() raises on a new-format entry that breaks it)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from caption_rules import require_ok  # noqa: E402
 
 TAGS = [
     "#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",
@@ -12,6 +17,7 @@ TAGS = [
 
 
 def M(date, header, l1, t1, l2, t2, hook, q, title, c2="orange", tags=None):
+    require_ok("meme", date, q)
     return dict(date=date, header=header, l1=l1, t1=t1, l2=l2, t2=t2, c2=c2, hook=hook, q=q, title=title, tags=tags)
 
 

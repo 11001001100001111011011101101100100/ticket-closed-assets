@@ -44,6 +44,13 @@ def frame_with_card(card):
 
 def build(tools_dir, char_dir, logo_path, e, out_mp4):
     sys.path.insert(0, tools_dir)
+    try:  # 12/19/2026: warn (never stop) when the end-card question breaks the lived-moment rule
+        from caption_rules import question_problems
+        bad = question_problems(e.get("q") or "")
+        if bad:
+            print(f"QUESTION CHECK: {'; '.join(bad)}: {e.get('q')!r} (see tools/caption_rules.py)", file=sys.stderr)
+    except ImportError:
+        pass
     import manga_factory as mf
     import news_manga as nm
     import reel_audio as ra
