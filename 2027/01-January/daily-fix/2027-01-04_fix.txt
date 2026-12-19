@@ -1,12 +1,17 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-04 (Monday)
 POST TIME: 2:00 PM ET
 TITLE: IS THAT PC EVEN ONLINE?
+FIX NUMBER: 44
 HOST: David (IT)
 IMAGE: 2027-01-04_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #44. Open PowerShell and run:
+Test-Connection PC01 -Count 2 -Quiet
+
 FACEBOOK CAPTION:
-Is that PC even online?
+Fix #44: Is that PC even online?
 
 First Monday back. Before you open a ticket, check whether the machine answers at all.
 
@@ -15,12 +20,12 @@ Test-Connection PC01 -Count 2 -Quiet
 
 Heads up: PC01 is an example. Firewalls can block pings, so False isn't proof it's off. Why it works: it sends two pings and returns True or False. Ticket closed. (Resolution: ping answered.)
 
-Ping first, or straight to remote in? 👇 Follow for daily IT memes!
+What's the longest you've waited on a ping that never answered? 👇 Follow for daily IT memes!
 
 #RemoteSupport #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Is that PC even online?
+Fix #44: Is that PC even online?
 
 First Monday back. Before you open a ticket, check whether the machine answers at all.
 
@@ -30,6 +35,6 @@ Test-Connection PC01 -Count 2 -Quiet
 Heads up: PC01 is an example. Firewalls can block pings, so False isn't proof it's off. Why it works: it sends two pings and returns True or False. Ticket closed. (Resolution: ping answered.)
 Save this for the next time you need it.
 
-Ping first, or straight to remote in? 👇 Follow for daily IT memes!
+What's the longest you've waited on a ping that never answered? 👇 Follow for daily IT memes!
 
 #RemoteSupport #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

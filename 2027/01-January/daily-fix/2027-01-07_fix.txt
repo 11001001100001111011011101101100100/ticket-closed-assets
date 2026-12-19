@@ -1,12 +1,17 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-07 (Thursday)
 POST TIME: 2:00 PM ET
 TITLE: ONE SITE BROKEN? CHECK THIS FILE.
+FIX NUMBER: 47
 HOST: David (IT)
 IMAGE: 2027-01-07_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #47. Open PowerShell and run:
+Get-Content "$env:SystemRoot\System32\drivers\etc\hosts"
+
 FACEBOOK CAPTION:
-One site broken? Check this file.
+Fix #47: One site broken? Check this file.
 
 One PC can't reach a site the others can? Check the hosts file for a leftover override.
 
@@ -15,12 +20,12 @@ Get-Content "$env:SystemRoot\System32\drivers\etc\hosts"
 
 Heads up: Lines starting with # are comments. Back up the file before you edit it as admin. Why it works: a hosts entry beats DNS, so one stale line can break one site. Ticket closed. (Resolution: hosts checked.)
 
-Ever found something weird in a hosts file? What was it? 👇 Follow for daily IT memes!
+What's the weirdest thing you've found in a hosts file? 👇 Follow for daily IT memes!
 
 #Networking #DNS #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-One site broken? Check this file.
+Fix #47: One site broken? Check this file.
 
 One PC can't reach a site the others can? Check the hosts file for a leftover override.
 
@@ -30,6 +35,6 @@ Get-Content "$env:SystemRoot\System32\drivers\etc\hosts"
 Heads up: Lines starting with # are comments. Back up the file before you edit it as admin. Why it works: a hosts entry beats DNS, so one stale line can break one site. Ticket closed. (Resolution: hosts checked.)
 Save this for the next time you need it.
 
-Ever found something weird in a hosts file? What was it? 👇 Follow for daily IT memes!
+What's the weirdest thing you've found in a hosts file? 👇 Follow for daily IT memes!
 
 #Networking #DNS #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

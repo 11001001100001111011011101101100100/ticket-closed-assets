@@ -1,12 +1,20 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-08 (Friday)
 POST TIME: 2:00 PM ET
 TITLE: THE PROXY SETTING THAT BREAKS BROWSING
+FIX NUMBER: 48
 HOST: David (IT)
 IMAGE: 2027-01-08_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #48. Open PowerShell and run:
+netsh winhttp show proxy
+$p = "HKCU:\Software\Microsoft\Windows\CurrentVersion"
+Get-ItemProperty "$p\Internet Settings" |
+  Select-Object ProxyEnable, ProxyServer
+
 FACEBOOK CAPTION:
-The proxy setting that breaks browsing
+Fix #48: The proxy setting that breaks browsing
 
 A forgotten proxy setting can break browsing and updates. Check both places.
 
@@ -18,12 +26,12 @@ Get-ItemProperty "$p\Internet Settings" |
 
 Heads up: ProxyEnable 1 means the user proxy is on. A work PC may need one on purpose. Why it works: WinHTTP and the user settings use different proxy values. Ticket closed. (Resolution: proxy found.)
 
-Has a leftover proxy setting ever wasted your afternoon? 👇 Follow for daily IT memes!
+How long did the last leftover proxy setting take you to find? 👇 Follow for daily IT memes!
 
 #Networking #Proxy #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-The proxy setting that breaks browsing
+Fix #48: The proxy setting that breaks browsing
 
 A forgotten proxy setting can break browsing and updates. Check both places.
 
@@ -36,6 +44,6 @@ Get-ItemProperty "$p\Internet Settings" |
 Heads up: ProxyEnable 1 means the user proxy is on. A work PC may need one on purpose. Why it works: WinHTTP and the user settings use different proxy values. Ticket closed. (Resolution: proxy found.)
 Save this for the next time you need it.
 
-Has a leftover proxy setting ever wasted your afternoon? 👇 Follow for daily IT memes!
+How long did the last leftover proxy setting take you to find? 👇 Follow for daily IT memes!
 
 #Networking #Proxy #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

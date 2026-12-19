@@ -1,12 +1,19 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-03 (Sunday)
 POST TIME: 2:00 PM ET
 TITLE: WHAT CHANGED SINCE YESTERDAY?
+FIX NUMBER: 43
 HOST: David (IT)
 IMAGE: 2027-01-03_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #43. Open PowerShell and run:
+Get-ChildItem "$env:USERPROFILE\Documents" -Recurse -File |
+  Where-Object LastWriteTime -gt (Get-Date).AddDays(-1) |
+  Select-Object FullName, LastWriteTime
+
 FACEBOOK CAPTION:
-What changed since yesterday?
+Fix #43: What changed since yesterday?
 
 List the files in Documents that changed in the last day. The logs and the file system agree more often than people do.
 
@@ -22,7 +29,7 @@ What did the user "not change" last time? 👇 Follow for daily IT memes!
 #Troubleshooting #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-What changed since yesterday?
+Fix #43: What changed since yesterday?
 
 List the files in Documents that changed in the last day. The logs and the file system agree more often than people do.
 
