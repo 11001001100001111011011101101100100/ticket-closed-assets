@@ -1,12 +1,19 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-11 (Monday)
 POST TIME: 2:00 PM ET
 TITLE: WHICH AUTO SERVICES AREN'T RUNNING?
+FIX NUMBER: 51
 HOST: David (IT)
 IMAGE: 2027-01-11_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #51. Open PowerShell and run:
+Get-Service |
+  Where-Object { $_.StartType -eq 'Automatic' -and $_.Status -ne 'Running' } |
+  Select-Object Name, Status
+
 FACEBOOK CAPTION:
-Which auto services aren't running?
+Fix #51: Which auto services aren't running?
 
 List the services set to Automatic that aren't running. Not every one is a problem, but this is the shortlist.
 
@@ -22,7 +29,7 @@ Which service gives you the most trouble after a reboot? 👇 Follow for daily I
 #Services #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Which auto services aren't running?
+Fix #51: Which auto services aren't running?
 
 List the services set to Automatic that aren't running. Not every one is a problem, but this is the shortlist.
 

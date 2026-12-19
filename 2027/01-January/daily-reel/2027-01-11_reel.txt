@@ -1,12 +1,15 @@
 TICKET CLOSED: IT MEMES - REEL - 2027-01-11 (Monday)
 POST TIME: 8:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer brenda, rebuilt 2026-12-04
+STYLE: manga <NAME> vs. DAVID (tools/manga_factory.py + manga_data.py), customer brenda (cast bible), new format rebuilt 2026-12-18
 POSTING: Auto-post via Windsor (Claude scheduled job), Instagram create_video_post + Facebook create_reel
 VIDEO: 2027-01-11_reel.mp4 (1080x1920, about 11 s, original built-in sound: Ticket Closed intro/outro sting + effects)
 TITLE: "I think I'm locked out"
 
+PINNED COMMENT:
+How many tries is your lockout set to?
+
 CAPTION (Facebook and Instagram):
-Five wrong tries in 30 seconds. Very locked. 🔐
+BRENDA vs. DAVID: Five wrong tries in 30 seconds. Very locked. 🔐
 
 How many tries is your lockout set to? 👇 Follow for daily IT memes!
 

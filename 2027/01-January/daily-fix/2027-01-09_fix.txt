@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-09 (Saturday)
 POST TIME: 2:00 PM ET
 TITLE: MEETINGS OFF BY AN HOUR? CHECK THIS.
+FIX NUMBER: 49
 HOST: David (IT)
 IMAGE: 2027-01-09_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #49. Open PowerShell as Administrator and run:
+Get-TimeZone
+Set-TimeZone -Id "Eastern Standard Time"
+
 FACEBOOK CAPTION:
-Meetings off by an hour? Check this.
+Fix #49: Meetings off by an hour? Check this.
 
 Calendar invites off by an hour? Check the time zone, then set the right one.
 
@@ -21,7 +27,7 @@ What's the wildest time zone you've found a PC set to? 👇 Follow for daily IT 
 #TimeSync #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Meetings off by an hour? Check this.
+Fix #49: Meetings off by an hour? Check this.
 
 Calendar invites off by an hour? Check the time zone, then set the right one.
 

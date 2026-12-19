@@ -1,13 +1,16 @@
 TICKET CLOSED: IT MEMES - REEL - 2027-01-12 (Tuesday)
 POST TIME: 8:00 PM ET
-STYLE: manga USER vs. IT (tools/manga_factory.py + manga_data.py), customer chad, rebuilt 2026-12-04
+STYLE: manga <NAME> vs. DAVID (tools/manga_factory.py + manga_data.py), customer chad (cast bible), new format rebuilt 2026-12-18
 POSTING: Auto-post via Windsor (Claude scheduled job), Instagram create_video_post + Facebook create_reel
 VIDEO: 2027-01-12_reel.mp4 (1080x1920, about 11 s, original built-in sound: Ticket Closed intro/outro sting + effects)
 TITLE: Patch Tuesday, translated
 
-CAPTION (Facebook and Instagram):
-"It's a routine patch." Famous last words. 🩹
+PINNED COMMENT:
+What's the worst Patch Tuesday you've lived through?
 
-What's your Patch Tuesday survival tip? 👇 Follow for daily IT memes!
+CAPTION (Facebook and Instagram):
+CHAD vs. DAVID: "It's a routine patch." Famous last words. 🩹
+
+What's the worst Patch Tuesday you've lived through? 👇 Follow for daily IT memes!
 
 #ITSupport #PatchTuesday #SysAdminLife #TechHumor #HelpDesk

@@ -1,12 +1,17 @@
 TICKET CLOSED: FIX OF THE DAY - 2027-01-15 (Friday)
 POST TIME: 2:00 PM ET
 TITLE: FIX A STUCK MICROSOFT STORE IN 1 COMMAND
+FIX NUMBER: 55
 HOST: David (IT)
 IMAGE: 2027-01-15_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #55. Press Win+R and run:
+wsreset.exe
+
 FACEBOOK CAPTION:
-Fix a stuck Microsoft Store in 1 command
+Fix #55: Fix a stuck Microsoft Store in 1 command
 
 Before you reinstall anything, reset the Microsoft Store cache. Press Win+R and run it.
 
@@ -15,12 +20,12 @@ wsreset.exe
 
 Heads up: A blank window opens for a moment, then the Store relaunches. Give it a minute. Why it works: a corrupt Store cache causes most update and download failures. Ticket closed. (Resolution: store reset.)
 
-What's your go-to fix when the Store won't open? 👇 Follow for daily IT memes!
+What finally got the Microsoft Store to open the last time it wouldn't? 👇 Follow for daily IT memes!
 
 #Windows11 #Store #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Fix a stuck Microsoft Store in 1 command
+Fix #55: Fix a stuck Microsoft Store in 1 command
 
 Before you reinstall anything, reset the Microsoft Store cache. Press Win+R and run it.
 
@@ -30,6 +35,6 @@ wsreset.exe
 Heads up: A blank window opens for a moment, then the Store relaunches. Give it a minute. Why it works: a corrupt Store cache causes most update and download failures. Ticket closed. (Resolution: store reset.)
 Save this for the next time you need it.
 
-What's your go-to fix when the Store won't open? 👇 Follow for daily IT memes!
+What finally got the Microsoft Store to open the last time it wouldn't? 👇 Follow for daily IT memes!
 
 #Windows11 #Store #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed
