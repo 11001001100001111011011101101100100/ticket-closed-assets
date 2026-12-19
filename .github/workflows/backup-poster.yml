@@ -1,4 +1,5 @@
-# .github/workflows/backup-poster.yml (v1.0.5, 12/14/2026; 1.0.5: runs as role=backup, so it posts only after writing its
+# .github/workflows/backup-poster.yml (v1.0.6, 12/18/2026; 1.0.6: passes repository variable TP_PINNED_COMMENT to
+# TicketPost 1.0.8, unset = yes, "no" = no pinned first comment from the Action. 1.0.5: runs as role=backup, so it posts only after writing its
 # own claim in schedule.csv and never while the Google VM or home box holds a fresh claim)
 # FREE BACKUP for the Ticket Closed daily posts. Runs ~50 minutes after each slot (6 AM, 12 PM, 2 PM, 8 PM ET; both EST
 # and EDT hours are listed, the script works out which slots are due in ET). It posts a slot ONLY if a live Graph API check
@@ -53,6 +54,7 @@ jobs:
           TP_RUNNER: GitHubActions
           TP_ROLE: backup
           TP_CONF: /dev/null
+          TP_PINNED_COMMENT: ${{ vars.TP_PINNED_COMMENT || 'yes' }}
           SLOT: ${{ inputs.slot || 'due' }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |

@@ -4,7 +4,7 @@ ScriptName: ticketpost.py
 Author: David
 CreatedDate: 12/07/2026
 LastModified: 12/18/2026
-Version: 1.0.6
+Version: 1.0.8
 Description: Posts the four daily Ticket Closed slots (6 AM news, 12 PM meme, 2 PM fix, 8 PM Reel) to the Facebook Page
              and Instagram via Graph API v26.0, from the public assets repo (schedule.csv + raw URLs). Duplicate guard
              (local state + live Graph check), status write-back to schedule.csv, Healthchecks.io pings, ntfy alerts.
@@ -62,6 +62,22 @@ Uncertain outcomes (1.0.6): the publish call itself (FB photo, Reel finish, vide
   rate limit) and errors before the publish call stay safe retries; a clear 4xx refusal stays FAILED (releases the claim).
   Status write-back never overwrites POSTED or another runner's fresh claim (fencing); FAILED only replaces our own
   claim with the same stamp.
+Pinned first comment (1.0.8, David's decision 12/18/2026): after a post is CONFIRMED on a platform, the runner that
+  owns that post writes the day's "PINNED COMMENT:" block (from the slot's daily txt) as the Page's first comment on
+  Facebook and Instagram. David pins it by hand; the Graph API has no pin. Rules:
+  - Only on a confirmed post: POSTED by this runner, an UNKNOWN/NEEDS_REVIEW attempt of this runner that the live check
+    later found by caption, or `resolve --posted <id>`. Never while UNKNOWN/NEEDS_REVIEW/PENDING. A post found live that
+    another runner (or Windsor, or David) made is left to its owner.
+  - Once only: before the comments call it lists the post's comments and skips when the Page/account already has a
+    comment with the same text (another runner, a retry, the +30/+70/+95 runs or the Action can't double-comment).
+    The outcome is kept per platform in local state, so later runs of the same runner don't call again.
+  - Never touches the post: a comment problem never changes the slot's exit code, status cell or Healthchecks ping and
+    never retries the post. One ntfy alert per platform and day, then it moves on (no automatic comment retry after a
+    refusal or an unclear answer; three failed duplicate checks count as a refusal).
+  - Page-authored content, not a reply: it never goes through Hermes Replies' approval queue (Hermes skips the Page's
+    own comments).
+  Switch: pinned_comment = yes|no in ticketpost.conf (or TP_PINNED_COMMENT); default yes. No block in the txt = no comment.
+  Needs pages_manage_engagement (Facebook) and instagram_manage_comments (Instagram) on the Page token; `check` lists them.
 Exit codes: 0 ok (posted or already posted or dry-run), 75 content not ready yet (retry later), 1 failure, 2 usage.
 """
 import argparse
@@ -84,7 +100,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.6"
+VERSION = "1.0.8"
 DEFAULT_CONF = "/etc/ticket-post/ticketpost.conf"
 DEFAULTS = {
     "graph_version": "v26.0", "graph_base": "https://graph.facebook.com", "rupload_base": "https://rupload.facebook.com",
@@ -102,6 +118,8 @@ DEFAULTS = {
     "claim": "yes", "claim_ttl_minutes": "40", "role": "",
     # 1.0.6
     "unknown_review_minutes": "30", "publish_timeout_seconds": "120",
+    # 1.0.8 pinned first comment
+    "pinned_comment": "yes", "ig_username": "ticketclosed_itmemes", "comment_timeout_seconds": "60",
 }
 SLOTS = {
     # key: (CSV Slot name, HH:MM ET, folder, media suffix, txt suffix, kind, (window start, window end) for the time-window guard)
@@ -160,7 +178,7 @@ class Cfg:
         for env, key in (("TP_STATE_DIR", "state_dir"), ("TP_RUNNER", "runner"), ("TP_GRAPH_BASE", "graph_base"),
                          ("TP_RUPLOAD_BASE", "rupload_base"), ("TP_GITHUB_API", "github_api"), ("TP_PLATFORMS", "platforms"),
                          ("TP_STATUS_WRITEBACK", "status_writeback"), ("TP_RAW_BASE", "raw_base"),
-                         ("TP_ROLE", "role"), ("TP_SLOTS", "slots")):
+                         ("TP_ROLE", "role"), ("TP_SLOTS", "slots"), ("TP_PINNED_COMMENT", "pinned_comment")):
             if os.environ.get(env):
                 self.v[key] = os.environ[env]
         if not self.v.get("role"):
@@ -401,7 +419,7 @@ class NotReady(Exception):
     pass
 
 
-def load_content(cfg, slot, day):
+def load_content(cfg, slot, day, quiet=False):   # 1.0.7: quiet = read-only caller (status), no "posting" log
     name, _, folder, msuf, tsuf, _, _ = SLOTS[slot]
     csv_path = f"{month_dir(day)}/schedule.csv"
     data, sha = gh_get_file(cfg, csv_path)
@@ -431,7 +449,8 @@ def load_content(cfg, slot, day):
         # 1.0.4 (fix) / 1.0.5 (news, meme): a video next to the card wins even if schedule.csv still names the jpg.
         vid = f"{month_dir(day)}/{folder}/{day.isoformat()}_{slot}.mp4"
         if head(cfg.raw_url(vid))[0] == 200:
-            log("info", f"{slot} video found, posting it as a Reel instead of the card", path=vid)
+            if not quiet:
+                log("info", f"{slot} video found, posting it as a Reel instead of the card", path=vid)
             path = vid
         else:
             wait = int(cfg.v.get(f"video_wait_{slot}", "0") or 0)
@@ -816,6 +835,150 @@ def publish(cfg, platform, c):
             c.cover_notes["facebook"] = fb_cover(cfg, c, vid, cover)
         return res
     return ig_publish(cfg, c, cover_url_for(cfg, c)), ("reel" if kind == "reel" else "image")
+
+
+# ------------------------------------------------------------------ 1.0.8 pinned first comment (best effort, never fails the post)
+PIN_BLOCK = re.compile(r"^PINNED COMMENT:[ \t]*\n(.*?)(?:\n[ \t]*\n|\Z)", re.M | re.S)
+PIN_MAX = 1000
+COMMENT_CHECK_TRIES = 3
+
+
+def pinned_text(txt):
+    """The PINNED COMMENT block of a daily txt (same rule as tools/pinned_comment.py read_block), or ''."""
+    m = PIN_BLOCK.search(txt or "")
+    if not m:
+        return ""
+    return "\n".join(l.rstrip() for l in m.group(1).strip().splitlines())[:PIN_MAX].strip()
+
+
+def comment_norm(text):
+    return re.sub(r"\s+", " ", (text or "").strip().lower())
+
+
+def comment_owner(entry):
+    """Condition 1: only a post that is confirmed AND belongs to this runner gets its first comment from this runner."""
+    pid = str(entry.get("id") or "")
+    if not pid or pid in ("csv", "manual"):
+        return False
+    s = entry.get("state")
+    if s == "POSTED":                       # published by this runner, or `resolve --posted <id>` on this runner
+        return True
+    if s == "ALREADY" and entry.get("reconciled_from") and entry.get("how") == "caption":
+        return True                          # our own uncertain attempt, later found live by its caption
+    return False
+
+
+def find_own_comment(cfg, platform, pid, text):
+    """Condition 2: id of a comment by the Page (FB) / the account (IG) with the same text on this post, else None.
+    Raises ApiError when the comments can't be read (callers then do NOT comment)."""
+    want = comment_norm(text)
+    if platform == "facebook":
+        data = graph(cfg, "GET", f"{pid}/comments", {"fields": "id,message,from{id}", "filter": "toplevel",
+                                                      "order": "reverse_chronological", "limit": 100}).get("data", [])
+        for x in data:
+            if str((x.get("from") or {}).get("id", "")) == str(cfg.v["page_id"]) and comment_norm(x.get("message")) == want:
+                return x.get("id") or "?"
+        return None
+    me = cfg.v.get("ig_username", "").lower()
+    data = graph(cfg, "GET", f"{pid}/comments", {"fields": "id,text,username", "limit": 50}).get("data", [])
+    for x in data:
+        if (x.get("username") or "").lower() == me and comment_norm(x.get("text")) == want:
+            return x.get("id") or "?"
+    return None
+
+
+def first_comments(cfg, c, day_st, results, platforms, summary):
+    """Write the PINNED COMMENT as first comment where this runner owns a confirmed post. Never raises, never changes
+    the slot result; returns alert lines (one per platform, only the first time something goes wrong)."""
+    out, alerts = {}, []
+    try:
+        if not cfg.yes("pinned_comment"):
+            return alerts
+        owned = [p for p in platforms if comment_owner(results.get(p) or {})
+                 and (day_st.get(p) or {}).get("comment", {}).get("state") in (None, "CHECK_FAILED", "UNKNOWN")]
+        if not owned:
+            return alerts
+        _, _, folder, _, tsuf, _, _ = SLOTS[c.slot]
+        try:
+            txt, _ = gh_get_file(cfg, f"{month_dir(c.day)}/{folder}/{c.day.isoformat()}{tsuf}")
+        except ApiError as e:
+            log("warn", f"pinned comment: daily txt not readable, trying again next run: {e}", slot=c.slot)
+            summary["comments"] = {p: "txt not readable, next run" for p in owned}
+            return alerts
+        text = pinned_text(txt.decode("utf-8", "replace") if txt else "")
+        now = cfg.now().isoformat(timespec="seconds")
+        for p in owned:
+            entry = day_st.setdefault(p, dict(results[p]))
+            rec = dict(entry.get("comment") or {})
+            pid = str(results[p]["id"])
+            if not text:
+                entry["comment"] = {"state": "NO_TEXT", "at": now}
+                out[p] = "no PINNED COMMENT block in the txt: none written"
+                continue
+            if cfg.dry:
+                out[p] = f"DRY RUN: would check for, then write, the first comment on {pid}"
+                continue
+            try:
+                have = find_own_comment(cfg, p, pid, text)
+            except ApiError as e:
+                tries = int(rec.get("tries", 0)) + 1
+                if tries >= COMMENT_CHECK_TRIES:
+                    entry["comment"] = {"state": "FAILED", "at": now, "error": f"duplicate check: {e}"[:200]}
+                    out[p] = f"not written: comments could not be read {tries} times ({e})"
+                    alerts.append(f"{p}: pinned comment NOT written (comments could not be read: {e}). The post is "
+                                  f"fine. Paste it by hand if you want it.")
+                else:
+                    entry["comment"] = {"state": "CHECK_FAILED", "tries": tries, "at": now, "error": str(e)[:200]}
+                    out[p] = f"duplicate check failed ({e}); next run checks again, nothing written"
+                log("warn", f"pinned comment on {p}: duplicate check failed", slot=c.slot, error=str(e))
+                continue
+            if have:
+                entry["comment"] = {"state": "EXISTS", "id": have, "at": now}
+                out[p] = f"already there (comment id {have}), not written again"
+                if rec.get("state") == "UNKNOWN":
+                    log("info", f"pinned comment on {p}: the earlier unclear attempt is there", slot=c.slot, id=have)
+                continue
+            if rec.get("state") == "UNKNOWN":
+                out[p] = "earlier attempt had no clear answer and is not visible; not written again"
+                continue
+            try:
+                r = graph(cfg, "POST", f"{pid}/comments", {"message": text}, retries=0,
+                          timeout=cfg.i("comment_timeout_seconds"))
+                cid = r.get("id")
+                if not cid:
+                    raise ApiError(200, None, None, "comment call answered with no id", transient=True, outcome="unknown")
+                entry["comment"] = {"state": "DONE", "id": cid, "at": now}
+                out[p] = f"written (comment id {cid}); pin it in the app"
+                log("info", f"pinned comment written on {p}", slot=c.slot, id=cid)
+            except ApiError as e:
+                tries = int(rec.get("tries", 0)) + 1
+                if e.outcome == "not_sent" and tries < COMMENT_CHECK_TRIES:
+                    # never reached Meta (network before sending, rate limit): safe to try on the next run
+                    entry["comment"] = {"state": "CHECK_FAILED", "tries": tries, "at": now, "error": str(e)[:200]}
+                    out[p] = f"not sent ({e}); next run tries again"
+                elif e.outcome == "unknown":
+                    entry["comment"] = {"state": "UNKNOWN", "at": now, "error": str(e)[:200]}
+                    out[p] = f"no clear answer ({e}); not retried"
+                    alerts.append(f"{p}: the pinned comment call had no clear answer ({e}). It may be there; check before "
+                                  f"pinning. TicketPost will not write it again. The post is fine.")
+                else:
+                    entry["comment"] = {"state": "FAILED", "at": now, "error": str(e)[:200]}
+                    out[p] = f"refused ({e}); not retried"
+                    alerts.append(f"{p}: pinned comment NOT written ({e}). The post is fine. Paste it by hand if you "
+                                  f"want it.")
+                log("warn", f"pinned comment on {p} not written", slot=c.slot, error=str(e))
+    except Exception as e:   # noqa: BLE001  condition 3: nothing in this step may touch the post's result
+        log("warn", f"pinned comment step stopped: {e.__class__.__name__}: {e}", slot=getattr(c, "slot", ""))
+        out["error"] = f"{e.__class__.__name__}"
+    if out:
+        summary["comments"] = out
+    return alerts
+
+
+def comment_alert(cfg, name, day, alerts):
+    if alerts and not cfg.dry:
+        notify(cfg, f"Ticket Closed: {name} pinned comment", f"{day} {name} ({cfg.v['runner']})\n" + "\n".join(alerts),
+               "warning")
 
 
 # ------------------------------------------------------------------ notifications / health pings (best effort)
@@ -1258,8 +1421,11 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
             alert_lines.append(f"schedule.csv status not written ({summary['writeback']}); other runners rely on "
                                f"the live check only")
             log("warn", "status write-back failed after a post/uncertain result", slot=slot, detail=summary["writeback"])
+        # 1.0.8: first comment where this runner owns a confirmed post (never changes rc, cells or pings)
+        comment_alerts = first_comments(cfg, c, day_st, results, platforms, summary)
         save_state(cfg, st)
         write_status(cfg, st, summary)
+    comment_alert(cfg, name, day, comment_alerts)
     lines = [f"{p}: {v}" for p, v in summary["platforms"].items()]
     failures += [f"{p}: NEEDS_REVIEW" for p in review_new]
     if (deferred or unknown_wait) and not failures and not review_open:
@@ -1315,6 +1481,13 @@ def cmd_status(cfg, a):
         rows = None
     for slot, spec in SLOTS.items():
         rec = {"slot": slot, "name": spec[0], "time": spec[1]}
+        content, content_err = None, None
+        if a.remote and cfg.token:   # 1.0.7: read once per slot, quietly (status only reads; it never posts)
+            try:
+                content = load_content(cfg, slot, day, quiet=True)
+                rec["media"] = content.path
+            except (NotReady, ApiError, ValueError) as e:
+                content_err = e
         for p in PLATFORMS:
             loc = st.get(slot, {}).get(p, {})
             rec[f"{p}_local"] = f"{loc.get('state', '-')} {loc.get('id', '')}".strip()
@@ -1323,8 +1496,9 @@ def cmd_status(cfg, a):
                 rec[f"{p}_csv"] = (row or {}).get(STATUS_COL[p], "")[:70]
             if a.remote and cfg.token:
                 try:
-                    c = load_content(cfg, slot, day)
-                    found, how = remote_find(cfg, p, slot, day, c.captions[p])
+                    if content is None:
+                        raise content_err or NotReady("no content")
+                    found, how = remote_find(cfg, p, slot, day, content.captions[p])
                     rec[f"{p}_live"] = f"found ({how}) {found}" if found else "not found"
                 except (NotReady, ApiError, ValueError) as e:
                     rec[f"{p}_live"] = f"unknown: {e}"
@@ -1333,7 +1507,7 @@ def cmd_status(cfg, a):
         print(json.dumps({"date": day.isoformat(), "slots": rows_out}, indent=1))
     else:
         for r in rows_out:
-            print(f"{r['time']} {r['name']}")
+            print(f"{r['time']} {r['name']}" + (f"   media: {r['media']}" if r.get("media") else ""))
             for p in PLATFORMS:
                 bits = [f"local={r[p + '_local']}"]
                 if f"{p}_csv" in r:
@@ -1369,6 +1543,9 @@ def cmd_check(cfg, a):
             for s in ("pages_manage_posts", "pages_read_engagement", "pages_show_list", "instagram_basic",
                       "instagram_content_publish"):
                 line(s in scopes, f"scope {s}")
+            for s in ("pages_manage_engagement", "instagram_manage_comments"):   # 1.0.8 pinned first comment
+                mark = "OK " if s in scopes else ("BAD" if cfg.yes("pinned_comment") else "-- ")
+                print(f"[{mark}] scope {s} (pinned first comment{'' if cfg.yes('pinned_comment') else ', switched off'})")
             for s in ("read_insights", "instagram_manage_insights"):
                 print(f"[{'OK ' if s in scopes else '-- '}] scope {s} (analytics, optional)")
             exp = dbg.get("expires_at", 0)
@@ -1442,6 +1619,10 @@ def cmd_resolve(cfg, a):
             day_st.pop(p, None)
         save_state(cfg, st)
         res["writeback"] = writeback(cfg, c, {p: entry})
+        if a.posted:   # 1.0.8: a post resolved as live gets its first comment like any confirmed post
+            calerts = first_comments(cfg, c, day_st, {p: entry}, [p], res)
+            save_state(cfg, st)
+            comment_alert(cfg, SLOTS[slot][0], day, calerts)
         write_status(cfg, st, {"resolve": res})
         log("info", f"resolve {slot} {p}: {res['now']}", slot=slot)
         print(json.dumps(res, indent=1))
