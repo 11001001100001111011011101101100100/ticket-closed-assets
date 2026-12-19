@@ -23,6 +23,15 @@ def caption(e):
     return f"{e['hook']}\n\n{e['q']} 👇 Follow for daily IT memes!\n\n{e['tags']}"
 
 
+def pinned(e):
+    """12/19/2026: new-format memes (golive.is_new) get the PINNED COMMENT block (the closing question repeated)."""
+    from golive import is_new
+    if not is_new("meme", e["date"]):
+        return ""
+    import pinned_comment as pc
+    return f"{pc.MARK}\n{pc.for_question(e['q'])}\n\n"
+
+
 def write_txt(path, e, built):
     d = datetime.date.fromisoformat(e["date"])
     iso = e["date"]
@@ -32,8 +41,8 @@ def write_txt(path, e, built):
                 f"STYLE: manga USER vs. IT, NEW noon format (tools/noon_factory.py + noon_data.py), customer {e['customer']}, built {built}\n"
                 f"TOPIC: {e['title']}{' (' + e['src'] + ')' if e.get('src') else ''}\n"
                 f"POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET\n"
-                f"IMAGE: {iso}_meme.jpg (1080x1350, 4:5), PNG master {iso}_meme.png\n\n"
-                f"CAPTION (Facebook and Instagram):\n{caption(e)}\n")
+                f"IMAGE: {iso}_meme.jpg (1080x1350, 4:5), PNG master {iso}_meme.png\n\n")
+        f.write(pinned(e) + f"CAPTION (Facebook and Instagram):\n{caption(e)}\n")
 
 
 def update_csv(md, done, built):

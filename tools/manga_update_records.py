@@ -35,7 +35,13 @@ def main(root):
             (r"^(POST TIME: .*)$", r"\1\n" + style + "\nPOSTING: " + AUTO + ", Instagram create_video_post + Facebook create_reel"),
             (r"^POSTING: .*\n(?=POSTING: )", ""),
         ])
-    # schedule.csv per month touched
+    # 12/19/2026: new-format Reels (golive.is_new) get the PINNED COMMENT block (the closing question repeated)
+    from golive import is_new
+    import pinned_comment as pc
+    for e in ENTRIES:
+        if is_new("reel", e["date"]):
+            pc.write_day(root, "reel", e["date"], pc.for_question(e["q"]))
+        # schedule.csv per month touched
     months = sorted({month_dir(root, e["date"]) for e in ENTRIES})
     for md in months:
         p = os.path.join(md, "schedule.csv")

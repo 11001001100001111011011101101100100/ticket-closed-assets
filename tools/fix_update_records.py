@@ -3,7 +3,7 @@ For each fix in the date range: rewrites the TITLE line and the FACEBOOK / INSTA
 <year>/<MM-Month>/daily-fix/<date>_fix.txt, and the Facebook/Instagram caption columns of that day's
 "Fix of the Day" row in the month schedule.csv. Status and Notes columns are kept. Rows already marked POSTED are skipped.
 12/19/2026: on new-format fixes (golive.is_new, 2027-02-01 on) also writes a "FIX NUMBER: N" line after TITLE
-(from fix_numbers.py); older txt files are unchanged.
+(from fix_numbers.py) and the PINNED COMMENT block (pinned_comment.py); older txt files are unchanged.
 Run from the repo root: python tools/fix_update_records.py . 2026-12-11 2027-01-31
 Then rebuild the cards: python tools/fix_manga.py . <char_dir> <dates...>"""
 import calendar, csv, datetime, os, re, sys
@@ -32,6 +32,9 @@ def update_txt(path, f):
     if not sep:
         raise ValueError(f"no FACEBOOK CAPTION block in {path}")
     s = head + sep + caption(f) + "\n\nINSTAGRAM CAPTION:\n" + caption(f, True) + "\n"
+    if num:   # 12/19/2026: new-format fixes also get the PINNED COMMENT block (context line + the command)
+        import pinned_comment as pc
+        s = pc.insert_block(s, pc.for_fix(f))
     open(path, "w", encoding="utf-8", newline="\n").write(s)
 
 

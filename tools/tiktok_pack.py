@@ -10,7 +10,10 @@ Both go up 15 minutes before the 2:00 PM and 8:00 PM Facebook/Instagram posts, s
   python tiktok_pack.py <repo root> <first date YYYY-MM-DD> <days> <out folder>
 
 Writes only into <out folder>: the numbered .mp4 files, UPLOAD-LIST.txt (time + caption to paste for each video)
-and tiktok.csv (one row per TikTok post, for tracking). Reads the repo; never changes it, never posts anything.
+and tiktok.csv (one row per TikTok post, for tracking).
+12/19/2026 (engagement item 4): when the day's txt has a "PINNED COMMENT:" block, UPLOAD-LIST.txt shows it under the
+caption (to paste as the first comment after the video is live, then pin it, by hand) and tiktok.csv gets it in a
+last "Pinned comment" column. Nothing is posted or pinned by this script. Reads the repo; never changes it, never posts anything.
 """
 import csv, datetime as dt, os, re, shutil, subprocess, sys
 
@@ -36,6 +39,12 @@ def block(text, start, stop=None):
         s = re.search(rf"^{stop}\s*$", rest, re.M)
         rest = rest[:s.start()] if s else rest
     return rest.strip()
+
+
+def pinned(txt):
+    """The PINNED COMMENT block text (it sits before the caption blocks), or ''."""
+    m = re.search(r"^PINNED COMMENT:\s*\n(.*?)(?:\n\s*\n|\Z)", txt, re.M | re.S)
+    return m.group(1).strip() if m else ""
 
 
 def tiktok_caption(slot, txt):
@@ -94,15 +103,19 @@ def main():
                 n -= 1
                 continue
             cap = tiktok_caption(slot, txt)
-            rows.append([str(d), f"{d:%a}", when, slot, name, cap, "To schedule in TikTok Studio", note])
-            listing.append(f"=== {name}\nSchedule: {d:%a %m/%d/%Y} {when} ET\nCaption:\n{cap}\n")
+            pin = pinned(txt)
+            rows.append([str(d), f"{d:%a}", when, slot, name, cap, "To schedule in TikTok Studio", note, pin])
+            listing.append(f"=== {name}\nSchedule: {d:%a %m/%d/%Y} {when} ET\nCaption:\n{cap}\n"
+                           + (f"Pinned comment (post it as the first comment once the video is live, then pin it):\n{pin}\n"
+                              if pin else ""))
     with open(os.path.join(out, "UPLOAD-LIST.txt"), "w", encoding="utf-8") as f:
         f.write("TikTok Studio (desktop): Upload > select all the .mp4 files > for each one paste its caption, turn on\n"
                 "Schedule, set the date and time below (your PC must be on Eastern time), then Schedule.\n\n")
         f.write("\n".join(listing))
     with open(os.path.join(out, "tiktok.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["Date", "Day", "Time (ET)", "Slot", "File", "TikTok caption", "TikTok status", "Notes"])
+        w.writerow(["Date", "Day", "Time (ET)", "Slot", "File", "TikTok caption", "TikTok status", "Notes",
+                    "Pinned comment"])
         w.writerows(rows)
     print(f"OK {len(rows)} videos -> {out}")
 

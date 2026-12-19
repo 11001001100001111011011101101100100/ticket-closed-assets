@@ -1,6 +1,6 @@
 """
 Ticket Closed: add the day's 6 AM Daily News video to that month's tiktok.csv, so Muse can post it to TikTok.
-Version 1.0 (12/18/2026). Python 3.8+ stdlib only. Run by .github/workflows/tiktok-news-row.yml after the 6 AM job pushes.
+Version 1.1 (12/19/2026; 1.0 12/18/2026). Python 3.8+ stdlib only. Run by .github/workflows/tiktok-news-row.yml after the 6 AM job pushes.
 
   python tools/tiktok_news_row.py <repo root> [YYYY-MM-DD ...]
 
@@ -9,6 +9,10 @@ With no dates it checks today and yesterday (America/New_York). For each date th
 unless a Daily News row for that date is already there. Never changes or removes other rows. Never posts anything.
 Caption = the txt's IG CAPTION block with #TechTok added. tiktok.csv stays UTF-8 with BOM, CRLF row endings.
 Prints one line per date: added / exists / no news. Exit 0 always unless the repo root is wrong.
+1.1 (engagement item 4): when the news txt has a "PINNED COMMENT:" block and the month tiktok.csv already has a
+"Pinned comment" column (files written by tiktok_mark 1.2 from February 2027 on), the text goes in that column. This
+script never adds the column to an existing file, so the December and January files Muse reads keep their exact
+header; for those months the text stays in the news txt. Text only: nothing comments or pins.
 """
 import csv, datetime as dt, os, re, sys
 
@@ -35,8 +39,14 @@ def ig_caption(txt):
     if not m:
         return ""
     rest = txt[m.end():]
-    s = re.search(r"^(POST STATUS:|TikTok:|Facebook:|Instagram:)", rest, re.M)
+    s = re.search(r"^(POST STATUS:|TikTok:|Facebook:|Instagram:|PINNED COMMENT:)", rest, re.M)
     return (rest[:s.start()] if s else rest).strip()
+
+
+def pinned(txt):
+    """1.1: the PINNED COMMENT block text (before the caption blocks), or ''."""
+    m = re.search(r"^PINNED COMMENT:\s*\n(.*?)(?:\n\s*\n|\Z)", txt, re.M | re.S)
+    return m.group(1).strip() if m else ""
 
 
 def tiktok_caption(ig):
@@ -71,7 +81,9 @@ def add_row(root, d):
     if any(r.get("Date") == ds and r.get("Slot") == "Daily News" for r in rows):
         return "exists"
     with open(base + ".txt", encoding="utf-8") as f:
-        cap = tiktok_caption(ig_caption(f.read()))
+        raw = f.read()
+    cap = tiktok_caption(ig_caption(raw))
+    pin = pinned(raw)   # written only if the file already has the column (extrasaction="ignore" drops it otherwise)
     rel = os.path.relpath(base + ".mp4", root).replace(os.sep, "/")
     notes = f"repo video {RAW}{rel}; added by tiktok_news_row.py"
     if not os.path.isfile(base + ".mp4"):
@@ -83,7 +95,7 @@ def add_row(root, d):
     else:
         status = "To post on TikTok"
     rows.append({"Date": ds, "Day": f"{d:%a}", "Time (ET)": POST_TIME, "Slot": "Daily News", "File": rel,
-                 "TikTok caption": cap, "TikTok status": status, "Notes": notes})
+                 "TikTok caption": cap, "TikTok status": status, "Notes": notes, "Pinned comment": pin})
     rows.sort(key=lambda r: (r.get("Date", ""), time_key(r.get("Time (ET)", ""))))
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
