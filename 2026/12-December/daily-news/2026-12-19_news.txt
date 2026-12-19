@@ -1,0 +1,32 @@
+DATE: 2026-12-19
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Tyler, expert: Dr. Pat Reboot
+HEADLINE: A BROWSER UPDATE MADE THE PHONE GO SILENT.
+SOURCE: https://status.zoom.us/incidents/4pdgpnr84hfs (Zoom status, 'Service Degradation Affecting Inbound Calls ... Zoom Contact Center', Dec 15-18 2026; read via vendor-text mirrors incl. outagedb and rewindex, Dec 19; Microsoft Edge 159.0.4402.70 release dated Dec 17)
+FACTS USED: Zoom status: subset of Windows client users could not accept inbound Contact Center calls (white screen); linked to Microsoft Edge WebView2 update version 159; workaround Chrome web client; Microsoft released 159.0.4402.70, gradual rollout within 36 hours; incident opened Dec 15 17:48 UTC, resolved Dec 18 19:56 UTC. No customers named.
+
+PINNED COMMENT:
+Fixed in WebView2 159.0.4402.70. Zoom closed it Dec 18. Source: Zoom
+
+CARD: 2026-12-19_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-19_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-19_news.mp4
+
+FB CAPTION:
+Satire from Ticket Closed: Daily News. TYLER vs. DAVID. From Dec 15, some Windows users of Zoom Contact Center saw a white screen and could not accept inbound calls. Zoom tied it to a Microsoft Edge WebView2 update (version 159). Microsoft released 159.0.4402.70 as the fix, Zoom's workaround was the Chrome web client, and Zoom closed the incident Dec 18. David: "Tyler, Edge WebView2 broke it. Install 159.0.4402.70." Ticket closed.
+
+How many calls has a bad update made you miss?
+Follow for daily IT memes!
+
+#TicketClosed #ITMemes #Zoom #MicrosoftEdge #HelpDesk #Windows
+
+
+IG CAPTION:
+Satire from Ticket Closed: Daily News. TYLER vs. DAVID. From Dec 15, some Windows users of Zoom Contact Center saw a white screen and could not accept inbound calls. Zoom tied it to a Microsoft Edge WebView2 update (version 159). Microsoft released 159.0.4402.70 as the fix, Zoom's workaround was the Chrome web client, and Zoom closed the incident Dec 18. David: "Tyler, Edge WebView2 broke it. Install 159.0.4402.70." Ticket closed.
+
+How many calls has a bad update made you miss?
+Follow for daily IT memes!
+
+#TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Zoom #ZoomContactCenter #MicrosoftEdge #WebView2 #Windows #TechHumor #ITLife
+
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David)
