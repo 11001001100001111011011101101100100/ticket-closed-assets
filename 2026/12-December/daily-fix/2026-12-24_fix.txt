@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-24 (Thursday)
 POST TIME: 2:00 PM ET
 TITLE: SEE WHAT LAUNCHES EVERY TIME YOU SIGN IN
+FIX NUMBER: 33
 HOST: David (IT)
 IMAGE: 2026-12-24_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #33. Open PowerShell and run:
+Get-CimInstance Win32_StartupCommand |
+  Select-Object Name, Command, Location
+
 FACEBOOK CAPTION:
-See what launches every time you sign in
+Fix #33: See what launches every time you sign in
 
 Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
 
@@ -21,7 +27,7 @@ How many startup apps did the last slow PC you fixed have? 👇 Follow for daily
 #Startup #Performance #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-See what launches every time you sign in
+Fix #33: See what launches every time you sign in
 
 Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
 

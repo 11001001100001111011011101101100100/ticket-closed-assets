@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-19 (Saturday)
 POST TIME: 2:00 PM ET
 TITLE: FIX A STUCK ADAPTER, NO REBOOT
+FIX NUMBER: 28
 HOST: David (IT)
 IMAGE: 2026-12-19_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #28. Open PowerShell as Administrator and run:
+Get-NetAdapter
+Restart-NetAdapter -Name "Wi-Fi"
+
 FACEBOOK CAPTION:
-Fix a stuck adapter, no reboot
+Fix #28: Fix a stuck adapter, no reboot
 
 List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
 
@@ -16,12 +22,12 @@ Restart-NetAdapter -Name "Wi-Fi"
 
 Heads up: Drops that connection briefly. Don't do it over a remote session on that adapter. Why it works: it resets the driver and link without a reboot. Ticket closed. (Resolution: adapter restarted.)
 
-Restart the adapter or restart the PC? What's your go-to? 👇 Follow for daily IT memes!
+What's the longest you've waited on a network adapter stuck on Identifying? 👇 Follow for daily IT memes!
 
 #Networking #WiFi #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Fix a stuck adapter, no reboot
+Fix #28: Fix a stuck adapter, no reboot
 
 List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
 
@@ -32,6 +38,6 @@ Restart-NetAdapter -Name "Wi-Fi"
 Heads up: Drops that connection briefly. Don't do it over a remote session on that adapter. Why it works: it resets the driver and link without a reboot. Ticket closed. (Resolution: adapter restarted.)
 Save this for the next time you need it.
 
-Restart the adapter or restart the PC? What's your go-to? 👇 Follow for daily IT memes!
+What's the longest you've waited on a network adapter stuck on Identifying? 👇 Follow for daily IT memes!
 
 #Networking #WiFi #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed

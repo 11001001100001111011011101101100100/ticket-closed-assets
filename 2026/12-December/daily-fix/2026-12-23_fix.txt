@@ -1,12 +1,19 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-23 (Wednesday)
 POST TIME: 2:00 PM ET
 TITLE: CATCH THE APP HOGGING YOUR RAM
+FIX NUMBER: 32
 HOST: David (IT)
 IMAGE: 2026-12-23_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #32. Open PowerShell and run:
+Get-Process | Sort-Object WorkingSet64 -Descending |
+  Select-Object -First 10 Name,
+  @{n='MB'; e={[int]($_.WorkingSet64/1MB)}}
+
 FACEBOOK CAPTION:
-Catch the app hogging your RAM
+Fix #32: Catch the app hogging your RAM
 
 Before you blame the hardware, check what's actually holding the memory.
 
@@ -22,7 +29,7 @@ Which app is the biggest RAM hog in your office? 👇 Follow for daily IT memes!
 #Performance #Memory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Catch the app hogging your RAM
+Fix #32: Catch the app hogging your RAM
 
 Before you blame the hardware, check what's actually holding the memory.
 

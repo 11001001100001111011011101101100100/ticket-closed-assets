@@ -41,7 +41,7 @@ try:
     ok(False, "new-format entry with a bad question is refused")
 except ValueError:
     ok(True, "new-format entry with a bad question is refused")
-ok(cr.require_ok("reel", "2027-01-05", "Do you prefer tabs or spaces?"), "already-built date is left as built")
+ok(cr.require_ok("reel", "2026-12-15", "Do you prefer tabs or spaces?"), "already-built date is left as built")
 
 # ---- item 2: fix numbers
 import fix_numbers as fn  # noqa: E402
@@ -49,7 +49,10 @@ ok(fn.check() == len(fn.FIX_NUMBERS) and fn.fix_no(fn.FIRST_FIX) == 1, "fix numb
 ok(fn.next_number("2027-02-01") == max(fn.FIX_NUMBERS.values()) + 1, "next fix number is last + 1")
 from fix_data import caption, FIXES  # noqa: E402
 from fix_data_new import FIXES_NEW  # noqa: E402
-ok(all(not caption(f).startswith("Fix #") for f in FIXES + FIXES_NEW), "already-built fix captions carry no number")
+ok(all(not caption(f).startswith("Fix #") for f in FIXES + FIXES_NEW if f["date"] < "2026-12-19"),
+   "fix captions before the 12/19 go-live carry no number")
+ok(all(caption(f).startswith(f"Fix #{fn.fix_no(f['date'])}: ") for f in FIXES + FIXES_NEW if f["date"] >= "2026-12-19"),
+   "fix captions from 12/19 start with 'Fix #N: ' (Dec 19 = #28)")
 
 # ---- item 4: pinned comment block is invisible to every caption reader
 import pinned_comment as pc  # noqa: E402
@@ -104,7 +107,7 @@ try:
         again = pc.insert_block(new, text)
         ok(again == new, f"{slot}: writing the block twice gives one block")
     fixtext = pc.for_day(ROOT, "fix", "2026-12-19")
-    ok(fixtext.startswith("Open PowerShell as Administrator and run:") and "Restart-NetAdapter" in fixtext,
+    ok(fixtext.startswith("Fix #28. Open PowerShell as Administrator and run:") and "Restart-NetAdapter" in fixtext,
        "fix pinned comment = context line + the command")
     ok(pc.for_day(ROOT, "reel", "2026-12-19") == "When did you last test your backups?", "reel pinned comment = the question")
     ok("http" not in pc.for_news("Patched today", "https://example.com Vendor"), "pinned text drops links")

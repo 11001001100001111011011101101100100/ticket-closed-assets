@@ -1,12 +1,18 @@
 TICKET CLOSED: FIX OF THE DAY - 2026-12-20 (Sunday)
 POST TIME: 2:00 PM ET
 TITLE: DID YOUR PC REBOOT ITSELF? CHECK.
+FIX NUMBER: 29
 HOST: David (IT)
 IMAGE: 2026-12-20_fix.jpg (1080x1350)
 TESTED: command logic reviewed, not run on a live endpoint.
 
+PINNED COMMENT:
+Fix #29. Open PowerShell and run:
+Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } |
+  Select-Object -First 5 TimeCreated, Id
+
 FACEBOOK CAPTION:
-Did your PC reboot itself? Check.
+Fix #29: Did your PC reboot itself? Check.
 
 Event 41 means it restarted without a clean shutdown. Look at the last five.
 
@@ -21,7 +27,7 @@ What turned out to be behind your last surprise reboot? 👇 Follow for daily IT
 #EventViewer #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Did your PC reboot itself? Check.
+Fix #29: Did your PC reboot itself? Check.
 
 Event 41 means it restarted without a clean shutdown. Look at the last five.
 

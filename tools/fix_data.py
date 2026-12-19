@@ -208,7 +208,7 @@ FIXES = [
   warn="PC01 is an example. 300 is seconds.",
   why="the timer gives users a warning, and /a cancels it.", tags="#RemoteSupport #Shutdown"),
 
- dict(date="2026-12-19", hook="Fix a stuck adapter, no reboot", res="adapter restarted", q="Restart the adapter or restart the PC? What's your go-to?", problem="NETWORK ADAPTER STUCK?",
+ dict(date="2026-12-19", hook="Fix a stuck adapter, no reboot", res="adapter restarted", q="What's the longest you've waited on a network adapter stuck on Identifying?", problem="NETWORK ADAPTER STUCK?",
   sub="Windows 10 and 11. Needs admin.",
   david="List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.",
   runin=PS, code=["Get-NetAdapter", "Restart-NetAdapter -Name \"Wi-Fi\""],

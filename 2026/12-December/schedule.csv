@@ -821,8 +821,8 @@ What's the worst ""free"" download you've cleaned off a PC? 👇 Follow for dail
 
 What's the worst ""free"" download you've cleaned off a PC? 👇 Follow for daily IT memes!
 
-#ITHumor #FamilyTechSupport #TechSupport #HelpDesk #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-19,Sat,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-19_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-19_fix.jpg,"Fix a stuck adapter, no reboot
+#ITHumor #FamilyTechSupport #TechSupport #HelpDesk #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-19,Sat,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-19_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-19_fix.jpg,"Fix #28: Fix a stuck adapter, no reboot
 
 List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
 
@@ -832,9 +832,9 @@ Restart-NetAdapter -Name ""Wi-Fi""
 
 Heads up: Drops that connection briefly. Don't do it over a remote session on that adapter. Why it works: it resets the driver and link without a reboot. Ticket closed. (Resolution: adapter restarted.)
 
-Restart the adapter or restart the PC? What's your go-to? 👇 Follow for daily IT memes!
+What's the longest you've waited on a network adapter stuck on Identifying? 👇 Follow for daily IT memes!
 
-#Networking #WiFi #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix a stuck adapter, no reboot
+#Networking #WiFi #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #28: Fix a stuck adapter, no reboot
 
 List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
 
@@ -845,14 +845,14 @@ Restart-NetAdapter -Name ""Wi-Fi""
 Heads up: Drops that connection briefly. Don't do it over a remote session on that adapter. Why it works: it resets the driver and link without a reboot. Ticket closed. (Resolution: adapter restarted.)
 Save this for the next time you need it.
 
-Restart the adapter or restart the PC? What's your go-to? 👇 Follow for daily IT memes!
+What's the longest you've waited on a network adapter stuck on Identifying? 👇 Follow for daily IT memes!
 
 #Networking #WiFi #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-19,Sat,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-19_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-19_reel.mp4,"Backed up? Sure. Ever restored? 💾
+2026-12-19,Sat,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-19_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-19_reel.mp4,"CHAD vs. DAVID: Backed up? Sure. Ever restored? 💾
 
 When did you last test your backups? 👇 Follow for daily IT memes!
 
-#ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","Backed up? Sure. Ever restored? 💾
+#ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","CHAD vs. DAVID: Backed up? Sure. Ever restored? 💾
 
 When did you last test your backups? 👇 Follow for daily IT memes!
 
@@ -860,14 +860,14 @@ When did you last test your backups? 👇 Follow for daily IT memes!
 2026-12-20,Sun,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
 2026-12-20,Sun,12:00 PM,Photo meme,2026/12-December/daily-meme/2026-12-20_meme.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-meme/2026-12-20_meme.jpg,"Ctrl+C has a memory of one. 📋
 
-Do you use clipboard history, or live dangerously? 👇 Follow for daily IT memes!
+What's the most important thing you've lost from your clipboard? 👇 Follow for daily IT memes!
 
 #ITHumor #Windows #ProductivityTips #HelpDesk #TechSupport","Ctrl+C has a memory of one. 📋
 
-Do you use clipboard history, or live dangerously? 👇 Follow for daily IT memes!
+What's the most important thing you've lost from your clipboard? 👇 Follow for daily IT memes!
 
-#ITHumor #Windows #ProductivityTips #HelpDesk #TechSupport",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-20,Sun,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-20_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-20_fix.jpg,"Did your PC reboot itself? Check.
+#ITHumor #Windows #ProductivityTips #HelpDesk #TechSupport",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-20,Sun,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-20_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-20_fix.jpg,"Fix #29: Did your PC reboot itself? Check.
 
 Event 41 means it restarted without a clean shutdown. Look at the last five.
 
@@ -879,7 +879,7 @@ Heads up: No results means no unexpected restarts were logged. Why it works: Ker
 
 What turned out to be behind your last surprise reboot? 👇 Follow for daily IT memes!
 
-#EventViewer #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Did your PC reboot itself? Check.
+#EventViewer #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #29: Did your PC reboot itself? Check.
 
 Event 41 means it restarted without a clean shutdown. Look at the last five.
 
@@ -893,11 +893,11 @@ Save this for the next time you need it.
 What turned out to be behind your last surprise reboot? 👇 Follow for daily IT memes!
 
 #EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-20,Sun,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-20_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-20_reel.mp4,"Holiday dinner, then the printer question. 🥧
+2026-12-20,Sun,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-20_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-20_reel.mp4,"SAM vs. DAVID: Holiday dinner, then the printer question. 🥧
 
 What's the first thing a relative asked you to fix? 👇 Follow for daily IT memes!
 
-#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","Holiday dinner, then the printer question. 🥧
+#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","SAM vs. DAVID: Holiday dinner, then the printer question. 🥧
 
 What's the first thing a relative asked you to fix? 👇 Follow for daily IT memes!
 
@@ -911,8 +911,8 @@ What's the wildest place you've found company files? 👇 Follow for daily IT me
 
 What's the wildest place you've found company files? 👇 Follow for daily IT memes!
 
-#ITHumor #CyberSecurity #ShadowIT #HelpDesk #SysAdmin",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-21,Mon,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-21_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-21_fix.jpg,"Is your battery worn out? Ask Windows.
+#ITHumor #CyberSecurity #ShadowIT #HelpDesk #SysAdmin",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-21,Mon,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-21_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-21_fix.jpg,"Fix #30: Is your battery worn out? Ask Windows.
 
 Don't guess. Generate the battery report and compare design capacity to full charge capacity.
 
@@ -924,7 +924,7 @@ Heads up: Laptops only. A big gap between the two numbers means the battery is w
 
 What's the worst battery health number you've seen in a battery report? 👇 Follow for daily IT memes!
 
-#Laptop #Battery #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Is your battery worn out? Ask Windows.
+#Laptop #Battery #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #30: Is your battery worn out? Ask Windows.
 
 Don't guess. Generate the battery report and compare design capacity to full charge capacity.
 
@@ -938,11 +938,11 @@ Save this for the next time you need it.
 What's the worst battery health number you've seen in a battery report? 👇 Follow for daily IT memes!
 
 #Laptop #Battery #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-21,Mon,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-21_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-21_reel.mp4,"The freeze starts Friday. 26 changes showed up Thursday. 🧊
+2026-12-21,Mon,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-21_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-21_reel.mp4,"CHAD vs. DAVID: The freeze starts Friday. 26 changes showed up Thursday. 🧊
 
 How many changes have you seen squeezed in right before a freeze? 👇 Follow for daily IT memes!
 
-#ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","The freeze starts Friday. 26 changes showed up Thursday. 🧊
+#ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","CHAD vs. DAVID: The freeze starts Friday. 26 changes showed up Thursday. 🧊
 
 How many changes have you seen squeezed in right before a freeze? 👇 Follow for daily IT memes!
 
@@ -956,8 +956,8 @@ What's the most convincing phishing email you've seen? 👇 Follow for daily IT 
 
 What's the most convincing phishing email you've seen? 👇 Follow for daily IT memes!
 
-#ITHumor #Phishing #CyberSecurity #HelpDesk #SecurityAwareness",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-22,Tue,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-22_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-22_fix.jpg,"Find what's eating your CPU in 5 seconds
+#ITHumor #Phishing #CyberSecurity #HelpDesk #SecurityAwareness",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-22,Tue,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-22_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-22_fix.jpg,"Fix #31: Find what's eating your CPU in 5 seconds
 
 Slow PC? Rank the processes by how much processor time they've used. The top one is usually the answer.
 
@@ -969,7 +969,7 @@ Heads up: CPU here is total seconds used, not live percent. Run it twice and com
 
 What's the sneakiest process you've caught eating a CPU? 👇 Follow for daily IT memes!
 
-#Performance #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Find what's eating your CPU in 5 seconds
+#Performance #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #31: Find what's eating your CPU in 5 seconds
 
 Slow PC? Rank the processes by how much processor time they've used. The top one is usually the answer.
 
@@ -983,11 +983,11 @@ Save this for the next time you need it.
 What's the sneakiest process you've caught eating a CPU? 👇 Follow for daily IT memes!
 
 #Performance #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-22,Tue,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-22_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-22_reel.mp4,"47,000 unread emails. A bigger inbox isn't the fix. 📬
+2026-12-22,Tue,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-22_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-22_reel.mp4,"GLORIA vs. DAVID: 47,000 unread emails. A bigger inbox isn't the fix. 📬
 
 What's the biggest unread count you've ever seen? 👇 Follow for daily IT memes!
 
-#HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife","47,000 unread emails. A bigger inbox isn't the fix. 📬
+#HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife","GLORIA vs. DAVID: 47,000 unread emails. A bigger inbox isn't the fix. 📬
 
 What's the biggest unread count you've ever seen? 👇 Follow for daily IT memes!
 
@@ -995,14 +995,14 @@ What's the biggest unread count you've ever seen? 👇 Follow for daily IT memes
 2026-12-23,Wed,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
 2026-12-23,Wed,12:00 PM,Photo meme,2026/12-December/daily-meme/2026-12-23_meme.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-meme/2026-12-23_meme.jpg,"Out of office. Out of date. 🏖️
 
-Ever found an out-of-office reply that was years old? 👇 Follow for daily IT memes!
+What's the oldest out-of-office reply you've ever gotten back? 👇 Follow for daily IT memes!
 
 #ITHumor #Email #HelpDesk #TechSupport #OfficeLife","Out of office. Out of date. 🏖️
 
-Ever found an out-of-office reply that was years old? 👇 Follow for daily IT memes!
+What's the oldest out-of-office reply you've ever gotten back? 👇 Follow for daily IT memes!
 
-#ITHumor #Email #HelpDesk #TechSupport #OfficeLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-23,Wed,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-23_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-23_fix.jpg,"Catch the app hogging your RAM
+#ITHumor #Email #HelpDesk #TechSupport #OfficeLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-23,Wed,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-23_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-23_fix.jpg,"Fix #32: Catch the app hogging your RAM
 
 Before you blame the hardware, check what's actually holding the memory.
 
@@ -1015,7 +1015,7 @@ Heads up: Browsers split into many processes. Add up the rows with the same name
 
 Which app is the biggest RAM hog in your office? 👇 Follow for daily IT memes!
 
-#Performance #Memory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Catch the app hogging your RAM
+#Performance #Memory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #32: Catch the app hogging your RAM
 
 Before you blame the hardware, check what's actually holding the memory.
 
@@ -1030,11 +1030,11 @@ Save this for the next time you need it.
 Which app is the biggest RAM hog in your office? 👇 Follow for daily IT memes!
 
 #Performance #Memory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-23,Wed,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-23_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-23_reel.mp4,"Report_final_v2_USE_THIS_ONE (3). Which one is final? 📄
+2026-12-23,Wed,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-23_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-23_reel.mp4,"GLORIA vs. DAVID: Report_final_v2_USE_THIS_ONE (3). Which one is final? 📄
 
 What's the worst file name you've ever found? 👇 Follow for daily IT memes!
 
-#ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife","Report_final_v2_USE_THIS_ONE (3). Which one is final? 📄
+#ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife","GLORIA vs. DAVID: Report_final_v2_USE_THIS_ONE (3). Which one is final? 📄
 
 What's the worst file name you've ever found? 👇 Follow for daily IT memes!
 
@@ -1048,8 +1048,8 @@ What's the strangest device someone tried to put on your network? 👇 Follow fo
 
 What's the strangest device someone tried to put on your network? 👇 Follow for daily IT memes!
 
-#ITHumor #NetworkSecurity #HelpDesk #ITLife #HolidayIT",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-24,Thu,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-24_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-24_fix.jpg,"See what launches every time you sign in
+#ITHumor #NetworkSecurity #HelpDesk #ITLife #HolidayIT",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-24,Thu,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-24_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-24_fix.jpg,"Fix #33: See what launches every time you sign in
 
 Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
 
@@ -1061,7 +1061,7 @@ Heads up: This only lists them. Turn items off in Task Manager under Startup app
 
 How many startup apps did the last slow PC you fixed have? 👇 Follow for daily IT memes!
 
-#Startup #Performance #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","See what launches every time you sign in
+#Startup #Performance #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #33: See what launches every time you sign in
 
 Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
 
@@ -1075,11 +1075,11 @@ Save this for the next time you need it.
 How many startup apps did the last slow PC you fixed have? 👇 Follow for daily IT memes!
 
 #Startup #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-24,Thu,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-24_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-24_reel.mp4,"Christmas Eve, 9:12 PM. The VPN had other plans. 🎄
+2026-12-24,Thu,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-24_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-24_reel.mp4,"SAM vs. DAVID: Christmas Eve, 9:12 PM. The VPN had other plans. 🎄
 
 What's your worst holiday on-call story? 👇 Follow for daily IT memes!
 
-#ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk","Christmas Eve, 9:12 PM. The VPN had other plans. 🎄
+#ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk","SAM vs. DAVID: Christmas Eve, 9:12 PM. The VPN had other plans. 🎄
 
 What's your worst holiday on-call story? 👇 Follow for daily IT memes!
 
@@ -1087,14 +1087,14 @@ What's your worst holiday on-call story? 👇 Follow for daily IT memes!
 2026-12-25,Fri,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
 2026-12-25,Fri,12:00 PM,Photo meme,2026/12-December/daily-meme/2026-12-25_meme.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-meme/2026-12-25_meme.jpg,"Family IT never takes a holiday. 🎁
 
-Did you do any family tech support today? 👇 Follow for daily IT memes!
+What tech problem did family hand you today? 👇 Follow for daily IT memes!
 
 #ITHumor #FamilyTechSupport #Christmas #TechSupport #ITLife","Family IT never takes a holiday. 🎁
 
-Did you do any family tech support today? 👇 Follow for daily IT memes!
+What tech problem did family hand you today? 👇 Follow for daily IT memes!
 
-#ITHumor #FamilyTechSupport #Christmas #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-25,Fri,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-25_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-25_fix.jpg,"Forgot the Wi-Fi? Windows didn't.
+#ITHumor #FamilyTechSupport #Christmas #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-25,Fri,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-25_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-25_fix.jpg,"Fix #34: Forgot the Wi-Fi? Windows didn't.
 
 Merry Christmas. If this PC has joined the network before, Windows still has the key. List it, then show it.
 
@@ -1106,7 +1106,7 @@ Heads up: HomeWiFi is an example. The password shows in plain text. Use it on yo
 
 How many times a year do you get asked for the Wi-Fi password? 👇 Follow for daily IT memes!
 
-#WiFi #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Forgot the Wi-Fi? Windows didn't.
+#WiFi #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #34: Forgot the Wi-Fi? Windows didn't.
 
 Merry Christmas. If this PC has joined the network before, Windows still has the key. List it, then show it.
 
@@ -1120,13 +1120,13 @@ Save this for the next time you need it.
 How many times a year do you get asked for the Wi-Fi password? 👇 Follow for daily IT memes!
 
 #WiFi #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-25,Fri,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-25_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-25_reel.mp4,"Twenty new gadgets. One old router. 📡
+2026-12-25,Fri,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-25_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-25_reel.mp4,"SAM vs. DAVID: Twenty new gadgets. One old router. 📡
 
-Did anyone hand you a tech problem today? 👇 Follow for daily IT memes!
+What was the first tech problem someone handed you today? 👇 Follow for daily IT memes!
 
-#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","Twenty new gadgets. One old router. 📡
+#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","SAM vs. DAVID: Twenty new gadgets. One old router. 📡
 
-Did anyone hand you a tech problem today? 👇 Follow for daily IT memes!
+What was the first tech problem someone handed you today? 👇 Follow for daily IT memes!
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2026-12-25_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2026-12-26,Sat,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -1138,8 +1138,8 @@ What's living in your Downloads folder right now? 👇 Follow for daily IT memes
 
 What's living in your Downloads folder right now? 👇 Follow for daily IT memes!
 
-#ITHumor #Backups #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-26,Sat,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-26_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-26_fix.jpg,"Your exact Windows build in 1 line
+#ITHumor #Backups #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-26,Sat,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-26_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-26_fix.jpg,"Fix #35: Your exact Windows build in 1 line
 
 Don't guess the version. Ask Windows for the edition, version and build number in one go.
 
@@ -1149,9 +1149,9 @@ Get-ComputerInfo |
 
 Heads up: Get-ComputerInfo can take ten seconds the first time you run it. Why it works: the build number is what update and support pages ask for. Ticket closed. (Resolution: version known.)
 
-winver, Settings or PowerShell: how do you check the Windows version? 👇 Follow for daily IT memes!
+What's the oldest Windows version you've found still running at work? 👇 Follow for daily IT memes!
 
-#Windows11 #Inventory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Your exact Windows build in 1 line
+#Windows11 #Inventory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #35: Your exact Windows build in 1 line
 
 Don't guess the version. Ask Windows for the edition, version and build number in one go.
 
@@ -1162,14 +1162,14 @@ Get-ComputerInfo |
 Heads up: Get-ComputerInfo can take ten seconds the first time you run it. Why it works: the build number is what update and support pages ask for. Ticket closed. (Resolution: version known.)
 Save this for the next time you need it.
 
-winver, Settings or PowerShell: how do you check the Windows version? 👇 Follow for daily IT memes!
+What's the oldest Windows version you've found still running at work? 👇 Follow for daily IT memes!
 
 #Windows11 #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-26,Sat,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-26_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-26_reel.mp4,"Password reset 1 of 37. Pour the coffee. ☕
+2026-12-26,Sat,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-26_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-26_reel.mp4,"BRENDA vs. DAVID: Password reset 1 of 37. Pour the coffee. ☕
 
 How many password resets did your first day back bring? 👇 Follow for daily IT memes!
 
-#ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","Password reset 1 of 37. Pour the coffee. ☕
+#ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","BRENDA vs. DAVID: Password reset 1 of 37. Pour the coffee. ☕
 
 How many password resets did your first day back bring? 👇 Follow for daily IT memes!
 
@@ -1183,8 +1183,8 @@ What's the sketchiest file name you've seen get blocked? 👇 Follow for daily I
 
 What's the sketchiest file name you've seen get blocked? 👇 Follow for daily IT memes!
 
-#ITHumor #CyberSecurity #HelpDesk #SysAdmin #TechSupport",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-27,Sun,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-27_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-27_fix.jpg,"Find out what keeps waking your PC
+#ITHumor #CyberSecurity #HelpDesk #SysAdmin #TechSupport",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-27,Sun,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-27_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-27_fix.jpg,"Fix #36: Find out what keeps waking your PC
 
 Find out what is keeping it awake, and what woke it last.
 
@@ -1196,7 +1196,7 @@ Heads up: Empty lists mean nothing is blocking sleep right now. Why it works: it
 
 What's the strangest thing you've caught waking a PC at night? 👇 Follow for daily IT memes!
 
-#Power #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Find out what keeps waking your PC
+#Power #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #36: Find out what keeps waking your PC
 
 Find out what is keeping it awake, and what woke it last.
 
@@ -1210,11 +1210,11 @@ Save this for the next time you need it.
 What's the strangest thing you've caught waking a PC at night? 👇 Follow for daily IT memes!
 
 #Power #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-27,Sun,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-27_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-27_reel.mp4,"Uptime: 14 days. The lid closed every night. 💤
+2026-12-27,Sun,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-27_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-27_reel.mp4,"CHAD vs. DAVID: Uptime: 14 days. The lid closed every night. 💤
 
 How long has your PC gone without a real restart? 👇 Follow for daily IT memes!
 
-#HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife","Uptime: 14 days. The lid closed every night. 💤
+#HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife","CHAD vs. DAVID: Uptime: 14 days. The lid closed every night. 💤
 
 How long has your PC gone without a real restart? 👇 Follow for daily IT memes!
 
@@ -1228,8 +1228,8 @@ What's the funniest file ""conversion"" you've seen? 👇 Follow for daily IT me
 
 What's the funniest file ""conversion"" you've seen? 👇 Follow for daily IT memes!
 
-#ITHumor #HelpDesk #TechSupport #OfficeLife #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-28,Mon,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-28_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-28_fix.jpg,"Really activated? 1 command tells you.
+#ITHumor #HelpDesk #TechSupport #OfficeLife #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-28,Mon,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-28_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-28_fix.jpg,"Fix #37: Really activated? 1 command tells you.
 
 Skip the settings maze. One command reports the activation status and expiry.
 
@@ -1238,9 +1238,9 @@ cscript //nologo %windir%\system32\slmgr.vbs /xpr
 
 Heads up: Volume-licensed PCs may show an expiry date. That is normal for KMS. Why it works: slmgr reads the license state straight from Windows. Ticket closed. (Resolution: activation checked.)
 
-Ever found an ""activated"" PC that wasn't? 👇 Follow for daily IT memes!
+What gave it away the last time a PC wasn't really activated? 👇 Follow for daily IT memes!
 
-#Licensing #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Really activated? 1 command tells you.
+#Licensing #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #37: Really activated? 1 command tells you.
 
 Skip the settings maze. One command reports the activation status and expiry.
 
@@ -1250,14 +1250,14 @@ cscript //nologo %windir%\system32\slmgr.vbs /xpr
 Heads up: Volume-licensed PCs may show an expiry date. That is normal for KMS. Why it works: slmgr reads the license state straight from Windows. Ticket closed. (Resolution: activation checked.)
 Save this for the next time you need it.
 
-Ever found an ""activated"" PC that wasn't? 👇 Follow for daily IT memes!
+What gave it away the last time a PC wasn't really activated? 👇 Follow for daily IT memes!
 
 #Licensing #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-28,Mon,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-28_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-28_reel.mp4,"Access denied. And that's the good news. 🔒
+2026-12-28,Mon,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-28_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-28_reel.mp4,"GLORIA vs. DAVID: Access denied. And that's the good news. 🔒
 
 What's the funniest access request you've gotten? 👇 Follow for daily IT memes!
 
-#ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife","Access denied. And that's the good news. 🔒
+#ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife","GLORIA vs. DAVID: Access denied. And that's the good news. 🔒
 
 What's the funniest access request you've gotten? 👇 Follow for daily IT memes!
 
@@ -1265,14 +1265,14 @@ What's the funniest access request you've gotten? 👇 Follow for daily IT memes
 2026-12-29,Tue,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
 2026-12-29,Tue,12:00 PM,Photo meme,2026/12-December/daily-meme/2026-12-29_meme.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-meme/2026-12-29_meme.jpg,"It went to a monitor that isn't there. 🖱️
 
-Ever lost your mouse pointer on a screen that wasn't there? 👇 Follow for daily IT memes!
+How long did you last hunt for a mouse pointer on a screen that wasn't there? 👇 Follow for daily IT memes!
 
 #ITHumor #DualMonitors #HelpDesk #TechSupport #ITLife","It went to a monitor that isn't there. 🖱️
 
-Ever lost your mouse pointer on a screen that wasn't there? 👇 Follow for daily IT memes!
+How long did you last hunt for a mouse pointer on a screen that wasn't there? 👇 Follow for daily IT memes!
 
-#ITHumor #DualMonitors #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-29,Tue,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-29_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-29_fix.jpg,"Don't trust the green icon. Check Defender.
+#ITHumor #DualMonitors #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-29,Tue,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-29_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-29_fix.jpg,"Fix #38: Don't trust the green icon. Check Defender.
 
 Don't trust the green icon. Check the service, real-time protection and when the definitions last updated.
 
@@ -1285,7 +1285,7 @@ Heads up: Another antivirus can put Defender in passive mode. Check which one is
 
 How often do you double-check that Defender is really on? 👇 Follow for daily IT memes!
 
-#Defender #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Don't trust the green icon. Check Defender.
+#Defender #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #38: Don't trust the green icon. Check Defender.
 
 Don't trust the green icon. Check the service, real-time protection and when the definitions last updated.
 
@@ -1300,11 +1300,11 @@ Save this for the next time you need it.
 How often do you double-check that Defender is really on? 👇 Follow for daily IT memes!
 
 #Defender #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-29,Tue,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-29_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-29_reel.mp4,"A video call, a 40 GB download, 50 tabs. Guess the problem. 🐌
+2026-12-29,Tue,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-29_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-29_reel.mp4,"TYLER vs. DAVID: A video call, a 40 GB download, 50 tabs. Guess the problem. 🐌
 
 What was really eating your bandwidth last time? 👇 Follow for daily IT memes!
 
-#ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk","A video call, a 40 GB download, 50 tabs. Guess the problem. 🐌
+#ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk","TYLER vs. DAVID: A video call, a 40 GB download, 50 tabs. Guess the problem. 🐌
 
 What was really eating your bandwidth last time? 👇 Follow for daily IT memes!
 
@@ -1318,8 +1318,8 @@ What would your most common ticket of 2026 be? 👇 Follow for daily IT memes!
 
 What would your most common ticket of 2026 be? 👇 Follow for daily IT memes!
 
-#ITHumor #HelpDesk #YearInReview #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-30,Wed,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-30_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-30_fix.jpg,"See your last 10 updates in 5 seconds
+#ITHumor #HelpDesk #YearInReview #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-30,Wed,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-30_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-30_fix.jpg,"Fix #39: See your last 10 updates in 5 seconds
 
 Year-end audit. List the ten most recent updates and when each one landed.
 
@@ -1329,9 +1329,9 @@ Get-HotFix | Sort-Object InstalledOn -Descending |
 
 Heads up: Not every update type shows up here. Check Update history for the full list. Why it works: it reads the installed update log, newest first. Ticket closed. (Resolution: patches listed.)
 
-How do you check which updates a PC actually has? 👇 Follow for daily IT memes!
+How many updates was the last PC you checked missing? 👇 Follow for daily IT memes!
 
-#Patching #Audit #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","See your last 10 updates in 5 seconds
+#Patching #Audit #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #39: See your last 10 updates in 5 seconds
 
 Year-end audit. List the ten most recent updates and when each one landed.
 
@@ -1342,14 +1342,14 @@ Get-HotFix | Sort-Object InstalledOn -Descending |
 Heads up: Not every update type shows up here. Check Update history for the full list. Why it works: it reads the installed update log, newest first. Ticket closed. (Resolution: patches listed.)
 Save this for the next time you need it.
 
-How do you check which updates a PC actually has? 👇 Follow for daily IT memes!
+How many updates was the last PC you checked missing? 👇 Follow for daily IT memes!
 
 #Patching #Audit #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-30,Wed,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-30_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-30_reel.mp4,"Last year's documentation: one sticky note. 📝
+2026-12-30,Wed,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-30_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-30_reel.mp4,"GLORIA vs. DAVID: Last year's documentation: one sticky note. 📝
 
 Where does your team really keep its procedures? 👇 Follow for daily IT memes!
 
-#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","Last year's documentation: one sticky note. 📝
+#ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","GLORIA vs. DAVID: Last year's documentation: one sticky note. 📝
 
 Where does your team really keep its procedures? 👇 Follow for daily IT memes!
 
@@ -1357,14 +1357,14 @@ Where does your team really keep its procedures? 👇 Follow for daily IT memes!
 2026-12-31,Thu,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
 2026-12-31,Thu,12:00 PM,Photo meme,2026/12-December/daily-meme/2026-12-31_meme.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-meme/2026-12-31_meme.jpg,"Not tonight, server. 🎆
 
-Ever worked a maintenance window on a holiday? 👇 Follow for daily IT memes!
+What's the worst holiday you've spent in a maintenance window? 👇 Follow for daily IT memes!
 
 #ITHumor #SysAdmin #NewYearsEve #HelpDesk #ITLife","Not tonight, server. 🎆
 
-Ever worked a maintenance window on a holiday? 👇 Follow for daily IT memes!
+What's the worst holiday you've spent in a maintenance window? 👇 Follow for daily IT memes!
 
-#ITHumor #SysAdmin #NewYearsEve #HelpDesk #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-13; replaces the old meme, 8 PM Reel unchanged"
-2026-12-31,Thu,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-31_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-31_fix.jpg,"Is Windows waiting to restart?
+#ITHumor #SysAdmin #NewYearsEve #HelpDesk #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged"
+2026-12-31,Thu,2:00 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-31_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-fix/2026-12-31_fix.jpg,"Fix #40: Is Windows waiting to restart?
 
 Before the year ends, check whether Windows is waiting for a restart.
 
@@ -1377,7 +1377,7 @@ Heads up: True means a restart is pending. False doesn't rule out every case. Wh
 
 How many PCs in your shop are sitting on a pending restart right now? 👇 Follow for daily IT memes!
 
-#Patching #NewYear #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Is Windows waiting to restart?
+#Patching #NewYear #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #40: Is Windows waiting to restart?
 
 Before the year ends, check whether Windows is waiting for a restart.
 
@@ -1392,11 +1392,11 @@ Save this for the next time you need it.
 How many PCs in your shop are sitting on a pending restart right now? 👇 Follow for daily IT memes!
 
 #Patching #NewYear #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
-2026-12-31,Thu,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-31_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-31_reel.mp4,"Three tickets left at 11:59 PM. One is a printer. 🖨️
+2026-12-31,Thu,8:00 PM,Reel,2026/12-December/daily-reel/2026-12-31_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-reel/2026-12-31_reel.mp4,"SAM vs. DAVID: Three tickets left at 11:59 PM. One is a printer. 🖨️
 
 How many tickets are you taking into the new year? 👇 Follow for daily IT memes!
 
-#ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","Three tickets left at 11:59 PM. One is a printer. 🖨️
+#ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","SAM vs. DAVID: Three tickets left at 11:59 PM. One is a printer. 🖨️
 
 How many tickets are you taking into the new year? 👇 Follow for daily IT memes!
 

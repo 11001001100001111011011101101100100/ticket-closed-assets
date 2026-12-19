@@ -39,7 +39,7 @@ FIXES_NEW = [
   warn="HomeWiFi is an example. The password shows in plain text. Use it on your own PC only.",
   why="Windows saves the key for every network the PC has joined.", tags="#WiFi #Windows11"),
 
- dict(date="2026-12-26", hook="Your exact Windows build in 1 line", res="version known", q="winver, Settings or PowerShell: how do you check the Windows version?", problem="NEW LAPTOP? WHICH WINDOWS IS IT?",
+ dict(date="2026-12-26", hook="Your exact Windows build in 1 line", res="version known", q="What's the oldest Windows version you've found still running at work?", problem="NEW LAPTOP? WHICH WINDOWS IS IT?",
   sub="Windows 10 and 11. No admin needed. Windows PowerShell 5.1 or 7.",
   david="Don't guess the version. Ask Windows for the edition, version and build number in one go.",
   runin=PSU, code=["Get-ComputerInfo |", "  Select-Object WindowsProductName, WindowsVersion, OsBuildNumber"],
@@ -53,7 +53,7 @@ FIXES_NEW = [
   warn="Empty lists mean nothing is blocking sleep right now.",
   why="it names the app, driver or device holding Windows awake.", tags="#Power #Troubleshooting"),
 
- dict(date="2026-12-28", hook="Really activated? 1 command tells you.", res="activation checked", q="Ever found an \"activated\" PC that wasn't?", problem="IS WINDOWS ACTIVATED?",
+ dict(date="2026-12-28", hook="Really activated? 1 command tells you.", res="activation checked", q="What gave it away the last time a PC wasn't really activated?", problem="IS WINDOWS ACTIVATED?",
   sub="Windows 10 and 11. No admin needed.",
   david="Skip the settings maze. One command reports the activation status and expiry.",
   runin=CMDU, code=["cscript //nologo %windir%\\system32\\slmgr.vbs /xpr"],
@@ -68,7 +68,7 @@ FIXES_NEW = [
   warn="Another antivirus can put Defender in passive mode. Check which one is in charge.",
   why="it reports the real state, not what the tray icon shows.", tags="#Defender #Security"),
 
- dict(date="2026-12-30", hook="See your last 10 updates in 5 seconds", res="patches listed", q="How do you check which updates a PC actually has?", problem="WHAT UPDATES ARE INSTALLED?",
+ dict(date="2026-12-30", hook="See your last 10 updates in 5 seconds", res="patches listed", q="How many updates was the last PC you checked missing?", problem="WHAT UPDATES ARE INSTALLED?",
   sub="Windows 10 and 11. No admin needed. Takes 5 seconds.",
   david="Year-end audit. List the ten most recent updates and when each one landed.",
   runin=PSU, code=["Get-HotFix | Sort-Object InstalledOn -Descending |", "  Select-Object -First 10 HotFixID, InstalledOn"],
@@ -84,7 +84,7 @@ FIXES_NEW = [
   warn="True means a restart is pending. False doesn't rule out every case.",
   why="Windows sets these keys when an install needs a reboot to finish.", tags="#Patching #NewYear"),
 
- dict(date="2027-01-01", hook="Free space on every drive at once", res="space known", q="What's your lowest-free-space warning threshold?", problem="HOW FULL IS THE DISK?",
+ dict(date="2027-01-01", hook="Free space on every drive at once", res="space known", q="What's the least free space you've found on a C drive?", problem="HOW FULL IS THE DISK?",
   sub="Windows 10 and 11. No admin needed. Takes 5 seconds.",
   david="New year, check the disk before it checks you. Free and used space per drive.",
   runin=PSU, code=["Get-PSDrive -PSProvider FileSystem |", "  Select-Object Name,",
@@ -107,7 +107,7 @@ FIXES_NEW = [
   warn="Slow on big folders. Change the path to check another location.",
   why="every file records when it was last written.", tags="#Troubleshooting #PowerShell"),
 
- dict(date="2027-01-04", hook="Is that PC even online?", res="ping answered", q="Ping first, or straight to remote in?", problem="IS THE PC EVEN ONLINE?",
+ dict(date="2027-01-04", hook="Is that PC even online?", res="ping answered", q="What's the longest you've waited on a ping that never answered?", problem="IS THE PC EVEN ONLINE?",
   sub="Windows 10 and 11. No admin needed to ping.",
   david="First Monday back. Before you open a ticket, check whether the machine answers at all.",
   runin=PSU, code=["Test-Connection PC01 -Count 2 -Quiet"],
@@ -121,21 +121,21 @@ FIXES_NEW = [
   warn="To remove one, use Remove-Printer with the exact name. Check the list first.",
   why="you see the driver and port behind each printer.", tags="#Printers #PowerShell"),
 
- dict(date="2027-01-06", hook="Check if a download was tampered with", res="hash verified", q="Do you check the hash on downloads, or is that just for the brave?", problem="DOWNLOAD LOOK SUSPICIOUS?",
+ dict(date="2027-01-06", hook="Check if a download was tampered with", res="hash verified", q="What's the worst thing a download turned out to be?", problem="DOWNLOAD LOOK SUSPICIOUS?",
   sub="Windows 10 and 11. No admin needed.",
   david="Compare the file's hash with the one the publisher lists. If they differ, don't run it.",
   runin=PSU, code=["Get-FileHash .\\setup.exe -Algorithm SHA256"],
   warn="setup.exe is an example. Only trust a hash from the publisher's own site.",
   why="any change to the file changes the hash completely.", tags="#Security #PowerShell"),
 
- dict(date="2027-01-07", hook="One site broken? Check this file.", res="hosts checked", q="Ever found something weird in a hosts file? What was it?", problem="WEBSITE WON'T LOAD ON ONE PC?",
+ dict(date="2027-01-07", hook="One site broken? Check this file.", res="hosts checked", q="What's the weirdest thing you've found in a hosts file?", problem="WEBSITE WON'T LOAD ON ONE PC?",
   sub="Windows 10 and 11. No admin needed to read.",
   david="One PC can't reach a site the others can? Check the hosts file for a leftover override.",
   runin=PSU, code=["Get-Content \"$env:SystemRoot\\System32\\drivers\\etc\\hosts\""],
   warn="Lines starting with # are comments. Back up the file before you edit it as admin.",
   why="a hosts entry beats DNS, so one stale line can break one site.", tags="#Networking #DNS"),
 
- dict(date="2027-01-08", hook="The proxy setting that breaks browsing", res="proxy found", q="Has a leftover proxy setting ever wasted your afternoon?", problem="SLOW OR BLOCKED? CHECK THE PROXY.",
+ dict(date="2027-01-08", hook="The proxy setting that breaks browsing", res="proxy found", q="How long did the last leftover proxy setting take you to find?", problem="SLOW OR BLOCKED? CHECK THE PROXY.",
   sub="Windows 10 and 11. No admin needed.",
   david="A forgotten proxy setting can break browsing and updates. Check both places.",
   runin=PSU, code=["netsh winhttp show proxy", "$p = \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\"",
@@ -150,7 +150,7 @@ FIXES_NEW = [
   warn="Eastern is an example. See every ID with Get-TimeZone -ListAvailable.",
   why="meetings, logs and Kerberos all depend on the right zone.", tags="#TimeSync #Windows11"),
 
- dict(date="2027-01-10", hook="Spot invoice.pdf.exe before you click it", res="extensions visible", q="Do you turn on file extensions on every PC you touch?", problem="CAN'T SEE FILE EXTENSIONS?",
+ dict(date="2027-01-10", hook="Spot invoice.pdf.exe before you click it", res="extensions visible", q="What's the sneakiest fake PDF you've caught with file extensions turned on?", problem="CAN'T SEE FILE EXTENSIONS?",
   sub="Windows 10 and 11. No admin needed. Restarts Explorer.",
   david="Show the extensions. invoice.pdf.exe looks very different when you can read the .exe.",
   runin=PSU, code=["$p = \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\"",
@@ -173,7 +173,7 @@ FIXES_NEW = [
   warn="1234567 is a placeholder. Check the KB number first. Removing a security update leaves the PC exposed.",
   why="wusa removes one installed update by its KB number.", tags="#PatchTuesday #Patching"),
 
- dict(date="2027-01-13", hook="Last hour's errors in 1 command", res="errors found", q="Event Viewer: first stop or last resort?", problem="WHAT WENT WRONG IN THE LAST HOUR?",
+ dict(date="2027-01-13", hook="Last hour's errors in 1 command", res="errors found", q="What's the most useful thing Event Viewer has ever told you?", problem="WHAT WENT WRONG IN THE LAST HOUR?",
   sub="Windows 10 and 11. No admin needed to read System.",
   david="Pull the last ten system errors from the past hour. That is usually where the story starts.",
   runin=PSU, code=["$f = @{ LogName='System'; Level=2;", "       StartTime=(Get-Date).AddHours(-1) }",
@@ -189,7 +189,7 @@ FIXES_NEW = [
   warn="Old doesn't mean broken. Update from the maker's site, not a driver tool.",
   why="each driver records its version and release date.", tags="#Drivers #PowerShell"),
 
- dict(date="2027-01-15", hook="Fix a stuck Microsoft Store in 1 command", res="store reset", q="What's your go-to fix when the Store won't open?", problem="STORE APP WON'T OPEN OR UPDATE?",
+ dict(date="2027-01-15", hook="Fix a stuck Microsoft Store in 1 command", res="store reset", q="What finally got the Microsoft Store to open the last time it wouldn't?", problem="STORE APP WON'T OPEN OR UPDATE?",
   sub="Windows 10 and 11. No admin needed.",
   david="Before you reinstall anything, reset the Microsoft Store cache. Press Win+R and run it.",
   runin="Press Win+R and run:", code=["wsreset.exe"],
@@ -203,7 +203,7 @@ FIXES_NEW = [
   warn="New group memberships only show after you sign out and back in.",
   why="access is decided by the groups in your sign-in token.", tags="#Access #ActiveDirectory"),
 
- dict(date="2027-01-17", hook="Undo a hard-coded DNS setting in 1 line", res="DNS reset", q="Ever found a PC still pointing at a DNS server that died years ago?", problem="DNS SERVERS SET WRONG ON ONE PC?",
+ dict(date="2027-01-17", hook="Undo a hard-coded DNS setting in 1 line", res="DNS reset", q="What's the oldest dead DNS server you've found a PC still pointing at?", problem="DNS SERVERS SET WRONG ON ONE PC?",
   sub="Windows 10 and 11. Needs admin.",
   david="Hard-coded DNS from an old fix? Put the adapter back to getting DNS automatically.",
   runin=PS, code=["Set-DnsClientServerAddress -InterfaceAlias \"Wi-Fi\" -ResetServerAddresses"],
@@ -224,7 +224,7 @@ FIXES_NEW = [
   warn="PC01 is an example. Needs remote management access and a free firewall path.",
   why="the OS records its last boot time, and CIM can read it remotely.", tags="#RemoteSupport #CIM"),
 
- dict(date="2027-01-20", hook="Bluetooth gone? Try this first.", res="Bluetooth restarted", q="Bluetooth: restart the service or toggle it off and on?", problem="BLUETOOTH DEVICE VANISHED?",
+ dict(date="2027-01-20", hook="Bluetooth gone? Try this first.", res="Bluetooth restarted", q="How many times did you toggle Bluetooth before it paired last time?", problem="BLUETOOTH DEVICE VANISHED?",
   sub="Windows 10 and 11. Needs admin.",
   david="Before you re-pair anything, restart the Bluetooth service.",
   runin=PS, code=["Restart-Service -Name bthserv", "Get-Service -Name bthserv"],
@@ -238,14 +238,14 @@ FIXES_NEW = [
   warn="Confirm-SecureBootUEFI errors on older BIOS-mode PCs. That result is useful too.",
   why="Windows 11 needs both Secure Boot capability and a TPM.", tags="#Windows11 #Security"),
 
- dict(date="2027-01-22", hook="Update your apps with 1 command", res="apps updated", q="winget upgrade --all: brave or reckless?", problem="UPDATE APPS FROM THE COMMAND LINE?",
+ dict(date="2027-01-22", hook="Update your apps with 1 command", res="apps updated", q="How many apps did your last winget upgrade --all update?", problem="UPDATE APPS FROM THE COMMAND LINE?",
   sub="Windows 10 and 11 with winget (App Installer).",
   david="See what's out of date first. If the list looks right, update everything.",
   runin=PSU, code=["winget upgrade", "# List looks right? Update all", "winget upgrade --all"],
   warn="Review the list first. Some apps close or restart during updates.",
   why="winget checks each installed app against its source.", tags="#Winget #Patching"),
 
- dict(date="2027-01-23", hook="Is your drive dying? Ask Windows.", res="disk healthy", q="Have you ever caught a dying drive before it died?", problem="IS THE DRIVE HEALTHY?",
+ dict(date="2027-01-23", hook="Is your drive dying? Ask Windows.", res="disk healthy", q="What was the first sign the last time a drive was dying?", problem="IS THE DRIVE HEALTHY?",
   sub="Windows 10 and 11. Needs admin.",
   david="Ask Windows what it thinks of the drive. Health and operational status for each disk.",
   runin=PS, code=["Get-PhysicalDisk |", "  Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus"],
@@ -259,7 +259,7 @@ FIXES_NEW = [
   warn="SCHEME_BALANCED is the built-in Balanced plan. Check the list first.",
   why="the power plan caps how hard the CPU is allowed to work.", tags="#Power #Performance"),
 
- dict(date="2027-01-25", hook="Turn 50 attachments into 1 zip file", res="zipped", q="Zip it or share a link? How do you send a whole folder?", problem="NEED TO SEND A WHOLE FOLDER?",
+ dict(date="2027-01-25", hook="Turn 50 attachments into 1 zip file", res="zipped", q="What's the biggest folder someone has tried to email you?", problem="NEED TO SEND A WHOLE FOLDER?",
   sub="Windows 10 and 11. No admin needed.",
   david="Zip the folder from the command line. One file instead of fifty attachments.",
   runin=PSU, code=["Compress-Archive -Path \"$env:USERPROFILE\\Documents\\Project\" `",
@@ -267,7 +267,7 @@ FIXES_NEW = [
   warn="Example paths. Compress-Archive can fail on files over 2 GB in Windows PowerShell 5.1.",
   why="it packs the whole folder into one compressed file.", tags="#Productivity #PowerShell"),
 
- dict(date="2027-01-26", hook="Find exactly where your connection dies", res="path traced", q="tracert or pathping? Which one do you run first?", problem="WHERE DOES THE CONNECTION STOP?",
+ dict(date="2027-01-26", hook="Find exactly where your connection dies", res="path traced", q="What's the most hops you've counted on a tracert?", problem="WHERE DOES THE CONNECTION STOP?",
   sub="Windows 10 and 11. No admin needed.",
   david="Trace the route. The hop where it stops tells you which side to blame.",
   runin=PSU, code=["Test-NetConnection 8.8.8.8 -TraceRoute"],
@@ -281,14 +281,14 @@ FIXES_NEW = [
   warn="An address starting 169.254 means DHCP failed. Check the cable, Wi-Fi or DHCP server.",
   why="it shows the IP, gateway and DNS for every active adapter.", tags="#Networking #DHCP"),
 
- dict(date="2027-01-28", hook="Lock your PC in 1 second", res="PC locked", q="Win+L habit or sticky-note reminder? How do you get users to lock their PCs?", problem="WALKING AWAY? LOCK THE PC.",
+ dict(date="2027-01-28", hook="Lock your PC in 1 second", res="PC locked", q="How many unlocked PCs did you walk past today?", problem="WALKING AWAY? LOCK THE PC.",
   sub="Windows 10 and 11. No admin needed. One second.",
   david="Happy Data Privacy Day. Locking takes a second and keeps your session yours.",
   runin=CMDU, code=["rundll32.exe user32.dll,LockWorkStation", "# Or press Win + L"],
   warn="Win + L is faster. Use the command in a script or shortcut.",
   why="an unlocked PC is open to anyone who walks past.", tags="#DataPrivacyDay #Security"),
 
- dict(date="2027-01-29", hook="Your PC's specs in 1 command", res="specs listed", q="What's the first spec you check on a ticket?", problem="NEED THE PC'S BASICS FAST?",
+ dict(date="2027-01-29", hook="Your PC's specs in 1 command", res="specs listed", q="What's the least RAM you've found in a PC someone called slow?", problem="NEED THE PC'S BASICS FAST?",
   sub="Windows 10 and 11. No admin needed.",
   david="OS, version, boot time and memory in one command, filtered so you don't scroll.",
   runin=CMDU, code=["systeminfo | findstr /B /C:\"OS Name\" /C:\"OS Version\"", "  /C:\"System Boot Time\" /C:\"Total Physical Memory\""],
