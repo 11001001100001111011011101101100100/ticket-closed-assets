@@ -11,7 +11,7 @@ Needs Pillow, numpy and ffmpeg (same as manga_factory.py). Reads the entry; writ
 
 entry.json = the same keys news_manga.py uses, plus an optional "q" (the end-card question, for example the
 caption's question). Without "q" the end card asks "Did this one hit your desk?".
-1.1 (12/19/2026, engagement item 3): new-format days (entry "date" YYYY-MM-DD on or after golive news day 2026-12-20,
+1.1 (12/19/2026, engagement item 3): new-format days (entry "date" YYYY-MM-DD on or after golive news day 2026-12-19,
 or "loop": true) end on the opening frame (headline + empty panels) with the one-line fact added (entry "fact", else
 "sub"), held 1 s, then stop so playback loops to frame one. No question end card for those. "loop": false keeps 1.0.
 """
