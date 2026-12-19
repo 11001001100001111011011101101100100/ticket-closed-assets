@@ -117,19 +117,156 @@ Where do you actually save your files? 👇
 Follow for daily IT memes.
 
 #TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-12,repo video
-2026-12-19,Sat,1:45 PM,Fix of the Day,13_2026-12-19_fix.mp4,"Fix a stuck adapter, no reboot
+2026-12-19,Sat,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-19_fix.mp4,"Fix #28: Fix a stuck adapter, no reboot
 
-The command is on screen. Save this for the next ticket.
+List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
 
-Restart the adapter or restart the PC? What's your go-to? 👇
+Open PowerShell as Administrator and run:
+Get-NetAdapter
+Restart-NetAdapter -Name ""Wi-Fi""
 
-Follow for a daily IT fix.
+Heads up: Drops that connection briefly. Don't do it over a remote session on that adapter. Why it works: it resets the driver and link without a reboot. Ticket closed. (Resolution: adapter restarted.)
+Save this for the next time you need it.
 
-#TechTok #Networking #ITSupport #HelpDesk #FixOfTheDay",Scheduled in TikTok Studio 2026-12-12,made from card
-2026-12-19,Sat,7:45 PM,Reel,14_2026-12-19_reel.mp4,"Backed up? Sure. Ever restored? 💾
+What's the longest you've waited on a network adapter stuck on Identifying? 👇 Follow for daily IT memes!
 
-When did you last test your backups? 👇
+#TechTok #Networking #WiFi #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,made from card
+2026-12-19,Sat,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-19_reel.mp4,"CHAD vs. DAVID: Backed up? Sure. Ever restored? 💾
 
-Follow for daily IT memes.
+When did you last test your backups? 👇 Follow for daily IT memes!
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-12,repo video
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Scheduled in TikTok Studio 2026-12-18,repo video
+2026-12-20,Sun,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-20_fix.mp4,"Fix #29: Did your PC reboot itself? Check.
+
+Event 41 means it restarted without a clean shutdown. Look at the last five.
+
+Open PowerShell and run:
+Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } |
+  Select-Object -First 5 TimeCreated, Id
+
+Heads up: No results means no unexpected restarts were logged. Why it works: Kernel-Power 41 is Windows noting the last shutdown was not clean. Ticket closed. (Resolution: crash explained.)
+Save this for the next time you need it.
+
+What turned out to be behind your last surprise reboot? 👇 Follow for daily IT memes!
+
+#TechTok #EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-20,Sun,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-20_reel.mp4,"SAM vs. DAVID: Holiday dinner, then the printer question. 🥧
+
+What's the first thing a relative asked you to fix? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-21,Mon,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-21_fix.mp4,"Fix #30: Is your battery worn out? Ask Windows.
+
+Don't guess. Generate the battery report and compare design capacity to full charge capacity.
+
+Open PowerShell and run:
+powercfg /batteryreport /output ""$env:USERPROFILE\battery.html""
+Start-Process ""$env:USERPROFILE\battery.html""
+
+Heads up: Laptops only. A big gap between the two numbers means the battery is worn. Why it works: the report tracks health, cycles and recent usage. Ticket closed. (Resolution: battery diagnosed.)
+Save this for the next time you need it.
+
+What's the worst battery health number you've seen in a battery report? 👇 Follow for daily IT memes!
+
+#TechTok #Laptop #Battery #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-21,Mon,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-21_reel.mp4,"CHAD vs. DAVID: The freeze starts Friday. 26 changes showed up Thursday. 🧊
+
+How many changes have you seen squeezed in right before a freeze? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-22,Tue,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-22_fix.mp4,"Fix #31: Find what's eating your CPU in 5 seconds
+
+Slow PC? Rank the processes by how much processor time they've used. The top one is usually the answer.
+
+Open PowerShell and run:
+Get-Process | Sort-Object CPU -Descending |
+  Select-Object -First 10 Name, Id, CPU
+
+Heads up: CPU here is total seconds used, not live percent. Run it twice and compare. Why it works: long-running heavy processes float to the top of the list. Ticket closed. (Resolution: culprit found.)
+Save this for the next time you need it.
+
+What's the sneakiest process you've caught eating a CPU? 👇 Follow for daily IT memes!
+
+#TechTok #Performance #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-22,Tue,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-22_reel.mp4,"GLORIA vs. DAVID: 47,000 unread emails. A bigger inbox isn't the fix. 📬
+
+What's the biggest unread count you've ever seen? 👇 Follow for daily IT memes!
+
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-23,Wed,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-23_fix.mp4,"Fix #32: Catch the app hogging your RAM
+
+Before you blame the hardware, check what's actually holding the memory.
+
+Open PowerShell and run:
+Get-Process | Sort-Object WorkingSet64 -Descending |
+  Select-Object -First 10 Name,
+  @{n='MB'; e={[int]($_.WorkingSet64/1MB)}}
+
+Heads up: Browsers split into many processes. Add up the rows with the same name. Why it works: working set is the memory a process holds right now, shown here in MB. Ticket closed. (Resolution: RAM hog found.)
+Save this for the next time you need it.
+
+Which app is the biggest RAM hog in your office? 👇 Follow for daily IT memes!
+
+#TechTok #Performance #Memory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-23,Wed,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-23_reel.mp4,"GLORIA vs. DAVID: Report_final_v2_USE_THIS_ONE (3). Which one is final? 📄
+
+What's the worst file name you've ever found? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-24,Thu,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-24_fix.mp4,"Fix #33: See what launches every time you sign in
+
+Everything that launches at sign-in slows you down. List it, then switch off what you don't need.
+
+Open PowerShell and run:
+Get-CimInstance Win32_StartupCommand |
+  Select-Object Name, Command, Location
+
+Heads up: This only lists them. Turn items off in Task Manager under Startup apps. Why it works: every item here starts at sign-in and competes for resources. Ticket closed. (Resolution: startup trimmed.)
+Save this for the next time you need it.
+
+How many startup apps did the last slow PC you fixed have? 👇 Follow for daily IT memes!
+
+#TechTok #Startup #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-24,Thu,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-24_reel.mp4,"SAM vs. DAVID: Christmas Eve, 9:12 PM. The VPN had other plans. 🎄
+
+What's your worst holiday on-call story? 👇 Follow for daily IT memes!
+
+#TechTok #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-25,Fri,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-25_fix.mp4,"Fix #34: Forgot the Wi-Fi? Windows didn't.
+
+Merry Christmas. If this PC has joined the network before, Windows still has the key. List it, then show it.
+
+Open Command Prompt as Administrator and run:
+netsh wlan show profiles
+netsh wlan show profile name=""HomeWiFi"" key=clear
+
+Heads up: HomeWiFi is an example. The password shows in plain text. Use it on your own PC only. Why it works: Windows saves the key for every network the PC has joined. Ticket closed. (Resolution: password found.)
+Save this for the next time you need it.
+
+How many times a year do you get asked for the Wi-Fi password? 👇 Follow for daily IT memes!
+
+#TechTok #WiFi #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-25,Fri,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-25_reel.mp4,"SAM vs. DAVID: Twenty new gadgets. One old router. 📡
+
+What was the first tech problem someone handed you today? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-26,Sat,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-26_fix.mp4,"Fix #35: Your exact Windows build in 1 line
+
+Don't guess the version. Ask Windows for the edition, version and build number in one go.
+
+Open PowerShell and run:
+Get-ComputerInfo |
+  Select-Object WindowsProductName, WindowsVersion, OsBuildNumber
+
+Heads up: Get-ComputerInfo can take ten seconds the first time you run it. Why it works: the build number is what update and support pages ask for. Ticket closed. (Resolution: version known.)
+Save this for the next time you need it.
+
+What's the oldest Windows version you've found still running at work? 👇 Follow for daily IT memes!
+
+#TechTok #Windows11 #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-26,Sat,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-26_reel.mp4,"BRENDA vs. DAVID: Password reset 1 of 37. Pour the coffee. ☕
+
+How many password resets did your first day back bring? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
