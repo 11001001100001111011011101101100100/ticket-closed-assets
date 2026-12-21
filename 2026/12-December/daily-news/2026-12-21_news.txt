@@ -1,0 +1,38 @@
+DATE: 2026-12-21
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Chad, expert: Dr. Pat Reboot
+HEADLINE: THE FIX SHIPPED IN SEPTEMBER. WE HEARD IN DECEMBER.
+SOURCE: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV (Cisco advisory, Dec 16 2026, as quoted by BleepingComputer https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/ Dec 16 and SecurityWeek https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/ Dec 17, both fetched Dec 21; Cisco advisory page itself not fetched)
+FACTS USED: Cisco disclosed CVE-2026-131524 (CVSS 10.0, improper buffer handling in the VPN web server of Secure Firewall ASA and FTD software) on Dec 16 2026; affects devices with IKEv2 remote access VPN with client services or SSL VPN enabled; FMC not affected. Cisco PSIRT became aware of exploitation in November 2026; no workaround, upgrade to a fixed release; Cisco says the flaw is addressed in its September 2026 hardening releases; four separate SSL VPN flaws disclosed the same day need newer releases. No victims named.
+
+PINNED COMMENT:
+No workaround. Upgrade to a fixed Cisco ASA or FTD release. Source: Cisco
+
+CARD: 2026-12-21_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-21_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-21_news.mp4
+
+FB CAPTION:
+Cisco says the fix for this firewall flaw shipped in September. The announcement came in December.
+
+CHAD vs. DAVID. On Dec 16 Cisco disclosed CVE-2026-131524, a CVSS 10.0 flaw in the VPN web server of Secure Firewall ASA and FTD software with IKEv2 remote access VPN (client services) or SSL VPN enabled. Cisco says it learned of exploitation in November, there is no workaround, and its September hardening releases already include the fix. Four separate SSL VPN flaws disclosed the same day need newer releases. David: "Chad, Cisco fixed it in September. Check the version, then upgrade." Ticket closed.
+
+What's the oldest firmware you've found on a firewall?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #Cisco #Firewall #SysAdmin
+
+IG CAPTION:
+Cisco says the fix for this firewall flaw shipped in September. The announcement came in December.
+
+CHAD vs. DAVID. On Dec 16 Cisco disclosed CVE-2026-131524, a CVSS 10.0 flaw in the VPN web server of Secure Firewall ASA and FTD software with IKEv2 remote access VPN (client services) or SSL VPN enabled. Cisco says it learned of exploitation in November, there is no workaround, and its September hardening releases already include the fix. Four separate SSL VPN flaws disclosed the same day need newer releases. David: "Chad, Cisco fixed it in September. Check the version, then upgrade." Ticket closed.
+
+What's the oldest firmware you've found on a firewall?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #Cisco #Firewall #VPN #CyberSecurity #Patching #ITLife
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David, from repo)
