@@ -1,0 +1,38 @@
+DATE: 2026-12-22
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Tyler, expert: Dr. Pat Reboot
+HEADLINE: A FAKE FIX FOR EVERY BUG REPORT.
+SOURCE: https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/ (BleepingComputer, Ax Sharma, Dec 19 2026, fetched Dec 22; no vendor statement yet, BleepingComputer had asked GitHub, Anthropic and OpenAI)
+FACTS USED: Threat actors reply to GitHub bug reports with tailored fake fixes telling users to paste a one-line PowerShell command that builds a domain from fragments and fetches and runs a loader in memory; an unnamed researcher counted 50 malicious comments from 36 accounts across 45 repositories; BleepingComputer advice: anyone who ran such a command should treat the device as compromised and rotate credentials and tokens from a clean machine. Caption keeps repo and company names out. No victims named.
+
+PINNED COMMENT:
+Don't paste PowerShell from a comment. If you did, rotate credentials. Source: BleepingComputer
+
+CARD: 2026-12-22_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-22_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-22_news.mp4
+
+FB CAPTION:
+Someone is answering GitHub bug reports with a fix. The fix is a malware installer.
+
+TYLER vs. DAVID. BleepingComputer reported on Dec 19 that threat actors are replying to GitHub bug reports with tailored fake fixes that tell users to paste a one-line PowerShell command, which fetches and runs a loader in memory. A researcher counted 50 comments from 36 accounts across 45 repositories. Anyone who ran one should treat the device as compromised and rotate credentials from a clean machine. David: "Tyler, never paste a stranger's PowerShell. Read it first." Ticket closed.
+
+What's the strangest command a user has pasted into PowerShell?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #PowerShell #GitHub #HelpDesk
+
+IG CAPTION:
+Someone is answering GitHub bug reports with a fix. The fix is a malware installer.
+
+TYLER vs. DAVID. BleepingComputer reported on Dec 19 that threat actors are replying to GitHub bug reports with tailored fake fixes that tell users to paste a one-line PowerShell command, which fetches and runs a loader in memory. A researcher counted 50 comments from 36 accounts across 45 repositories. Anyone who ran one should treat the device as compromised and rotate credentials from a clean machine. David: "Tyler, never paste a stranger's PowerShell. Read it first." Ticket closed.
+
+What's the strangest command a user has pasted into PowerShell?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #PowerShell #GitHub #Windows #CyberSecurity #Malware #ITLife
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David, from repo)
