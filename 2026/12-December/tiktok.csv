@@ -224,6 +224,16 @@ What's the sneakiest process you've caught eating a CPU? 👇 Follow for daily I
 What's the biggest unread count you've ever seen? 👇 Follow for daily IT memes!
 
 #TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-23,Wed,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-23_news.mp4,"A security incident took a cloud help desk offline. Now every credential stored in it needs rotating.
+
+BRENDA vs. DAVID. Ivanti suspended its cloud ITSM service after a security incident (status page, Dec 21 UTC, still suspended Dec 23). Microsoft says an AI-assisted campaign it tracks as Storm-3429 abused application credentials tied to Ivanti apps in Entra ID since Dec 19. Ivanti says there is no evidence of a zero-day and tells ITSM customers to treat shared credentials as compromised and rotate them. David: ""Brenda, rotate every secret you stored in it. Paper ticket for now."" Ticket closed.
+
+How many secrets have you rotated in one day?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #ITSM #CyberSecurity #Entra #Microsoft #Credentials #ITLife",To post on TikTok,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-23_news.mp4; added by tiktok_news_row.py
 2026-12-23,Wed,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-23_fix.mp4,"Fix #32: Catch the app hogging your RAM
 
 Before you blame the hardware, check what's actually holding the memory.
