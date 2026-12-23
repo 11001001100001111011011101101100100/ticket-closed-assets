@@ -1,0 +1,38 @@
+DATE: 2026-12-23
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Brenda, expert: Dr. Pat Reboot
+HEADLINE: THE TICKET SYSTEM NEEDS A TICKET
+SOURCE: https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html (The Hacker News, Ravie Lakshmanan, Dec 22 2026 incl. Ivanti Dec 22 update) ; Ivanti status page https://status.ivanticloud.com/ (suspension since Dec 21 03:22 UTC, last update seen Dec 23 05:00 UTC, still suspended, no restore time) ; Microsoft X post https://x.com/MsftSecIntel/status/2135135786915807389 (as quoted by The Hacker News). NOT opened directly: Ivanti advisory (hub.ivanti.com loads an error shell, forums.ivanti.com is login-only) and the Microsoft X post.
+FACTS USED: Ivanti suspended cloud ITSM to contain a security incident (status page); Microsoft says Storm-3429 (AI-assisted, agentic framework) used application credentials tied to Ivanti apps in Entra ID since Dec 19; Ivanti says no evidence of a zero-day and customers should treat credentials shared with ITSM as compromised and rotate them. Card and caption keep affected customers out and do not repeat the customer-impact counts; Ivanti is named only because David requested the story and it comes from Ivanti's own public status notice.
+
+PINNED COMMENT:
+Rotate every secret shared with Ivanti ITSM. Source: Ivanti
+
+CARD: 2026-12-23_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-23_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-23_news.mp4
+
+FB CAPTION:
+A security incident took a cloud help desk offline. Now every credential stored in it needs rotating.
+
+BRENDA vs. DAVID. Ivanti suspended its cloud ITSM service after a security incident (status page, Dec 21 UTC, still suspended Dec 23). Microsoft says an AI-assisted campaign it tracks as Storm-3429 abused application credentials tied to Ivanti apps in Entra ID since Dec 19. Ivanti says there is no evidence of a zero-day and tells ITSM customers to treat shared credentials as compromised and rotate them. David: "Brenda, rotate every secret you stored in it. Paper ticket for now." Ticket closed.
+
+How many secrets have you rotated in one day?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #CyberSecurity #HelpDesk #ITSM
+
+IG CAPTION:
+A security incident took a cloud help desk offline. Now every credential stored in it needs rotating.
+
+BRENDA vs. DAVID. Ivanti suspended its cloud ITSM service after a security incident (status page, Dec 21 UTC, still suspended Dec 23). Microsoft says an AI-assisted campaign it tracks as Storm-3429 abused application credentials tied to Ivanti apps in Entra ID since Dec 19. Ivanti says there is no evidence of a zero-day and tells ITSM customers to treat shared credentials as compromised and rotate them. David: "Brenda, rotate every secret you stored in it. Paper ticket for now." Ticket closed.
+
+How many secrets have you rotated in one day?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #ITSM #CyberSecurity #Entra #Microsoft #Credentials #ITLife
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David, from repo)
