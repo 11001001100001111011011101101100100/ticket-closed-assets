@@ -1,0 +1,40 @@
+﻿Date,Day,Time (ET),Slot,File,TikTok caption,TikTok status,Notes
+2027-01-01,Fri,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-01_fix.mp4,"Fix #41: Free space on every drive at once
+
+New year, check the disk before it checks you. Free and used space per drive.
+
+Open PowerShell and run:
+Get-PSDrive -PSProvider FileSystem |
+  Select-Object Name,
+  @{n='UsedGB'; e={[math]::Round($_.Used/1GB,1)}},
+  @{n='FreeGB'; e={[math]::Round($_.Free/1GB,1)}}
+
+Heads up: Network drives can show blank values. Look at the local ones. Why it works: it reads the drive's used and free bytes and converts them to GB. Ticket closed. (Resolution: space known.)
+Save this for the next time you need it.
+
+What's the least free space you've found on a C drive? 👇 Follow for daily IT memes!
+
+#TechTok #DiskSpace #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2027-01-01,Fri,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-01_reel.mp4,"BRENDA vs. DAVID: Password2026 just got an upgrade. 🔐
+
+What's the most predictable password change you've seen? 👇 Follow for daily IT memes!
+
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2027-01-02,Sat,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-02_fix.mp4,"Fix #42: Who really has admin on this PC?
+
+Know who has the keys. List the members of the local Administrators group.
+
+Open PowerShell as Administrator and run:
+Get-LocalGroupMember -Group Administrators
+
+Heads up: Unexpected names deserve a closer look. Don't remove anyone until you know why they're there. Why it works: admin sprawl is how small mistakes become big ones. Ticket closed. (Resolution: admins reviewed.)
+Save this for the next time you need it.
+
+How many surprise local admins did your last audit turn up? 👇 Follow for daily IT memes!
+
+#TechTok #Security #LocalAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2027-01-02,Sat,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-02_reel.mp4,"GLORIA vs. DAVID: It's 2027. The budget file didn't get the memo. 📅
+
+How many files still say 2026 on your desktop? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse

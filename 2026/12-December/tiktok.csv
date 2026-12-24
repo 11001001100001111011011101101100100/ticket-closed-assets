@@ -311,3 +311,99 @@ What's the oldest Windows version you've found still running at work? 👇 Follo
 How many password resets did your first day back bring? 👇 Follow for daily IT memes!
 
 #TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-27,Sun,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-27_fix.mp4,"Fix #36: Find out what keeps waking your PC
+
+Find out what is keeping it awake, and what woke it last.
+
+Open Command Prompt as Administrator and run:
+powercfg /requests
+powercfg /lastwake
+
+Heads up: Empty lists mean nothing is blocking sleep right now. Why it works: it names the app, driver or device holding Windows awake. Ticket closed. (Resolution: sleep restored.)
+Save this for the next time you need it.
+
+What's the strangest thing you've caught waking a PC at night? 👇 Follow for daily IT memes!
+
+#TechTok #Power #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2026-12-27,Sun,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-27_reel.mp4,"CHAD vs. DAVID: Uptime: 14 days. The lid closed every night. 💤
+
+How long has your PC gone without a real restart? 👇 Follow for daily IT memes!
+
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2026-12-28,Mon,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-28_fix.mp4,"Fix #37: Really activated? 1 command tells you.
+
+Skip the settings maze. One command reports the activation status and expiry.
+
+Open Command Prompt and run:
+cscript //nologo %windir%\system32\slmgr.vbs /xpr
+
+Heads up: Volume-licensed PCs may show an expiry date. That is normal for KMS. Why it works: slmgr reads the license state straight from Windows. Ticket closed. (Resolution: activation checked.)
+Save this for the next time you need it.
+
+What gave it away the last time a PC wasn't really activated? 👇 Follow for daily IT memes!
+
+#TechTok #Licensing #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2026-12-28,Mon,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-28_reel.mp4,"GLORIA vs. DAVID: Access denied. And that's the good news. 🔒
+
+What's the funniest access request you've gotten? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2026-12-29,Tue,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-29_fix.mp4,"Fix #38: Don't trust the green icon. Check Defender.
+
+Don't trust the green icon. Check the service, real-time protection and when the definitions last updated.
+
+Open PowerShell as Administrator and run:
+Get-MpComputerStatus |
+  Select-Object AMServiceEnabled, RealTimeProtectionEnabled,
+  AntivirusSignatureLastUpdated
+
+Heads up: Another antivirus can put Defender in passive mode. Check which one is in charge. Why it works: it reports the real state, not what the tray icon shows. Ticket closed. (Resolution: Defender checked.)
+Save this for the next time you need it.
+
+How often do you double-check that Defender is really on? 👇 Follow for daily IT memes!
+
+#TechTok #Defender #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2026-12-29,Tue,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-29_reel.mp4,"TYLER vs. DAVID: A video call, a 40 GB download, 50 tabs. Guess the problem. 🐌
+
+What was really eating your bandwidth last time? 👇 Follow for daily IT memes!
+
+#TechTok #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2026-12-30,Wed,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-30_fix.mp4,"Fix #39: See your last 10 updates in 5 seconds
+
+Year-end audit. List the ten most recent updates and when each one landed.
+
+Open PowerShell and run:
+Get-HotFix | Sort-Object InstalledOn -Descending |
+  Select-Object -First 10 HotFixID, InstalledOn
+
+Heads up: Not every update type shows up here. Check Update history for the full list. Why it works: it reads the installed update log, newest first. Ticket closed. (Resolution: patches listed.)
+Save this for the next time you need it.
+
+How many updates was the last PC you checked missing? 👇 Follow for daily IT memes!
+
+#TechTok #Patching #Audit #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2026-12-30,Wed,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-30_reel.mp4,"GLORIA vs. DAVID: Last year's documentation: one sticky note. 📝
+
+Where does your team really keep its procedures? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2026-12-31,Thu,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-31_fix.mp4,"Fix #40: Is Windows waiting to restart?
+
+Before the year ends, check whether Windows is waiting for a restart.
+
+Open PowerShell as Administrator and run:
+$k = ""HKLM:\SOFTWARE\Microsoft\Windows""
+Test-Path ""$k\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired""
+Test-Path ""$k\CurrentVersion\Component Based Servicing\RebootPending""
+
+Heads up: True means a restart is pending. False doesn't rule out every case. Why it works: Windows sets these keys when an install needs a reboot to finish. Ticket closed. (Resolution: reboot checked.)
+Save this for the next time you need it.
+
+How many PCs in your shop are sitting on a pending restart right now? 👇 Follow for daily IT memes!
+
+#TechTok #Patching #NewYear #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+2026-12-31,Thu,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-31_reel.mp4,"SAM vs. DAVID: Three tickets left at 11:59 PM. One is a printer. 🖨️
+
+How many tickets are you taking into the new year? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
