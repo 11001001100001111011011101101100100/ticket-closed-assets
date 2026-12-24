@@ -1,0 +1,39 @@
+DATE: 2026-12-24
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Sam, expert: Dr. Pat Reboot
+HEADLINE: A 13-YEAR-OLD ROUTER FLAW FINALLY GOT A PATCH
+SOURCE: https://github.com/openwrt/uhttpd/security/advisories/GHSA-788h-w5m4-j5xv (OpenWrt advisory, published Dec 13 2026, read directly) ; OpenWrt 25.12.7 release notes via https://openwall.com/lists/oss-security/2026/12/21/1 (read directly) ; https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html (The Hacker News, Dec 22 2026). Not opened: openwrt.org release page itself (wiki fetch returned an old cached copy).
+FACTS USED: critical uhttpd flaw (CVSS 9.8, no CVE yet, GHSA-788h-w5m4-j5xv) lets anyone who can reach the web interface run commands as root without authentication; affected code dates to 2013 so all releases shipping uhttpd-mod-ubus are affected; fixed in OpenWrt 25.12.7 and later; default firewall blocks WAN access so an attacker needs LAN (or an allowed network); workaround is to restrict the web interface to trusted hosts or stop uhttpd; root shown on one build (25.12.6 armsr/armv8) and no public attacks reported as of The Hacker News publication. 24.10 and older get no fix (end of life); left out of the caption for length.
+STORY NOTE: Dec 24 Ivanti follow-up skipped to keep a fresh premise: The Hacker News Dec 23 reports attackers created their own app secrets in customer Microsoft tenants, so rotating stolen credentials alone may not close the door; Ivanti ITSM still suspended on its status page. Good future follow-up.
+
+PINNED COMMENT:
+Update to OpenWrt 25.12.7. Limit the web UI to trusted hosts. Source: OpenWrt
+
+CARD: 2026-12-24_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-24_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-24_news.mp4
+
+FB CAPTION:
+A router web server flaw from 2013 let anyone who could reach the admin page run commands as root. It is patched now.
+
+SAM vs. DAVID. OpenWrt says a critical flaw (CVSS 9.8) in uhttpd, the web server enabled by default with LuCI, lets anyone who can reach a router's web interface run commands as root without logging in. The affected code dates back to 2013 and the fix is in OpenWrt 25.12.7. The default firewall blocks WAN access, so an attacker needs LAN access. Until you update, limit the web interface to trusted hosts. David: "Sam, nothing. That was the problem. Update to 25.12.7." Ticket closed.
+
+How old is the oldest router firmware you've run?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #OpenWrt #Networking #CyberSecurity
+
+IG CAPTION:
+A router web server flaw from 2013 let anyone who could reach the admin page run commands as root. It is patched now.
+
+SAM vs. DAVID. OpenWrt says a critical flaw (CVSS 9.8) in uhttpd, the web server enabled by default with LuCI, lets anyone who can reach a router's web interface run commands as root without logging in. The affected code dates back to 2013 and the fix is in OpenWrt 25.12.7. The default firewall blocks WAN access, so an attacker needs LAN access. Until you update, limit the web interface to trusted hosts. David: "Sam, nothing. That was the problem. Update to 25.12.7." Ticket closed.
+
+How old is the oldest router firmware you've run?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #OpenWrt #Router #Networking #Linux #CyberSecurity #ITLife
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David, from repo)

@@ -1123,7 +1123,25 @@ What's the worst file name you've ever found? 👇 Follow for daily IT memes!
 What's the worst file name you've ever found? 👇 Follow for daily IT memes!
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",POSTED 2026-12-23 08:00 PM ET via GoogleVM Graph API (reel id 122123829519552627),POSTED 2026-12-23 08:00 PM ET via GoogleVM Graph API (reel id 18121373533832758),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2026-12-23_reel_cover.jpg (IG cover_url, FB thumbnail)"
-2026-12-24,Thu,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
+2026-12-24,Thu,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-24_news.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-24_news.mp4,"A router web server flaw from 2013 let anyone who could reach the admin page run commands as root. It is patched now.
+
+SAM vs. DAVID. OpenWrt says a critical flaw (CVSS 9.8) in uhttpd, the web server enabled by default with LuCI, lets anyone who can reach a router's web interface run commands as root without logging in. The affected code dates back to 2013 and the fix is in OpenWrt 25.12.7. The default firewall blocks WAN access, so an attacker needs LAN access. Until you update, limit the web interface to trusted hosts. David: ""Sam, nothing. That was the problem. Update to 25.12.7."" Ticket closed.
+
+How old is the oldest router firmware you've run?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #OpenWrt #Networking #CyberSecurity","A router web server flaw from 2013 let anyone who could reach the admin page run commands as root. It is patched now.
+
+SAM vs. DAVID. OpenWrt says a critical flaw (CVSS 9.8) in uhttpd, the web server enabled by default with LuCI, lets anyone who can reach a router's web interface run commands as root without logging in. The affected code dates back to 2013 and the fix is in OpenWrt 25.12.7. The default firewall blocks WAN access, so an attacker needs LAN access. Until you update, limit the web interface to trusted hosts. David: ""Sam, nothing. That was the problem. Update to 25.12.7."" Ticket closed.
+
+How old is the oldest router firmware you've run?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #OpenWrt #Router #Networking #Linux #CyberSecurity #ITLife",Queued for TicketPost,Queued for TicketPost,Built from the day's real IT news
 2026-12-24,Thu,12:00 PM,Photo meme,2026/12-December/daily-meme/2026-12-24_meme.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-meme/2026-12-24_meme.jpg,"Not on our network, fridge. ❄️
 
 What's the strangest device someone tried to put on your network? 👇 Follow for daily IT memes!
