@@ -6,7 +6,7 @@ was removed by TikTok later that morning for Community Guidelines. The caption s
 out exploit mechanics: "run commands as root without logging in", "CVSS 9.8",
 "anyone who can reach a router's web interface". TikTok automation appears to read
 defensive security news with attack-mechanics wording as hacking content.
-Appeal submitted/pending (defensive education, patch advice, no exploit code).
+Appeal submitted 2026-12-24 (blank web form, no text field), DENIED 2026-12-25. Video stays removed; do not repost.
 Do NOT repost removed content — re-uploads escalate strikes.
 
 ## Rule changes for TikTok captions (Daily News especially)
