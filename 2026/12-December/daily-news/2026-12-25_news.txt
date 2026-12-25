@@ -1,0 +1,38 @@
+DATE: 2026-12-25
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Sam, expert: Dr. Pat Reboot
+HEADLINE: DNSSEC VOUCHED FOR A FAKE ADDRESS
+SOURCE: https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html (The Hacker News, Swati Khandelwal, Dec 23 2026, read directly) ; PowerDNS Recursor advisory 2026-10 https://doc.powerdns.com/recursor/security-advisories/powerdns-advisory-2026-10.html (CVE-2026-52688, dated 2026-07-22, read directly). Not opened directly: ISC BIND advisory (CVE-2026-11721), Unbound advisory, Knot Resolver release notes, Unit 42 write-up (all cited via The Hacker News).
+FACTS USED: DNSSEC validation flaw let BIND, Knot Resolver and PowerDNS Recursor return forged addresses for nonexistent names with the AD (authenticated) flag set in researcher tests (Unit 42 + Purdue, UT Dallas, UC Irvine); attacker needs only a DNSSEC-signed domain of their own; Unbound stopped the basic attack; all four projects shipped fixes July 22 (reported in April); no active exploitation known and not in CISA KEV as of The Hacker News publication; no workaround; BIND advisory names no fixed release for the older 9.18 branch and Debian 12 packages of PowerDNS Recursor/Unbound were still listed vulnerable (left out of the caption for length). The flaw is NOT new: the fix is five months old, only the public write-up is new; caption says so.
+
+PINNED COMMENT:
+Fixed July 22. Update BIND, Unbound, PowerDNS, Knot. Source: PowerDNS
+
+CARD: 2026-12-25_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-25_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-25_news.mp4
+
+FB CAPTION:
+A DNS resolver checked the signature, then vouched for a forged address. The fix shipped in July.
+
+SAM vs. DAVID. Researchers from Palo Alto Networks' Unit 42 and three universities showed that BIND, Knot Resolver and PowerDNS Recursor could return forged addresses for nonexistent names and mark them as DNSSEC-authenticated. An attacker only needed a DNSSEC-signed domain of their own. BIND, Unbound, PowerDNS and Knot all shipped fixes on July 22, and no active attacks have been reported. If your resolver is older, update it and keep DNSSEC validation on. David: "Sam, check your resolver version. The fix shipped July 22." Ticket closed.
+
+How many hours has DNS cost you this year?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #DNS #SysAdmin #CyberSecurity
+
+IG CAPTION:
+A DNS resolver checked the signature, then vouched for a forged address. The fix shipped in July.
+
+SAM vs. DAVID. Researchers from Palo Alto Networks' Unit 42 and three universities showed that BIND, Knot Resolver and PowerDNS Recursor could return forged addresses for nonexistent names and mark them as DNSSEC-authenticated. An attacker only needed a DNSSEC-signed domain of their own. BIND, Unbound, PowerDNS and Knot all shipped fixes on July 22, and no active attacks have been reported. If your resolver is older, update it and keep DNSSEC validation on. David: "Sam, check your resolver version. The fix shipped July 22." Ticket closed.
+
+How many hours has DNS cost you this year?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #DNS #DNSSEC #Networking #BIND #CyberSecurity #ITLife
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David, from repo)
