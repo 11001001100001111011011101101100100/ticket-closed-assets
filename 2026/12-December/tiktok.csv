@@ -283,6 +283,16 @@ How many startup apps did the last slow PC you fixed have? 👇 Follow for daily
 What's your worst holiday on-call story? 👇 Follow for daily IT memes!
 
 #TechTok #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-25,Fri,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-25_news.mp4,"A DNS resolver checked the signature, then vouched for a forged address. The fix shipped in July.
+
+SAM vs. DAVID. Researchers from Palo Alto Networks' Unit 42 and three universities showed that BIND, Knot Resolver and PowerDNS Recursor could return forged addresses for nonexistent names and mark them as DNSSEC-authenticated. An attacker only needed a DNSSEC-signed domain of their own. BIND, Unbound, PowerDNS and Knot all shipped fixes on July 22, and no active attacks have been reported. If your resolver is older, update it and keep DNSSEC validation on. David: ""Sam, check your resolver version. The fix shipped July 22."" Ticket closed.
+
+How many hours has DNS cost you this year?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #DNS #DNSSEC #Networking #BIND #CyberSecurity #ITLife",To post on TikTok,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-25_news.mp4; added by tiktok_news_row.py
 2026-12-25,Fri,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-25_fix.mp4,"Fix #34: Forgot the Wi-Fi? Windows didn't.
 
 Merry Christmas. If this PC has joined the network before, Windows still has the key. List it, then show it.
