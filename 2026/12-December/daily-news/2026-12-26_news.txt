@@ -1,0 +1,38 @@
+DATE: 2026-12-26
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Gloria, expert: Dr. Pat Reboot
+HEADLINE: THE FILE SHARE HAS NO PATCH YET
+SOURCE: https://msrc.microsoft.com/update-guide/vulnerability/ADV260003 (Microsoft advisory, released Dec 23 2026, read directly) ; https://www.samba.org/samba/security/CVE-2026-126983.html (Samba advisory, read directly) ; https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/ (BleepingComputer, Dec 24 2026) ; https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html (The Hacker News, Dec 24 2026). All four opened.
+FACTS USED: CVE-2026-126983, SMB 3.1.1 AES-GMAC nonce reuse on session binds (multichannel); an attacker who can intercept SMB traffic on a session that negotiated AES-GMAC could forge signed requests and read/modify/delete files the signed-in user can access, no server account needed; systems not negotiating AES-GMAC not exposed; Microsoft: publicly disclosed yes, exploited no, exploitation less likely, security update in development (no release date); affected per Microsoft/THN: Windows 11 23H2 and later, Windows Server 2022 and 2025; three mitigations (enforce SMB encryption, remove AES-GMAC from signing order, disable SMB Multichannel); RDMA systems should use only encryption (other options risk Bug Check 0x27); restrict TCP 445 to trusted segments. Samba fixed it Dec 10 (4.25.3, 4.24.10, 4.23.14). Caption leaves out the RDMA caveat and Samba for length; both are in the source advisory. Note: a TechRadar search result about a different Windows SMB flaw 'now exploited in attacks' was NOT used; this one is not exploited per Microsoft.
+
+PINNED COMMENT:
+No patch yet. Require SMB encryption or drop AES-GMAC. Source: Microsoft
+
+CARD: 2026-12-26_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-26_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-26_news.mp4
+
+FB CAPTION:
+Microsoft published an SMB flaw advisory with three workarounds and no patch date.
+
+GLORIA vs. DAVID. Microsoft's Dec 23 advisory ADV260003 (CVE-2026-126983) says an attacker who can intercept SMB traffic on a session that negotiated AES-GMAC signing could forge signed requests and read, change or delete files the signed-in user can reach. It affects Windows 11 23H2 and later and Windows Server 2022 and 2025, and Microsoft says it is not exploited yet. A security update is in development. Until then: require SMB encryption, remove AES-GMAC from the signing order, or disable SMB Multichannel, and keep TCP 445 on trusted networks. David: "Gloria, require SMB encryption until the patch ships." Ticket closed.
+
+How many file shares are you responsible for?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #SMB #Windows #SysAdmin
+
+IG CAPTION:
+Microsoft published an SMB flaw advisory with three workarounds and no patch date.
+
+GLORIA vs. DAVID. Microsoft's Dec 23 advisory ADV260003 (CVE-2026-126983) says an attacker who can intercept SMB traffic on a session that negotiated AES-GMAC signing could forge signed requests and read, change or delete files the signed-in user can reach. It affects Windows 11 23H2 and later and Windows Server 2022 and 2025, and Microsoft says it is not exploited yet. A security update is in development. Until then: require SMB encryption, remove AES-GMAC from the signing order, or disable SMB Multichannel, and keep TCP 445 on trusted networks. David: "Gloria, require SMB encryption until the patch ships." Ticket closed.
+
+How many file shares are you responsible for?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #SMB #Windows11 #WindowsServer #Microsoft #CyberSecurity #ITLife
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David, from repo)
