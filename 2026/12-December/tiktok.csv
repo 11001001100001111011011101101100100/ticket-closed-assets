@@ -312,6 +312,16 @@ How many times a year do you get asked for the Wi-Fi password? 👇 Follow for d
 What was the first tech problem someone handed you today? 👇 Follow for daily IT memes!
 
 #TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+2026-12-26,Sat,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-26_news.mp4,"Microsoft published an SMB flaw advisory with three workarounds and no patch date.
+
+GLORIA vs. DAVID. Microsoft's Dec 23 advisory ADV260003 (CVE-2026-126983) says an attacker who can intercept SMB traffic on a session that negotiated AES-GMAC signing could forge signed requests and read, change or delete files the signed-in user can reach. It affects Windows 11 23H2 and later and Windows Server 2022 and 2025, and Microsoft says it is not exploited yet. A security update is in development. Until then: require SMB encryption, remove AES-GMAC from the signing order, or disable SMB Multichannel, and keep TCP 445 on trusted networks. David: ""Gloria, require SMB encryption until the patch ships."" Ticket closed.
+
+How many file shares are you responsible for?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #SMB #Windows11 #WindowsServer #Microsoft #CyberSecurity #ITLife",To post on TikTok,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-26_news.mp4; added by tiktok_news_row.py
 2026-12-26,Sat,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-26_fix.mp4,"Fix #35: Your exact Windows build in 1 line
 
 Don't guess the version. Ask Windows for the edition, version and build number in one go.
