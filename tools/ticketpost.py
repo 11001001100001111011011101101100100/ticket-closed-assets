@@ -3,10 +3,10 @@
 ScriptName: ticketpost.py
 Author: David
 CreatedDate: 12/07/2026
-LastModified: 12/18/2026
-Version: 1.0.8
-Description: Posts the four daily Ticket Closed slots (6 AM news, 12 PM meme, 2 PM fix, 8 PM Reel) to the Facebook Page
-             and Instagram via Graph API v26.0, from the public assets repo (schedule.csv + raw URLs). Duplicate guard
+LastModified: 12/27/2026
+Version: 1.1.0
+Description: Posts the daily Ticket Closed slots (6 AM news, 12 PM meme, 2 PM fix, 8 PM Reel, and, once switched
+             on, the CHAD vs. DAVID episode and Sunday recap) to the Facebook Page and Instagram via Graph API v26.0, from the public assets repo (schedule.csv + raw URLs). Duplicate guard
              (local state + live Graph check), status write-back to schedule.csv, Healthchecks.io pings, ntfy alerts.
 Tags: facebook, instagram, graph-api, posting, hermesbox, github-actions, healthchecks
 Requires: Python 3.8+ standard library only (Linux box or GitHub Actions runner)
@@ -16,11 +16,11 @@ GUIIntegration: No (status.json is GUI/agent friendly)
 Secrets come ONLY from the environment (systemd EnvironmentFile / Actions secrets) and are never printed:
   FB_PAGE_TOKEN      Page access token (needs pages_manage_posts + instagram_content_publish to post)
   GH_STATUS_TOKEN    GitHub token with contents:write on the assets repo (optional; status write-back)
-  HC_URL_NEWS / HC_URL_MEME / HC_URL_FIX / HC_URL_REEL / HC_URL_BOX   Healthchecks.io ping URLs (optional)
+  HC_URL_NEWS / _MEME / _FIX / _REEL / _EPISODE / _RECAP / _BOX   Healthchecks.io ping URLs (optional)
   FB_NTFY_URL / FB_NTFY_TOKEN   ntfy topic (optional, shared with fbreplies)
 
 Commands:
-  run --slot news|meme|fix|reel [--dry-run] [--platform facebook|instagram|both] [--date YYYY-MM-DD] [--allow-early]
+  run --slot news|meme|fix|reel|episode|recap [--dry-run] [--platform facebook|instagram|both] [--date YYYY-MM-DD] [--allow-early]
   due [--min-age-min 40] [--max-age-hours 6] [--dry-run]    post every slot that is past due and missing (backup mode)
   status [--date] [--json] [--remote]                        read-only view of today's slots
   check                                                      token / repo / Healthchecks configuration check, posts nothing
@@ -78,6 +78,15 @@ Pinned first comment (1.0.8, David's decision 12/18/2026): after a post is CONFI
     own comments).
   Switch: pinned_comment = yes|no in ticketpost.conf (or TP_PINNED_COMMENT); default yes. No block in the txt = no comment.
   Needs pages_manage_engagement (Facebook) and instagram_manage_comments (Instagram) on the Page token; `check` lists them.
+Episode and recap slots (1.1.0): schedule.csv rows with Slot "Episode" / "Recap", mp4 in <month>/daily-episode/
+  (<date>_episode.mp4 / <date>_recap.mp4 or the File column). Both are OFF until listed in `slots`, and a real run posts
+  a platform only when its status cell starts "To post" (or RETRY/FAILED/our own claim states): a blank cell means
+  someone else still posts it. The row's "Time (ET)" wins (default 09:58 and 18:00); nothing posts before that time.
+  Duplicate guard: today's caption match, plus "Episode N" in the caption's first line against the recent videos of
+  any date (so an episode posted by hand is found); the recap matches any recap video posted that day. The episode
+  caption's first line must contain "Episode N". Facebook gets a normal video post (the Reels API stops at 90 s),
+  Instagram a Reel. Other slots never count an episode/recap video as their own post. A backup runner waits until
+  30 min after the row time.
 Exit codes: 0 ok (posted or already posted or dry-run), 75 content not ready yet (retry later), 1 failure, 2 usage.
 """
 import argparse
@@ -100,7 +109,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "1.0.8"
+VERSION = "1.1.0"
 DEFAULT_CONF = "/etc/ticket-post/ticketpost.conf"
 DEFAULTS = {
     "graph_version": "v26.0", "graph_base": "https://graph.facebook.com", "rupload_base": "https://rupload.facebook.com",
@@ -127,7 +136,13 @@ SLOTS = {
     "meme": ("Photo meme", "12:00", "daily-meme", "_meme.jpg", "_meme.txt", "photo", ("11:00", "13:45")),
     "fix": ("Fix of the Day", "14:00", "daily-fix", "_fix.jpg", "_fix.txt", "photo", ("13:45", "18:00")),
     "reel": ("Reel", "20:00", "daily-reel", "_reel.mp4", "_reel.txt", "reel", ("18:00", "23:59")),
+    # 1.1.0: off unless listed in `slots`; the schedule.csv "Time (ET)" overrides these times
+    "episode": ("Episode", "09:58", "daily-episode", "_episode.mp4", "_episode.txt", "reel", ("09:30", "11:55")),
+    "recap": ("Recap", "18:00", "daily-episode", "_recap.mp4", "_recap.txt", "reel", ("17:30", "23:59")),
 }
+HANDOFF = ("episode", "recap")   # posted by the boxes only for rows whose status cell hands them over
+HANDOFF_OK = ("TO POST", "RETRY", "FAILED", "POSTING", "UNKNOWN", "NEEDS_REVIEW", "POSTED")
+EPISODE_NO = re.compile(r"\bepisode\s*#?\s*(\d{1,4})\b")
 PLATFORMS = ("facebook", "instagram")
 STATUS_COL = {"facebook": "Facebook status", "instagram": "Instagram status"}
 CAPTION_COL = {"facebook": "Facebook caption", "instagram": "Instagram caption"}
@@ -388,6 +403,53 @@ def find_row(rows, day, slot):
     return None, None, idx
 
 
+def row_hhmm(text, default):
+    """'9:58 AM', '6 PM', '18:00' -> 'HH:MM' (24 h); anything else -> default."""
+    m = re.match(r"^(\d{1,2})(?::(\d{2}))?\s*([AP]M)?(?:\s*ET)?$", (text or "").strip().upper().replace(".", ""))
+    if not m or (m.group(2) is None and not m.group(3)):
+        return default
+    h, mi, ap = int(m.group(1)), int(m.group(2) or 0), m.group(3)
+    if ap:
+        if not 1 <= h <= 12:
+            return default
+        h = h % 12 + (12 if ap == "PM" else 0)
+    return f"{h:02d}:{mi:02d}" if h <= 23 and mi <= 59 else default
+
+
+def handoff_info(cfg, slot, day):
+    """(schedule.csv row or None, 'HH:MM') for an episode/recap slot. Raises ApiError."""
+    data, _ = gh_get_file(cfg, f"{month_dir(day)}/schedule.csv")
+    row = find_row(parse_csv(data), day, slot)[1] if data else None
+    return row, row_hhmm((row or {}).get("Time (ET)", ""), SLOTS[slot][1])
+
+
+def window_end(cfg, day, slot, hhmm):
+    end = slot_dt(cfg, day, SLOTS[slot][6][1])
+    if slot in HANDOFF:   # a later row time moves the end with it
+        end = max(end, min(slot_dt(cfg, day, hhmm) + dt.timedelta(hours=2), slot_dt(cfg, day, "23:59")))
+    return end
+
+
+def handoff_mark(text):
+    """('episode', 'N') / ('recap', '') when the first line says so, else None."""
+    lines = (text or "").strip().splitlines()
+    first = lines[0][:80].lower() if lines else ""
+    if "recap" in first:
+        return ("recap", "") if ("chad" in first or "episode" in first) else None
+    m = EPISODE_NO.search(first)
+    return ("episode", str(int(m.group(1)))) if m else None
+
+
+def other_captions(rows, day, platform):
+    """Captions of today's episode/recap rows, so another slot's time-window guard can ignore those videos."""
+    out = []
+    for s in HANDOFF:
+        row = find_row(rows, day, s)[1] if rows else None
+        if row and row.get(CAPTION_COL[platform], "").strip():
+            out.append(row[CAPTION_COL[platform]])
+    return out
+
+
 def parse_txt_captions(text):
     """Fallback captions from the daily txt: 'FB CAPTION:' / 'FACEBOOK CAPTION:' and 'IG CAPTION:' / 'INSTAGRAM CAPTION:'."""
     caps = {}
@@ -461,6 +523,8 @@ def load_content(cfg, slot, day, quiet=False):   # 1.0.7: quiet = read-only call
                 log("warn", f"{slot} video still missing after {wait} min: posting the card instead", path=path)
     if path.startswith("/") or ".." in path:
         raise ValueError("unsafe media path in schedule.csv")
+    if slot in HANDOFF and not path.lower().endswith(".mp4"):
+        raise ValueError(f"{name} needs an .mp4, schedule.csv names {path}")
     return Content(slot, day, path, cfg.raw_url(path), caps, row_n, sha, rows, idx, csv_path, row)
 
 
@@ -587,12 +651,48 @@ def in_window(cfg, when, day, slot):
     return slot_dt(cfg, day, a) <= loc <= slot_dt(cfg, day, b)
 
 
-def remote_find(cfg, platform, slot, day, caption):
+def recent_videos(cfg, platform):
+    """(id, caption, created) of the latest videos/Reels on the platform, any date."""
+    if platform == "facebook":
+        for edge, extra in (("video_reels", {}), ("videos", {"type": "uploaded"})):
+            params = {"fields": "id,description,created_time", "limit": 50, **extra}
+            for it in graph(cfg, "GET", f"{cfg.v['page_id']}/{edge}", params).get("data", []):
+                yield it.get("id"), it.get("description", ""), parse_ts(it.get("created_time", "1970-01-01T00:00:00+0000"))
+    else:
+        for it in graph(cfg, "GET", f"{cfg.v['ig_user_id']}/media",
+                        {"fields": "id,caption,timestamp,media_type,media_product_type", "limit": 50}).get("data", []):
+            if it.get("media_product_type") == "REELS" or it.get("media_type") == "VIDEO":
+                yield it.get("id"), it.get("caption", ""), parse_ts(it.get("timestamp", "1970-01-01T00:00:00+0000"))
+
+
+def find_handoff(cfg, platform, slot, day, caption):
+    want = ("recap", "") if slot == "recap" else handoff_mark(caption)
+    by_mark = None
+    for pid, text, when in recent_videos(cfg, platform):
+        today = when.astimezone(cfg.tz).date() == day
+        if today and caption_match(text, caption):
+            return pid, "caption"
+        if want and not by_mark and handoff_mark(text) == want and (slot == "episode" or today):
+            by_mark = pid
+    if by_mark:
+        return by_mark, "episode-number" if slot == "episode" else "recap-today"
+    return None, None
+
+
+def remote_find(cfg, platform, slot, day, caption, others=()):
     """Return (id, how) if today's post for this slot is already on the platform, else (None, None). Raises on API errors
     (callers fail CLOSED: no post when we cannot check).
     1.0.4/1.0.5: news, meme and fix count BOTH kinds (card photo or video Reel), so the card is never posted after the
     video (or the other way round).
-    The reel slot ignores a time-window-only hit inside the fix window, where a fix video now can sit."""
+    The reel slot ignores a time-window-only hit inside the fix window, where a fix video now can sit.
+    1.1.0: episode/recap use find_handoff; the other slots ignore time-window-only hits on episode/recap videos
+    (marked in the first line, or matching today's row captions in `others`)."""
+    if slot in HANDOFF:
+        return find_handoff(cfg, platform, slot, day, caption)
+
+    def is_handoff(text):
+        return handoff_mark(text) is not None or any(caption_match(text, o) for o in others)
+
     kinds = ("photo", "reel") if slot in ("news", "meme", "fix") else (SLOTS[slot][5],)
     fix_a, fix_b = SLOTS["fix"][6]
 
@@ -622,7 +722,7 @@ def remote_find(cfg, platform, slot, day, caption):
             pid = it.get(id_key) or it.get("id")
             if caption_match(it.get(text_key, ""), caption):
                 return pid, "caption"
-            if window_ok(when) and not window_hit:
+            if window_ok(when) and not window_hit and not is_handoff(it.get(text_key, "")):
                 window_hit = pid
     else:
         items = graph(cfg, "GET", f"{cfg.v['ig_user_id']}/media",
@@ -637,7 +737,7 @@ def remote_find(cfg, platform, slot, day, caption):
                 continue
             if caption_match(it.get("caption", ""), caption):
                 return it.get("id"), "caption"
-            if window_ok(when) and not window_hit:
+            if window_ok(when) and not window_hit and not is_handoff(it.get("caption", "")):
                 window_hit = it.get("id")
     if window_hit:
         return window_hit, "time-window"   # same type posted in this slot's window today: treat as posted (fail safe)
@@ -819,11 +919,13 @@ def publish(cfg, platform, c):
         if kind == "photo":
             return fb_photo(cfg, c), "photo"
         try:
-            res = fb_reel(cfg, c), "reel"
+            # 1.1.0: episode/recap can run longer than the Reels API's 90 s, so they are normal video posts
+            res = (fb_video_fallback(cfg, c), "video") if c.slot in HANDOFF else (fb_reel(cfg, c), "reel")
         except ApiError as e:
             # Fall back to a normal video post ONLY when the Reel was refused up front (permission/unsupported),
             # never after a possibly-successful publish (that could double-post).
-            if cfg.yes("reel_fb_fallback_video") and e.http in (400, 403) and getattr(e, "phase", "") == "start":
+            if (c.slot not in HANDOFF and cfg.yes("reel_fb_fallback_video") and e.http in (400, 403)
+                    and getattr(e, "phase", "") == "start"):
                 log("warn", "facebook reel refused, trying normal video post", error=str(e))
                 res = fb_video_fallback(cfg, c), "video"
             else:
@@ -1154,6 +1256,8 @@ def _writeback(cfg, c, results, kept):
             changed = False
             for p, entry in results.items():
                 txt = status_text(cfg, entry)
+                if c.slot in HANDOFF and entry.get("state") == "CLEAR":
+                    txt = "RETRY (cleared by resolve)"   # 1.1.0: blank would mean "not the boxes' row"
                 col = idx.get(STATUS_COL[p])
                 if txt is None or col is None:
                     continue
@@ -1187,26 +1291,55 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
     day = day or cfg.now().date()
     platforms = platforms or cfg.platforms()
     name, hhmm = SLOTS[slot][0], SLOTS[slot][1]
-    due = slot_dt(cfg, day, hhmm)
     summary = {"slot": slot, "date": day.isoformat(), "source": source, "dry_run": cfg.dry, "platforms": {}}
-    if slot not in cfg.listed("slots"):
+    if slot not in cfg.listed("slots") and not (cfg.dry and slot in HANDOFF):   # 1.1.0: dry = shadow run
         log("info", f"{name} is switched off on this runner (slots = {cfg.v['slots']}): nothing posted", slot=slot)
         summary["error"] = "slot switched off"
         return EXIT_OK, summary
+    if slot in HANDOFF:
+        try:
+            row, hhmm = handoff_info(cfg, slot, day)
+        except (ApiError, ValueError) as e:
+            log("warn", f"schedule.csv not readable, retrying later: {e}", slot=slot)
+            summary["error"] = f"not ready: {e}"
+            return EXIT_NOT_READY, summary
+        cells = {p: (row or {}).get(STATUS_COL[p], "").strip().upper() for p in platforms}
+        mine = [p for p in platforms if cells[p].startswith(HANDOFF_OK)]
+        if row is None or (not mine and not cfg.dry):
+            held = any(v.startswith(("HELD", "HOLD")) for v in cells.values())
+            why = ("no row for this date" if row is None else "held in schedule.csv" if held else
+                   "not handed to the boxes (status cell does not start 'To post')")
+            log("info", f"{name}: {why}: nothing posted", slot=slot)
+            summary["error"] = why
+            if held:
+                hc_ping(cfg, slot, "", f"{name} {day}: held, nothing posted")
+            return EXIT_OK, summary
+        summary["handed_to_boxes"] = mine
+        if not cfg.dry:
+            for p in platforms:
+                if p not in mine:
+                    summary["platforms"][p] = "left alone (status cell does not hand it to the boxes)"
+            platforms = mine
+    due = slot_dt(cfg, day, hhmm)
     if not cfg.dry:
         if day != cfg.now().date():
             log("error", "real posts are allowed for today's slots only", slot=slot, date=day.isoformat())
             return EXIT_USAGE, summary
+        lag = 30 if cfg.v["role"] == "backup" else -2   # these timers poll, so the backup's +30 min is enforced here
+        if slot in HANDOFF and not allow_early and cfg.now() < due + dt.timedelta(minutes=lag):
+            log("info", f"{name} is due at {hhmm} ET, not yet", slot=slot)   # these timers poll: not an error
+            summary["error"] = "not due yet"
+            return EXIT_OK, summary
         if not allow_early and cfg.now() < due - dt.timedelta(minutes=cfg.i("early_minutes")):
             log("error", f"{name} is due at {hhmm} ET; refusing to post early", slot=slot)
             return EXIT_USAGE, summary
         if not cfg.token:
             log("error", "FB_PAGE_TOKEN is empty: nothing posted")
             return EXIT_FAIL, summary
-        win_end = slot_dt(cfg, day, SLOTS[slot][6][1])
+        win_end = window_end(cfg, day, slot, hhmm)
         if cfg.now() > win_end:
             # Posting after the slot's window would confuse the time-window duplicate guard of the next slot.
-            log("error", f"{name} window closed at {SLOTS[slot][6][1]} ET; not posting late", slot=slot)
+            log("error", f"{name} window closed at {win_end.strftime('%H:%M')} ET; not posting late", slot=slot)
             summary["error"] = "window closed"
             return EXIT_USAGE, summary
         if os.path.exists(os.path.join(cfg.v["state_dir"], "PAUSE")):
@@ -1242,6 +1375,7 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
             write_status(cfg, st, summary)
             return EXIT_FAIL, summary
         results, failures, todo, deferred = {}, [], [], []
+        fresh = []   # platforms published by THIS run (only these send the "posted" alert)
         unknown_wait, review_new, review_open, alert_lines = [], [], [], []   # 1.0.6 uncertain outcomes
         # Pass 1: guard every platform (local state, caption, csv POSTED, live Graph)
         for p in platforms:
@@ -1251,12 +1385,15 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                 summary["platforms"][p] = f"already done ({prev.get('state').lower()}, id {prev.get('id')})"
                 continue
             probs = check_caption(p, c.captions[p])
+            if slot == "episode" and (handoff_mark(c.captions[p]) or ("",))[0] != "episode":
+                probs.append("first line needs 'Episode N' (duplicate guard)")
             if probs:
                 failures.append(f"{p}: caption {', '.join(probs)}")
                 summary["platforms"][p] = "caption problem: " + ", ".join(probs)
                 continue
             try:
-                found, how = (remote_find(cfg, p, slot, day, c.captions[p]) if cfg.token else (None, None))
+                found, how = (remote_find(cfg, p, slot, day, c.captions[p], other_captions(c.rows, day, p))
+                              if cfg.token else (None, None))
             except ApiError as e:
                 failures.append(f"{p}: duplicate check failed ({e})")
                 summary["platforms"][p] = f"duplicate check failed, not posted: {e}"
@@ -1381,6 +1518,7 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                         entry["cover"] = c.cover_notes[p]
                     day_st[p] = entry
                     results[p] = entry
+                    fresh.append(p)
                     summary["platforms"][p] = f"POSTED ({kind} id {pid})" + (
                         f", cover: {entry['cover']}" if entry.get("cover") else "")
                     log("info", f"posted {name} to {p}", slot=slot, id=pid)
@@ -1445,7 +1583,7 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
     if alert_lines and not cfg.dry:
         notify(cfg, f"Ticket Closed: {name} status note", f"{day} {name} ({cfg.v['runner']})\n" + "\n".join(alert_lines), "warning")
     hc_ping(cfg, slot, "", f"{name} {day} ok ({cfg.v['runner']})\n" + "\n".join(lines))
-    if any(r.get("state") == "POSTED" and r.get("source") == source for r in results.values()):
+    if fresh:   # 1.1.0: retry runs after a post no longer repeat the "posted" alert
         notify(cfg, f"Ticket Closed: {name} posted", f"{day} {name} via {cfg.v['runner']}\n" + "\n".join(lines))
     return EXIT_OK, summary
 
@@ -1458,11 +1596,20 @@ def cmd_due(cfg, a):
     for slot, spec in SLOTS.items():
         if slot not in cfg.listed("slots"):
             continue
-        due = slot_dt(cfg, now.date(), spec[1])
+        hhmm = spec[1]
+        if slot in HANDOFF:
+            try:
+                row, hhmm = handoff_info(cfg, slot, now.date())
+            except (ApiError, ValueError) as e:
+                log("warn", f"schedule.csv not readable: {e}", slot=slot)
+                continue
+            if row is None:
+                continue
+        due = slot_dt(cfg, now.date(), hhmm)
         age = (now - due).total_seconds() / 60
-        win_end = slot_dt(cfg, now.date(), spec[6][1])
+        win_end = window_end(cfg, now.date(), slot, hhmm)
         if a.min_age_min <= age <= a.max_age_hours * 60 and now <= win_end:
-            log("info", f"checking {slot} (due {spec[1]} ET, {int(age)} min ago)")
+            log("info", f"checking {slot} (due {hhmm} ET, {int(age)} min ago)")
             rc, summary = run_slot(cfg, slot, source="backup")
             log("info", "run finished", slot=slot, result=RESULT.get(rc, str(rc)), rc=rc)
             print(json.dumps(summary, indent=1, ensure_ascii=False))
@@ -1481,6 +1628,12 @@ def cmd_status(cfg, a):
         rows = None
     for slot, spec in SLOTS.items():
         rec = {"slot": slot, "name": spec[0], "time": spec[1]}
+        if slot in HANDOFF:
+            row = find_row(rows, day, slot)[1] if rows else None
+            if row is None and slot not in cfg.listed("slots"):
+                continue
+            rec["time"] = row_hhmm((row or {}).get("Time (ET)", ""), spec[1])
+            rec["switched_on"] = slot in cfg.listed("slots")
         content, content_err = None, None
         if a.remote and cfg.token:   # 1.0.7: read once per slot, quietly (status only reads; it never posts)
             try:
@@ -1498,7 +1651,8 @@ def cmd_status(cfg, a):
                 try:
                     if content is None:
                         raise content_err or NotReady("no content")
-                    found, how = remote_find(cfg, p, slot, day, content.captions[p])
+                    found, how = remote_find(cfg, p, slot, day, content.captions[p],
+                                             other_captions(content.rows, day, p))
                     rec[f"{p}_live"] = f"found ({how}) {found}" if found else "not found"
                 except (NotReady, ApiError, ValueError) as e:
                     rec[f"{p}_live"] = f"unknown: {e}"
@@ -1577,7 +1731,11 @@ def cmd_check(cfg, a):
                 line(False, "GitHub status token", str(e))
         else:
             print("[-- ] GH_STATUS_TOKEN not set: status goes to the box only (state.json, ntfy)")
-    for k in ("NEWS", "MEME", "FIX", "REEL", "BOX"):
+    for s in HANDOFF:
+        on = s in cfg.listed("slots")
+        print(f"[{'OK ' if on else '-- '}] {SLOTS[s][0]} slot " +
+              ("ON (posts rows marked 'To post')" if on else "off (nothing posted by this runner)"))
+    for k in ("NEWS", "MEME", "FIX", "REEL", "EPISODE", "RECAP", "BOX"):
         print(f"[{'OK ' if os.environ.get('HC_URL_' + k) else '-- '}] Healthchecks HC_URL_{k}")
     print(f"[{'OK ' if os.environ.get('FB_NTFY_URL') else '-- '}] ntfy")
     return EXIT_OK if ok else EXIT_FAIL
@@ -1629,7 +1787,7 @@ def cmd_resolve(cfg, a):
     return EXIT_OK
 
 
-REQ_RE = re.compile(r"^slot=(news|meme|fix|reel) dry=([01])(?: platform=(facebook|instagram|both))?$")
+REQ_RE = re.compile(r"^slot=(news|meme|fix|reel|episode|recap) dry=([01])(?: platform=(facebook|instagram|both))?$")
 
 
 def cmd_request_run(cfg, a):
@@ -1651,7 +1809,7 @@ def cmd_request_run(cfg, a):
         cfg.dry = dry
         res.update({"slot": slot, "dry_run": dry, "platform": plat})
         due = slot_dt(cfg, cfg.now().date(), SLOTS[slot][1])
-        if not dry and cfg.now() < due:
+        if not dry and slot not in HANDOFF and cfg.now() < due:
             res["error"] = f"{slot} is due at {SLOTS[slot][1]} ET; requests can only catch up a missed slot"
             rc = EXIT_USAGE
         else:

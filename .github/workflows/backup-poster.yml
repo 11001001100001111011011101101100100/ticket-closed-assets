@@ -1,4 +1,4 @@
-# .github/workflows/backup-poster.yml (v1.0.6, 12/18/2026; 1.0.6: passes repository variable TP_PINNED_COMMENT to
+# .github/workflows/backup-poster.yml (v1.0.7, 12/27/2026: episode + recap crons and TP_SLOTS. 1.0.6: passes repository variable TP_PINNED_COMMENT to
 # TicketPost 1.0.8, unset = yes, "no" = no pinned first comment from the Action. 1.0.5: runs as role=backup, so it posts only after writing its
 # own claim in schedule.csv and never while the Google VM or home box holds a fresh claim)
 # FREE BACKUP for the Ticket Closed daily posts. Runs ~50 minutes after each slot (6 AM, 12 PM, 2 PM, 8 PM ET; both EST
@@ -12,12 +12,15 @@ on:
   schedule:
     - cron: "50 10,11,16,17,18,19 * * *"
     - cron: "50 0,1 * * *"
+    # 1.0.7: episode (9:58 AM ET) and Sunday recap (6 PM ET); they post nothing unless TP_SLOTS lists them
+    - cron: "50 15 * * *"
+    - cron: "50 22,23 * * *"
   workflow_dispatch:
     inputs:
       slot:
         description: "due = every missing slot; or one slot"
         type: choice
-        options: [due, news, meme, fix, reel]
+        options: [due, news, meme, fix, reel, episode, recap]
         default: due
       dry_run:
         description: "Dry run (check only, post nothing)"
@@ -50,6 +53,9 @@ jobs:
           HC_URL_MEME: ${{ secrets.HC_URL_MEME }}
           HC_URL_FIX: ${{ secrets.HC_URL_FIX }}
           HC_URL_REEL: ${{ secrets.HC_URL_REEL }}
+          HC_URL_EPISODE: ${{ secrets.HC_URL_EPISODE }}
+          HC_URL_RECAP: ${{ secrets.HC_URL_RECAP }}
+          TP_SLOTS: ${{ vars.TP_SLOTS || 'news,meme,fix,reel' }}
           FB_NTFY_URL: ${{ secrets.FB_NTFY_URL }}
           TP_RUNNER: GitHubActions
           TP_ROLE: backup
