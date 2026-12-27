@@ -1,0 +1,46 @@
+# .github/workflows/fetch-video.yml (v1.0, 12/27/2026) for ticket-closed-assets; the script goes to tools/fetch_video.py.
+# Muse pushes <month>/daily-episode/<date>_episode.mp4.url (text, one https link); this adds the .mp4 next to it.
+# Posts nothing. No secrets beyond the job's own GITHUB_TOKEN; no third-party actions; no pull_request trigger.
+name: Fetch episode video
+
+on:
+  push:
+    branches: [main]
+    paths: ['*/*/daily-episode/*.mp4.url']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-video
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            /tools/fetch_video.py
+            daily-episode/
+          sparse-checkout-cone-mode: false
+      - name: Download linked videos and commit them
+        run: |
+          rc=0
+          python3 -I tools/fetch_video.py --root . || rc=$?
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then exit "$rc"; fi
+          git commit -q -m "video: fetch linked episode files"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit "$rc"
+            sleep $((i * 5))
+          done
+          echo "could not push the video" >&2
+          exit 1
