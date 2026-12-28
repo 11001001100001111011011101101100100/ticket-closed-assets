@@ -1,0 +1,26 @@
+# CHAD vs. DAVID — Episode Production Guide
+
+Single source of truth for how episodes are made. Update this file whenever the process changes, and log the change in `characters/CHANGELOG.md`.
+
+## Format
+- Vertical 9:16, 720×1280, MP4, ~11–15 seconds per daily episode.
+- **FULL COLOR manga/anime style. Never black-and-white.** (B/W in Episodes 3–4 was an error, corrected Dec 28, 2026.)
+- Structure: Scene 1 setup (on-screen text "Episode N" + "STATUS: <topic>"), Scene 2 escalation, Scene 3 David deadpan punchline (exact scripted line), end card on black.
+- End card, exact text: `TICKET CLOSED` / `New episode daily — follow for Episode N+1` / `Also on TikTok + Instagram + YouTube @ticketclosed_itmemes`.
+- David's line is scripted verbatim in the generation brief; verify audio presence and mouth movement on the take (no local speech-to-text, so flag that the check is level/movement, not a transcript).
+
+## Characters
+See `characters/README.md`. Reference sheets live in `characters/`:
+- `david-dimensional-sheet-v1.webp` — David's standard look from Episode 5 on (approved by owner Dec 28, 2026 as a test in Episode 5).
+- `chad-reference-sheet.webp` — Chad, unchanged since Episode 1.
+
+## Schedule & posting
+- Daily episodes post ~9:58 AM ET as EXTRAS. They never touch the 4 main slots (6 AM Daily News, 12 PM meme, 2 PM Fix, 8 PM Reel).
+- Weekly recap Sundays ~6 PM ET: a single newly generated 60–90s complete story with one arc (NOT stitched clips); the week's punchlines re-rendered as story beats, David narrates, one new ending payoff.
+- Posting routes, live-test exceptions, and the repo-driven cutover (tc-gvm posts all platforms once verified) are tracked in the ops repo — check there before changing any route.
+
+## MP4 delivery to this repo
+Muse cannot push binaries directly. Standing route: publish the MP4 to Muse storage (2-hour link), push `<year>/<MM-Month>/daily-episode/YYYY-MM-DD_episode.mp4.url` containing only the link; the box fetcher replaces it with the .mp4, then the link is deleted. A `.mp4.url.error` file means the fetch failed — report it.
+
+## Episode log
+Episode list, topics, lines, and status are kept by Muse in the goal workspace (`episodes.md`) and summarized in `characters/CHANGELOG.md` when a production change lands.
