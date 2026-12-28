@@ -11,8 +11,8 @@ Single source of truth for how episodes are made. Update this file whenever the 
 
 ## Characters
 See `characters/README.md`. Reference sheets live in `characters/`:
-- `david-dimensional-sheet-v1.png` — David's standard look from Episode 5 on (approved by owner Dec 28, 2026 as a test in Episode 5).
-- `chad-reference-sheet.png` — Chad, unchanged since Episode 1.
+- `david-dimensional-sheet-v1.webp` — David's standard look from Episode 5 on (approved by owner Dec 28, 2026 as a test in Episode 5).
+- `chad-reference-sheet.webp` — Chad, unchanged since Episode 1.
 
 ## Schedule & posting
 - Daily episodes post ~9:58 AM ET as EXTRAS. They never touch the 4 main slots (6 AM Daily News, 12 PM meme, 2 PM Fix, 8 PM Reel).
