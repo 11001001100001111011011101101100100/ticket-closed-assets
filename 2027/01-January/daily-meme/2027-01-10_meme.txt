@@ -1,16 +1,13 @@
 TICKET CLOSED: IT MEMES - PHOTO MEME - 2027-01-10 (Sunday)
 POST TIME: 12:00 PM ET
-STYLE: manga USER vs. IT, NEW noon format (tools/noon_factory.py + noon_data.py), customer sam, built 2026-12-19
-TOPIC: Emptied the bin to be safe
-POSTING: Auto-post via Windsor (Claude scheduled job), 12:03 PM ET
-IMAGE: 2027-01-10_meme.jpg (1080x1350, 4:5), PNG master 2027-01-10_meme.png
+STYLE: contradiction-pair card (tools/contradiction-pairs/), owner format switch Dec 28, 2026
+JOKE:
+The coffee machine: “DESCALE ME.”
+The whole office: would rather fight over the last pod.
+CAPTION:
+The coffee machine: “DESCALE ME.”
+The whole office: would rather fight over the last pod.
 
-PINNED COMMENT:
-What's the most files you've seen in someone's Recycle Bin?
+Which one have YOU lived? Drop your own pair in the comments 👇
 
-CAPTION (Facebook and Instagram):
-Safe from what, exactly? 🗑️
-
-What's the most files you've seen in someone's Recycle Bin? 👇 Follow for daily IT memes!
-
-#ITHumor #Backups #HelpDesk #TechSupport #ITLife
+#ITHumor #HelpDesk #TechSupport #ITLife
