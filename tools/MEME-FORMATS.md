@@ -10,4 +10,4 @@ Rules:
 - Jokes are original. The format is borrowed; the wording never is.
 - First batch (in `tools/contradiction-pairs/`): urgent-ticket/vacation, entry-level/5-years, sticky-note password, zero-downtime/$0 budget.
 
-Slot plan: 12 PM daily meme switches from video to contradiction-pair cards (owner decision Dec 28, 2026). January's already-built videos stay as scheduled; the switch takes effect with the first unbuilt run — February 1, 2027 — unless the owner moves it earlier.
+Slot plan: 12 PM daily meme switches to contradiction-pair cards (owner decision Dec 28, 2026, "start the switch this week"). First swapped days: Dec 30 + 31, 2026 and Jan 1 + 2, 2027 (meme.jpg + captions replaced in both schedule.csv files, notes appended). Dec 29 and the rest of January stay as built unless the owner swaps more days.
