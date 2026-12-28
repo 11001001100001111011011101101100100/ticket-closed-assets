@@ -1,0 +1,38 @@
+DATE: 2026-12-28
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Chad, expert: Dr. Pat Reboot
+HEADLINE: THE SECURITY CONSOLE WAS THE WAY IN
+SOURCE: https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/ (Trellix advisory, last updated Dec 16 2026, read directly) ; https://advisories.ncsc.nl/2026/ncsc-2026-0568.html (NCSC-NL NCSC-2026-0568, Dec 15 2026, read directly) ; https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html (The Hacker News, Dec 24 2026, read directly). Not opened: NVD entries and Trellix support article 000015975.
+FACTS USED: Trellix confirmed exploitation of an HX appliance zero-day Dec 5 (small number of customers); Hotfix 22 Dec 7; automatic Hotfix 25 Dec 12; CVE-2026-13403 (SSRF, CVSS v4 10.0), CVE-2026-107105 and CVE-2026-107101 (both 9.2) issued Dec 14; Security Content 999.108/999.208 Dec 14; HX-DMZ needs HX-DMZ HF1 (disconnect first) per Trellix, Dec 16. Trellix says exploitation needs network access to the controller's agent-facing web service, typically reachable when internet-facing. Trellix says on-box checks may not be reliable on a compromised appliance. Card fact line is a simplification: required Security Content number differs by version (999.108 to 999.110), so the caption/card say "update Security Content" without a number. No victims named.
+
+PINNED COMMENT:
+Update HX Security Content; HX-DMZ needs HF1. Source: Trellix
+
+CARD: 2026-12-28_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-28_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-28_news.mp4
+
+FB CAPTION:
+A security appliance was exploited before its CVEs were published.
+
+CHAD vs. DAVID. Trellix says attackers exploited a zero-day in its HX appliances; exploitation was confirmed Dec 5, a hotfix shipped Dec 7, and the CVEs (CVE-2026-13403, -107105, -107101; CVSS up to 10.0) were issued Dec 14. Trellix says exploitation needs network access to the controller's agent-facing web service, which is typically reachable when the appliance is internet-facing. Update HX Security Content and apply HX-DMZ HF1 on DMZ appliances. Trellix says on-box checks may not be reliable on a compromised appliance. David: "Chad, no. Restrict it and confirm the hotfix." Ticket closed.
+
+How many admin consoles in your shop can be reached from the internet?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #Trellix #CyberSecurity #HelpDesk
+
+IG CAPTION:
+A security appliance was exploited before its CVEs were published.
+
+CHAD vs. DAVID. Trellix says attackers exploited a zero-day in its HX appliances; exploitation was confirmed Dec 5, a hotfix shipped Dec 7, and the CVEs (CVE-2026-13403, -107105, -107101; CVSS up to 10.0) were issued Dec 14. Trellix says exploitation needs network access to the controller's agent-facing web service, which is typically reachable when the appliance is internet-facing. Update HX Security Content and apply HX-DMZ HF1 on DMZ appliances. Trellix says on-box checks may not be reliable on a compromised appliance. David: "Chad, no. Restrict it and confirm the hotfix." Ticket closed.
+
+How many admin consoles in your shop can be reached from the internet?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #Trellix #CyberSecurity #InfoSec #ZeroDay #Patching #ITLife
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David, from repo)
