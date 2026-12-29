@@ -1,0 +1,38 @@
+DATE: 2026-12-29
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Sam, expert: Dr. Pat Reboot
+HEADLINE: THE PRINT SERVER NEEDED TO UNPLUG FROM THE INTERNET
+SOURCE: https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/ (PaperCut security bulletin, read directly) ; https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/ (PaperCut advance notice, Dec 24, read directly) ; https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/ (SecurityWeek, Dec 28, read directly) ; https://bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks (BleepingComputer, Dec 24, read directly).
+FACTS USED: PaperCut reports targeted exploitation of internet-facing NG/MF servers; attacks chained up to 4 vulnerabilities for remote code execution; advance notice Dec 24; 26.0.8 and 25.0.15 released Dec 28 23:00 UTC (Dec 29 10:00 AEDT); all NG/MF versions on Windows, Linux and macOS impacted; 24.x and earlier have no fix (move to 26.0.8); vendor recommends the server not be on the internet; upgrade Application Server and all Site Servers together. Vendor credits outside researchers for some findings; the caption leaves out who found what and the CVE numbers (new bulletin lists CVE-2026-160616 to -160621, -150054). Attacker identity unknown per PaperCut. No victims named.
+
+PINNED COMMENT:
+Update PaperCut NG/MF to 26.0.8 or 25.0.15. Source: PaperCut
+
+CARD: 2026-12-29_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-29_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-29_news.mp4
+
+FB CAPTION:
+PaperCut told admins to take the print server off the internet until the patch shipped.
+
+SAM vs. DAVID. PaperCut says attackers are exploiting internet-facing NG/MF servers, chaining up to 4 vulnerabilities into remote code execution. Advance notice went out Dec 24, and versions 26.0.8 and 25.0.15 were released Dec 28 (23:00 UTC). PaperCut says all NG/MF versions are affected, 24.x and earlier get no fix and should move to 26.0.8, and it recommends the server not be on the internet at all. Update the Application Server and all Site Servers together. David: "Sam, no. Take it off the internet, then update it." Ticket closed.
+
+How many printers or print servers in your shop can be reached from the internet?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #PaperCut #CyberSecurity #HelpDesk
+
+IG CAPTION:
+PaperCut told admins to take the print server off the internet until the patch shipped.
+
+SAM vs. DAVID. PaperCut says attackers are exploiting internet-facing NG/MF servers, chaining up to 4 vulnerabilities into remote code execution. Advance notice went out Dec 24, and versions 26.0.8 and 25.0.15 were released Dec 28 (23:00 UTC). PaperCut says all NG/MF versions are affected, 24.x and earlier get no fix and should move to 26.0.8, and it recommends the server not be on the internet at all. Update the Application Server and all Site Servers together. David: "Sam, no. Take it off the internet, then update it." Ticket closed.
+
+How many printers or print servers in your shop can be reached from the internet?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #PaperCut #Printers #CyberSecurity #InfoSec #Patching #ITLife
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David, from repo)
