@@ -1,24 +1,46 @@
-TICKET CLOSED: TALK ABOUT IT TUESDAY - 2026-12-29 (Tuesday)
+TICKET CLOSED: FIX OF THE DAY - 2026-12-29 (Tuesday)
 POST TIME: 2:00 PM ET
-TITLE: TALK ABOUT IT TUESDAY - THE UPDATE FIXED IT
+TITLE: DON'T TRUST THE GREEN ICON. CHECK DEFENDER.
+FIX NUMBER: 38
 HOST: David (IT)
-VIDEO: 2026-12-29_fix.mp4 (720x1280, 0:28)
-NOTE: Talk About It Tuesday Episode 1 replaces the generated Fix of the Day. David on camera, in his own words.
+IMAGE: 2026-12-29_fix.jpg (1080x1350)
+TESTED: command logic reviewed, not run on a live endpoint.
+
+PINNED COMMENT:
+Fix #38. Open PowerShell as Administrator and run:
+Get-MpComputerStatus |
+  Select-Object AMServiceEnabled, RealTimeProtectionEnabled,
+  AntivirusSignatureLastUpdated
 
 FACEBOOK CAPTION:
-Talk About It Tuesday
+Fix #38: Don't trust the green icon. Check Defender.
 
-A user came to me with a Microsoft application that just wasn't working. Come to find out, what fixed it was the install and the update. That's the tip: before you dig into a "broken" app, run the updates. Half the time, the update IS the fix.
+Don't trust the green icon. Check the service, real-time protection and when the definitions last updated.
 
-Has an update ever fixed your "broken" app? Tell me in the comments 👇
+Open PowerShell as Administrator and run:
+Get-MpComputerStatus |
+  Select-Object AMServiceEnabled, RealTimeProtectionEnabled,
+  AntivirusSignatureLastUpdated
 
-#TalkAboutItTuesday #ITHumor #HelpDesk #TechSupport #ITLife
+Heads up: Another antivirus can put Defender in passive mode. Check which one is in charge. Why it works: it reports the real state, not what the tray icon shows. Ticket closed. (Resolution: Defender checked.)
+
+How often do you double-check that Defender is really on? 👇 Follow for daily IT memes!
+
+#Defender #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed
 
 INSTAGRAM CAPTION:
-Talk About It Tuesday
+Fix #38: Don't trust the green icon. Check Defender.
 
-A user came to me with a Microsoft application that just wasn't working. Come to find out, what fixed it was the install and the update. That's the tip: before you dig into a "broken" app, run the updates. Half the time, the update IS the fix.
+Don't trust the green icon. Check the service, real-time protection and when the definitions last updated.
 
-Has an update ever fixed your "broken" app? Tell me in the comments 👇
+Open PowerShell as Administrator and run:
+Get-MpComputerStatus |
+  Select-Object AMServiceEnabled, RealTimeProtectionEnabled,
+  AntivirusSignatureLastUpdated
 
-#TalkAboutItTuesday #ITHumor #HelpDesk #TechSupport #ITLife
+Heads up: Another antivirus can put Defender in passive mode. Check which one is in charge. Why it works: it reports the real state, not what the tray icon shows. Ticket closed. (Resolution: Defender checked.)
+Save this for the next time you need it.
+
+How often do you double-check that Defender is really on? 👇 Follow for daily IT memes!
+
+#Defender #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed
