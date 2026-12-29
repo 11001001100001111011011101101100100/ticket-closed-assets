@@ -15,9 +15,14 @@ The veteran help-desk tech. Dry, deadpan, one short line that ends the episode. 
 ## CHAD
 The panicking coworker/user stand-in. Everything is an emergency; everything is on fire (sometimes literally).
 
-**Look (unchanged since Episode 1):** `chad-reference-sheet.webp`
+**Look (Episodes 1–5):** `chad-reference-sheet.webp`
 - Messy brown hair, bright blue shirt, navy striped tie, red scarf.
 - Expressions run worried → terrified; he drives the setup and the escalation, David closes.
+
+**Look (from Episode 6, Dec 31, 2026):** `chad-shaver-reference-sheet.webp`
+- Chad is played by **Chad Shaver**, a real friend of the owner, with his explicit permission (given Dec 28, 2026 — he saw the test sheet and test episode and loved them).
+- His likeness: glasses, short dark hair, gray-white goatee, heavier build; outfit stays the series Chad outfit (bright blue shirt, navy striped tie, red scarf).
+- His likeness is used ONLY for CHAD vs. DAVID / Ticket Closed, per his OK.
 
 ## Rules
 - Full color, always.
