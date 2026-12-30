@@ -2,6 +2,8 @@
 Ticket Closed: Daily News card as a vertical video (TikTok, Instagram Reel, Facebook Reel). Version 1.1 (12/19/2026; 1.0 12/13/2026).
 Version 1.2 (12/30/2026): entry dates 2027-01-01 and later use the bold look (news_direction_b.py): native
 1080x1920 frames with the v2 cast, same timing and sound. Older dates are unchanged.
+1.3 (12/30/2026, owner): bold-look videos hold the finished card still (same length and sound). Only the
+2027-01-02 entry keeps the panel reveal and fact end frame, as a one-day test until the owner decides.
 Same look as the TikTok Fix videos (card nearly full width on navy with the blue-to-green bars) and the same
 timing and sound as the 8 PM Reels: headline first, then the customer panel wipes in, then David's panel, then
 the expert reaction and the TICKET CLOSED stamp land, then the question end card.
@@ -29,6 +31,7 @@ CARD_W, CARD_Y = 1040, 230                  # same spot as fix_to_video.py scene
 DURS = [2.0, 2.3, 2.6, 3.3, 2.4]            # headline, customer, David, stamp + expert, end card
 FADE = 0.35
 DEFAULT_Q = "Did this one hit your desk?"
+REVEAL_DAYS = ("2027-01-02",)               # bold-look dates that keep the panel reveal; all others hold still
 
 
 def frame_with_card(card):
@@ -88,6 +91,10 @@ def build(tools_dir, char_dir, logo_path, e, out_mp4):
         end_at = max(t3 + 0.3, total - len(ra.outro_sting()) / ra.SR - 0.05) if loop else t4
         wav = os.path.join(tmp, "a.wav")
         ra.save(wav, ra.reel_mix(total, panel_times=(t1, t2), stamp_at=t3 - 0.1, end_at=end_at))
+        if bold and str(e.get("date") or "") not in REVEAL_DAYS:   # finished card (stage 3) held for the whole video
+            frames = [frames[3]] * len(frames)                     # same graph, so same length and sound
+            print("STATIC VIDEO: the finished card is held on every frame (panel reveal only on "
+                  + ", ".join(REVEAL_DAYS) + "). The last frame is the card, not a fact panel; that is expected.")
         args = ["ffmpeg", "-v", "error", "-y"]
         for f, t in zip(frames, durs):
             args += ["-loop", "1", "-framerate", str(FPS), "-t", str(t + FADE), "-i", f]
