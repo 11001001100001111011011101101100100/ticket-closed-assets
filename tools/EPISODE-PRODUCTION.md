@@ -6,6 +6,7 @@ Single source of truth for how episodes are made. Update this file whenever the 
 - Vertical 9:16, 720×1280, MP4, ~11–15 seconds per daily episode.
 - **FULL COLOR manga/anime style. Never black-and-white.** (B/W in Episodes 3–4 was an error, corrected Dec 28, 2026.)
 - Structure: Scene 1 setup (on-screen text "Episode N" + "STATUS: <topic>"), Scene 2 escalation, Scene 3 David deadpan punchline (exact scripted line), end card on black.
+- CATCHPHRASE RITUAL (owner, Dec 30, 2026 — every episode from Episode 6 on): Chad speaks FIRST, opening line verbatim every time: "David. You're gonna wanna see this." David's recurring despair line, delivered flat when the damage becomes clear (before the scripted punchline): "Chad. What are we doing here!" The scripted episode punchline and the TICKET CLOSED stamp still close the episode. Recaps: Chad's opener starts the story; David's line lands at the biggest disaster beat.
 - End card, exact text: `TICKET CLOSED` / `New episode daily — follow for Episode N+1` / `Also on TikTok + Instagram + YouTube @ticketclosed_itmemes`.
 - David's line is scripted verbatim in the generation brief; verify audio presence and mouth movement on the take (no local speech-to-text, so flag that the check is level/movement, not a transcript).
 
