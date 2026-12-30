@@ -15,6 +15,9 @@ Run: python news_manga.py <manga_dir> <char_dir> <logo_png> <out_png> [entry.jso
 2026-12-13 (v1.1): panel labels show the character names (SAM / DAVID) in place of THE CUSTOMER / DAVID, IT
   (David's ask). Optional entry key "name" overrides the label. render(..., stage) draws the card part by part
   for news_to_video.py (0 headline only, 1 + customer panel, 2 + David panel, 3 = full card).
+2026-12-30: entry dates 2027-01-01 and later use the owner-approved bold look with the v2 cast
+(news_direction_b.py; art from characters/, fonts from tools/fonts/). Same command line, entry keys and output
+files; char_dir and logo_png are not used for those dates. Older dates draw as before.
 """
 import os, sys
 from PIL import Image, ImageDraw
@@ -34,6 +37,9 @@ def mask(poly):
 def render(mf, e, char_dir, logo, stage=3):
     """The card as a PIL image. stage 0 = header + headline with empty panels, 1 = + customer panel,
     2 = + David panel, 3 = full card (expert reaction, stamp, resolution)."""
+    import news_direction_b as nb
+    if nb.active(e):   # 2027-01-01 on: bold look, v2 cast
+        return nb.card(e, stage)
     img = Image.new("RGB", (W, H), mf.NAVY)
     d = ImageDraw.Draw(img)
     # header + red BREAKING NEWS tag (with date)

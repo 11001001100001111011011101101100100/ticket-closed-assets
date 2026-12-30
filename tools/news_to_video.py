@@ -1,5 +1,7 @@
 """
 Ticket Closed: Daily News card as a vertical video (TikTok, Instagram Reel, Facebook Reel). Version 1.1 (12/19/2026; 1.0 12/13/2026).
+Version 1.2 (12/30/2026): entry dates 2027-01-01 and later use the bold look (news_direction_b.py): native
+1080x1920 frames with the v2 cast, same timing and sound. Older dates are unchanged.
 Same look as the TikTok Fix videos (card nearly full width on navy with the blue-to-green bars) and the same
 timing and sound as the 8 PM Reels: headline first, then the customer panel wipes in, then David's panel, then
 the expert reaction and the TICKET CLOSED stamp land, then the question end card.
@@ -56,14 +58,16 @@ def build(tools_dir, char_dir, logo_path, e, out_mp4):
         pass
     import manga_factory as mf
     import news_manga as nm
+    import news_direction_b as nb
     import reel_audio as ra
+    bold = nb.active(e)
     logo = Image.open(logo_path).convert("RGB")
     tmp = tempfile.mkdtemp(prefix="tc_newsvid_")
     try:
         frames = []
         for st in range(4):
             p = os.path.join(tmp, f"s{st}.png")
-            frame_with_card(nm.render(mf, e, char_dir, logo, st)).save(p)
+            (nb.card(e, st, tall=True) if bold else frame_with_card(nm.render(mf, e, char_dir, logo, st))).save(p)
             frames.append(p)
         p = os.path.join(tmp, "s4.png")
         loop = e.get("loop")
@@ -72,7 +76,8 @@ def build(tools_dir, char_dir, logo_path, e, out_mp4):
             loop = bool(e.get("date")) and is_new("news", str(e["date"]))
         if loop:   # 1.1: opening frame + the one-line fact, held 1 s, no end card
             import loop_frame as lf
-            lf.with_action(Image.open(frames[0]).convert("RGB"), e.get("fact") or e["sub"]).save(p)
+            add_fact = nb.fact_frame if bold else lf.with_action
+            add_fact(Image.open(frames[0]).convert("RGB"), e.get("fact") or e["sub"]).save(p)
             durs = DURS[:4] + [lf.HOLD]
         else:
             mf.end_card(dict(q=e.get("q") or DEFAULT_Q), logo).save(p)
