@@ -3,7 +3,7 @@
 ## DAVID
 The veteran help-desk tech. Dry, deadpan, one short line that ends the episode. Never panics, never raises his voice. Almost always holding a coffee mug.
 
-**Current look (from Episode 5, Dec 30, 2026):** `david-dimensional-sheet-v1.webp`
+**Current look (from Episode 5, Dec 30, 2026):** `david-dimensional-sheet-v2.webp` (v2 approved by the owner Dec 30, 2026 — same identity and outfit as v1, re-rendered with richer dimensional manga shading; v1 sheet kept for reference)
 - Built from the owner's existing flat David art (which is also the owner's likeness), re-rendered with dimensional cel shading.
 - Black rectangular glasses; full dark beard with gray strands; dark brown hair, side-parted.
 - **Lavender dress shirt + dark tie** (his series outfit from Episode 5 on; earlier episodes used a charcoal sweater — retired).
@@ -19,10 +19,19 @@ The panicking coworker/user stand-in. Everything is an emergency; everything is 
 - Messy brown hair, bright blue shirt, navy striped tie, red scarf.
 - Expressions run worried → terrified; he drives the setup and the escalation, David closes.
 
-**Look (from Episode 6, Dec 31, 2026):** `chad-shaver-reference-sheet.webp`
+**Look (from Episode 6, Dec 31, 2026):** `chad-shaver-reference-sheet-v2.webp` (v2 approved by the owner Dec 30, 2026 — same likeness and outfit as v1, richer dimensional manga shading; v1 sheet kept for reference)
 - Chad is played by **Chad Shaver**, a real friend of the owner, with his explicit permission (given Dec 28, 2026 — he saw the test sheet and test episode and loved them).
 - His likeness: glasses, short dark hair, gray-white goatee, heavier build; outfit stays the series Chad outfit (bright blue shirt, navy striped tie, red scarf).
 - His likeness is used ONLY for CHAD vs. DAVID / Ticket Closed, per his OK.
+
+## The Daily News / Reel cast (from `tools/cast_bible.py`)
+The customers below belong to the 6 AM Daily News and the 8 PM Reel. David is the constant; `cast_bible.py` picks the customer by ticket type. NOTE: the Chad in News/Reel content is the MANAGER Chad (navy suit, white shirt, red tie — see cast_bible.py), a different design from the episode Chad above. Do not mix them.
+
+- **Brenda** — `brenda-reference-sheet-v1.webp` (approved Dec 30, 2026). Locked out again, sure the password is right. Silver-gray bob, black glasses, pearl earrings, light blue cardigan. Brings: passwords, sign-in, lockouts, MFA.
+- **Gloria** — `gloria-reference-sheet-v1.webp` (approved Dec 30, 2026). Saved it somewhere. Probably the desktop. Long dark wavy hair, purple blazer, pearl earrings. Brings: lost files, email, Office documents.
+- **Tyler** — sheet pending owner approval. Swears nothing was clicked; the laptop is just slow. Curly dark hair, over-ear headset, green hoodie. Brings: slow PCs, updates, crashes, frozen apps.
+- **Sam** — sheet pending owner approval. Reports that the internet is broken (usually the Wi-Fi, sometimes the printer). Auburn hair, short beard, light blue button-down, ID lanyard. Brings: Wi-Fi, VPN, printers, hardware.
+- **Dr. Pat Reboot** — sheet pending (held Dec 30, 2026 until Claude's original `pat_character` art is checked). The fake expert quoted in the News card, not a customer. White lab coat.
 
 ## Rules
 - Full color, always.
