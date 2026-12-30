@@ -26,8 +26,22 @@ Date, Time (ET), Topic, Caption file, Image file, Facebook status, Post ID, Post
   and may be re-claimed.
 - `Posted YYYY-MM-DD` — done. Post ID and Post URL filled in by the poster.
 
-Muse never edits a status, Post ID, or Post URL cell the boxes wrote. The boxes never
-edit the caption or image files.
+Muse never edits a status, Post ID, or Post URL cell the boxes wrote, except in the fallback
+below. The boxes never edit the caption or image files.
+
+## Muse fallback (only when the boxes did not post)
+
+Muse delivers the caption, the graphic and the row (status `To post`) before 6:30 PM ET and
+does not post at 7 PM. At **8:45 PM ET** (the boxes stop at 8:30) Muse reads tonight's row:
+
+1. Status starts `Posted`: the boxes did it. If Notes says `PIN FAILED`, pin that post. Nothing else.
+2. Anything else (`To post`, `POSTING since ...`, or Notes with `FAILED`, `MISSING FILE` or
+   `CHECK PAGE`), or no row at all: **look at the Page first.** If tonight's post is already there,
+   do not post; pin it and record it on the row.
+3. Only if it is not on the Page: post it, pin it, and set status `Posted YYYY-MM-DD`, Post ID,
+   Post URL, Notes `Posted by Muse fallback`.
+
+Muse never posts before 8:45 PM, so it can't race the boxes.
 
 ## Poster behavior (tc-gvm primary, HermesBox backup ~30 min later)
 
