@@ -43,7 +43,7 @@ CUSTOMERS = [
          words="password passwords passcode pin sign-in signin sign login log-in locked lockout lockouts mfa 2fa "
                "authenticator code codes otp caps account accounts credential credentials reset expired expire "
                "bitlocker recovery key keys identity okta entra sso"),
-    dict(key="chad", name="Chad", trait="The manager who wants it done now, on a Friday, without the change ticket.",
+    dict(key="chad", name="Chad", trait="Wants it done now, on a Friday, without the change ticket.",
          visual="Chad Shaver: glasses, short dark hair, gray-white goatee, bright blue shirt, navy striped tie, red scarf.",
          tickets="risky changes, Friday deploys, outages, security shortcuts (turn off the antivirus, admin rights, "
                  "approving the 3 AM prompt), phishing, shadow IT, cloud moves, backups that supposedly exist",
