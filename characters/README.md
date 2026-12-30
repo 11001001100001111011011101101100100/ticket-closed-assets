@@ -33,6 +33,9 @@ The customers below belong to the 6 AM Daily News and the 8 PM Reel. David is th
 - **Sam** — `sam-reference-sheet-v2.webp` (approved Dec 30, 2026; first sheets for these characters, renamed v2 the same day so the whole cast carries one version). Reports that the internet is broken (usually the Wi-Fi, sometimes the printer). Auburn hair, short beard, light blue button-down, ID lanyard. Brings: Wi-Fi, VPN, printers, hardware.
 - **Dr. Pat Reboot** — `pat-reboot-reference-sheet-v2.webp` (approved Dec 30, 2026; built from Claude's original art, kept at `characters/source-art/pat_character.png`). The fake expert quoted in the News card, not a customer. Older bald man, white hair at the sides, white mustache and goatee, black rectangular glasses, big cheerful grin, white lab coat over teal scrubs.
 
+## Daily News casting (owner, Dec 30, 2026)
+Chad and David ANCHOR the 6 AM Daily News — they are the default pair and the face of the slot. A cast customer joins (or takes the customer panel) only when the day's story is literally their ticket type: Brenda for passwords/lockouts/MFA, Tyler for slow PCs/updates/crashes, Gloria for lost files/email, Sam for Wi-Fi/VPN/printers. Dr. Pat Reboot stays the quoted expert either way. Do not rotate for variety's sake.
+
 ## Rules
 - Full color, always.
 - David's punchline is scripted word-for-word in the brief; do not let the generator improvise it.
