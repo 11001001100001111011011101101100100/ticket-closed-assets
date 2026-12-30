@@ -3,8 +3,8 @@
 ScriptName: ticketpost.py
 Author: David
 CreatedDate: 12/07/2026
-LastModified: 12/27/2026
-Version: 1.1.0
+LastModified: 12/30/2026
+Version: 1.2.0
 Description: Posts the daily Ticket Closed slots (6 AM news, 12 PM meme, 2 PM fix, 8 PM Reel, and, once switched
              on, the CHAD vs. DAVID episode and Sunday recap) to the Facebook Page and Instagram via Graph API v26.0, from the public assets repo (schedule.csv + raw URLs). Duplicate guard
              (local state + live Graph check), status write-back to schedule.csv, Healthchecks.io pings, ntfy alerts.
@@ -87,6 +87,13 @@ Episode and recap slots (1.1.0): schedule.csv rows with Slot "Episode" / "Recap"
   caption's first line must contain "Episode N". Facebook gets a normal video post (the Reels API stops at 90 s),
   Instagram a Reel. Other slots never count an episode/recap video as their own post. A backup runner waits until
   30 min after the row time.
+News carousel (1.2.0): if daily-news/YYYY-MM-DD_news-carousel.txt exists ("CAROUSEL: N" + FB CAPTION / IG CAPTION
+  blocks), the news slot posts daily-news/YYYY-MM-DD_news-1.jpg .. -N.jpg as ONE Facebook multi-photo post and ONE
+  Instagram carousel, and ignores that day's news mp4/jpg, row captions and PINNED COMMENT. The 6 AM job is left as it
+  is (its video still feeds TikTok). Before posting it waits for that job's <date>_news.txt until carousel_wait_minutes
+  after 6:00, so the job's push cannot collide with the status write-back. All-or-nothing per platform: every card must
+  be in the repo, and only the last call makes anything public. A File cell naming a numbered card with no carousel
+  file posts nothing. Delete the carousel file to get a normal news day.
 Exit codes: 0 ok (posted or already posted or dry-run), 75 content not ready yet (retry later), 1 failure, 2 usage.
 """
 import argparse
@@ -109,7 +116,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 DEFAULT_CONF = "/etc/ticket-post/ticketpost.conf"
 DEFAULTS = {
     "graph_version": "v26.0", "graph_base": "https://graph.facebook.com", "rupload_base": "https://rupload.facebook.com",
@@ -127,6 +134,8 @@ DEFAULTS = {
     "claim": "yes", "claim_ttl_minutes": "40", "role": "",
     # 1.0.6
     "unknown_review_minutes": "30", "publish_timeout_seconds": "120",
+    # 1.2.0 news carousel: longest wait (minutes after 6:00) for the 6 AM job's push before posting
+    "carousel_wait_minutes": "30",
     # 1.0.8 pinned first comment
     "pinned_comment": "yes", "ig_username": "ticketclosed_itmemes", "comment_timeout_seconds": "60",
 }
@@ -140,6 +149,10 @@ SLOTS = {
     "episode": ("Episode", "09:58", "daily-episode", "_episode.mp4", "_episode.txt", "reel", ("09:30", "11:55")),
     "recap": ("Recap", "18:00", "daily-episode", "_recap.mp4", "_recap.txt", "reel", ("17:30", "23:59")),
 }
+CAROUSEL_SLOTS = ("news",)       # 1.2.0: slots that may carry a <date>_<slot>-carousel.txt
+CAROUSEL_MAX = 10                # Instagram and Facebook multi-image posts: 2 to 10 cards
+CAROUSEL_LINE = re.compile(r"^CAROUSEL:[ \t]*(\d{1,2})[ \t]*$", re.M)
+NUMBERED_CARD = re.compile(r"_(?:news|meme|fix|reel)-\d{1,2}\.jpe?g$", re.I)
 HANDOFF = ("episode", "recap")   # posted by the boxes only for rows whose status cell hands them over
 HANDOFF_OK = ("TO POST", "RETRY", "FAILED", "POSTING", "UNKNOWN", "NEEDS_REVIEW", "POSTED")
 EPISODE_NO = re.compile(r"\bepisode\s*#?\s*(\d{1,4})\b")
@@ -475,6 +488,7 @@ class Content:
         self.row_n, self.sha, self.rows, self.idx, self.csv_path = row_n, sha, rows, idx, csv_path
         # 1.0.4: what is actually posted (the fix slot can be a photo card or a video Reel)
         self.kind = "reel" if path.lower().endswith(".mp4") else SLOTS[slot][5]
+        self.cards, self.txt_path = [], None   # 1.2.0 carousel
 
 
 class NotReady(Exception):
@@ -489,6 +503,11 @@ def load_content(cfg, slot, day, quiet=False):   # 1.0.7: quiet = read-only call
         raise NotReady(f"{csv_path} not found")
     rows = parse_csv(data)
     row_n, row, idx = find_row(rows, day, slot)
+    if slot in CAROUSEL_SLOTS:
+        man_path = f"{month_dir(day)}/{folder}/{day.isoformat()}_{slot}-carousel.txt"
+        man, _ = gh_get_file(cfg, man_path)   # a read error raises: nothing is posted on a guess
+        if man is not None:
+            return carousel_content(cfg, slot, day, man_path, man, row_n, sha, rows, idx, csv_path, row)
     default_path = f"{month_dir(day)}/{folder}/{day.isoformat()}{msuf}"
     path = default_path
     caps = {}
@@ -523,12 +542,59 @@ def load_content(cfg, slot, day, quiet=False):   # 1.0.7: quiet = read-only call
                 log("warn", f"{slot} video still missing after {wait} min: posting the card instead", path=path)
     if path.startswith("/") or ".." in path:
         raise ValueError("unsafe media path in schedule.csv")
+    if NUMBERED_CARD.search(path):
+        raise ValueError(f"schedule.csv names one carousel card ({path}) and there is no carousel file: "
+                         f"a card is never posted alone")
     if slot in HANDOFF and not path.lower().endswith(".mp4"):
         raise ValueError(f"{name} needs an .mp4, schedule.csv names {path}")
     return Content(slot, day, path, cfg.raw_url(path), caps, row_n, sha, rows, idx, csv_path, row)
 
 
+def carousel_content(cfg, slot, day, man_path, man, row_n, sha, rows, idx, csv_path, row):
+    """1.2.0: the day is a carousel day. Anything wrong with the carousel file posts nothing."""
+    text = man.decode("utf-8-sig", "replace").replace("\r\n", "\n")
+    m = CAROUSEL_LINE.search(text)
+    n = int(m.group(1)) if m else 0
+    if not 2 <= n <= CAROUSEL_MAX:
+        raise ValueError(f"{man_path} needs a line 'CAROUSEL: N' with N from 2 to {CAROUSEL_MAX}")
+    caps = parse_txt_captions(text)
+    missing = [p for p in cfg.platforms() if not caps.get(p)]
+    if missing:
+        raise ValueError(f"{man_path} has no caption for {','.join(missing)}")
+    folder = SLOTS[slot][2]
+    cards = [f"{month_dir(day)}/{folder}/{day.isoformat()}_{slot}-{i}.jpg" for i in range(1, n + 1)]
+    c = Content(slot, day, cards[0], cfg.raw_url(cards[0]), caps, row_n, sha, rows, idx, csv_path, row)
+    c.kind, c.cards, c.txt_path = "carousel", cards, man_path
+    return c
+
+
+def wait_for_daily_build(cfg, c):
+    """1.2.0: hold the carousel until the 6 AM job has pushed (it rewrites the same schedule.csv row), at most
+    carousel_wait_minutes after the slot time."""
+    until = slot_dt(cfg, c.day, SLOTS[c.slot][1]) + dt.timedelta(minutes=cfg.i("carousel_wait_minutes"))
+    if cfg.now() >= until:
+        return
+    folder, tsuf = SLOTS[c.slot][2], SLOTS[c.slot][4]
+    built, _ = gh_get_file(cfg, f"{month_dir(c.day)}/{folder}/{c.day.isoformat()}{tsuf}")
+    if built is None:
+        raise NotReady(f"carousel ready; waiting for the 6 AM job's push until {until.strftime('%H:%M')} ET")
+
+
 def check_media(cfg, c):
+    if c.kind == "carousel":   # 1.2.0: every card must be there before anything is uploaded
+        total = 0
+        for card in c.cards:
+            status, ctype, size = head(cfg.raw_url(card))
+            if status == 404:
+                raise NotReady(f"carousel card not in repo yet: {card}")
+            if status != 200:
+                raise ApiError(status, None, None, f"card URL check failed (HTTP {status}): {card}", transient=True)
+            if "jpeg" not in ctype and "octet-stream" not in ctype:
+                raise ValueError(f"not a JPEG: {card} ({ctype})")
+            if size and size > MAX_JPEG:
+                raise ValueError(f"JPEG over 8 MB: {card} ({size} bytes)")
+            total += size
+        return total
     status, ctype, size = head(c.url)
     kind = c.kind
     if status == 404:
@@ -679,7 +745,7 @@ def find_handoff(cfg, platform, slot, day, caption):
     return None, None
 
 
-def remote_find(cfg, platform, slot, day, caption, others=()):
+def remote_find(cfg, platform, slot, day, caption, others=(), carousel=False):
     """Return (id, how) if today's post for this slot is already on the platform, else (None, None). Raises on API errors
     (callers fail CLOSED: no post when we cannot check).
     1.0.4/1.0.5: news, meme and fix count BOTH kinds (card photo or video Reel), so the card is never posted after the
@@ -706,7 +772,21 @@ def remote_find(cfg, platform, slot, day, caption, others=()):
     window_hit = None
     if platform == "facebook":
         items = []   # (item, text_key, id_key)
-        if "photo" in kinds:
+        if carousel:
+            # 1.2.0: a multi-photo post is one feed post. Only published posts are read, so cards left unpublished
+            # by a failed attempt never look like "already posted".
+            for it in graph(cfg, "GET", f"{cfg.v['page_id']}/published_posts",
+                            {"fields": "id,message,created_time,attachments{media_type}", "limit": 15}).get("data", []):
+                when = parse_ts(it.get("created_time", "1970-01-01T00:00:00+0000"))
+                if when.astimezone(cfg.tz).date() != day:
+                    continue
+                if caption_match(it.get("message", ""), caption):
+                    return it.get("id"), "caption"
+                media = [a.get("media_type") for a in (it.get("attachments") or {}).get("data", [])]
+                if (set(media) & {"photo", "album", "video"} and window_ok(when) and not window_hit
+                        and not is_handoff(it.get("message", ""))):
+                    window_hit = it.get("id")
+        if "photo" in kinds and not carousel:
             items += [(it, "name", "page_story_id") for it in graph(cfg, "GET", f"{cfg.v['page_id']}/photos",
                       {"type": "uploaded", "fields": "id,name,created_time,page_story_id", "limit": 30}).get("data", [])]
         if "reel" in kinds:
@@ -729,7 +809,7 @@ def remote_find(cfg, platform, slot, day, caption, others=()):
                       {"fields": "id,caption,timestamp,media_type,media_product_type", "limit": 30}).get("data", [])
         for it in items:
             is_reel = it.get("media_product_type") == "REELS" or it.get("media_type") == "VIDEO"
-            is_photo = not is_reel and it.get("media_type") in ("IMAGE", None)
+            is_photo = not is_reel and it.get("media_type") in ("IMAGE", "CAROUSEL_ALBUM", None)
             if not ((is_reel and "reel" in kinds) or (is_photo and "photo" in kinds)):
                 continue
             when = parse_ts(it.get("timestamp", "1970-01-01T00:00:00+0000"))
@@ -812,6 +892,76 @@ def fb_video_fallback(cfg, c):
     return r.get("id")
 
 
+def ig_wait(cfg, container):
+    """Poll an Instagram media container until it is FINISHED (raises otherwise)."""
+    deadline = time.time() + cfg.i("ig_poll_max_seconds")
+    status = ""
+    while time.time() < deadline:
+        status = graph(cfg, "GET", container, {"fields": "status_code"}).get("status_code", "")
+        if status == "FINISHED":
+            return
+        if status in ("ERROR", "EXPIRED"):
+            raise ApiError(0, None, None, f"instagram container {status}")
+        time.sleep(cfg.i("ig_poll_seconds"))
+    raise ApiError(0, None, None, f"instagram container not ready in time ({status or 'no status'})", transient=True)
+
+
+# ------------------------------------------------------------------ 1.2.0 carousel publishing
+def fb_carousel(cfg, c):
+    """Upload every card UNPUBLISHED, then one feed post attaches them all. Nothing is public before that last call;
+    Meta drops unused unpublished photos by itself after about 24 hours."""
+    ids = []
+    for n, card in enumerate(c.cards, 1):
+        r = graph(cfg, "POST", f"{cfg.v['page_id']}/photos", {"url": cfg.raw_url(card), "published": "false"},
+                  timeout=cfg.i("publish_timeout_seconds"))
+        if not r.get("id"):
+            raise ApiError(0, None, None, f"card {n} upload returned no id", transient=True)
+        ids.append(r["id"])
+    params = {"message": c.captions["facebook"]}
+    for i, pid in enumerate(ids):
+        params[f"attached_media[{i}]"] = json.dumps({"media_fbid": pid})
+    r = publish_call(cfg, f"{cfg.v['page_id']}/feed", params, ok=lambda r: r.get("id"))
+    return r.get("id")
+
+
+def ig_container_retry(cfg, params, what):
+    """Create one (not public) Instagram container; retried because Meta's fetch from GitHub can time out."""
+    for attempt in range(3):
+        try:
+            cid = graph(cfg, "POST", f"{cfg.v['ig_user_id']}/media", params, timeout=120).get("id")
+            if not cid:
+                raise ApiError(0, None, None, f"no container id ({what})", transient=True)
+            return cid
+        except ApiError as e:
+            if e.auth or attempt == 2:
+                raise
+            log("warn", f"instagram container create failed ({what}), retrying", error=str(e), attempt=attempt + 1)
+            time.sleep(cfg.i("ig_poll_seconds") * (attempt + 1))
+
+
+def ig_carousel(cfg, c):
+    """One child container per card, one CAROUSEL container, then the single media_publish."""
+    kids = []
+    for n, card in enumerate(c.cards, 1):
+        kid = ig_container_retry(cfg, {"image_url": cfg.raw_url(card), "is_carousel_item": "true"}, f"card {n}")
+        ig_wait(cfg, kid)
+        kids.append(kid)
+    parent = ig_container_retry(cfg, {"media_type": "CAROUSEL", "children": ",".join(kids),
+                                      "caption": c.captions["instagram"]}, "carousel")
+    ig_wait(cfg, parent)
+    r = publish_call(cfg, f"{cfg.v['ig_user_id']}/media_publish", {"creation_id": parent}, ok=lambda r: r.get("id"))
+    return r.get("id")
+
+
+def permalink(cfg, platform, pid):
+    """Best effort public link for the alert; never affects the post."""
+    field = "permalink_url" if platform == "facebook" else "permalink"
+    try:
+        return str(graph(cfg, "GET", pid, {"fields": field}, retries=0, timeout=30).get(field, ""))
+    except ApiError:
+        return ""
+
+
 def ig_publish(cfg, c, cover_url=None):
     kind = c.kind
     params = {"caption": c.captions["instagram"]}
@@ -839,17 +989,7 @@ def ig_publish(cfg, c, cover_url=None):
             time.sleep(20 * (attempt + 1))
     if not container:
         raise ApiError(0, None, None, "no container id")
-    deadline = time.time() + cfg.i("ig_poll_max_seconds")
-    status = ""
-    while time.time() < deadline:
-        status = graph(cfg, "GET", container, {"fields": "status_code"}).get("status_code", "")
-        if status == "FINISHED":
-            break
-        if status in ("ERROR", "EXPIRED"):
-            raise ApiError(0, None, None, f"instagram container {status}")
-        time.sleep(cfg.i("ig_poll_seconds"))
-    if status != "FINISHED":
-        raise ApiError(0, None, None, f"instagram container not ready in time ({status or 'no status'})", transient=True)
+    ig_wait(cfg, container)
     r = publish_call(cfg, f"{cfg.v['ig_user_id']}/media_publish", {"creation_id": container}, ok=lambda r: r.get("id"))
     return r.get("id")
 
@@ -915,6 +1055,8 @@ def fb_cover(cfg, c, video_id, cover_url):
 
 def publish(cfg, platform, c):
     kind = c.kind
+    if kind == "carousel":
+        return (fb_carousel(cfg, c) if platform == "facebook" else ig_carousel(cfg, c)), "carousel"
     if platform == "facebook":
         if kind == "photo":
             return fb_photo(cfg, c), "photo"
@@ -1002,7 +1144,8 @@ def first_comments(cfg, c, day_st, results, platforms, summary):
             return alerts
         _, _, folder, _, tsuf, _, _ = SLOTS[c.slot]
         try:
-            txt, _ = gh_get_file(cfg, f"{month_dir(c.day)}/{folder}/{c.day.isoformat()}{tsuf}")
+            # 1.2.0: a carousel takes its (optional) PINNED COMMENT from the carousel file only
+            txt, _ = gh_get_file(cfg, c.txt_path or f"{month_dir(c.day)}/{folder}/{c.day.isoformat()}{tsuf}")
         except ApiError as e:
             log("warn", f"pinned comment: daily txt not readable, trying again next run: {e}", slot=c.slot)
             summary["comments"] = {p: "txt not readable, next run" for p in owned}
@@ -1271,6 +1414,20 @@ def _writeback(cfg, c, results, kept):
                     rows[n].append("")
                 rows[n][col] = txt
                 changed = True
+            if c.cards and any(e.get("state") in ("POSTED", "ALREADY") for e in results.values()):
+                note = f"carousel, {len(c.cards)} cards: {c.slot}-1..{len(c.cards)}"
+                old_note = rows[n][idx["Notes"]] if "Notes" in idx and idx["Notes"] < len(rows[n]) else ""
+                want = {"File": c.cards[0], "Raw URL (public)": cfg.raw_url(c.cards[0]),
+                        "Notes": old_note if note in old_note else "; ".join(x for x in (note, old_note) if x)}
+                for name, value in want.items():
+                    col = idx.get(name)
+                    if col is None:
+                        continue
+                    while len(rows[n]) <= col:
+                        rows[n].append("")
+                    if rows[n][col] != value:
+                        rows[n][col] = value
+                        changed = True
             if not changed:
                 return "nothing to change" + (" (kept newer claim)" if kept else "")
             gh_put_file(cfg, c.csv_path, dump_csv(rows), sha,
@@ -1353,6 +1510,8 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
         try:
             c = load_content(cfg, slot, day)
             check_media(cfg, c)
+            if c.kind == "carousel" and not cfg.dry:
+                wait_for_daily_build(cfg, c)
         except NotReady as e:
             log("warn", f"not ready: {e}", slot=slot)
             summary["error"] = f"not ready: {e}"
@@ -1392,8 +1551,8 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                 summary["platforms"][p] = "caption problem: " + ", ".join(probs)
                 continue
             try:
-                found, how = (remote_find(cfg, p, slot, day, c.captions[p], other_captions(c.rows, day, p))
-                              if cfg.token else (None, None))
+                found, how = (remote_find(cfg, p, slot, day, c.captions[p], other_captions(c.rows, day, p),
+                                          carousel=c.kind == "carousel") if cfg.token else (None, None))
             except ApiError as e:
                 failures.append(f"{p}: duplicate check failed ({e})")
                 summary["platforms"][p] = f"duplicate check failed, not posted: {e}"
@@ -1487,7 +1646,9 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                 continue
             if cfg.dry:
                 cov = cover_url_for(cfg, c)
-                summary["platforms"][p] = f"DRY RUN ({cfg.v['role']}): would claim + post {c.kind} {c.path}" + (
+                what = (f"carousel of {len(c.cards)} cards as ONE post ({c.cards[0].rsplit('/', 1)[-1]} .. "
+                        f"{c.cards[-1].rsplit('/', 1)[-1]})" if c.cards else f"{c.kind} {c.path}")
+                summary["platforms"][p] = f"DRY RUN ({cfg.v['role']}): would claim + post {what}" + (
                     f" with cover {cov.rsplit('/', 1)[-1]}" if cov else "")
                 continue
             todo.append(p)
@@ -1519,8 +1680,12 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                     day_st[p] = entry
                     results[p] = entry
                     fresh.append(p)
+                    if kind == "carousel":
+                        save_state(cfg, st)   # the post is recorded before the extra link lookup
+                        entry["link"] = permalink(cfg, p, pid)
                     summary["platforms"][p] = f"POSTED ({kind} id {pid})" + (
-                        f", cover: {entry['cover']}" if entry.get("cover") else "")
+                        f", cover: {entry['cover']}" if entry.get("cover") else "") + (
+                        f" {entry['link']}" if entry.get("link") else "")
                     log("info", f"posted {name} to {p}", slot=slot, id=pid)
                 except ApiError as e:
                     if is_uncertain(e):
@@ -1638,7 +1803,7 @@ def cmd_status(cfg, a):
         if a.remote and cfg.token:   # 1.0.7: read once per slot, quietly (status only reads; it never posts)
             try:
                 content = load_content(cfg, slot, day, quiet=True)
-                rec["media"] = content.path
+                rec["media"] = content.path + (f" (carousel of {len(content.cards)})" if content.cards else "")
             except (NotReady, ApiError, ValueError) as e:
                 content_err = e
         for p in PLATFORMS:
@@ -1652,7 +1817,7 @@ def cmd_status(cfg, a):
                     if content is None:
                         raise content_err or NotReady("no content")
                     found, how = remote_find(cfg, p, slot, day, content.captions[p],
-                                             other_captions(content.rows, day, p))
+                                             other_captions(content.rows, day, p), carousel=content.kind == "carousel")
                     rec[f"{p}_live"] = f"found ({how}) {found}" if found else "not found"
                 except (NotReady, ApiError, ValueError) as e:
                     rec[f"{p}_live"] = f"unknown: {e}"
