@@ -1,0 +1,38 @@
+DATE: 2026-12-30
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Gloria, expert: Dr. Pat Reboot
+HEADLINE: THE OLD EMAIL SETTINGS GET BLOCKED IN JANUARY
+SOURCE: https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078 (Microsoft 365 Messaging Team, Dec 16 2026, read directly) ; https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/ (BleepingComputer, Dec 28 2026, read directly).
+FACTS USED: Microsoft says SMTP AUTH basic authentication will be disabled by default for existing Exchange Online tenants starting toward the end of January 2027 in a slow, gradual rollout; new tenants get no basic auth (OAuth only); admins can use the SMTP AUTH Clients Submission report in the Exchange admin center to find affected apps/devices; self-service exemption for up to 50 mailboxes until March 31, 2027; Microsoft says blocked mail after the change is by design. Note: BleepingComputer describes a re-enable option until mid-March, while Microsoft's own post describes the 50-mailbox exemption until March 31; the caption follows Microsoft's post. Microsoft has not announced the final removal date (said second half of 2027; commenters dispute the March date, not repeated here). No victims named.
+
+PINNED COMMENT:
+Check the SMTP AUTH Clients Submission report in EAC. Source: Microsoft
+
+CARD: 2026-12-30_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-30_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-30_news.mp4
+
+FB CAPTION:
+Microsoft is turning off the old way scanners send email, and it says blocked mail is by design.
+
+GLORIA vs. DAVID. Microsoft says it will start disabling SMTP AUTH basic authentication by default for existing Exchange Online tenants toward the end of January 2027, as a slow, gradual rollout. New tenants will not have it at all. Admins can find affected apps and devices in the SMTP AUTH Clients Submission report in the Exchange admin center, move them to OAuth, or self-service exempt up to 50 mailboxes until March 31, 2027. David: "Gloria, not by default. Check the report, then move it to OAuth." Ticket closed.
+
+How many devices or apps in your tenant still send mail with a basic auth login?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #Exchange #Microsoft365 #HelpDesk
+
+IG CAPTION:
+Microsoft is turning off the old way scanners send email, and it says blocked mail is by design.
+
+GLORIA vs. DAVID. Microsoft says it will start disabling SMTP AUTH basic authentication by default for existing Exchange Online tenants toward the end of January 2027, as a slow, gradual rollout. New tenants will not have it at all. Admins can find affected apps and devices in the SMTP AUTH Clients Submission report in the Exchange admin center, move them to OAuth, or self-service exempt up to 50 mailboxes until March 31, 2027. David: "Gloria, not by default. Check the report, then move it to OAuth." Ticket closed.
+
+How many devices or apps in your tenant still send mail with a basic auth login?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #Exchange #Microsoft365 #OAuth #Email #CyberSecurity #ITLife
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David, from repo)
