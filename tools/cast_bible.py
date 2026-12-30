@@ -37,7 +37,7 @@ CUSTOMERS = [
                "authenticator code codes otp caps account accounts credential credentials reset expired expire "
                "bitlocker recovery key keys identity okta entra sso"),
     dict(key="chad", name="Chad", trait="The manager who wants it done now, on a Friday, without the change ticket.",
-         visual="Dark swept hair, navy suit, white shirt, red tie.",
+         visual="Chad Shaver: glasses, short dark hair, gray-white goatee, bright blue shirt, navy striped tie, red scarf.",
          tickets="risky changes, Friday deploys, outages, security shortcuts (turn off the antivirus, admin rights, "
                  "approving the 3 AM prompt), phishing, shadow IT, cloud moves, backups that supposedly exist",
          words="change changes deploy deployment rollout friday freeze outage outages down incident server servers "

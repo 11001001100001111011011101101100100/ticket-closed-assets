@@ -25,7 +25,7 @@ The panicking coworker/user stand-in. Everything is an emergency; everything is 
 - His likeness is used ONLY for CHAD vs. DAVID / Ticket Closed, per his OK.
 
 ## The Daily News / Reel cast (from `tools/cast_bible.py`)
-The customers below belong to the 6 AM Daily News and the 8 PM Reel. David is the constant; `cast_bible.py` picks the customer by ticket type. NOTE: the Chad in News/Reel content is the MANAGER Chad (navy suit, white shirt, red tie — see cast_bible.py), a different design from the episode Chad above. Do not mix them.
+The customers below belong to the 6 AM Daily News and the 8 PM Reel. David is the constant; `cast_bible.py` picks the customer by ticket type. Chad in News/Reel content is the same Chad Shaver as above (`chad-shaver-reference-sheet-v2.webp`), per the owner Dec 30, 2026. The old navy-suit manager art is retired.
 
 - **Brenda** — `brenda-reference-sheet-v2.webp` (approved Dec 30, 2026; first sheets for these characters, renamed v2 the same day so the whole cast carries one version). Locked out again, sure the password is right. Silver-gray bob, black glasses, pearl earrings, light blue cardigan. Brings: passwords, sign-in, lockouts, MFA.
 - **Gloria** — `gloria-reference-sheet-v2.webp` (approved Dec 30, 2026; first sheets for these characters, renamed v2 the same day so the whole cast carries one version). Saved it somewhere. Probably the desktop. Long dark wavy hair, purple blazer, pearl earrings. Brings: lost files, email, Office documents.

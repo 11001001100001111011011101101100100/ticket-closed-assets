@@ -14,7 +14,7 @@ See `characters/README.md`. Reference sheets live in `characters/`:
 - `david-dimensional-sheet-v2.webp` — David's standard look from Episode 5 on (v2 sheet approved by owner Dec 30, 2026; richer dimensional manga shading).
 - `chad-shaver-reference-sheet-v2.webp` — Chad from Episode 6 on, played by Chad Shaver (likeness approved Dec 28, 2026; v2 sheet approved Dec 30, 2026).
 - `chad-reference-sheet.webp` — the original cartoon Chad, Episodes 1–5 only (retired).
-- Daily News / Reel cast sheets (all v2, approved Dec 30, 2026): `brenda-reference-sheet-v2.webp`, `gloria-reference-sheet-v2.webp`, `tyler-reference-sheet-v2.webp`, `sam-reference-sheet-v2.webp`, `pat-reboot-reference-sheet-v2.webp`. For News/Reel content Chad is the manager design from `tools/cast_bible.py`, not the episode Chad.
+- Daily News / Reel cast sheets (all v2, approved Dec 30, 2026): `brenda-reference-sheet-v2.webp`, `gloria-reference-sheet-v2.webp`, `tyler-reference-sheet-v2.webp`, `sam-reference-sheet-v2.webp`, `pat-reboot-reference-sheet-v2.webp`. For News/Reel content Chad is Chad Shaver too (`chad-shaver-reference-sheet-v2.webp`).
 
 ## Schedule & posting
 - Daily episodes post ~9:58 AM ET as EXTRAS. They never touch the 4 main slots (6 AM Daily News, 12 PM meme, 2 PM Fix, 8 PM Reel).
