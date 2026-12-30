@@ -29,9 +29,9 @@ The customers below belong to the 6 AM Daily News and the 8 PM Reel. David is th
 
 - **Brenda** — `brenda-reference-sheet-v1.webp` (approved Dec 30, 2026). Locked out again, sure the password is right. Silver-gray bob, black glasses, pearl earrings, light blue cardigan. Brings: passwords, sign-in, lockouts, MFA.
 - **Gloria** — `gloria-reference-sheet-v1.webp` (approved Dec 30, 2026). Saved it somewhere. Probably the desktop. Long dark wavy hair, purple blazer, pearl earrings. Brings: lost files, email, Office documents.
-- **Tyler** — sheet pending owner approval. Swears nothing was clicked; the laptop is just slow. Curly dark hair, over-ear headset, green hoodie. Brings: slow PCs, updates, crashes, frozen apps.
-- **Sam** — sheet pending owner approval. Reports that the internet is broken (usually the Wi-Fi, sometimes the printer). Auburn hair, short beard, light blue button-down, ID lanyard. Brings: Wi-Fi, VPN, printers, hardware.
-- **Dr. Pat Reboot** — sheet pending (held Dec 30, 2026 until Claude's original `pat_character` art is checked). The fake expert quoted in the News card, not a customer. White lab coat.
+- **Tyler** — `tyler-reference-sheet-v1.webp` (approved Dec 30, 2026). Swears nothing was clicked; the laptop is just slow. Curly dark hair, over-ear headset, green hoodie. Brings: slow PCs, updates, crashes, frozen apps.
+- **Sam** — `sam-reference-sheet-v1.webp` (approved Dec 30, 2026). Reports that the internet is broken (usually the Wi-Fi, sometimes the printer). Auburn hair, short beard, light blue button-down, ID lanyard. Brings: Wi-Fi, VPN, printers, hardware.
+- **Dr. Pat Reboot** — `pat-reboot-reference-sheet-v1.webp` (approved Dec 30, 2026; built from Claude's original art, kept at `characters/source-art/pat_character.png`). The fake expert quoted in the News card, not a customer. Older bald man, white hair at the sides, white mustache and goatee, black rectangular glasses, big cheerful grin, white lab coat over teal scrubs.
 
 ## Rules
 - Full color, always.
