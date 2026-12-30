@@ -1,0 +1,19 @@
+# Ticket Closed website
+
+Static site built from this repo. It shows only posts the month CSVs mark as posted. It posts nothing to social media.
+Not turned on yet: the workflow runs only once this is on `main` and Pages is enabled.
+
+- `build_site.py`: `python3 site/build_site.py --repo . --out <folder> --live` (needs Pillow)
+- `index.html`: page template
+- `../.github/workflows/pages.yml`: rebuilds when a CSV changes and after each post time
+
+## Turn it on (owner)
+
+1. Buy the domain and merge this branch into `main`.
+2. GitHub repo > Settings > Pages > Source: **GitHub Actions**, then enter the custom domain and save.
+3. DNS (Cloudflare, "DNS only"): `A` records for the root to 185.199.108.153, 185.199.109.153,
+   185.199.110.153, 185.199.111.153; `CNAME` `www` to `<account>.github.io`.
+4. When GitHub offers it, turn on **Enforce HTTPS**.
+
+No CNAME file is needed when Pages is published by a workflow.
+The published site limit is 1 GB; Reel videos are copied into it, so check the size once a year.

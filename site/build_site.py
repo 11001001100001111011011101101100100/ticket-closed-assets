@@ -1,0 +1,271 @@
+"""
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.2
+Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
+             --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
+             Read-only on the repo. Writes only inside --out. Posts nothing, pushes nothing.
+Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
+
+[SYNAPSE]
+{"ScriptName":"build_site.py",
+ "Category":"Web",
+ "Inputs":["repo","out","live","months","episode-months","as-of","posted-only"],
+ "Outputs":["index.html","data.js","img/","video/","JSON summary"],
+ "Async":false,
+ "Parallel":true,
+ "PSVersion":"n/a (Python)",
+ "GUIReady":false}
+[/SYNAPSE]
+"""
+import argparse
+import csv
+import json
+import logging
+import re
+import shutil
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+
+from PIL import Image
+
+log = logging.getLogger("build_site")
+
+# Post time (ET) per series. A post is visible only when date + time <= --as-of.
+POST_TIMES = {"news": "06:00", "chad": "09:58", "noon": "12:00", "fix": "14:00", "reel": "20:00"}
+
+
+def read_text(path):
+    return path.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+
+
+def block(text, start, end):
+    """Text between two markers, or '' when the start marker is missing."""
+    found = re.search(re.escape(start) + r"(.*?)(?=" + end + r"|\Z)", text, re.S)
+    return found.group(1).strip("\n") if found else ""
+
+
+def is_due(date, kind, as_of, posted=None):
+    if posted is not None and (date, kind) not in posted:
+        return False
+    return as_of is None or datetime.fromisoformat(f"{date}T{POST_TIMES[kind]}") <= as_of
+
+
+SLOT_KINDS = {"Daily News": "news", "Photo meme": "noon", "Fix of the Day": "fix", "Reel": "reel", "Episode": "chad"}
+
+
+def posted_keys(repo, months):
+    """(date, kind) pairs the posting jobs marked as posted on Facebook or Instagram, or on YouTube."""
+    keys = set()
+    for month in months:
+        for name, columns in (("schedule.csv", ("Facebook status", "Instagram status")),
+                              ("youtube.csv", ("YouTube status",))):
+            listing = repo / month / name
+            if not listing.exists():
+                continue
+            with listing.open(encoding="utf-8-sig", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    if any((row.get(c) or "").upper().startswith("POSTED") for c in columns):
+                        keys.add((row["Date"], SLOT_KINDS.get(row["Slot"])))
+    return keys
+
+
+def parse_fix(path):
+    text = read_text(path)
+    caption = block(text, "FACEBOOK CAPTION:\n", r"\nINSTAGRAM CAPTION:")
+    lines = caption.split("\n")
+    title = re.match(r"Fix #(\d+):\s*(.+)", lines[0])
+    run = re.search(r"\n\n([^\n]+?) and run:\n(.*?)\n\nHeads up:", caption, re.S)
+    tail = re.search(r"Heads up:\s*(.*?)\s*Why it works:\s*(.*?)\s*Ticket closed\.\s*\(Resolution:\s*(.*?)\.?\)", caption, re.S)
+    if not (title and run and tail):
+        raise ValueError("fix text is missing a title, command or heads-up")
+    tags = [t for t in re.findall(r"#(\w+)", caption.split("\n\n")[-1])
+            if t not in ("ITHumor", "HelpDesk", "FixOfTheDay", "TicketClosed")]
+    return {
+        "num": int(title.group(1)), "title": title.group(2).strip(),
+        "summary": caption.split("\n\n")[1].strip(), "runin": run.group(1), "code": run.group(2),
+        "warn": tail.group(1), "why": tail.group(2), "res": tail.group(3), "tags": tags,
+    }
+
+
+def parse_noon(path):
+    joke = block(read_text(path), "JOKE:\n", r"\nCAPTION:").strip()
+    if not joke:
+        raise ValueError("noon text has no JOKE block")
+    pairs = [line.split(": ", 1) if ": " in line else ["", line] for line in joke.split("\n")]
+    return {"title": pairs[0][1].strip("“”\""), "pairs": pairs}
+
+
+def parse_reel(path):
+    text = read_text(path)
+    title = re.search(r"^TITLE:\s*(.+)$", text, re.M)
+    who = re.search(r"customer (\w+)", text)
+    line = re.search(r"^([A-Z]+) vs\. DAVID:\s*(.+)$", text, re.M)
+    if not (title and line):
+        raise ValueError("reel text has no TITLE or vs. line")
+    return {"title": title.group(1).strip(), "who": (who.group(1) if who else line.group(1)).capitalize(),
+            "line": line.group(2).strip(), "ask": block(text, "PINNED COMMENT:\n", r"\n\n")}
+
+
+def parse_news(path):
+    text = read_text(path)
+    caption = block(text, "FB CAPTION:\n", r"\n\n") or block(text, "FACEBOOK CAPTION:\n", r"\n\n")
+    if not caption:
+        raise ValueError("news text has no caption")
+    body = re.sub(r"\s*#\w+", "", caption).strip()
+    first = re.split(r"(?<=[.!?:])\s", body)[0].rstrip(":")
+    return {"title": first, "text": body}
+
+
+def save_image(source, dest, width):
+    if not dest.exists():
+        with Image.open(source) as image:
+            image = image.convert("RGB")
+            height = round(image.height * width / image.width)
+            image.resize((width, height), Image.LANCZOS).save(dest, "WEBP", quality=80, method=6)
+
+
+def run_ffmpeg(args):
+    subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", *args], check=True, timeout=300)
+
+
+def save_video(source, dest, crf):
+    if dest.exists():
+        return
+    if crf is None:  # live site: the repo video is already small enough to copy
+        shutil.copyfile(source, dest)
+    else:
+        run_ffmpeg(["-i", str(source), "-vf", "scale=540:-2", "-c:v", "libx264", "-crf", str(crf),
+                    "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k",
+                    "-movflags", "+faststart", str(dest)])
+
+
+def build(repo, out, months, episode_months, as_of, posted_only=False, live=False):
+    (out / "img").mkdir(parents=True, exist_ok=True)
+    (out / "video").mkdir(parents=True, exist_ok=True)
+    posts, skipped, media_jobs = [], [], []
+    posted = posted_keys(repo, [*months, *episode_months]) if posted_only else None
+
+    def add(kind, date, parsed, images=(), video=None):
+        entry = {"kind": kind, "date": date, **parsed, "images": [], "video": None}
+        for index, source in enumerate(images):
+            name = f"img/{date}-{kind}{'' if len(images) == 1 else f'-{index + 1}'}.webp"
+            media_jobs.append((save_image, source, out / name, 720))
+            entry["images"].append(name)
+        if video:
+            name = f"video/{date}-{kind}.mp4"
+            media_jobs.append((save_video, video, out / name, None if live else 30))
+            entry["video"] = name
+        posts.append(entry)
+
+    for month in months:
+        base = repo / month
+        specs = [("fix", "daily-fix", "_fix", parse_fix), ("noon", "daily-meme", "_meme", parse_noon),
+                 ("reel", "daily-reel", "_reel", parse_reel)]
+        for kind, folder, suffix, parser in specs:
+            for txt in sorted((base / folder).glob(f"*{suffix}.txt")):
+                date = txt.name[:10]
+                if not is_due(date, kind, as_of, posted):
+                    continue
+                try:
+                    art = base / folder / f"{date}{'_reel_cover' if kind == 'reel' else suffix}.jpg"
+                    video = base / folder / f"{date}_reel.mp4" if kind == "reel" else None
+                    add(kind, date, parser(txt), [art], video)
+                except (ValueError, OSError) as error:
+                    skipped.append(f"{txt.name}: {error}")
+        news_dates = set()
+        # carousel files sort first, so a carousel day is not also listed as a single card
+        for txt in sorted((base / "daily-news").glob("*.txt"), key=lambda f: ("carousel" not in f.name, f.name)):
+            date = txt.name[:10]
+            if date in news_dates or not is_due(date, "news", as_of, posted):
+                continue
+            try:
+                slides = sorted((base / "daily-news").glob(f"{date}_news-[0-9].jpg"))
+                images = slides or [base / "daily-news" / f"{date}_news.jpg"]
+                if not images[0].exists():
+                    images = [base / "daily-news" / f"{date}_news.png"]
+                add("news", date, parse_news(txt), images)
+                news_dates.add(date)
+            except (ValueError, OSError) as error:
+                skipped.append(f"{txt.name}: {error}")
+
+    for month in episode_months:
+        listing = repo / month / "youtube.csv"
+        if not listing.exists():
+            continue
+        with listing.open(encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                date, source = row["Date"], repo / row["File"]
+                video_id = (row.get("Video ID") or "").strip()
+                if not re.fullmatch(r"[\w-]{11}", video_id):
+                    video_id = ""
+                playable = bool(video_id) if live else source.exists()
+                if row["Slot"] != "Episode" or not playable or not is_due(date, "chad", as_of, posted):
+                    continue
+                name = re.match(r"CHAD vs\. DAVID Episode (\d+):\s*(.+?)\s*(#Shorts)?$", row["YouTube title"])
+                if not name:
+                    skipped.append(f"{date}: episode title not in the series format")
+                    continue
+                story = re.split(r"\s*(?:What|How|New |#)", row["YouTube description"])[0].strip()
+                entry = {"num": int(name.group(1)), "title": name.group(2), "text": story}
+                if live:
+                    add("chad", date, {**entry, "youtube": video_id})
+                    posts[-1]["images"] = [f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"]
+                    continue
+                poster = out / "img" / f"{date}-chad.webp"
+                if not poster.exists():
+                    run_ffmpeg(["-ss", "2", "-i", str(source), "-frames:v", "1", "-vf", "scale=540:-2", str(poster)])
+                add("chad", date, entry, (), source)
+                posts[-1]["images"] = [f"img/{date}-chad.webp"]
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for future in [pool.submit(*job) for job in media_jobs]:
+            future.result()
+
+    logo = out / "img" / "logo.webp"
+    save_image(repo / "tools" / "ticket_closed_logo.png", logo, 160)
+    posts.sort(key=lambda p: (p["date"], POST_TIMES[p["kind"]]))
+    payload = json.dumps(posts, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    flag = "window.TC_LIVE=true;" if live else ""
+    (out / "data.js").write_text(f"{flag}window.TC_POSTS={payload};\n", encoding="utf-8")
+    page = (Path(__file__).resolve().parent / "index.html").read_text(encoding="utf-8")
+    if live:
+        page = re.sub(r'<div class="wrap"><p class="note">.*?</p></div>\n', "", page)
+        page = page.replace("<title>Ticket Closed site preview</title>", "<title>Ticket Closed: IT Memes</title>")
+    (out / "index.html").write_text(page, encoding="utf-8")
+    counts = {kind: sum(p["kind"] == kind for p in posts) for kind in POST_TIMES}
+    return {"counts": counts, "skipped": skipped}
+
+
+def main():
+    cli = argparse.ArgumentParser(description="Build the Ticket Closed preview site data.")
+    cli.add_argument("--repo", type=Path, required=True)
+    cli.add_argument("--out", type=Path, required=True)
+    cli.add_argument("--live", action="store_true",
+                     help="Website mode: all months from 2027, posted posts only, YouTube episodes.")
+    cli.add_argument("--months", nargs="+")
+    cli.add_argument("--episode-months", nargs="*")
+    cli.add_argument("--as-of", type=datetime.fromisoformat, default=None,
+                     help="ET time like 2027-01-02T13:00. Hides posts due later. Omit to include all.")
+    cli.add_argument("--posted-only", action="store_true",
+                     help="Show only posts the CSVs mark as posted.")
+    options = cli.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stderr)
+    try:
+        folders = sorted(f"{p.parent.name}/{p.name}" for p in options.repo.glob("20[0-9][0-9]/[0-1][0-9]-*"))
+        months = options.months or ([m for m in folders if m >= "2027"] if options.live else ["2027/01-January"])
+        episode_months = options.episode_months
+        if episode_months is None:
+            episode_months = folders if options.live else ["2026/12-December"]
+        result = build(options.repo, options.out, months, episode_months, options.as_of,
+                       options.posted_only or options.live, options.live)
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError) as error:
+        log.error("build failed: %s", error)
+        return 1
+    print(json.dumps(result))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
