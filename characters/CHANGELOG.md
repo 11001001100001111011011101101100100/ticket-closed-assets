@@ -2,7 +2,7 @@
 
 ## 2026-12-30
 - Character sheet refresh (owner-approved): David v2 (`david-dimensional-sheet-v2.webp`) and Chad Shaver v2 (`chad-shaver-reference-sheet-v2.webp`) — same identities and outfits, re-rendered with richer dimensional manga shading. First sheets for Brenda and Gloria (`brenda-reference-sheet-v1.webp`, `gloria-reference-sheet-v1.webp`) so the Daily News/Reel customers stop being improvised per card.
-- Cast gap found: Tyler, Sam, and Dr. Pat Reboot (cast_bible.py) had no sheets in the repo — their art lives only in Claude's project Library. Tyler and Sam sheets drafted; Pat's sheet is HELD until Claude's original pat_character art is checked against the draft.
+- Cast gap found and closed: Tyler, Sam, and Dr. Pat Reboot (cast_bible.py) had no sheets in the repo — their art lives only in Claude's project Library. Tyler and Sam sheets built from the cast bible descriptions and approved Dec 30. Pat's first draft was built blind from the description and was wrong; the owner supplied Claude's original Pat art (now kept at characters/source-art/pat_character.png) and the sheet was rebuilt from it and approved Dec 30.
 - Noted in characters/README.md: News/Reel Chad is the manager design (navy suit, red tie) from cast_bible.py — a different character design from episode Chad (Chad Shaver). Do not mix them.
 
 ## 2026-12-28
