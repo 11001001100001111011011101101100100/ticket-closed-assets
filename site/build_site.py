@@ -1,5 +1,5 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.2
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.3
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Read-only on the repo. Writes only inside --out. Posts nothing, pushes nothing.
@@ -8,7 +8,7 @@ Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, 
 [SYNAPSE]
 {"ScriptName":"build_site.py",
  "Category":"Web",
- "Inputs":["repo","out","live","months","episode-months","as-of","posted-only"],
+ "Inputs":["repo","out","live","months","episode-months","as-of","posted-only","umami-id"],
  "Outputs":["index.html","data.js","img/","video/","JSON summary"],
  "Async":false,
  "Parallel":true,
@@ -31,6 +31,8 @@ from pathlib import Path
 from PIL import Image
 
 log = logging.getLogger("build_site")
+
+UMAMI_SRC = "https://analytics.standbyprime.com/script.js"
 
 # Post time (ET) per series. A post is visible only when date + time <= --as-of.
 POST_TIMES = {"news": "06:00", "chad": "09:58", "noon": "12:00", "fix": "14:00", "reel": "20:00"}
@@ -141,7 +143,7 @@ def save_video(source, dest, crf):
                     "-movflags", "+faststart", str(dest)])
 
 
-def build(repo, out, months, episode_months, as_of, posted_only=False, live=False):
+def build(repo, out, months, episode_months, as_of, posted_only=False, live=False, umami_id=""):
     (out / "img").mkdir(parents=True, exist_ok=True)
     (out / "video").mkdir(parents=True, exist_ok=True)
     posts, skipped, media_jobs = [], [], []
@@ -233,6 +235,9 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
     if live:
         page = re.sub(r'<div class="wrap"><p class="note">.*?</p></div>\n', "", page)
         page = page.replace("<title>Ticket Closed site preview</title>", "<title>Ticket Closed: IT Memes</title>")
+        if re.fullmatch(r"[0-9a-f-]{36}", umami_id):  # visit counting, live site only
+            tag = f'<script defer src="{UMAMI_SRC}" data-website-id="{umami_id}"></script>\n</head>'
+            page = page.replace("</head>", tag, 1)
     (out / "index.html").write_text(page, encoding="utf-8")
     counts = {kind: sum(p["kind"] == kind for p in posts) for kind in POST_TIMES}
     return {"counts": counts, "skipped": skipped}
@@ -244,6 +249,7 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--live", action="store_true",
                      help="Website mode: all months from Dec 2026, posted posts only, YouTube episodes.")
+    cli.add_argument("--umami-id", default="", help="Umami website ID; adds the visit counter to the live site.")
     cli.add_argument("--months", nargs="+")
     cli.add_argument("--episode-months", nargs="*")
     cli.add_argument("--as-of", type=datetime.fromisoformat, default=None,
@@ -259,7 +265,7 @@ def main():
         if episode_months is None:
             episode_months = folders if options.live else ["2026/12-December"]
         result = build(options.repo, options.out, months, episode_months, options.as_of,
-                       options.posted_only or options.live, options.live)
+                       options.posted_only or options.live, options.live, options.umami_id)
     except (OSError, subprocess.SubprocessError, ValueError, KeyError) as error:
         log.error("build failed: %s", error)
         return 1
