@@ -155,6 +155,15 @@ if os.path.isfile(os.path.join(HERE, "cast_bible.py")):
     ok(cb.check() is None, "cast bible self-check")
     for topic, want in cb.EXAMPLES:
         ok(cb.pick(topic) == want, f"cast pick '{topic}' -> {cb.pick(topic)} (want {want})")
+    for topic, want in cb.NEWS_EXAMPLES:
+        ok(cb.news_pick(topic) == want, f"news pick '{topic}' -> {cb.news_pick(topic)} (want {want})")
+    import datetime as _dt
+    vpn = "The VPN keeps dropping"
+    ok(cb.cli_pick("Cloud outage", _dt.date(2026, 12, 31)) == cb.pick("Cloud outage")
+       and cb.cli_pick("Nothing matches here", _dt.date(2026, 12, 31)) == cb.DEFAULT,
+       "news pick: Dec 31 keeps the old pick")
+    ok(cb.cli_pick("Nothing matches here", _dt.date(2027, 1, 1)) == "chad"
+       and cb.cli_pick(vpn, _dt.date(2027, 1, 1)) == "sam", "news pick: Jan 1 on defaults to Chad")
     ok(cb.vs_line("brenda") == "BRENDA vs. DAVID", "caption names the customer as 'BRENDA vs. DAVID'")
 
 print(f"FAILS: {fails}")

@@ -18,10 +18,17 @@ Rules (unchanged house rules, repeated here so a builder needs only this file):
 Character art: <key>_character.png (white background) in the Ticket Closed Claude project Library; David's is
 tools/david_character.png. Visual notes below describe that art so a new panel matches it.
 
+Daily News casting (owner, Dec 30 2026; characters/README.md "Daily News casting"), builds from Jan 1 2027 ET:
+Chad and David anchor. Chad is the default; Brenda, Tyler, Gloria or Sam take the customer panel only when the
+story is literally their ticket type (news_pick()). The 8 PM Reel still uses pick(), unchanged.
+
   python tools/cast_bible.py                     print the cast
-  python tools/cast_bible.py pick "VPN keeps dropping on hotel Wi-Fi"     -> sam
-New-format entries (golive.is_new) must use pick(); manga_data.py refuses a Reel customer that does not match.
+  python tools/cast_bible.py pick "<headline> <sub>"       Daily News command (6 AM job): news_pick() from
+                                                           Jan 1 2027 ET, pick() before that
+  python tools/cast_bible.py news-pick "<headline> <sub>"  news_pick() on any date (for checking)
+New-format Reel entries (golive.is_new) must use pick(); manga_data.py refuses a Reel customer that does not match.
 """
+import datetime
 import re
 import sys
 
@@ -102,6 +109,71 @@ def pick(topic):
     return next(k for k in KEYS if s[k] == best) if best else DEFAULT
 
 
+# ---------------- Daily News (owner, Dec 30 2026) ----------------
+NEWS_FIRST_DAY = datetime.date(2027, 1, 1)     # the day the build runs, Eastern time
+NEWS_DEFAULT = "chad"
+# Security stories are admin problems, not a user's ticket: they stay with Chad even if they say "password" or "VPN".
+_NEWS_SECURITY = (r"\b(zero-days?|0-days?|exploit(s|ed|ing)?|vulnerabilit(y|ies)|cve-\d+[-\d]*|flaws?|breach(es|ed)?|"
+                  r"ransomware|malware|phishing|scams?|hackers?|attackers?|backdoors?)\b")
+# Narrow on purpose: broad words (update, account, network, internet, outage, online) do not move the story.
+NEWS_TERMS = {
+    "brenda": (r"\b(passwords?|passcodes?|passkeys?|pins?|sign[- ]?ins?|sign[- ]on|signing in|log[- ]?ins?|logging in|"
+               r"locked out|lock-?outs?|mfa|2fa|two-factor|multi-?factor|authenticator|verification codes?)\b"),
+    "tyler": (r"\b(slow(?!\W+(gradual|roll))(ness|er|ly)?|sluggish|crash(es|ed|ing)?|frozen|froze|freez(e|es|ing)|"
+              r"hangs|hanging|unresponsive|blue screens?|black screens?|bsod|(boot|restart|reboot) loops?|"
+              r"won[’']t (boot|start|open)|memory leaks?)\b"),
+    "gloria": (r"\b(e-?mails?|outlook|inbox(es)?|mailbox(es)?|attachments?|reply[- ]all|exchange online|files|(lost|missing|deleted|saved|your) file|folders?|"
+               r"documents?|onedrive|sharepoint|excel|powerpoint|spreadsheets?|recycle bin)\b"),
+    "sam": (r"\b(wi-?fi|wireless|vpns?|routers?|ethernet|hotspots?|printers?|print(s|ing)?|toner|monitors?|docks?|docking|"
+            r"cables?|hdmi|keyboards?|mouse|bluetooth|webcams?|headsets?|projectors?|hardware)\b"),
+}
+NEWS_EXAMPLES = [  # (headline, expected pick): checked by tools/test_engagement.py
+    ("Microsoft ships a new update", "chad"),
+    ("Cloud outage takes half the internet offline", "chad"),
+    ("Change freeze ignored, production goes down", "chad"),
+    ("Actively exploited VPN zero-day, patch now", "chad"),
+    ("New sign-in prompts ask everyone for MFA again", "brenda"),
+    ("Windows update leaves laptops stuck in a restart loop", "tyler"),
+    ("Teams keeps crashing after the latest release", "tyler"),
+    ("Outlook moves your email to a new folder", "gloria"),
+    ("Printers stop printing after a driver change", "sam"),
+]
+
+
+def news_pick(topic):
+    """Daily News customer: Chad unless the story is squarely Brenda's, Tyler's, Gloria's or Sam's ticket type.
+    Highest score wins; a tie goes to whichever is mentioned first (the headline comes first)."""
+    text = (topic or "").lower()
+    if re.search(_NEWS_SECURITY, text):
+        return NEWS_DEFAULT
+    text = re.sub(r"\b(change|holiday|code|hiring) freeze\b", " ", text)
+    found = {}                                  # key -> [score, first position]
+    for key, pattern in NEWS_TERMS.items():
+        hits = [m.start() for m in re.finditer(pattern, text)]
+        if hits:
+            found[key] = [2 * len(hits), hits[0]]
+    update = re.search(r"\bupdates?\b", text)    # an update on a PC is Tyler's, a weaker signal than a symptom
+    if update and re.search(r"\b(windows|pcs?|laptops?|computers?|macos|macs?)\b", text) and not re.search(r"\bservers?\b", text):
+        score, pos = found.get("tyler", [0, update.start()])
+        found["tyler"] = [score + 1, min(pos, update.start())]
+    if not found:
+        return NEWS_DEFAULT
+    return min(found, key=lambda k: (-found[k][0], found[k][1]))
+
+
+def today_eastern():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("America/New_York")).date()
+    except Exception:                           # no tz database (some Windows installs): EST
+        return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5))).date()
+
+
+def cli_pick(topic, today=None):
+    """What the `pick` command prints: the Daily News rule from NEWS_FIRST_DAY, the old pick() before."""
+    return news_pick(topic) if (today or today_eastern()) >= NEWS_FIRST_DAY else pick(topic)
+
+
 def by_key(key):
     return next(c for c in CUSTOMERS if c["key"] == key)
 
@@ -127,9 +199,11 @@ def check():
 check()
 
 if __name__ == "__main__":
-    if len(sys.argv) >= 3 and sys.argv[1] == "pick":
-        print(pick(" ".join(sys.argv[2:])))
+    if len(sys.argv) >= 3 and sys.argv[1] in ("pick", "news-pick"):
+        topic = " ".join(sys.argv[2:])
+        print(news_pick(topic) if sys.argv[1] == "news-pick" else cli_pick(topic))
     else:
         print(f"DAVID (constant): {DAVID['trait']} Look: {DAVID['visual']}")
+        print("Daily News from Jan 1 2027: Chad is the default; others only when the story is their ticket type.")
         for c in CUSTOMERS:
             print(f"{c['name'].upper()}: {c['trait']} Look: {c['visual']} Brings: {c['tickets']}")
