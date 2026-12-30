@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ticket Closed site preview</title>
-<meta name="claude:search" content="Preview of a website for the Ticket Closed: IT Memes posts, sorted by series: daily news, noon memes, Fix of the Day commands, vs. David Reels and episodes. Readers search, browse by day and copy commands. Dark navy design.">
+<meta name="claude:search" content="Preview of a website for the Ticket Closed: IT Memes posts, sorted by series: daily news, noon memes, Fix of the Day commands, coworker vs. David Reels and episodes. Readers search, browse by day and copy commands. Dark navy design.">
 <style>
 /* Layout: series tabs over a daily ticket queue; each post gets its own page. Single dark theme from the Chat theme. */
 :root{
@@ -118,12 +118,19 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;padd
     chad: { name: "Chad vs. David", time: "9:58 AM", about: "Animated episodes. January's aren't made yet, so these are December's." },
     noon: { name: "Noon Ticket", time: "12:00 PM", about: "Two lines that contradict each other." },
     fix: { name: "Fix of the Day", time: "2:00 PM", about: "One command, what to watch for, and why it works." },
-    reel: { name: "vs. David Reels", time: "8:00 PM", about: "A coworker, a ticket, and David." }
+    reel: { name: "Reels", time: "8:00 PM", about: "A coworker, a ticket, and David." }
   };
   var ORDER = ["news", "noon", "fix", "reel", "chad"];
   var posts = window.TC_POSTS || [];
   var live = window.TC_LIVE === true;
   if (live) SERIES.chad.about = "Animated episodes.";
+  // Name the coworkers who really appear in the posted Reels.
+  var coworkers = posts.filter(function (p) { return p.kind === "reel"; }).map(function (p) { return p.who; })
+    .filter(function (who, i, all) { return all.indexOf(who) === i; }).sort();
+  if (coworkers.length > 1) {
+    SERIES.reel.about = "A coworker, a ticket, and David. So far: " +
+      coworkers.slice(0, -1).join(", ") + " and " + coworkers[coworkers.length - 1] + ".";
+  }
   var view = document.getElementById("view");
   var search = document.getElementById("search");
   var filter = "";

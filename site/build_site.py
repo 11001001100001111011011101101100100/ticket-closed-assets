@@ -1,5 +1,5 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.3
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.4
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Read-only on the repo. Writes only inside --out. Posts nothing, pushes nothing.
@@ -33,6 +33,10 @@ from PIL import Image
 log = logging.getLogger("build_site")
 
 UMAMI_SRC = "https://analytics.standbyprime.com/script.js"
+
+# Episodes that are on the YouTube channel but were posted before youtube.csv recorded them.
+# Kept here so the posting jobs' CSV stays untouched. Checked on the channel 12/30/2026.
+EARLIER_EPISODES = {"2026-12-26": "6cnLpwUllR4", "2026-12-27": "1KbAcTp1ol0"}
 
 # Post time (ET) per series. A post is visible only when date + time <= --as-of.
 POST_TIMES = {"news": "06:00", "chad": "09:58", "noon": "12:00", "fix": "14:00", "reel": "20:00"}
@@ -148,6 +152,8 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
     (out / "video").mkdir(parents=True, exist_ok=True)
     posts, skipped, media_jobs = [], [], []
     posted = posted_keys(repo, [*months, *episode_months]) if posted_only else None
+    if posted is not None:
+        posted |= {(date, "chad") for date in EARLIER_EPISODES}
 
     def add(kind, date, parsed, images=(), video=None):
         entry = {"kind": kind, "date": date, **parsed, "images": [], "video": None}
@@ -199,7 +205,7 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
         with listing.open(encoding="utf-8-sig", newline="") as handle:
             for row in csv.DictReader(handle):
                 date, source = row["Date"], repo / row["File"]
-                video_id = (row.get("Video ID") or "").strip()
+                video_id = (row.get("Video ID") or "").strip() or EARLIER_EPISODES.get(date, "")
                 if not re.fullmatch(r"[\w-]{11}", video_id):
                     video_id = ""
                 playable = bool(video_id) if live else source.exists()
