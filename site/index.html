@@ -191,6 +191,8 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;padd
       (at < days.length - 1 ? '<a class="btn" href="#day-' + days[at + 1] + '">Next day</a>' : "") + '</div></div><div class="queue">';
     ["news", "noon", "fix", "reel"].forEach(function (kind) {
       var p = ofKind(kind).filter(function (x) { return x.date === date; })[0];
+      // live: only the newest day may still be waiting on a post
+      if (!p && live && date !== days[days.length - 1]) return;
       html += p ? card(p, "<span>" + SERIES[kind].name + "</span><b>" + SERIES[kind].time + "</b>")
         : '<div class="ticket empty"><span>' + SERIES[kind].name + ", " + SERIES[kind].time + "<br>Not posted yet</span></div>";
     });

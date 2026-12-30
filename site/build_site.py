@@ -243,7 +243,7 @@ def main():
     cli.add_argument("--repo", type=Path, required=True)
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--live", action="store_true",
-                     help="Website mode: all months from 2027, posted posts only, YouTube episodes.")
+                     help="Website mode: all months from Dec 2026, posted posts only, YouTube episodes.")
     cli.add_argument("--months", nargs="+")
     cli.add_argument("--episode-months", nargs="*")
     cli.add_argument("--as-of", type=datetime.fromisoformat, default=None,
@@ -254,7 +254,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stderr)
     try:
         folders = sorted(f"{p.parent.name}/{p.name}" for p in options.repo.glob("20[0-9][0-9]/[0-1][0-9]-*"))
-        months = options.months or ([m for m in folders if m >= "2027"] if options.live else ["2027/01-January"])
+        months = options.months or ([m for m in folders if m >= "2026/12"] if options.live else ["2027/01-January"])
         episode_months = options.episode_months
         if episode_months is None:
             episode_months = folders if options.live else ["2026/12-December"]

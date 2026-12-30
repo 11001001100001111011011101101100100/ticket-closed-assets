@@ -1,6 +1,6 @@
 # Ticket Closed website
 
-Static site built from this repo. It shows only posts the month CSVs mark as posted. It posts nothing to social media.
+Static site built from this repo. It shows posts from December 2026 on that the month CSVs mark as posted. It posts nothing to social media.
 Not turned on yet: the workflow runs only once this is on `main` and Pages is enabled.
 
 - `build_site.py`: `python3 site/build_site.py --repo . --out <folder> --live` (needs Pillow)
