@@ -51,6 +51,7 @@ Muse never posts before 8:45 PM, so it can't race the boxes.
    (photo post with the caption as the message) via the Meta Graph API.
 3. Pin the new post to the top of the Page's pinned posts. If the Graph API route you
    have cannot pin, post anyway and write `PIN FAILED` in Notes — do not skip the post.
+   (Seen 12/30: the Graph API refuses the pin on this Page, so expect `PIN FAILED` every night; Muse pins it at 8:45 PM.)
 4. Write back: status `Posted YYYY-MM-DD`, Post ID, Post URL. Commit and push.
 5. If the caption or image file is missing, do NOT post; write `MISSING FILE` in Notes.
 
