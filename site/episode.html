@@ -31,6 +31,7 @@ $style
 .episode .links{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <script src="/track.js" defer></script>
+<script src="/share.js" defer></script>
 $analytics
 </head>
 <body>
@@ -50,7 +51,7 @@ $analytics
   <p class="sub">$date</p>
   <div class="frame"><a class="play" id="play" href="$watch" data-video="$video" data-count="$event" data-label="$label" aria-label="Play $title"><img class="art" src="https://i.ytimg.com/vi/$video/hqdefault.jpg" style="aspect-ratio:9/16;object-fit:cover" alt="$title"></a></div>
   <p class="caption">$caption</p>
-  <p class="links">$links</p>
+  <p class="links"><button type="button" class="btn share" data-share="$url" data-title="$title">Share</button>$links</p>
   <div class="pager">$pager</div>
 </main>
 $footer

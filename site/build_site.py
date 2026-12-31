@@ -1,9 +1,10 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.8
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.9
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Copies site/static/ (share image, favicons) and attaches each post's public link when a CSV has one.
-             --live also writes a page per episode, recap and Fix of the Day (episode_pages.py) and the sitemap.
+             --live also writes a page per episode, recap, Fix of the Day and Noon Ticket (episode_pages.py),
+             the 404 page and the sitemap.
              Read-only on the repo. Writes only inside --out. Posts nothing, pushes nothing.
 Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
 
@@ -11,7 +12,7 @@ Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, 
 {"ScriptName":"build_site.py",
  "Category":"Web",
  "Inputs":["repo","out","live","months","episode-months","as-of","posted-only","umami-id"],
- "Outputs":["index.html","data.js","img/","video/","episode/","recap/","fix/","sitemap.xml","JSON summary"],
+ "Outputs":["index.html","data.js","img/","video/","episode/","recap/","fix/","noon/","404.html","sitemap.xml","JSON summary"],
  "Async":false,
  "Parallel":true,
  "PSVersion":"n/a (Python)",
@@ -201,7 +202,7 @@ def save_video(source, dest, crf):
 def build(repo, out, months, episode_months, as_of, posted_only=False, live=False, umami_id=""):
     (out / "img").mkdir(parents=True, exist_ok=True)
     (out / "video").mkdir(parents=True, exist_ok=True)
-    posts, skipped, media_jobs, pages, fix_pages = [], [], [], [], []
+    posts, skipped, media_jobs, pages, fix_pages, noon_pages = [], [], [], [], [], []
     posted = posted_keys(repo, [*months, *episode_months]) if posted_only else None
     if posted is not None:
         posted |= {(date, "chad") for date in EARLIER_EPISODES}
@@ -239,6 +240,9 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
                     if live and kind == "fix":
                         fix_pages.append({"kind": "fix", "date": date, "source": art, **parsed})
                         posts[-1]["page"] = episode_pages.path_of(fix_pages[-1])
+                    elif live and kind == "noon":
+                        noon_pages.append({"kind": "noon", "date": date, "source": art, **parsed})
+                        posts[-1]["page"] = episode_pages.path_of(noon_pages[-1])
                 except (ValueError, OSError) as error:
                     skipped.append(f"{txt.name}: {error}")
         news_dates = set()
@@ -323,7 +327,9 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
         umami = (f'<script defer src="{UMAMI_SRC}" data-website-id="{umami_id}"></script>'
                  if re.fullmatch(r"[0-9a-f-]{36}", umami_id) else "")
         episode_pages.write_pages(repo, out, pages + recap_pages, links_by_site, umami,
-                                  sorted(fix_pages, key=lambda f: f["date"]))
+                                  fixes=sorted(fix_pages, key=lambda f: f["date"]),
+                                  noons=sorted(noon_pages, key=lambda n: n["date"]),
+                                  latest=posts[::-1][:8])
     counts = {kind: sum(p["kind"] == kind for p in posts) for kind in POST_TIMES}
     return {"counts": counts, "skipped": skipped}
 

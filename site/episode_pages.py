@@ -1,17 +1,17 @@
 """
-ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.3
-Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), weekly recap (/recap/DATE/)
-             and Fix of the Day (/fix/DATE/),
+ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.4
+Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), weekly recap (/recap/DATE/),
+             Fix of the Day (/fix/DATE/) and Noon Ticket (/noon/DATE/),
              each with its own share tags in the served HTML, a 1200x630 share image, the sitemap, and the
-             story form (/submit/) and privacy (/privacy/) pages from site/pages/.
+             story form (/submit/) and privacy (/privacy/) pages from site/pages/, and the 404 page.
              Called by build_site.py --live. Style and footer come from index.html. Writes only inside --out.
 Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
 
 [SYNAPSE]
 {"ScriptName":"episode_pages.py",
  "Category":"Web",
- "Inputs":["repo","out","episodes","links","umami_tag","fixes"],
- "Outputs":["episode/N/index.html","recap/DATE/index.html","fix/DATE/index.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
+ "Inputs":["repo","out","episodes","links","umami_tag","fixes","noons","latest"],
+ "Outputs":["episode/N/index.html","recap/DATE/index.html","fix/DATE/index.html","noon/DATE/index.html","404.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
  "Async":false,
  "Parallel":false,
  "PSVersion":"n/a (Python)",
@@ -114,12 +114,14 @@ def recaps(repo, months, episodes):
 
 
 def path_of(item):
-    if item["kind"] == "fix":
-        return f"fix/{item['date']}/"
+    if item["kind"] in ("fix", "noon"):
+        return f"{item['kind']}/{item['date']}/"
     return f"episode/{item['num']}/" if item["kind"] == "chad" else f"recap/{item['date']}/"
 
 
 def heading(item):
+    if item["kind"] == "noon":
+        return f"Noon Ticket: {item['title']}"
     if item["kind"] == "fix":
         return f"Fix #{item['num']}: {item['title']}" if item["num"] else f"Fix of the Day: {item['title']}"
     if item["kind"] == "chad":
@@ -229,28 +231,28 @@ def highlight(code):
     return "".join(out) + escape(code[last:])
 
 
-def fix_share_image(repo, item, dest):
-    """1200x630 card: the fix's own poster on the left, its number and title on the right."""
+def poster_share_image(repo, source, dest, series, badge, title, tagline):
+    """1200x630 card: the post's own poster on the left, its series, badge and title on the right."""
     sys.path.insert(0, str(repo / "tools"))
     import news_direction_b as look  # noqa: E402  (lives in the repo's tools folder)
 
     img = look.background(1200, 630)
-    with Image.open(item["source"]) as art:
-        width = round(art.width * 630 / art.height)
-        img.paste(art.convert("RGB").resize((width, 630), Image.LANCZOS), (0, 0))
+    with Image.open(source) as art:
+        width = min(round(art.width * 630 / art.height), 630)
+        height = round(art.height * width / art.width)
+        img.paste(art.convert("RGB").resize((width, height), Image.LANCZOS), (0, (630 - height) // 2))
     ImageDraw.Draw(img).rectangle((width, 0, width + 8, 630), fill=look.GREEN)
     x, room = width + 44, 1200 - width - 80
     look.text(img, x, 46, "TICKET CLOSED:", 56, look.WHITE, stroke=2, shadow=5)
-    look.text(img, x, 112, "FIX OF THE DAY", 72, look.GREEN, stroke=3, shadow=6)
-    badge = f"FIX #{item['num']}" if item["num"] else date.fromisoformat(item["date"]).strftime("%b %d, %Y").upper()
+    look.text(img, x, 112, series, 72, look.GREEN, stroke=3, shadow=6)
     badge_width = look.width(badge, 46) + 40
     ImageDraw.Draw(img).rectangle((x, 222, x + badge_width, 288), fill=look.RED)
     look.text(img, x + 20, 226, badge, 46, look.WHITE)
-    size, lines = look.fit(item["title"].upper(), room, 196, 90, 36, max_lines=4, gap=1.08)
+    size, lines = look.fit(title.upper(), room, 196, 90, 36, max_lines=4, gap=1.08)
     for index, line in enumerate(lines):
         look.text(img, x, 320 + index * int(size * 1.08), line, size, look.WHITE, stroke=3, shadow=5)
     look.brush(img, x, x + room - 60, 540, 14)
-    look.text(img, x, 566, "Copy it at ticketcloseditmemes.com", 34, look.SUB, look.SEMI, shadow=3)
+    look.text(img, x, 566, tagline, 34 if room >= 560 else 28, look.SUB, look.SEMI, shadow=3)
     dest.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(dest, "JPEG", quality=88, optimize=True)
 
@@ -272,7 +274,9 @@ def write_fix_pages(repo, out, fixes, links, style, footer, social, umami_tag):
     for at, item in enumerate(fixes):
         folder = path_of(item)
         slug = folder.strip("/").replace("/", "-")
-        fix_share_image(repo, item, out / "img" / "share" / f"{slug}.jpg")
+        badge = f"FIX #{item['num']}" if item["num"] else date.fromisoformat(item["date"]).strftime("%b %d, %Y").upper()
+        poster_share_image(repo, item["source"], out / "img" / "share" / f"{slug}.jpg", "FIX OF THE DAY", badge,
+                           item["title"], "Copy it at ticketcloseditmemes.com")
         recorded = links.get((item["date"], "fix"), {})
         buttons = "".join(f'<a class="btn" href="{escape(recorded[name])}" target="_blank" rel="noopener">{text} \u2197</a>'
                           for name, _, text in PLATFORMS if name in recorded)
@@ -293,6 +297,72 @@ def write_fix_pages(repo, out, fixes, links, style, footer, social, umami_tag):
         urls.append(url)
         log.info("fix page: /%s", folder)
     return urls
+
+
+def write_noon_pages(repo, out, noons, links, style, footer, social, umami_tag):
+    """One page per posted Noon Ticket, oldest first. Returns their addresses."""
+    template = Template((SITE / "noon.html").read_text(encoding="utf-8"))
+    urls = []
+    for at, item in enumerate(noons):
+        folder = path_of(item)
+        slug = folder.strip("/").replace("/", "-")
+        day = date.fromisoformat(item["date"])
+        poster_share_image(repo, item["source"], out / "img" / "share" / f"{slug}.jpg", "NOON TICKET",
+                           day.strftime("%b %d, %Y").replace(" 0", " ").upper(), item["title"],
+                           "Read more at ticketcloseditmemes.com")
+        recorded = links.get((item["date"], "noon"), {})
+        buttons = "".join(f'<a class="btn" href="{escape(recorded[name])}" target="_blank" rel="noopener">{text} \u2197</a>'
+                          for name, _, text in PLATFORMS if name in recorded)
+        lines = " / ".join(f"{who}: {line}" if who else line for who, line in item["pairs"])
+        short = lines if len(lines) <= 200 else lines[:197].rsplit(" ", 1)[0] + "..."
+        said = "".join(f'<div class="said"><b>{escape(who)}</b>{escape(line)}</div>' for who, line in item["pairs"])
+        url = f"{ORIGIN}/{folder}"
+        html = template.substitute(
+            title=escape(heading(item)), description=escape(short), url=url,
+            image=f"{ORIGIN}/img/share/{slug}.jpg", style=style, footer=footer, social=social, analytics=umami_tag,
+            date=day.strftime("%a, %b %d, %Y").replace(" 0", " "), said=said, caption=escape(item["caption"]),
+            links=buttons, card=f"/img/{item['date']}-noon.webp", alt=escape(item["title"]),
+            pager=pager_links(noons, at, lambda n: date.fromisoformat(n["date"]).strftime("%b %d").replace(" 0", " ")))
+        (out / folder).mkdir(parents=True, exist_ok=True)
+        (out / folder / "index.html").write_text(html, encoding="utf-8")
+        urls.append(url)
+        log.info("noon page: /%s", folder)
+    return urls
+
+
+# Series name and picture shape for the cards on the 404 page (same shapes as card() in index.html).
+CARD_LOOKS = {"news": ("Daily News", "4/5"), "noon": ("Noon Ticket", "1/1"), "fix": ("Fix of the Day", "4/5"),
+              "reel": ("Reels", "9/16"), "chad": ("Chad vs. David", "9/16")}
+
+
+def card_label(post):
+    if post["kind"] == "fix":
+        return f"Fix #{post['num']}: {post['title']}" if post["num"] else post["title"]
+    if post["kind"] == "chad":
+        return f"Episode {post['num']}: {post['title']}"
+    if post["kind"] == "reel":
+        return f"{post['who']} vs. David: {post['title']}"
+    return post["title"]
+
+
+def write_not_found(out, latest, style, footer, social, umami_tag):
+    """404.html, which GitHub Pages serves for any missing address, so every link in it starts at the root."""
+    cards = []
+    for post in latest:
+        series, ratio = CARD_LOOKS[post["kind"]]
+        href = "/" + (post.get("page") or f"#{post['kind']}-{post['date']}")
+        image = post["images"][0]
+        image = image if image.startswith("https://") else "/" + image
+        fit = "object-fit:cover;" if post.get("youtube") else ""
+        when = date.fromisoformat(post["date"]).strftime("%b %d").replace(" 0", " ")
+        cards.append(f'<a class="ticket" href="{escape(href)}"><span class="stub"><span>{series}</span><b>{when}</b></span>'
+                     f'<img class="art" loading="lazy" style="{fit}aspect-ratio:{ratio}" src="{escape(image)}" alt="">'
+                     f'<span class="name">{escape(card_label(post))}</span></a>')
+    html = Template((SITE / "404.html").read_text(encoding="utf-8")).substitute(
+        style=style, footer=footer, social=social, analytics=umami_tag,
+        cards="".join(cards) or '<p class="sub">Nothing has been posted yet.</p>')
+    (out / "404.html").write_text(html, encoding="utf-8")
+    log.info("page: /404.html")
 
 
 def page_parts(index_html):
@@ -322,8 +392,8 @@ def write_info_pages(out, style, footer, umami_tag):
     return urls
 
 
-def write_pages(repo, out, items, links, umami_tag, fixes=()):
-    """Write every episode, recap and fix page plus sitemap.xml. Returns the page addresses."""
+def write_pages(repo, out, items, links, umami_tag, fixes=(), noons=(), latest=()):
+    """Write every episode, recap, fix and noon page, 404.html and sitemap.xml. Returns the page addresses."""
     template = Template((SITE / "episode.html").read_text(encoding="utf-8"))
     style, footer, social = page_parts((SITE / "index.html").read_text(encoding="utf-8"))
     ordered = sorted(items, key=lambda i: (i["kind"] != "chad", i["date"]))
@@ -354,7 +424,9 @@ def write_pages(repo, out, items, links, umami_tag, fixes=()):
         urls.append(url)
         log.info("episode page: /%s", folder)
     urls += write_fix_pages(repo, out, list(fixes), links, style, footer, social, umami_tag)
+    urls += write_noon_pages(repo, out, list(noons), links, style, footer, social, umami_tag)
     urls += write_info_pages(out, style, footer, umami_tag)
+    write_not_found(out, latest, style, footer, social, umami_tag)  # not listed in the sitemap
     entries = "".join(f"  <url><loc>{u}</loc></url>\n" for u in [f"{ORIGIN}/", *urls])
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                      f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n',

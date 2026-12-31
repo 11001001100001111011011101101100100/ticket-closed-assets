@@ -1,6 +1,7 @@
 /*
-ScriptName: track.js | Author: David | CreatedDate: 12/31/2026 | LastModified: 12/31/2026 | Version: 1.0
+ScriptName: track.js | Author: David | CreatedDate: 12/31/2026 | LastModified: 12/31/2026 | Version: 1.1
 Description: Count episode plays, Submit taps and story sends as Umami events. Sends no story text or names.
+             share.js also counts Share presses through window.tcCount.
              Does nothing when Umami is absent (preview, ad blocker).
 Tags: ticket-closed, static-site, umami | Requires: a modern browser | RemoteExecution: No | GUIIntegration: No
 */

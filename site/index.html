@@ -119,6 +119,10 @@ pre{margin:0;background:var(--code-bg);color:var(--code-text);font:14px/1.6 var(
 .slides{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}
 .slides img{scroll-snap-align:start;min-width:0}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.ticket>.open{display:flex;flex-direction:column;color:var(--text)}
+.more{align-items:center}
+.sharelink{width:100%;margin-top:6px;font-size:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;padding-top:16px;padding-bottom:24px}
 footer p{margin:10px 0 0}
 .social{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -212,6 +216,7 @@ video.art{height:auto;background:#000}
 </footer>
 
 <script src="track.js"></script>
+<script src="share.js"></script>
 <script src="data.js"></script>
 <script>
 (function () {
@@ -252,13 +257,18 @@ video.art{height:auto;background:#000}
   }
   function ofKind(kind) { return posts.filter(function (p) { return p.kind === kind; }); }
   function newest(items) { return live ? items.slice().reverse() : items; }
-  // Episodes have their own page (for sharing); everything else is a view inside this page.
+  // Episodes, recaps, fixes and noon tickets have their own page (for sharing); news and Reels are views inside this page.
   function link(p) { return p.page || "#" + p.kind + "-" + p.date; }
   function label(p) {
     if (p.kind === "fix") return p.num ? "Fix #" + p.num + ": " + p.title : p.title;
     if (p.kind === "chad") return "Episode " + p.num + ": " + p.title;
     if (p.kind === "reel") return p.who + " vs. David: " + p.title;
     return p.title;
+  }
+  // share.js handles the click: the device's share sheet, or a copied link.
+  function shareButton(p) {
+    return '<button type="button" class="btn share" data-share="' + esc(link(p)) + '" data-title="' + esc(label(p)) +
+      '" title="Share ' + esc(label(p)) + '">Share</button>';
   }
   function highlight(code) {
     var rx = /(#[^\n]*)|("(?:[^"`]|`.)*"|'[^']*')|(\$[\w:]+)|(\[[\w.]+\])|\b(if|else|foreach|return|try|catch)\b|\b([A-Z][a-z]+-[A-Za-z]+)\b|(\s-[A-Za-z]+)|\b(\d+(?:[KMG]B)?)\b/g;
@@ -289,7 +299,7 @@ video.art{height:auto;background:#000}
           '" alt="' + esc(label(p)) + ", card " + (i + 1) + " of " + p.images.length + '"></a>';
       }).join("") + '</div><div class="step"><button type="button" class="btn" data-step="-1" aria-label="Previous card">\u2039</button>' +
         '<span class="count">1 / ' + p.images.length + '</span><button type="button" class="btn" data-step="1" aria-label="Next card">\u203a</button></div>' +
-        '<a class="name" href="' + link(p) + '">' + esc(label(p)) + "</a></div>";
+        '<a class="name" href="' + link(p) + '">' + esc(label(p)) + '</a><span class="more">' + shareButton(p) + "</span></div>";
     }
     // Episode and Reel cards play in place, with a separate link out when the post's address is recorded.
     var youtube = away && p.youtube && site === "YouTube";
@@ -298,13 +308,14 @@ video.art{height:auto;background:#000}
         '" data-title="' + esc(label(p)) + '">' + head +
         '<button type="button" class="play" aria-label="Play ' + esc(label(p)) + '">' + art + "</button>" +
         (p.page ? '<a class="name" href="' + p.page + '">' + esc(label(p)) + "</a>" : '<span class="name">' + esc(label(p)) + "</span>") +
-        '<span class="more">' + (p.page ? '<a class="watch" href="' + p.page + '">' + (p.kind === "recap" ? "Recap" : "Episode") + ' page \u2192</a>' : "") +
+        '<span class="more">' + shareButton(p) + (p.page ? '<a class="watch" href="' + p.page + '">' + (p.kind === "recap" ? "Recap" : "Episode") + ' page \u2192</a>' : "") +
         (away ? '<a class="watch" href="' + esc(p.url) + '" target="_blank" rel="noopener">Watch on ' + site + " \u2197</a>" : "") + "</span></div>";
     }
     // A noon poster already shows its headline, so the line under it is the rest of the recorded caption.
     var under = p.kind === "noon" && p.caption ? p.caption : label(p);
-    return '<a class="ticket" href="' + open + '">' + head + art +
-      '<span class="name">' + esc(under) + (away && !p.page ? ' <span class="out">\u2197 ' + site + "</span>" : "") + "</span></a>";
+    return '<div class="ticket"><a class="open" href="' + open + '">' + head + art +
+      '<span class="name">' + esc(under) + (away && !p.page ? ' <span class="out">\u2197 ' + site + "</span>" : "") + "</span></a>" +
+      '<span class="more">' + shareButton(p) + "</span></div>";
   }
   // One player at a time. Nothing is loaded from YouTube until a card is clicked.
   function stop(cardEl) {
@@ -360,7 +371,7 @@ video.art{height:auto;background:#000}
       '"><img class="art" style="object-fit:cover;aspect-ratio:9/16" src="' + p.images[0] + '" alt="' + esc(label(p)) + '"></button>' +
       '<div class="info"><h2>Latest episode</h2><a class="name" href="' + link(p) + '">' + esc(label(p)) + '</a><p class="sub">' +
       day(p.date, true) + "</p>" + (p.text ? '<p class="story">' + esc(p.text) + "</p>" : "") +
-      '<div class="actions"><a class="btn" href="' + link(p) + '">Episode page</a>' +
+      '<div class="actions"><a class="btn" href="' + link(p) + '">Episode page</a>' + shareButton(p) +
       (p.url ? '<a class="watch" href="' + esc(p.url) + '" target="_blank" rel="noopener">Watch on YouTube \u2197</a>' : "") +
       "</div></div></div></section>";
   }
@@ -447,7 +458,7 @@ video.art{height:auto;background:#000}
     var same = ofKind(p.kind);
     var at = same.indexOf(p);
     var head = '<p class="crumb"><a href="#' + p.kind + '">All ' + SERIES[p.kind].name + "</a></p><h1>" + esc(label(p)) +
-      '</h1><p class="sub">' + day(p.date, true) + ", " + SERIES[p.kind].time + " Eastern</p>";
+      '</h1><p class="sub">' + day(p.date, true) + ", " + SERIES[p.kind].time + ' Eastern</p><p class="acts">' + shareButton(p) + "</p>";
     var text = "", media = "";
     if (p.kind === "fix") {
       text = "<p>" + esc(p.summary) + '</p><div class="runin"><span>' + esc(p.runin) +

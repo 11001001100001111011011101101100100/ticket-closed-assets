@@ -29,6 +29,7 @@ $style
 .links{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <script src="/track.js" defer></script>
+<script src="/share.js" defer></script>
 $analytics
 </head>
 <body>
@@ -54,7 +55,7 @@ $analytics
       <div class="box"><b>Heads up</b>$warn</div>
       <div class="box why"><b>Why it works</b>$why</div>
       <p class="res">Ticket closed. (Resolution: $resolution.)</p>
-      <p class="links">$links</p>
+      <p class="links"><button type="button" class="btn share" data-share="$url" data-title="$title">Share</button>$links</p>
     </div>
     <div><img class="media" src="$card" alt="$title"></div>
   </div>
