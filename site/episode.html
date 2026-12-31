@@ -32,9 +32,11 @@ $style
 </style>
 <script src="/track.js" defer></script>
 <script src="/share.js" defer></script>
+<script src="/pages.js" defer></script>
+<script src="/random.js" defer></script>
 $analytics
 </head>
-<body>
+<body class="single">
 <header>
   <div class="wrap top">
     <a class="brand" href="/"><img class="logo" src="/img/logo.webp" alt=""><span class="lockup"><img class="mast" src="/img/masthead.png" alt="Ticket Closed: IT Memes"><img class="tagline" src="/img/tagline.png" alt="Ticket Closed. Sanity not restored."></span></a>
@@ -49,7 +51,7 @@ $analytics
   <p class="crumb"><a href="/#chad">All Chad vs. David</a></p>
   <h1>$title</h1>
   <p class="sub">$date</p>
-  <div class="frame"><a class="play" id="play" href="$watch" data-video="$video" data-count="$event" data-label="$label" aria-label="Play $title"><img class="art" src="https://i.ytimg.com/vi/$video/hqdefault.jpg" style="aspect-ratio:9/16;object-fit:cover" alt="$title"></a></div>
+  <div class="frame"><a class="play" id="play" href="$watch" data-video="$video" data-count="$event" data-label="$label" aria-label="Play $title"><img class="art" src="$picture" style="aspect-ratio:9/16;object-fit:cover" alt="$title"></a></div>
   <p class="caption">$caption</p>
   <p class="links"><button type="button" class="btn share" data-share="$url" data-title="$title">Share</button>$links</p>
   <div class="pager">$pager</div>

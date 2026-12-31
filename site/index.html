@@ -163,17 +163,26 @@ video.art{height:auto;background:#000}
 .latest+.bar{margin-top:0}
 @media (max-width:820px){
   .queue{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .post{grid-template-columns:minmax(0,1fr)}
+  /* Post pages in one column: title and date, then the card or video, then the words. */
+  .post{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .post>div:first-child{display:contents}
+  .post>div:first-child>:not(.crumb):not(h1):not(.sub){order:2}
+  .post>div:last-child{order:1;margin-bottom:14px}
+  .post>div:first-child>p:not(.crumb):not(.sub){margin:0 0 12px}
+  .post>div:first-child>.box,.post>div:first-child>pre{margin:0 0 12px}
 }
 @media (max-width:620px){
-  .top{gap:10px}
+  .top{gap:8px;padding-top:8px;padding-bottom:8px}
   .brand{gap:10px;width:100%}
-  .brand .logo{width:60px;height:60px}
-  .lockup{flex:1}
-  .brand .mast{height:auto;width:min(230px,100%)}
+  .brand .logo{width:44px;height:44px}
+  .lockup{flex:1;gap:2px}
+  .brand .mast{height:auto;width:min(170px,100%)}
+  .brand .tagline{width:170px}
   #search{width:100%}
   nav{flex-wrap:wrap;overflow:visible;gap:0 2px}
-  nav a{padding:6px 8px;font-size:15px}
+  nav a{padding:4px 6px;font-size:14px}
+  main{padding-top:12px}
+  .single .intro{display:none}  /* post pages: the follow buttons are just below, in the footer */
   .queue{grid-template-columns:minmax(0,1fr)}
   .latest .ticket{grid-template-columns:minmax(0,1fr)}
   .latest .play,.latest .player{width:min(200px,100%);margin:12px auto 0}

@@ -7,6 +7,8 @@ Not turned on yet: the workflow runs only once this is on `main` and Pages is en
 - `index.html`: page template
 - `post.html`, `noon.html`, `fix.html`, `episode.html`, `page.html`, `404.html`: templates for the News and Reel, Noon Ticket, Fix, episode/Quick Scan/Full Scan, info and not-found pages (`episode_pages.py`)
 - `static/share.js`: the Share button (device share sheet, or copy the link)
+- `static/random.js`: the Random button under each post; the build writes its page list to `pages.js`
+- Episode pictures are the opening frame of the repo video; without the file, YouTube's thumbnail is used
 - `../.github/workflows/pages.yml`: rebuilds when a CSV changes and after each post time
 
 ## Quick Scan and Full Scan

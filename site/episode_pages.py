@@ -1,5 +1,5 @@
 """
-ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.7
+ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.8
 Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), Sunday Quick Scan (/quick-scan/DATE/),
              monthly Full Scan (/full-scan/YYYY-MM/),
              Daily News (/news/DATE/), Noon Ticket (/noon/DATE/), Fix of the Day (/fix/DATE/) and Reel (/reel/DATE/),
@@ -15,7 +15,7 @@ Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow | R
 {"ScriptName":"episode_pages.py",
  "Category":"Web",
  "Inputs":["repo","out","episodes","links","umami_tag","fixes","noons","news","reels","latest"],
- "Outputs":["episode/N/index.html","quick-scan/DATE/index.html","full-scan/YYYY-MM/index.html","news/DATE/index.html","noon/DATE/index.html","fix/DATE/index.html","reel/DATE/index.html","cast/index.html","img/cast/*.webp","404.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
+ "Outputs":["pages.js","episode/N/index.html","quick-scan/DATE/index.html","full-scan/YYYY-MM/index.html","news/DATE/index.html","noon/DATE/index.html","fix/DATE/index.html","reel/DATE/index.html","cast/index.html","img/cast/*.webp","404.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
  "Async":false,
  "Parallel":false,
  "PSVersion":"n/a (Python)",
@@ -23,6 +23,7 @@ Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow | R
 [/SYNAPSE]
 """
 import csv
+import json
 import logging
 import re
 import sys
@@ -283,13 +284,23 @@ def poster_share_image(repo, source, dest, series, badge, title, tagline):
     img.convert("RGB").save(dest, "JPEG", quality=88, optimize=True)
 
 
+def search_title(item):
+    """A Fix page title with the words people type into a search box: Windows, and PowerShell where it applies."""
+    name, runin = heading(item), item["runin"].lower()
+    shell = "PowerShell" if "powershell" in runin else "Command Prompt" if "command prompt" in runin else ""
+    words = [w for w in ("Windows", shell) if w and w.lower() not in name.lower()]
+    return f"{name} ({' '.join(words)})" if words else name
+
+
 def pager_links(series, at, short_name):
-    """Previous and next buttons within one series."""
+    """Previous and next buttons within one series, with a Random button between them."""
     pager = []
     for step, label in ((-1, "\u2190 {}"), (1, "{} \u2192")):
         other = series[at + step] if 0 <= at + step < len(series) else None
         pager.append(f'<span><a class="btn" href="/{path_of(other)}">{escape(label.format(short_name(other)))}</a></span>'
                      if other else "<span></span>")
+    # random.js picks the page; without scripts the button goes to the home page
+    pager.insert(1, '<span><a class="btn" href="/" data-random>Random</a></span>')
     return "".join(pager)
 
 
@@ -311,6 +322,7 @@ def write_fix_pages(repo, out, fixes, links, style, footer, social, umami_tag):
         why = item["why"][:1].upper() + item["why"][1:]
         html = template.substitute(
             title=escape(heading(item)), description=escape(short), url=url,
+            page_title=escape(search_title(item)), search_description=escape(clip(f"{search_title(item)}. {short}")),
             image=f"{ORIGIN}/img/share/{slug}.jpg", style=style, footer=footer, social=social, analytics=umami_tag,
             date=date.fromisoformat(item["date"]).strftime("%a, %b %d, %Y").replace(" 0", " "),
             summary=escape(item["summary"]), runin=escape(item["runin"]), code=highlight(item["code"]),
@@ -558,6 +570,13 @@ def page_parts(index_html):
     return style.group(0), footer.group(0), social.group(0)
 
 
+def picture_url(picture, video_id):
+    """An episode picture as a root address: the one the build cut, or YouTube's thumbnail."""
+    if not picture:
+        return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+    return picture if picture.startswith("https://") else f"/{picture}"
+
+
 def write_info_pages(out, style, footer, umami_tag):
     """The story form and the privacy page, wrapped in the same header and footer. Returns their addresses."""
     template = Template((SITE / "page.html").read_text(encoding="utf-8"))
@@ -597,7 +616,8 @@ def write_pages(repo, out, items, links, umami_tag, fixes=(), noons=(), news=(),
             title=escape(heading(item)), description=escape(summary(item)), url=url,
             image=f"{ORIGIN}/img/share/{slug}.jpg", style=style, footer=footer, social=social, analytics=umami_tag,
             date=date.fromisoformat(item["date"]).strftime("%a, %b %d, %Y").replace(" 0", " "),
-            video=item["youtube"], watch=escape(recorded["YouTube"]), caption=escape(clean_caption(item["description"])),
+            video=item["youtube"], watch=escape(recorded["YouTube"]),
+            picture=escape(picture_url(item.get("picture"), item["youtube"])), caption=escape(clean_caption(item["description"])),
             links=buttons,
             event="episode-play" if item["kind"] == "chad" else "recap-play",
             label=escape(f"Episode {item['num']}: {item['title']}" if item["kind"] == "chad" else item["title"]),
@@ -610,6 +630,9 @@ def write_pages(repo, out, items, links, umami_tag, fixes=(), noons=(), news=(),
     urls += write_noon_pages(repo, out, list(noons), links, style, footer, social, umami_tag)
     urls += write_post_pages(repo, out, list(news), links, style, footer, social, umami_tag)
     urls += write_post_pages(repo, out, list(reels), links, style, footer, social, umami_tag)
+    # every post page so far, for the Random button
+    paths = json.dumps([u.removeprefix(f"{ORIGIN}/") for u in urls], separators=(",", ":"))
+    (out / "pages.js").write_text(f"window.TC_PAGES={paths};\n", encoding="utf-8")
     urls += write_cast_page(repo, out, style, footer, umami_tag)
     urls += write_info_pages(out, style, footer, umami_tag)
     write_not_found(out, latest, style, footer, social, umami_tag)  # not listed in the sitemap

@@ -1,7 +1,8 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.12
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.13
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
+             Episode pictures are cut from the repo video when it is there, else YouTube's thumbnail is used.
              Copies site/static/ (share image, favicons) and attaches each post's public link when a CSV has one.
              --live also writes a page per episode, Quick Scan, Full Scan, Daily News card, Noon Ticket, Fix of the Day
              and Reel (episode_pages.py), the Meet the cast page, the 404 page and the sitemap.
@@ -140,6 +141,10 @@ def parse_fix(path):
     }
 
 
+# The noon caption asks for comments, which the website does not have. The page links to the story form instead.
+COMMENT_INVITE = re.compile(r"\s*Drop your [^.?!\n]*?in the comments[.!]?\s*(?:\U0001F447)?", re.I)
+
+
 def parse_noon(path):
     text = read_text(path)
     joke = block(text, "JOKE:\n", r"\nCAPTION:").strip()
@@ -152,7 +157,8 @@ def parse_noon(path):
             if line.strip() and line.strip() not in drawn
             and not line.startswith("Got a worse one? Submit your ticket")   # the site has its own Submit link
             and not re.fullmatch(r"(#\w+\s*)+", line.strip())]
-    return {"title": pairs[0][1].strip("“”\""), "pairs": pairs, "caption": " ".join(rest)}
+    return {"title": pairs[0][1].strip("“”\""), "pairs": pairs,
+            "caption": COMMENT_INVITE.sub("", " ".join(rest)).strip()}
 
 
 def parse_reel(path):
@@ -236,6 +242,23 @@ def save_video(source, dest, crf):
         run_ffmpeg(["-i", str(source), "-vf", "scale=540:-2", "-c:v", "libx264", "-crf", str(crf),
                     "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k",
                     "-movflags", "+faststart", str(dest)])
+
+
+def episode_poster(source, video_id, out, date):
+    """A sharp picture for an episode: the opening frame of the repo video. YouTube's small thumbnail if there is none."""
+    name, frame = f"img/{date}-chad.webp", out / "img" / f"{date}-chad.png"
+    if source.is_file():
+        try:
+            if not (out / name).exists():
+                run_ffmpeg(["-i", str(source), "-frames:v", "1", str(frame)])
+                with Image.open(frame) as image:
+                    width = min(image.width, 720)
+                save_image(frame, out / name, width)
+                frame.unlink()
+            return name
+        except (OSError, subprocess.SubprocessError) as error:
+            log.warning("episode picture %s: %s; using the YouTube thumbnail", date, error)
+    return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
 
 
 def build(repo, out, months, episode_months, as_of, posted_only=False, live=False, umami_id=""):
@@ -332,10 +355,11 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
                     if any(e["num"] == entry["num"] for e in pages):  # a page address is never reused
                         skipped.append(f"{date}: episode {entry['num']} already has a page")
                         continue
+                    picture = episode_poster(source, video_id, out, date)
                     pages.append({"kind": "chad", "date": date, "num": entry["num"], "title": entry["title"],
-                                  "description": row["YouTube description"], "youtube": video_id})
+                                  "description": row["YouTube description"], "youtube": video_id, "picture": picture})
                     add("chad", date, {**entry, "youtube": video_id, "page": episode_pages.path_of(pages[-1])})
-                    posts[-1]["images"] = [f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"]
+                    posts[-1]["images"] = [picture]
                     continue
                 poster = out / "img" / f"{date}-chad.webp"
                 if not poster.exists():
