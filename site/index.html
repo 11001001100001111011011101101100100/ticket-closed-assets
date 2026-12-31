@@ -107,7 +107,13 @@ footer p{margin:10px 0 0}
 .social{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .social a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:700}
 .social a.word{padding:0 12px}
-.follow{padding-top:12px;padding-bottom:14px}
+.intro{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:12px;padding-bottom:14px}
+.blurb{flex:1 1 320px;margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip>a{display:block;scroll-snap-align:start;min-width:0}
+.step{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px 0;font-size:13px;color:var(--muted)}
+.step .btn{min-width:44px;min-height:36px;font-size:18px}
+.set .name{color:var(--text)}
 .out{color:var(--muted);font-size:12px;white-space:nowrap}
 .play{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:pointer}
 .play::after{content:"\25B6";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;padding-left:4px}
@@ -115,8 +121,9 @@ footer p{margin:10px 0 0}
 .video .name{padding-bottom:0;cursor:pointer}
 .watch{margin-top:auto;padding:10px 10px 12px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 iframe.art{border:0;height:auto}
+video.art{height:auto;background:#000}
 .grid>.playing{grid-column:span 2}
-.playing iframe.art{max-width:360px;margin:0 auto}
+.playing .player{max-width:360px;margin:0 auto}
 .shelf.has-player{grid-auto-columns:240px}
 .social a:hover{border-color:var(--accent);background:var(--surface)}
 @media (max-width:820px){
@@ -139,7 +146,10 @@ iframe.art{border:0;height:auto}
   <nav class="wrap" id="tabs" aria-label="Series"></nav>
 </header>
 <div class="rule"></div>
-<div class="wrap follow social" id="follow" role="group" aria-label="Follow Ticket Closed"></div>
+<div class="wrap intro">
+  <div class="social" id="follow" role="group" aria-label="Follow Ticket Closed"></div>
+  <p class="blurb" id="blurb" hidden>New here? Ticket Closed is daily IT humor from the help desk — a Daily News card at 6, a Fix of the Day at 2, a reel at 8, and a new CHAD vs. DAVID episode every morning. Follow along on whichever platform you live on.</p>
+</div>
 <div class="wrap"><p class="note">Preview with January cards that haven't posted yet. The live site would show each post only after it goes out.</p></div>
 <main class="wrap" id="view"></main>
 <footer class="wrap">
@@ -221,19 +231,30 @@ iframe.art{border:0;height:auto}
     var fit = p.youtube ? "object-fit:cover;" : "";
     var head = '<span class="stub">' + (stub || "<span>" + day(p.date) + "</span><b>" + SERIES[p.kind].time + "</b>") + "</span>";
     var art = '<img class="art" style="' + fit + "aspect-ratio:" + ratio + '" loading="lazy" src="' + p.images[0] + '" alt="' + esc(label(p)) + '">';
-    // A card with a YouTube video plays in place and keeps a separate link out.
-    if (away && p.youtube && site === "YouTube") {
-      return '<div class="ticket video" data-video="' + esc(p.youtube) + '" data-title="' + esc(label(p)) + '">' + head +
+    // A post with several pictures is one set: swipe it or use the arrows.
+    if (p.images.length > 1) {
+      return '<div class="ticket set">' + head + '<div class="strip">' + p.images.map(function (src, i) {
+        return '<a href="' + link(p) + '"><img class="art" loading="lazy" style="aspect-ratio:' + ratio + '" src="' + src +
+          '" alt="' + esc(label(p)) + ", card " + (i + 1) + " of " + p.images.length + '"></a>';
+      }).join("") + '</div><div class="step"><button type="button" class="btn" data-step="-1" aria-label="Previous card">\u2039</button>' +
+        '<span class="count">1 / ' + p.images.length + '</span><button type="button" class="btn" data-step="1" aria-label="Next card">\u203a</button></div>' +
+        '<a class="name" href="' + link(p) + '">' + esc(label(p)) + "</a></div>";
+    }
+    // Episode and Reel cards play in place, with a separate link out when the post's address is recorded.
+    var youtube = away && p.youtube && site === "YouTube";
+    if (archive && (youtube || (p.kind === "reel" && p.video))) {
+      return '<div class="ticket video" ' + (youtube ? 'data-video="' + esc(p.youtube) : 'data-file="' + esc(p.video)) +
+        '" data-title="' + esc(label(p)) + '">' + head +
         '<button type="button" class="play" aria-label="Play ' + esc(label(p)) + '">' + art + "</button>" +
         '<span class="name">' + esc(label(p)) + "</span>" +
-        '<a class="watch" href="' + esc(p.url) + '" target="_blank" rel="noopener">Watch on YouTube \u2197</a></div>';
+        (away ? '<a class="watch" href="' + esc(p.url) + '" target="_blank" rel="noopener">Watch on ' + site + " \u2197</a>" : "") + "</div>";
     }
     return '<a class="ticket" href="' + open + '">' + head + art +
       '<span class="name">' + esc(label(p)) + (away ? ' <span class="out">\u2197 ' + site + "</span>" : "") + "</span></a>";
   }
   // One player at a time. Nothing is loaded from YouTube until a card is clicked.
   function stop(cardEl) {
-    cardEl.querySelector("iframe.art").replaceWith(cardEl.thumb);
+    cardEl.querySelector(".player").replaceWith(cardEl.thumb);
     cardEl.classList.remove("playing");
     cardEl.parentNode.classList.remove("has-player");
   }
@@ -241,14 +262,23 @@ iframe.art{border:0;height:auto}
     if (cardEl.classList.contains("playing")) return;
     var open = view.querySelector(".ticket.playing");
     if (open) stop(open);
-    var frame = document.createElement("iframe");
-    frame.className = "art";
+    var file = cardEl.getAttribute("data-file");
+    var frame = document.createElement(file ? "video" : "iframe");
+    frame.className = "art player";
     frame.style.aspectRatio = "9/16";
     frame.title = cardEl.getAttribute("data-title");
-    frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
-    frame.setAttribute("allowfullscreen", "");
-    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(cardEl.getAttribute("data-video")) + "?autoplay=1&playsinline=1&rel=0";
+    if (file) {
+      frame.setAttribute("controls", "");
+      frame.setAttribute("autoplay", "");
+      frame.setAttribute("playsinline", "");
+      frame.setAttribute("poster", cardEl.querySelector(".play img").getAttribute("src"));
+      frame.src = file;
+    } else {
+      frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+      frame.setAttribute("allowfullscreen", "");
+      frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(cardEl.getAttribute("data-video")) + "?autoplay=1&playsinline=1&rel=0";
+    }
     cardEl.thumb = cardEl.querySelector(".play");
     cardEl.thumb.replaceWith(frame);
     cardEl.classList.add("playing");
@@ -368,6 +398,7 @@ iframe.art{border:0;height:auto}
   function render() {
     var hash = location.hash.slice(1) || "home";
     var kind = hash.split("-")[0];
+    document.getElementById("blurb").hidden = !(kind === "home" || kind === "day");
     var date = hash.slice(kind.length + 1);
     var found = posts.filter(function (p) { return p.kind === kind && p.date === date; })[0];
     if (search.value.trim() && hash === "search") view.innerHTML = results(search.value.trim());
@@ -383,8 +414,16 @@ iframe.art{border:0;height:auto}
   view.addEventListener("click", function (e) {
     var chip = e.target.closest("[data-filter]");
     if (chip) { filter = chip.getAttribute("data-filter"); render(); return; }
-    var video = e.target.closest("[data-video]");
-    if (video) { if (!e.target.closest("a")) play(video); return; }
+    var step = e.target.closest("[data-step]");
+    if (step) {
+      var strip = step.closest(".set").querySelector(".strip");
+      var at = Math.round(strip.scrollLeft / strip.clientWidth) + Number(step.getAttribute("data-step"));
+      at = Math.max(0, Math.min(strip.children.length - 1, at || 0));
+      strip.scrollTo({ left: at * strip.clientWidth, behavior: "smooth" });
+      return;
+    }
+    var video = e.target.closest("[data-video], [data-file]");
+    if (video) { if (!e.target.closest("a, video")) play(video); return; }
     var copy = e.target.closest("#copy");
     if (!copy) return;
     var code = document.getElementById("code");
@@ -400,6 +439,13 @@ iframe.art{border:0;height:auto}
       navigator.clipboard.writeText(code.textContent).then(function () { copy.textContent = "Copied"; }, fallback);
     } catch (err) { fallback(); }
   });
+  // Keep a card set's "2 / 4" in step with swipes and arrows (scroll does not bubble, so capture it).
+  view.addEventListener("scroll", function (e) {
+    var strip = e.target;
+    if (!strip.classList || !strip.classList.contains("strip") || !strip.clientWidth) return;
+    strip.closest(".set").querySelector(".count").textContent =
+      (Math.round(strip.scrollLeft / strip.clientWidth) + 1) + " / " + strip.children.length;
+  }, true);
   view.addEventListener("change", function (e) {
     if (e.target.id === "day") location.hash = "day-" + e.target.value;
   });
