@@ -21,7 +21,7 @@ The published site limit is 1 GB; Reel videos are copied into it, so check the s
 
 ## Story form and privacy page
 - `/submit/` and `/privacy/` are built from `site/pages/*.html` inside `site/page.html` by `episode_pages.py`.
-- The form posts straight to Jotform form 263638084814060 (the owner's account). Stories stay in Jotform; nothing reads them into the site or any poster.
+- The form posts straight to Jotform form 263643498759073 (the TicketClosed Jotform account). Stories stay in Jotform; nothing reads them into the site or any poster.
 - Jotform free plan: 100 submissions a month. If you change a field there, update the field names in `site/pages/submit.html`.
 
 ## Click counts (Umami events)
