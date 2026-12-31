@@ -1,6 +1,7 @@
 """
-ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.4
-Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), weekly recap (/recap/DATE/),
+ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.5
+Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), Sunday Quick Scan (/recap/DATE/),
+             monthly Full Scan (/full-scan/YYYY-MM/),
              Fix of the Day (/fix/DATE/) and Noon Ticket (/noon/DATE/),
              each with its own share tags in the served HTML, a 1200x630 share image, the sitemap, and the
              story form (/submit/) and privacy (/privacy/) pages from site/pages/, and the 404 page.
@@ -11,7 +12,7 @@ Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow, ff
 {"ScriptName":"episode_pages.py",
  "Category":"Web",
  "Inputs":["repo","out","episodes","links","umami_tag","fixes","noons","latest"],
- "Outputs":["episode/N/index.html","recap/DATE/index.html","fix/DATE/index.html","noon/DATE/index.html","404.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
+ "Outputs":["episode/N/index.html","recap/DATE/index.html","full-scan/YYYY-MM/index.html","fix/DATE/index.html","noon/DATE/index.html","404.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
  "Async":false,
  "Parallel":false,
  "PSVersion":"n/a (Python)",
@@ -26,7 +27,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
-from datetime import date
+from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 from string import Template
@@ -40,6 +41,15 @@ INFO_PAGES = (
     ("privacy/", "privacy.html", "Privacy", "What the Ticket Closed story form collects and what it is for."),
 )
 ORIGIN = "https://ticketcloseditmemes.com"
+FIRST_QUICK_SCAN = date(2027, 1, 3)  # Week 1 covers Episodes 1-8; later weeks count from this Sunday
+# Words a Sunday row's title may carry around the story title. The site writes its own label instead.
+SCAN_NOISE = (r"(?:chad\s+vs\.?\s*david|(?:the\s+)?weekly\s+(?:series|recap)|quick\s+scan|recap|week\s*#?\s*\d+"
+              r"|episodes?\s*\d+(?:\s*(?:-|\u2013|\u2014|to|through)\s*\d+)?"
+              r"|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4})")
+SCAN_EDGE = re.compile(rf"^(?:[\s:,|\-\u2013\u2014]+|\(\s*{SCAN_NOISE}\s*\)|{SCAN_NOISE}\b)"
+                       rf"|(?:[\s:,|\-\u2013\u2014]+|\(\s*{SCAN_NOISE}\s*\)|\b{SCAN_NOISE})$", re.I)
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
 log = logging.getLogger("episode_pages")
 
 # Platform name for a recorded link, in the order the page lists them.
@@ -63,30 +73,58 @@ def all_links(repo, months, sources, pattern, slot_kinds):
                             continue
                         url = match.group(0).rstrip(".")
                         host = url.split("/")[2].removeprefix("www.")
-                        kind = "recap" if "recap" in (row.get("Slot") or "").lower() else slot_kinds.get(row["Slot"])
+                        kind = scan_kind(row.get("Slot")) or slot_kinds.get(row["Slot"])
                         for platform, hosts, _ in PLATFORMS:
                             if host in hosts:
                                 found.setdefault((row["Date"], kind), {}).setdefault(platform, url)
     return found
 
 
-def recap_title(row, day, episodes, previous):
-    """'Weekly Recap — Episodes 1–8': the range the row names, else the episodes since the previous recap."""
-    said = re.search(r"Episodes?\s*(\d+)\s*(?:-|\u2013|\u2014|to|through)\s*(\d+)",
-                     f"{row.get('YouTube title') or ''} {row.get('YouTube description') or ''}", re.I)
-    if said:
-        first, last = int(said.group(1)), int(said.group(2))
-    else:  # the recap day's own morning episode belongs to the next week
-        numbers = [e["num"] for e in episodes if previous <= e["date"] < day]
-        if not numbers:
-            return "Weekly Recap"
-        first, last = min(numbers), max(numbers)
-    span = f"Episode {first}" if first == last else f"Episodes {first}\u2013{last}"
-    return f"Weekly Recap \u2014 {span}"
+def scan_kind(slot):
+    """'recap' (Quick Scan) or 'full' (Full Scan) for a CSV Slot of Recap / Monthly Recap, else None."""
+    slot = (slot or "").lower()
+    if "recap" not in slot:
+        return None
+    return "full" if "monthly" in slot else "recap"
 
 
-def recaps(repo, months, episodes):
-    """Posted weekly recaps that youtube.csv records with a video ID. Never numbered or counted as episodes."""
+def story_title(row):
+    """The story part of a Sunday row's YouTube title, or '' when the title holds no story name."""
+    text = re.sub(r"(\s*#\w+)+\s*$", "", row.get("YouTube title") or "").strip()
+    while True:
+        trimmed = SCAN_EDGE.sub("", text)
+        if trimmed == text:
+            return text
+        text = trimmed
+
+
+def short_date(day):
+    return day.strftime("%b %d, %Y").replace(" 0", " ")
+
+
+def quick_scan_fields(row, day):
+    """'Quick Scan, Week 1: <story title> \u2014 Jan 3, 2027', numbered by the week of its date."""
+    week = (day - FIRST_QUICK_SCAN).days // 7 + 1 if day >= FIRST_QUICK_SCAN else None
+    story = story_title(row)
+    name = f"Quick Scan, Week {week}" if week else "Quick Scan"
+    return {"week": week, "story": story,
+            "title": f"{name}: {story} \u2014 {short_date(day)}" if story else f"{name} \u2014 {short_date(day)}",
+            "short": f"Quick Scan Week {week}" if week else f"Quick Scan {short_date(day)}"}
+
+
+def full_scan_fields(row, day):
+    """'Full Scan \u2014 January 2027': the month the title names, else the month just ended (it posts on the 1st)."""
+    named = re.search(rf"\b({'|'.join(MONTHS)})\s+(20\d\d)\b", row.get("YouTube title") or "", re.I)
+    if named:
+        first = date(int(named.group(2)), MONTHS.index(named.group(1).capitalize()) + 1, 1)
+    else:
+        first = (day.replace(day=1) - timedelta(days=1 if day.day <= 15 else 0)).replace(day=1)
+    label = f"{MONTHS[first.month - 1]} {first.year}"
+    return {"month": f"{first:%Y-%m}", "label": label, "title": f"Full Scan \u2014 {label}", "short": f"Full Scan {label}"}
+
+
+def recaps(repo, months):
+    """Posted Quick Scans and Full Scans that youtube.csv records with a video ID. Never counted as episodes."""
     rows = []
     for month in months:
         listing = repo / month / "youtube.csv"
@@ -98,24 +136,29 @@ def recaps(repo, months, episodes):
                 if not video_id:
                     found = re.search(r"(?:youtu\.be/|shorts/|watch\?v=)([\w-]{11})", row.get("URL") or "")
                     video_id = found.group(1) if found else ""
-                if ("recap" in (row.get("Slot") or "").lower() and re.fullmatch(r"[\w-]{11}", video_id)
+                kind = scan_kind(row.get("Slot"))
+                if (kind and re.fullmatch(r"[\w-]{11}", video_id)
                         and (row.get("YouTube status") or "").upper().startswith("POSTED")
                         and re.fullmatch(r"\d{4}-\d{2}-\d{2}", row.get("Date") or "")):
-                    rows.append((row["Date"], video_id, row))
-    items, previous = [], ""
-    for day, video_id, row in sorted(rows, key=lambda r: r[0]):
-        if items and items[-1]["date"] == day:  # a page address is never reused
+                    rows.append((row["Date"], kind, video_id, row))
+    items, used = [], set()
+    for day, kind, video_id, row in sorted(rows, key=lambda r: r[0]):
+        fields = (full_scan_fields if kind == "full" else quick_scan_fields)(row, date.fromisoformat(day))
+        item = {"kind": kind, "date": day, "youtube": video_id, **fields,
+                "time": (row.get("Time (ET)") or "").strip() or "6:00 PM",
+                "description": row.get("YouTube description") or "", "source": repo / (row.get("File") or "missing")}
+        if path_of(item) in used:  # a page address is never reused
             continue
-        items.append({"kind": "recap", "date": day, "youtube": video_id,
-                      "title": recap_title(row, day, episodes, previous),
-                      "description": row.get("YouTube description") or "", "source": repo / (row.get("File") or "missing")})
-        previous = day
+        used.add(path_of(item))
+        items.append(item)
     return items
 
 
 def path_of(item):
     if item["kind"] in ("fix", "noon"):
         return f"{item['kind']}/{item['date']}/"
+    if item["kind"] == "full":
+        return f"full-scan/{item['month']}/"
     return f"episode/{item['num']}/" if item["kind"] == "chad" else f"recap/{item['date']}/"
 
 
@@ -200,19 +243,24 @@ def share_image(repo, item, dest):
     x, room = width + 44, 1200 - width - 80
     look.text(img, x, 46, "TICKET CLOSED:", 56, look.WHITE, stroke=2, shadow=5)
     look.text(img, x, 108, "CHAD VS. DAVID", 92, look.GREEN, stroke=3, shadow=6)
-    badge = f"EPISODE {item['num']}" if item["kind"] == "chad" else "WEEKLY RECAP"
+    title, tagline = item["title"], "Watch at ticketcloseditmemes.com"
+    if item["kind"] == "recap":
+        badge = f"QUICK SCAN \u00b7 WEEK {item['week']}" if item["week"] else "QUICK SCAN"
+        day = date.fromisoformat(item["date"])
+        title = item["story"] or short_date(day)
+        tagline = f"{short_date(day)} \u00b7 ticketcloseditmemes.com"
+    elif item["kind"] == "full":
+        badge, title = "FULL SCAN", item["label"]
+    else:
+        badge = f"EPISODE {item['num']}"
     badge_width = look.width(badge, 46) + 40
     ImageDraw.Draw(img).rectangle((x, 232, x + badge_width, 298), fill=look.RED)
     look.text(img, x + 20, 236, badge, 46, look.WHITE)
-    title = item["title"]
-    if item["kind"] == "recap":  # "Episodes 1-8", or the date when no range is known
-        title = (title.partition("\u2014 ")[2].replace("\u2013", "-")
-                 or date.fromisoformat(item["date"]).strftime("%B %d, %Y"))
     size, lines = look.fit(title.upper(), room, 180, 100, 44, max_lines=3, gap=1.08)
     for index, line in enumerate(lines):
         look.text(img, x, 330 + index * int(size * 1.08), line, size, look.WHITE, stroke=3, shadow=5)
     look.brush(img, x, x + room - 60, 540, 14)
-    look.text(img, x, 566, "Watch at ticketcloseditmemes.com", 34, look.SUB, look.SEMI, shadow=3)
+    look.text(img, x, 566, tagline, 34, look.SUB, look.SEMI, shadow=3)
     dest.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(dest, "JPEG", quality=88, optimize=True)
 
@@ -393,13 +441,13 @@ def write_info_pages(out, style, footer, umami_tag):
 
 
 def write_pages(repo, out, items, links, umami_tag, fixes=(), noons=(), latest=()):
-    """Write every episode, recap, fix and noon page, 404.html and sitemap.xml. Returns the page addresses."""
+    """Write every episode, Quick Scan, Full Scan, fix and noon page, 404.html and sitemap.xml. Returns the page addresses."""
     template = Template((SITE / "episode.html").read_text(encoding="utf-8"))
     style, footer, social = page_parts((SITE / "index.html").read_text(encoding="utf-8"))
     ordered = sorted(items, key=lambda i: (i["kind"] != "chad", i["date"]))
     urls = []
     for item in ordered:
-        series = [i for i in ordered if i["kind"] == item["kind"]]  # episodes and recaps page separately
+        series = [i for i in ordered if i["kind"] == item["kind"]]  # each series pages separately
         at = series.index(item)
         folder = path_of(item)
         slug = folder.strip("/").replace("/", "-")
@@ -417,8 +465,7 @@ def write_pages(repo, out, items, links, umami_tag, fixes=(), noons=(), latest=(
             links=buttons,
             event="episode-play" if item["kind"] == "chad" else "recap-play",
             label=escape(f"Episode {item['num']}: {item['title']}" if item["kind"] == "chad" else item["title"]),
-            pager=pager_links(series, at, lambda o: f"Episode {o['num']}" if o["kind"] == "chad"
-                              else o["title"].replace("Weekly Recap \u2014 ", "Recap: ")))
+            pager=pager_links(series, at, lambda o: f"Episode {o['num']}" if o["kind"] == "chad" else o["short"]))
         (out / folder).mkdir(parents=True, exist_ok=True)
         (out / folder / "index.html").write_text(html, encoding="utf-8")
         urls.append(url)

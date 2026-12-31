@@ -1,9 +1,9 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.9
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.10
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Copies site/static/ (share image, favicons) and attaches each post's public link when a CSV has one.
-             --live also writes a page per episode, recap, Fix of the Day and Noon Ticket (episode_pages.py),
+             --live also writes a page per episode, Quick Scan, Full Scan, Fix of the Day and Noon Ticket (episode_pages.py),
              the 404 page and the sitemap.
              Read-only on the repo. Writes only inside --out. Posts nothing, pushes nothing.
 Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
@@ -12,7 +12,7 @@ Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, 
 {"ScriptName":"build_site.py",
  "Category":"Web",
  "Inputs":["repo","out","live","months","episode-months","as-of","posted-only","umami-id"],
- "Outputs":["index.html","data.js","img/","video/","episode/","recap/","fix/","noon/","404.html","sitemap.xml","JSON summary"],
+ "Outputs":["index.html","data.js","img/","video/","episode/","recap/","full-scan/","fix/","noon/","404.html","sitemap.xml","JSON summary"],
  "Async":false,
  "Parallel":true,
  "PSVersion":"n/a (Python)",
@@ -304,11 +304,11 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
     save_image(repo / "tools" / "ticket_closed_logo.png", logo, 160)
     posts.sort(key=lambda p: (p["date"], POST_TIMES[p["kind"]]))
     every = sorted({*months, *episode_months})
-    recap_pages = episode_pages.recaps(repo, every, pages) if live else []
-    links_by_site = (episode_pages.all_links(repo, every, LINK_SOURCES, POST_URL, {**SLOT_KINDS, "Recap": "recap"})
+    recap_pages = episode_pages.recaps(repo, every) if live else []
+    links_by_site = (episode_pages.all_links(repo, every, LINK_SOURCES, POST_URL, SLOT_KINDS)
                      if live else {})
-    weekly = [{"kind": "recap", "date": r["date"], "title": r["title"], "youtube": r["youtube"],
-               "url": links_by_site.get((r["date"], "recap"), {}).get("YouTube") or episode_pages.watch_url(r),
+    weekly = [{"kind": r["kind"], "date": r["date"], "time": r["time"], "title": r["title"], "youtube": r["youtube"],
+               "url": links_by_site.get((r["date"], r["kind"]), {}).get("YouTube") or episode_pages.watch_url(r),
                "page": episode_pages.path_of(r), "images": [f"https://i.ytimg.com/vi/{r['youtube']}/hqdefault.jpg"]}
               for r in recap_pages]  # kept out of TC_POSTS so they never count as episodes
     def js(value):
