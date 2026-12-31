@@ -14,6 +14,8 @@ Nov 2026 to Dec 2027. Files are named date first:
 
 `schedule.csv` columns: Date, Day, Time, Slot, File, Raw URL, FB caption, IG caption, FB status, IG status, Notes.
 
+Every caption not yet posted ends with `More at ticketcloseditmemes.com` above the hashtags (owner, Dec 31, 2026). `tools/site_line.py` adds it and `.github/workflows/site-line.yml` runs it after each push, so builders do not have to. The website leaves the line out of its own pages.
+
 ## Status
 Memes/Reels made through 2027-01-31 (Nov 19 on), Fix of the Day through 2027-01-31. Dec 14 2026 to Jan 31 2027 rebuilt Dec 13 2026 with character names, plus meme and fix videos. Dec 19 2026 to Jan 31 2027 rebuilt Dec 18 2026 in the new engagement format (tools/golive.py 1.1): lived-moment closing questions, Fix #N (Dec 19 = #28), loop end frame on every video, PINNED COMMENT block in each txt, Reel customer from the cast bible (tools/reel_update_records.py writes the Reel captions). Feb to Dec 2027 are empty skeleton rows.
 `tools/` holds the generators: manga_factory + manga_data + reel_audio (current memes/Reels, Dec 4 2026 on), reel_cover (Reel covers), manga_update_records, news_manga (Daily News entry point; draws the Dec 2026 look itself) + news_direction_b (current Daily News look, from Jan 1 2027), fix_manga (current Fix of the Day look) + fix_card (old look) + fix data, build_month_tree, and the retired meme_factory.

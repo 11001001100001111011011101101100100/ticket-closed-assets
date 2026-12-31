@@ -57,7 +57,7 @@ POST_TIMES = {"news": "06:00", "chad": "09:58", "noon": "12:00", "fix": "14:00",
 
 
 def read_text(path):
-    return path.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+    return episode_pages.SITE_LINE.sub("", path.read_text(encoding="utf-8-sig").replace("\r\n", "\n"))
 
 
 def block(text, start, end):
@@ -351,7 +351,8 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
                 if not name:
                     skipped.append(f"{date}: episode title not in the series format")
                     continue
-                story = re.split(r"\s*(?:What|How|New |#)", row["YouTube description"])[0].strip()
+                description = episode_pages.SITE_LINE.sub("", row["YouTube description"])
+                story = re.split(r"\s*(?:What|How|New |#)", description)[0].strip()
                 entry = {"num": int(name.group(1)), "title": name.group(2), "text": story}
                 if live:
                     if any(e["num"] == entry["num"] for e in pages):  # a page address is never reused
@@ -359,7 +360,7 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
                         continue
                     picture = episode_poster(source, video_id, out, date)
                     pages.append({"kind": "chad", "date": date, "num": entry["num"], "title": entry["title"],
-                                  "description": row["YouTube description"], "youtube": video_id, "picture": picture})
+                                  "description": description, "youtube": video_id, "picture": picture})
                     add("chad", date, {**entry, "youtube": video_id, "page": episode_pages.path_of(pages[-1])})
                     posts[-1]["images"] = [picture]
                     continue

@@ -5,12 +5,14 @@ The sticky note on the monitor: “Password123 — don’t tell IT.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","IT: “Never write your password on a sticky note.”
 The sticky note on the monitor: “Password123 — don’t tell IT.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision, 12 PM format switch starts this week)"
 2027-01-01,Fri,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-01_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-01_fix.jpg,"Fix #41: Free space on every drive at once
@@ -26,6 +28,7 @@ Get-PSDrive -PSProvider FileSystem |
 Heads up: Network drives can show blank values. Look at the local ones. Why it works: it reads the drive's used and free bytes and converts them to GB. Ticket closed. (Resolution: space known.)
 
 What's the least free space you've found on a C drive? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #DiskSpace #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #41: Free space on every drive at once
 
@@ -41,15 +44,18 @@ Heads up: Network drives can show blank values. Look at the local ones. Why it w
 Save this for the next time you need it.
 
 What's the least free space you've found on a C drive? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #DiskSpace #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-01,Fri,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-01_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-01_reel.mp4,"BRENDA vs. DAVID: Password2026 just got an upgrade. 🔐
 
 What's the most predictable password change you've seen? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife","BRENDA vs. DAVID: Password2026 just got an upgrade. 🔐
 
 What's the most predictable password change you've seen? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-01_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-02,Sat,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -58,12 +64,14 @@ Also management: “Your maintenance budget is $0.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","Management: “We need zero downtime this year.”
 Also management: “Your maintenance budget is $0.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision, 12 PM format switch starts this week)"
 2027-01-02,Sat,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-02_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-02_fix.jpg,"Fix #42: Who really has admin on this PC?
@@ -76,6 +84,7 @@ Get-LocalGroupMember -Group Administrators
 Heads up: Unexpected names deserve a closer look. Don't remove anyone until you know why they're there. Why it works: admin sprawl is how small mistakes become big ones. Ticket closed. (Resolution: admins reviewed.)
 
 How many surprise local admins did your last audit turn up? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Security #LocalAdmin #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #42: Who really has admin on this PC?
 
@@ -88,15 +97,18 @@ Heads up: Unexpected names deserve a closer look. Don't remove anyone until you 
 Save this for the next time you need it.
 
 How many surprise local admins did your last audit turn up? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Security #LocalAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-02,Sat,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-02_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-02_reel.mp4,"GLORIA vs. DAVID: It's 2027. The budget file didn't get the memo. 📅
 
 How many files still say 2026 on your desktop? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife","GLORIA vs. DAVID: It's 2027. The budget file didn't get the memo. 📅
 
 How many files still say 2026 on your desktop? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-02_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-03,Sun,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -105,12 +117,14 @@ Also the printer: has paper, has ink, offers no explanation.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The printer: “PC LOAD LETTER.”
 Also the printer: has paper, has ink, offers no explanation.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-03,Sun,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-03_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-03_fix.jpg,"Fix #43: What changed since yesterday?
@@ -125,6 +139,7 @@ Get-ChildItem ""$env:USERPROFILE\Documents"" -Recurse -File |
 Heads up: Slow on big folders. Change the path to check another location. Why it works: every file records when it was last written. Ticket closed. (Resolution: changes found.)
 
 What did the user ""not change"" last time? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Troubleshooting #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #43: What changed since yesterday?
 
@@ -139,15 +154,18 @@ Heads up: Slow on big folders. Change the path to check another location. Why it
 Save this for the next time you need it.
 
 What did the user ""not change"" last time? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Troubleshooting #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-03,Sun,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-03_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-03_reel.mp4,"TYLER vs. DAVID: Hello? Hello? Check the red icon. 🎤
 
 How many times have you said it this week? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk","TYLER vs. DAVID: Hello? Hello? Check the red icon. 🎤
 
 How many times have you said it this week? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-03_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-04,Mon,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -156,12 +174,14 @@ Me on January 4th: “Per my last ticket…”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","Me on January 1st: “I will document everything this year.”
 Me on January 4th: “Per my last ticket…”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-04,Mon,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-04_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-04_fix.jpg,"Fix #44: Is that PC even online?
@@ -174,6 +194,7 @@ Test-Connection PC01 -Count 2 -Quiet
 Heads up: PC01 is an example. Firewalls can block pings, so False isn't proof it's off. Why it works: it sends two pings and returns True or False. Ticket closed. (Resolution: ping answered.)
 
 What's the longest you've waited on a ping that never answered? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #RemoteSupport #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #44: Is that PC even online?
 
@@ -186,15 +207,18 @@ Heads up: PC01 is an example. Firewalls can block pings, so False isn't proof it
 Save this for the next time you need it.
 
 What's the longest you've waited on a ping that never answered? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #RemoteSupport #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-04,Mon,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-04_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-04_reel.mp4,"BRENDA vs. DAVID: First Monday of the year: 40 tickets, one cause. ☕
 
 How big was your first-Monday ticket pile? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","BRENDA vs. DAVID: First Monday of the year: 40 tickets, one cause. ☕
 
 How big was your first-Monday ticket pile? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-04_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-05,Tue,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -203,12 +227,14 @@ Also Windows: 99%… 99%… 99%…
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","Windows: “Almost there!”
 Also Windows: 99%… 99%… 99%…
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-05,Tue,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-05_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-05_fix.jpg,"Fix #45: See every printer this PC knows about
@@ -221,6 +247,7 @@ Get-Printer | Select-Object Name, DriverName, PortName
 Heads up: To remove one, use Remove-Printer with the exact name. Check the list first. Why it works: you see the driver and port behind each printer. Ticket closed. (Resolution: printers listed.)
 
 How many printers does your average PC think it has? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Printers #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #45: See every printer this PC knows about
 
@@ -233,15 +260,18 @@ Heads up: To remove one, use Remove-Printer with the exact name. Check the list 
 Save this for the next time you need it.
 
 How many printers does your average PC think it has? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Printers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-05,Tue,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-05_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-05_reel.mp4,"BRENDA vs. DAVID: New phone. Old phone wiped. Guess what was on it. 📱
 
 How many MFA resets for a lost phone have you done this year? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","BRENDA vs. DAVID: New phone. Old phone wiped. Guess what was on it. 📱
 
 How many MFA resets for a lost phone have you done this year? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-05_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-06,Wed,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -250,12 +280,14 @@ The meeting: now in its second hour.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The meeting invite: “Quick 15-minute sync.”
 The meeting: now in its second hour.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-06,Wed,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-06_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-06_fix.jpg,"Fix #46: Check if a download was tampered with
@@ -268,6 +300,7 @@ Get-FileHash .\setup.exe -Algorithm SHA256
 Heads up: setup.exe is an example. Only trust a hash from the publisher's own site. Why it works: any change to the file changes the hash completely. Ticket closed. (Resolution: hash verified.)
 
 What's the worst thing a download turned out to be? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Security #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #46: Check if a download was tampered with
 
@@ -280,15 +313,18 @@ Heads up: setup.exe is an example. Only trust a hash from the publisher's own si
 Save this for the next time you need it.
 
 What's the worst thing a download turned out to be? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Security #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-06,Wed,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-06_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-06_reel.mp4,"TYLER vs. DAVID: ""Can you see my screen?"" Yes. All of it. 👀
 
 What's the most surprising thing you've seen on a shared screen? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife","TYLER vs. DAVID: ""Can you see my screen?"" Yes. All of it. 👀
 
 What's the most surprising thing you've seen on a shared screen? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-06_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-07,Thu,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -297,12 +333,14 @@ The uptime counter: 47 days.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The user: “I rebooted already.”
 The uptime counter: 47 days.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-07,Thu,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-07_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-07_fix.jpg,"Fix #47: One site broken? Check this file.
@@ -315,6 +353,7 @@ Get-Content ""$env:SystemRoot\System32\drivers\etc\hosts""
 Heads up: Lines starting with # are comments. Back up the file before you edit it as admin. Why it works: a hosts entry beats DNS, so one stale line can break one site. Ticket closed. (Resolution: hosts checked.)
 
 What's the weirdest thing you've found in a hosts file? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Networking #DNS #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #47: One site broken? Check this file.
 
@@ -327,15 +366,18 @@ Heads up: Lines starting with # are comments. Back up the file before you edit i
 Save this for the next time you need it.
 
 What's the weirdest thing you've found in a hosts file? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Networking #DNS #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-07,Thu,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-07_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-07_reel.mp4,"GLORIA vs. DAVID: Local, OneDrive, or the other OneDrive? ☁️
 
 How many places did you check before you found it? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife","GLORIA vs. DAVID: Local, OneDrive, or the other OneDrive? ☁️
 
 How many places did you check before you found it? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-07_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-08,Fri,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -344,12 +386,14 @@ Also the Wi-Fi: no internet connection.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The Wi-Fi: five bars, full strength.
 Also the Wi-Fi: no internet connection.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-08,Fri,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-08_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-08_fix.jpg,"Fix #48: The proxy setting that breaks browsing
@@ -365,6 +409,7 @@ Get-ItemProperty ""$p\Internet Settings"" |
 Heads up: ProxyEnable 1 means the user proxy is on. A work PC may need one on purpose. Why it works: WinHTTP and the user settings use different proxy values. Ticket closed. (Resolution: proxy found.)
 
 How long did the last leftover proxy setting take you to find? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Networking #Proxy #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #48: The proxy setting that breaks browsing
 
@@ -380,15 +425,18 @@ Heads up: ProxyEnable 1 means the user proxy is on. A work PC may need one on pu
 Save this for the next time you need it.
 
 How long did the last leftover proxy setting take you to find? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Networking #Proxy #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-08,Fri,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-08_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-08_reel.mp4,"TYLER vs. DAVID: Seven years old. Not slow, just tired. 💻
 
 What's the oldest laptop still in service near you? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk","TYLER vs. DAVID: Seven years old. Not slow, just tired. 💻
 
 What's the oldest laptop still in service near you? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-08_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-09,Sat,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -397,12 +445,14 @@ The user in my doorway: “So… about my low-priority ticket.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The ticket: “Priority: LOW.”
 The user in my doorway: “So… about my low-priority ticket.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-09,Sat,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-09_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-09_fix.jpg,"Fix #49: Meetings off by an hour? Check this.
@@ -416,6 +466,7 @@ Set-TimeZone -Id ""Eastern Standard Time""
 Heads up: Eastern is an example. See every ID with Get-TimeZone -ListAvailable. Why it works: meetings, logs and Kerberos all depend on the right zone. Ticket closed. (Resolution: zone fixed.)
 
 What's the wildest time zone you've found a PC set to? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #TimeSync #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #49: Meetings off by an hour? Check this.
 
@@ -429,15 +480,18 @@ Heads up: Eastern is an example. See every ID with Get-TimeZone -ListAvailable. 
 Save this for the next time you need it.
 
 What's the wildest time zone you've found a PC set to? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #TimeSync #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-09,Sat,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-09_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-09_reel.mp4,"TYLER vs. DAVID: 2:13 AM. Disk at 98%. Guess who's awake. 🚨
 
 What's the strangest alert that ever woke you up? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","TYLER vs. DAVID: 2:13 AM. Disk at 98%. Guess who's awake. 🚨
 
 What's the strangest alert that ever woke you up? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-09_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-10,Sun,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -446,12 +500,14 @@ The whole office: would rather fight over the last pod.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The coffee machine: “DESCALE ME.”
 The whole office: would rather fight over the last pod.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-10,Sun,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-10_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-10_fix.jpg,"Fix #50: Spot invoice.pdf.exe before you click it
@@ -466,6 +522,7 @@ Stop-Process -Name explorer -Force
 Heads up: Explorer restarts and open folder windows close. Save your work first. Why it works: Windows hides known extensions by default, and attackers count on it. Ticket closed. (Resolution: extensions visible.)
 
 What's the sneakiest fake PDF you've caught with file extensions turned on? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Security #Phishing #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #50: Spot invoice.pdf.exe before you click it
 
@@ -480,15 +537,18 @@ Heads up: Explorer restarts and open folder windows close. Save your work first.
 Save this for the next time you need it.
 
 What's the sneakiest fake PDF you've caught with file extensions turned on? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Security #Phishing #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-10,Sun,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-10_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-10_reel.mp4,"TYLER vs. DAVID: The ""screenshot"" was a blurry photo of the monitor. 📸
 
 What's the worst screenshot you've ever received? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","TYLER vs. DAVID: The ""screenshot"" was a blurry photo of the monitor. 📸
 
 What's the worst screenshot you've ever received? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-10_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-11,Mon,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -497,12 +557,14 @@ Also the boss: “Family covers the weekend shift, right?”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The boss: “We’re a family here.”
 Also the boss: “Family covers the weekend shift, right?”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-11,Mon,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-11_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-11_fix.jpg,"Fix #51: Which auto services aren't running?
@@ -517,6 +579,7 @@ Get-Service |
 Heads up: Some automatic services stop on purpose after finishing their job. Why it works: it filters to services that should be running and aren't. Ticket closed. (Resolution: services found.)
 
 Which service gives you the most trouble after a reboot? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Services #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #51: Which auto services aren't running?
 
@@ -531,15 +594,18 @@ Heads up: Some automatic services stop on purpose after finishing their job. Why
 Save this for the next time you need it.
 
 Which service gives you the most trouble after a reboot? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Services #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-11,Mon,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-11_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-11_reel.mp4,"BRENDA vs. DAVID: Five wrong tries in 30 seconds. Very locked. 🔐
 
 How many tries is your lockout set to? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife","BRENDA vs. DAVID: Five wrong tries in 30 seconds. Very locked. 🔐
 
 How many tries is your lockout set to? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-11_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-12,Tue,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -548,12 +614,14 @@ My brain: same base word since 2019.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The password policy: “Change it every 90 days.”
 My brain: same base word since 2019.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-12,Tue,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-12_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-12_fix.jpg,"Fix #52: Patch broke it? Remove just that one.
@@ -566,6 +634,7 @@ wusa /uninstall /kb:1234567 /quiet /norestart
 Heads up: 1234567 is a placeholder. Check the KB number first. Removing a security update leaves the PC exposed. Why it works: wusa removes one installed update by its KB number. Ticket closed. (Resolution: update removed.)
 
 Which Patch Tuesday update did you have to roll back last? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #PatchTuesday #Patching #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #52: Patch broke it? Remove just that one.
 
@@ -578,15 +647,18 @@ Heads up: 1234567 is a placeholder. Check the KB number first. Removing a securi
 Save this for the next time you need it.
 
 Which Patch Tuesday update did you have to roll back last? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #PatchTuesday #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-12,Tue,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-12_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-12_reel.mp4,"CHAD vs. DAVID: ""It's a routine patch."" Famous last words. 🩹
 
 What's the worst Patch Tuesday you've lived through? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #PatchTuesday #SysAdminLife #TechHumor #HelpDesk","CHAD vs. DAVID: ""It's a routine patch."" Famous last words. 🩹
 
 What's the worst Patch Tuesday you've lived through? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #PatchTuesday #SysAdminLife #TechHumor #HelpDesk",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-12_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-13,Wed,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -595,12 +667,14 @@ Also the cable: costs $4 to replace. Nobody replaces it.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The cable: works if you hold it at this exact angle.
 Also the cable: costs $4 to replace. Nobody replaces it.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-13,Wed,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-13_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-13_fix.jpg,"Fix #53: Last hour's errors in 1 command
@@ -615,6 +689,7 @@ Get-WinEvent -FilterHashtable $f -MaxEvents 10
 Heads up: No errors in the window? PowerShell says no events were found. That's good news. Why it works: Level 2 means Error, and the filter keeps only the last hour. Ticket closed. (Resolution: errors found.)
 
 What's the most useful thing Event Viewer has ever told you? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #EventViewer #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #53: Last hour's errors in 1 command
 
@@ -629,15 +704,18 @@ Heads up: No errors in the window? PowerShell says no events were found. That's 
 Save this for the next time you need it.
 
 What's the most useful thing Event Viewer has ever told you? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-13,Wed,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-13_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-13_reel.mp4,"TYLER vs. DAVID: It blue-screened and ""fixed itself."" It'll be back. 💙
 
 What's the most memorable blue screen you've seen? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk","TYLER vs. DAVID: It blue-screened and ""fixed itself."" It'll be back. 💙
 
 What's the most memorable blue screen you've seen? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-13_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-14,Thu,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -646,12 +724,14 @@ The server room door: propped open with a fan since 2023.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The server room: locked, alarmed, badge-only.
 The server room door: propped open with a fan since 2023.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-14,Thu,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-14_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-14_fix.jpg,"Fix #54: Find the oldest drivers on your PC
@@ -666,6 +746,7 @@ Get-CimInstance Win32_PnPSignedDriver |
 Heads up: Old doesn't mean broken. Update from the maker's site, not a driver tool. Why it works: each driver records its version and release date. Ticket closed. (Resolution: drivers listed.)
 
 How old is the oldest driver you've found still running? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Drivers #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #54: Find the oldest drivers on your PC
 
@@ -680,15 +761,18 @@ Heads up: Old doesn't mean broken. Update from the maker's site, not a driver to
 Save this for the next time you need it.
 
 How old is the oldest driver you've found still running? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Drivers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-14,Thu,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-14_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-14_reel.mp4,"TYLER vs. DAVID: Free tool. Sketchy website. You know how this ends. 🛑
 
 What's the worst ""free tool"" request you've received? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","TYLER vs. DAVID: Free tool. Sketchy website. You know how this ends. 🛑
 
 What's the worst ""free tool"" request you've received? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-14_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-15,Fri,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -697,12 +781,14 @@ The temporary fix: now load-bearing.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The temporary fix: deployed in 2021.
 The temporary fix: now load-bearing.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-15,Fri,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-15_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-15_fix.jpg,"Fix #55: Fix a stuck Microsoft Store in 1 command
@@ -715,6 +801,7 @@ wsreset.exe
 Heads up: A blank window opens for a moment, then the Store relaunches. Give it a minute. Why it works: a corrupt Store cache causes most update and download failures. Ticket closed. (Resolution: store reset.)
 
 What finally got the Microsoft Store to open the last time it wouldn't? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Windows11 #Store #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #55: Fix a stuck Microsoft Store in 1 command
 
@@ -727,15 +814,18 @@ Heads up: A blank window opens for a moment, then the Store relaunches. Give it 
 Save this for the next time you need it.
 
 What finally got the Microsoft Store to open the last time it wouldn't? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Windows11 #Store #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-15,Fri,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-15_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-15_reel.mp4,"SAM vs. DAVID: Two dead monitors. One guilty cable. 🔌
 
 How often is the dock the culprit? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","SAM vs. DAVID: Two dead monitors. One guilty cable. 🔌
 
 How often is the dock the culprit? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-15_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-16,Sat,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -744,12 +834,14 @@ The change log: 14 updates installed overnight.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The user: “Nothing changed, it just broke.”
 The change log: 14 updates installed overnight.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-16,Sat,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-16_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-16_fix.jpg,"Fix #56: Access denied? Check your groups.
@@ -762,6 +854,7 @@ whoami /groups
 Heads up: New group memberships only show after you sign out and back in. Why it works: access is decided by the groups in your sign-in token. Ticket closed. (Resolution: groups checked.)
 
 How many ""access denied"" tickets turned out to be a missing group? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Access #ActiveDirectory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #56: Access denied? Check your groups.
 
@@ -774,15 +867,18 @@ Heads up: New group memberships only show after you sign out and back in. Why it
 Save this for the next time you need it.
 
 How many ""access denied"" tickets turned out to be a missing group? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Access #ActiveDirectory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-16,Sat,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-16_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-16_reel.mp4,"BRENDA vs. DAVID: Password stopped working? Check one key first. ⌨️
 
 How often does Caps Lock win? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife","BRENDA vs. DAVID: Password stopped working? Check one key first. ⌨️
 
 How often does Caps Lock win? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-16_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-17,Sun,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -791,12 +887,14 @@ The restore test: scheduled for never.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The backup: runs every night at 2 AM.
 The restore test: scheduled for never.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-17,Sun,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-17_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-17_fix.jpg,"Fix #57: Undo a hard-coded DNS setting in 1 line
@@ -809,6 +907,7 @@ Set-DnsClientServerAddress -InterfaceAlias ""Wi-Fi"" -ResetServerAddresses
 Heads up: Don't use this on a PC that needs static DNS. Check the adapter name first. Why it works: it clears the manual servers so DHCP supplies them again. Ticket closed. (Resolution: DNS reset.)
 
 What's the oldest dead DNS server you've found a PC still pointing at? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #DNS #Networking #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #57: Undo a hard-coded DNS setting in 1 line
 
@@ -821,15 +920,18 @@ Heads up: Don't use this on a PC that needs static DNS. Check the adapter name f
 Save this for the next time you need it.
 
 What's the oldest dead DNS server you've found a PC still pointing at? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #DNS #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-17,Sun,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-17_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-17_reel.mp4,"TYLER vs. DAVID: ""Is my screen broken?"" It's set to 1%. 🔆
 
 What's the dimmest screen a user has called in as broken? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife","TYLER vs. DAVID: ""Is my screen broken?"" It's set to 1%. 🔆
 
 What's the dimmest screen a user has called in as broken? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-17_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-18,Mon,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -838,12 +940,14 @@ The servers: “Monday sounds like a great day to crash.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The office: closed Monday for the holiday.
 The servers: “Monday sounds like a great day to crash.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-18,Mon,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-18_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-18_fix.jpg,"Fix #58: Empty the Recycle Bin in 1 command
@@ -856,6 +960,7 @@ Clear-RecycleBin -Force
 Heads up: This is permanent and covers every drive. Check what's in it first. Why it works: deleted files still use space until the bin is emptied. Ticket closed. (Resolution: bin emptied.)
 
 What's the biggest Recycle Bin you've ever emptied? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #DiskSpace #Cleanup #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #58: Empty the Recycle Bin in 1 command
 
@@ -868,15 +973,18 @@ Heads up: This is permanent and covers every drive. Check what's in it first. Wh
 Save this for the next time you need it.
 
 What's the biggest Recycle Bin you've ever emptied? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #DiskSpace #Cleanup #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-18,Mon,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-18_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-18_reel.mp4,"TYLER vs. DAVID: The link works fine. The meeting was last Tuesday. 📆
 
 How many old meeting links have you reused by accident? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk","TYLER vs. DAVID: The link works fine. The meeting was last Tuesday. 📆
 
 How many old meeting links have you reused by accident? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-18_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-19,Tue,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -885,12 +993,14 @@ The ticket queue: it has been 3 business days.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The ticket queue: “Your estimated wait is 5 minutes.”
 The ticket queue: it has been 3 business days.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-19,Tue,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-19_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-19_fix.jpg,"Fix #59: When did that remote PC last reboot?
@@ -904,6 +1014,7 @@ Open PowerShell as Administrator and run:
 Heads up: PC01 is an example. Needs remote management access and a free firewall path. Why it works: the OS records its last boot time, and CIM can read it remotely. Ticket closed. (Resolution: uptime known.)
 
 What's the longest uptime you've found on a remote PC? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #RemoteSupport #CIM #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #59: When did that remote PC last reboot?
 
@@ -917,15 +1028,18 @@ Heads up: PC01 is an example. Needs remote management access and a free firewall
 Save this for the next time you need it.
 
 What's the longest uptime you've found on a remote PC? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #RemoteSupport #CIM #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-19,Tue,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-19_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-19_reel.mp4,"GLORIA vs. DAVID: Nine copies of one 4 GB video. In three folders. 🎞️
 
 What's taking up the most space on your PC? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","GLORIA vs. DAVID: Nine copies of one 4 GB video. In three folders. 🎞️
 
 What's taking up the most space on your PC? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-19_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-20,Wed,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -934,12 +1048,14 @@ The new hire’s desktop: 400 icons, zero folders.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The new hire: “I learn fast.”
 The new hire’s desktop: 400 icons, zero folders.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-20,Wed,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-20_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-20_fix.jpg,"Fix #60: Bluetooth gone? Try this first.
@@ -953,6 +1069,7 @@ Get-Service -Name bthserv
 Heads up: Connected devices may drop for a few seconds while it restarts. Why it works: the service can stall after sleep or a driver change. Ticket closed. (Resolution: Bluetooth restarted.)
 
 How many times did you toggle Bluetooth before it paired last time? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Bluetooth #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #60: Bluetooth gone? Try this first.
 
@@ -966,15 +1083,18 @@ Heads up: Connected devices may drop for a few seconds while it restarts. Why it
 Save this for the next time you need it.
 
 How many times did you toggle Bluetooth before it paired last time? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Bluetooth #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-20,Wed,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-20_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-20_reel.mp4,"SAM vs. DAVID: The headphones are connected. To a phone in the parking lot. 🎧
 
 Where did your headphones last connect by mistake? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","SAM vs. DAVID: The headphones are connected. To a phone in the parking lot. 🎧
 
 Where did your headphones last connect by mistake? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-20_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-21,Thu,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -983,12 +1103,14 @@ Also the VPN: disconnects if you breathe near the laptop.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The VPN: “Connected securely.”
 Also the VPN: disconnects if you breathe near the laptop.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-21,Thu,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-21_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-21_fix.jpg,"Fix #61: Ready for Windows 11? Check 2 things.
@@ -1002,6 +1124,7 @@ Get-Tpm
 Heads up: Confirm-SecureBootUEFI errors on older BIOS-mode PCs. That result is useful too. Why it works: Windows 11 needs both Secure Boot capability and a TPM. Ticket closed. (Resolution: Windows 11 ready.)
 
 What's blocking your last few PCs from Windows 11? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Windows11 #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #61: Ready for Windows 11? Check 2 things.
 
@@ -1015,15 +1138,18 @@ Heads up: Confirm-SecureBootUEFI errors on older BIOS-mode PCs. That result is u
 Save this for the next time you need it.
 
 What's blocking your last few PCs from Windows 11? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Windows11 #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-21,Thu,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-21_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-21_reel.mp4,"TYLER vs. DAVID: 41 days of clicking ""later."" 🔁
 
 What's the longest uptime you've seen on a user PC? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife","TYLER vs. DAVID: 41 days of clicking ""later."" 🔁
 
 What's the longest uptime you've seen on a user PC? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-21_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-22,Fri,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -1032,12 +1158,14 @@ The translation: “I have told you this twice.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The email: “Per my last email…”
 The translation: “I have told you this twice.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-22,Fri,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-22_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-22_fix.jpg,"Fix #62: Update your apps with 1 command
@@ -1052,6 +1180,7 @@ winget upgrade --all
 Heads up: Review the list first. Some apps close or restart during updates. Why it works: winget checks each installed app against its source. Ticket closed. (Resolution: apps updated.)
 
 How many apps did your last winget upgrade --all update? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Winget #Patching #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #62: Update your apps with 1 command
 
@@ -1066,15 +1195,18 @@ Heads up: Review the list first. Some apps close or restart during updates. Why 
 Save this for the next time you need it.
 
 How many apps did your last winget upgrade --all update? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Winget #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-22,Fri,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-22_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-22_reel.mp4,"TYLER vs. DAVID: ""The laptop on the left."" There are 40 on the left. 🏷️
 
 How long did it take to find the last missing laptop? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife","TYLER vs. DAVID: ""The laptop on the left."" There are 40 on the left. 🏷️
 
 How long did it take to find the last missing laptop? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-22_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-23,Sat,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -1083,12 +1215,14 @@ The cable: plugged into the PC retired in June.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The monitor: “No signal detected.”
 The cable: plugged into the PC retired in June.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-23,Sat,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-23_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-23_fix.jpg,"Fix #63: Is your drive dying? Ask Windows.
@@ -1102,6 +1236,7 @@ Get-PhysicalDisk |
 Heads up: Healthy here doesn't promise the drive is fine. Keep backups. Why it works: Windows tracks drive health through the storage stack. Ticket closed. (Resolution: disk healthy.)
 
 What was the first sign the last time a drive was dying? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Storage #Hardware #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #63: Is your drive dying? Ask Windows.
 
@@ -1115,15 +1250,18 @@ Heads up: Healthy here doesn't promise the drive is fine. Keep backups. Why it w
 Save this for the next time you need it.
 
 What was the first sign the last time a drive was dying? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Storage #Hardware #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-23,Sat,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-23_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-23_reel.mp4,"TYLER vs. DAVID: A 2-minute task. A 6-hour script. Worth it. ⚙️
 
 What's the longest you've spent automating a 2-minute task? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #PowerShell #SysAdminLife #TechHumor #ITLife","TYLER vs. DAVID: A 2-minute task. A 6-hour script. Worth it. ⚙️
 
 What's the longest you've spent automating a 2-minute task? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #PowerShell #SysAdminLife #TechHumor #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-23_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-24,Sun,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -1132,12 +1270,14 @@ The power light: has been off the entire time.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The user: “I already restarted it.”
 The power light: has been off the entire time.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-24,Sun,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-24_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-24_fix.jpg,"Fix #64: Is Power Saver slowing your laptop?
@@ -1151,6 +1291,7 @@ powercfg /setactive SCHEME_BALANCED
 Heads up: SCHEME_BALANCED is the built-in Balanced plan. Check the list first. Why it works: the power plan caps how hard the CPU is allowed to work. Ticket closed. (Resolution: plan set.)
 
 How many slow laptops turned out to be on Power saver? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Power #Performance #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #64: Is Power Saver slowing your laptop?
 
@@ -1164,15 +1305,18 @@ Heads up: SCHEME_BALANCED is the built-in Balanced plan. Check the list first. W
 Save this for the next time you need it.
 
 How many slow laptops turned out to be on Power saver? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Power #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-24,Sun,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-24_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-24_reel.mp4,"TYLER vs. DAVID: A power strip in a power strip in a power strip. ⚡
 
 What's the most chained power setup you've seen? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","TYLER vs. DAVID: A power strip in a power strip in a power strip. ⚡
 
 What's the most chained power setup you've seen? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-24_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-25,Mon,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -1181,12 +1325,14 @@ The software, day 15: “Enter payment details to continue.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The software: “Free trial — no card required.”
 The software, day 15: “Enter payment details to continue.”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-25,Mon,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-25_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-25_fix.jpg,"Fix #65: Turn 50 attachments into 1 zip file
@@ -1200,6 +1346,7 @@ Compress-Archive -Path ""$env:USERPROFILE\Documents\Project"" `
 Heads up: Example paths. Compress-Archive can fail on files over 2 GB in Windows PowerShell 5.1. Why it works: it packs the whole folder into one compressed file. Ticket closed. (Resolution: zipped.)
 
 What's the biggest folder someone has tried to email you? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Productivity #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #65: Turn 50 attachments into 1 zip file
 
@@ -1213,15 +1360,18 @@ Heads up: Example paths. Compress-Archive can fail on files over 2 GB in Windows
 Save this for the next time you need it.
 
 What's the biggest folder someone has tried to email you? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-25,Mon,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-25_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-25_reel.mp4,"GLORIA vs. DAVID: ""Everything is gone!"" The sync icon is still spinning. 🔄
 
 What's the saddest ""it didn't sync"" story you know? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","GLORIA vs. DAVID: ""Everything is gone!"" The sync icon is still spinning. 🔄
 
 What's the saddest ""it didn't sync"" story you know? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-25_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-26,Tue,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -1230,12 +1380,14 @@ The problem: still here, now with a brand-new ticket number.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The system: “Ticket closed due to inactivity.”
 The problem: still here, now with a brand-new ticket number.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-26,Tue,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-26_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-26_fix.jpg,"Fix #66: Find exactly where your connection dies
@@ -1248,6 +1400,7 @@ Test-NetConnection 8.8.8.8 -TraceRoute
 Heads up: A timeout partway doesn't always mean a problem. Look at where it truly ends. Why it works: it lists each hop between your PC and the target. Ticket closed. (Resolution: path traced.)
 
 What's the most hops you've counted on a tracert? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Networking #Troubleshooting #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #66: Find exactly where your connection dies
 
@@ -1260,15 +1413,18 @@ Heads up: A timeout partway doesn't always mean a problem. Look at where it trul
 Save this for the next time you need it.
 
 What's the most hops you've counted on a tracert? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Networking #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-26,Tue,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-26_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-26_reel.mp4,"GLORIA vs. DAVID: That meeting could've been an email. That email could've been a ticket. 📧
 
 What's the last meeting that should have been an email? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife","GLORIA vs. DAVID: That meeting could've been an email. That email could've been a ticket. 📧
 
 What's the last meeting that should have been an email? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-26_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-27,Wed,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -1277,12 +1433,14 @@ Everyone: still sending it print jobs.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The printer on floor 3: out of order since Tuesday.
 Everyone: still sending it print jobs.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-27,Wed,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-27_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-27_fix.jpg,"Fix #67: Your IP, gateway and DNS in 1 view
@@ -1295,6 +1453,7 @@ Get-NetIPConfiguration
 Heads up: An address starting 169.254 means DHCP failed. Check the cable, Wi-Fi or DHCP server. Why it works: it shows the IP, gateway and DNS for every active adapter. Ticket closed. (Resolution: IP found.)
 
 How do your users describe ""what's your IP address"" back to you? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Networking #DHCP #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #67: Your IP, gateway and DNS in 1 view
 
@@ -1307,15 +1466,18 @@ Heads up: An address starting 169.254 means DHCP failed. Check the cable, Wi-Fi 
 Save this for the next time you need it.
 
 How do your users describe ""what's your IP address"" back to you? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Networking #DHCP #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-27,Wed,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-27_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-27_reel.mp4,"BRENDA vs. DAVID: ""letmein1"" lasted four minutes. 🔑
 
 What's the worst password you've seen written on a sticky note? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife","BRENDA vs. DAVID: ""letmein1"" lasted four minutes. 🔑
 
 What's the worst password you've seen written on a sticky note? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-27_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-28,Thu,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -1324,12 +1486,14 @@ The email summary of the meeting: 6 pages.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The meeting: could have been an email.
 The email summary of the meeting: 6 pages.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-28,Thu,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-28_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-28_fix.jpg,"Fix #68: Lock your PC in 1 second
@@ -1343,6 +1507,7 @@ rundll32.exe user32.dll,LockWorkStation
 Heads up: Win + L is faster. Use the command in a script or shortcut. Why it works: an unlocked PC is open to anyone who walks past. Ticket closed. (Resolution: PC locked.)
 
 How many unlocked PCs did you walk past today? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #DataPrivacyDay #Security #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #68: Lock your PC in 1 second
 
@@ -1356,15 +1521,18 @@ Heads up: Win + L is faster. Use the command in a script or shortcut. Why it wor
 Save this for the next time you need it.
 
 How many unlocked PCs did you walk past today? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #DataPrivacyDay #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-28,Thu,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-28_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-28_reel.mp4,"GLORIA vs. DAVID: Data Privacy Day tip: close the salary sheet before you share. 🔒
 
 What's on your screen you'd rather not share? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #DataPrivacyDay #SysAdminLife #TechHumor #HelpDesk","GLORIA vs. DAVID: Data Privacy Day tip: close the salary sheet before you share. 🔒
 
 What's on your screen you'd rather not share? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #DataPrivacyDay #SysAdminLife #TechHumor #HelpDesk",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-28_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-29,Fri,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -1373,12 +1541,14 @@ The internet connection: “About that…”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The cloud: “Your files are safe with us.”
 The internet connection: “About that…”
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-29,Fri,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-29_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-29_fix.jpg,"Fix #69: Your PC's specs in 1 command
@@ -1392,6 +1562,7 @@ systeminfo | findstr /B /C:""OS Name"" /C:""OS Version""
 Heads up: systeminfo takes a few seconds to run. Output follows your system language. Why it works: findstr keeps just the lines you asked for. Ticket closed. (Resolution: specs listed.)
 
 What's the least RAM you've found in a PC someone called slow? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Inventory #Windows11 #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #69: Your PC's specs in 1 command
 
@@ -1405,15 +1576,18 @@ Heads up: systeminfo takes a few seconds to run. Output follows your system lang
 Save this for the next time you need it.
 
 What's the least RAM you've found in a PC someone called slow? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Inventory #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-29,Fri,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-29_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-29_reel.mp4,"GLORIA vs. DAVID: Holding the power button worked. The unsaved doc didn't make it. 🔘
 
 What did you lose to a forced shutdown? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife","GLORIA vs. DAVID: Holding the power button worked. The unsaved doc didn't make it. 🔘
 
 What did you lose to a forced shutdown? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-29_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-30,Sat,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -1422,12 +1596,14 @@ The internet: fine. Their router is unplugged.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","The user: “The internet is down.”
 The internet: fine. Their router is unplugged.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-30,Sat,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-30_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-30_fix.jpg,"Fix #70: Find the MAC address in 5 seconds
@@ -1440,6 +1616,7 @@ Get-NetAdapter | Select-Object Name, Status, MacAddress, LinkSpeed
 Heads up: Wi-Fi may use a random address per network. That's a privacy feature. Why it works: each adapter reports its physical address and link speed. Ticket closed. (Resolution: MAC found.)
 
 How often do you need a MAC address on the job? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Networking #Inventory #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #70: Find the MAC address in 5 seconds
 
@@ -1452,15 +1629,18 @@ Heads up: Wi-Fi may use a random address per network. That's a privacy feature. 
 Save this for the next time you need it.
 
 How often do you need a MAC address on the job? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Networking #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-30,Sat,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-30_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-30_reel.mp4,"TYLER vs. DAVID: Same ticket, sent five times. Here's what happens. 🎫
 
 What's your record for duplicate tickets on one issue? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife","TYLER vs. DAVID: Same ticket, sent five times. Here's what happens. 🎫
 
 What's your record for duplicate tickets on one issue? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-30_reel_cover.jpg (IG cover_url, FB thumbnail)"
 2027-01-31,Sun,6:00 AM,Daily News,(made that morning),,,,To make and post that morning,To make and post that morning,Built from the day's real IT news
@@ -1469,12 +1649,14 @@ January me, on the 31st: same sticky notes, same password.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife","January me: “New year, new processes!”
 January me, on the 31st: same sticky notes, same password.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
 Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
+More at ticketcloseditmemes.com
 
 #ITHumor #HelpDesk #TechSupport #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Noon meme, new format (tools/noon_factory.py + noon_data.py), built 2026-12-19; replaces the old meme, 8 PM Reel unchanged | Dec 28: swapped to contradiction-pair card (owner decision)"
 2027-01-31,Sun,2:00 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-31_fix.jpg,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-fix/2027-01-31_fix.jpg,"Fix #71: Lost a spreadsheet? Find it fast.
@@ -1489,6 +1671,7 @@ Get-ChildItem C:\Users -Recurse -Filter ""*.xlsx"" `
 Heads up: Slow on big drives. Change *.xlsx to the type you need. Why it works: the filter matches the extension while it walks the folders. Ticket closed. (Resolution: file found.)
 
 What's the most lost file a user swore was ""just there yesterday""? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Productivity #PowerShell #ITHumor #HelpDesk #FixOfTheDay #TicketClosed","Fix #71: Lost a spreadsheet? Find it fast.
 
@@ -1503,14 +1686,17 @@ Heads up: Slow on big drives. Change *.xlsx to the type you need. Why it works: 
 Save this for the next time you need it.
 
 What's the most lost file a user swore was ""just there yesterday""? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),Meta scheduler retired 2026-12-04
 2027-01-31,Sun,8:00 PM,Reel,2027/01-January/daily-reel/2027-01-31_reel.mp4,https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-reel/2027-01-31_reel.mp4,"TYLER vs. DAVID: Was January quiet? Don't open the dashboard. 📊
 
 How many tickets did you close in January? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife","TYLER vs. DAVID: Was January quiet? Don't open the dashboard. 📊
 
 How many tickets did you close in January? 👇 Follow for daily IT memes!
+More at ticketcloseditmemes.com
 
 #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Auto-post via Windsor (Claude scheduled job),Auto-post via Windsor (Claude scheduled job),"Manga USER vs. IT, rebuilt 2026-12-04 | Cover: daily-reel/2027-01-31_reel_cover.jpg (IG cover_url, FB thumbnail)"

@@ -34,6 +34,9 @@ from string import Template
 
 from PIL import Image, ImageDraw
 
+# Social captions end by naming this website (tools/site_line.py); the website itself leaves that line out.
+SITE_LINE = re.compile(r"\n*^More at ticketcloseditmemes\.com(?![/\w])[^\n]*", re.M)
+
 SITE = Path(__file__).resolve().parent
 INFO_PAGES = (
     ("submit/", "submit.html", "Submit Your Worst IT Ticket",
@@ -162,7 +165,7 @@ def recaps(repo, months):
         fields = (full_scan_fields if kind == "full" else quick_scan_fields)(row, date.fromisoformat(day))
         item = {"kind": kind, "date": day, "youtube": video_id, **fields,
                 "time": (row.get("Time (ET)") or "").strip() or "6:00 PM",
-                "description": row.get("YouTube description") or ""}
+                "description": SITE_LINE.sub("", row.get("YouTube description") or "")}
         if path_of(item) in used:  # a page address is never reused
             continue
         used.add(path_of(item))
