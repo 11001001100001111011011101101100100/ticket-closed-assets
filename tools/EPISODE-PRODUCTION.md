@@ -33,7 +33,7 @@ See `characters/README.md`. Reference sheets live in `characters/`:
 
 ## Schedule & posting
 - Daily episodes post ~9:58 AM ET as EXTRAS. They never touch the 4 main slots (6 AM Daily News, 12 PM meme, 2 PM Fix, 8 PM Reel).
-- Weekly recap Sundays ~6 PM ET: a single newly generated 60–90s complete story with one arc (NOT stitched clips); the week's punchlines re-rendered as story beats, David narrates, one new ending payoff.
+- Weekly recap Sundays ~6 PM ET: a single newly generated exactly-90-second complete story with one arc (NOT stitched clips); the week's punchlines re-rendered as story beats, David narrates, one new ending payoff.
 - Posting routes, live-test exceptions, and the repo-driven cutover (tc-gvm posts all platforms once verified) are tracked in the ops repo — check there before changing any route.
 
 ## MP4 delivery to this repo
