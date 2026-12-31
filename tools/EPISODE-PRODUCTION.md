@@ -11,6 +11,13 @@ Single source of truth for how episodes are made. Update this file whenever the 
 - End card, exact text: `TICKET CLOSED` / `New episode daily — follow for Episode N+1` / `Also on TikTok + Instagram + YouTube @ticketclosed_itmemes`.
 - David's line is scripted verbatim in the generation brief; verify audio presence and mouth movement on the take (no local speech-to-text, so flag that the check is level/movement, not a transcript).
 
+## Voices (owner, Dec 31, 2026 — REQUIRED)
+- From Episode 7 on (and for all weekly recaps), episodes are built WITH spoken dialogue — never text-only over a music bed. Episode 6 was rebuilt voiced on Dec 31, 2026 to set this standard.
+- Every on-screen dialogue line must also be spoken via TTS (TTS CLI: `/opt/hatch/bin/tts`).
+- Casting: Chad = `avocado_v2:casper`, speed ~106 (bright/animated). David = `avocado_v2:vdc_31875`, speed ~94 (flat/low). Any other character who speaks uses a fitting distinct TTS voice.
+- Mix: voices over the music bed, bed ducked to ~0.5 volume under dialogue, voices boosted, loudnorm to about -15 LUFS. Time each spoken line to its panel/segment so the voice lands while that line is on screen.
+- Before delivery, verify the final MP4 actually contains spoken dialogue (voice present in the audio, not just music). Do not deliver a silent episode or recap.
+
 ## Characters
 See `characters/README.md`. Reference sheets live in `characters/`:
 - `david-dimensional-sheet-v2.webp` — David's standard look from Episode 5 on (v2 sheet approved by owner Dec 30, 2026; richer dimensional manga shading).
