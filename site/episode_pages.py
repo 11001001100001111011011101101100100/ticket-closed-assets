@@ -1,6 +1,6 @@
 """
-ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.0
-Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/) and Sunday recap (/recap/DATE/),
+ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.1
+Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/) and weekly recap (/recap/DATE/),
              each with its own share tags in the served HTML, a 1200x630 share image, and the sitemap.
              Called by build_site.py --live. Style and footer come from index.html. Writes only inside --out.
 Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
@@ -56,15 +56,31 @@ def all_links(repo, months, sources, pattern, slot_kinds):
                             continue
                         url = match.group(0).rstrip(".")
                         host = url.split("/")[2].removeprefix("www.")
+                        kind = "recap" if "recap" in (row.get("Slot") or "").lower() else slot_kinds.get(row["Slot"])
                         for platform, hosts, _ in PLATFORMS:
                             if host in hosts:
-                                found.setdefault((row["Date"], slot_kinds.get(row["Slot"])), {}).setdefault(platform, url)
+                                found.setdefault((row["Date"], kind), {}).setdefault(platform, url)
     return found
 
 
-def recaps(repo, months):
-    """Posted Sunday recaps that youtube.csv records with a video ID."""
-    items = []
+def recap_title(row, day, episodes, previous):
+    """'Weekly Recap — Episodes 1–8': the range the row names, else the episodes since the previous recap."""
+    said = re.search(r"Episodes?\s*(\d+)\s*(?:-|\u2013|\u2014|to|through)\s*(\d+)",
+                     f"{row.get('YouTube title') or ''} {row.get('YouTube description') or ''}", re.I)
+    if said:
+        first, last = int(said.group(1)), int(said.group(2))
+    else:  # the recap day's own morning episode belongs to the next week
+        numbers = [e["num"] for e in episodes if previous <= e["date"] < day]
+        if not numbers:
+            return "Weekly Recap"
+        first, last = min(numbers), max(numbers)
+    span = f"Episode {first}" if first == last else f"Episodes {first}\u2013{last}"
+    return f"Weekly Recap \u2014 {span}"
+
+
+def recaps(repo, months, episodes):
+    """Posted weekly recaps that youtube.csv records with a video ID. Never numbered or counted as episodes."""
+    rows = []
     for month in months:
         listing = repo / month / "youtube.csv"
         if not listing.exists():
@@ -72,12 +88,21 @@ def recaps(repo, months):
         with listing.open(encoding="utf-8-sig", newline="") as handle:
             for row in csv.DictReader(handle):
                 video_id = (row.get("Video ID") or "").strip()
-                if (row.get("Slot") != "Recap" or not (row.get("YouTube status") or "").upper().startswith("POSTED")
-                        or not re.fullmatch(r"[\w-]{11}", video_id)):
-                    continue
-                items.append({"kind": "recap", "date": row["Date"], "youtube": video_id,
-                              "title": re.sub(r"\s*#Shorts\s*$", "", row["YouTube title"]).strip(),
-                              "description": row["YouTube description"], "source": repo / row["File"]})
+                if not video_id:
+                    found = re.search(r"(?:youtu\.be/|shorts/|watch\?v=)([\w-]{11})", row.get("URL") or "")
+                    video_id = found.group(1) if found else ""
+                if ("recap" in (row.get("Slot") or "").lower() and re.fullmatch(r"[\w-]{11}", video_id)
+                        and (row.get("YouTube status") or "").upper().startswith("POSTED")
+                        and re.fullmatch(r"\d{4}-\d{2}-\d{2}", row.get("Date") or "")):
+                    rows.append((row["Date"], video_id, row))
+    items, previous = [], ""
+    for day, video_id, row in sorted(rows, key=lambda r: r[0]):
+        if items and items[-1]["date"] == day:  # a page address is never reused
+            continue
+        items.append({"kind": "recap", "date": day, "youtube": video_id,
+                      "title": recap_title(row, day, episodes, previous),
+                      "description": row.get("YouTube description") or "", "source": repo / (row.get("File") or "missing")})
+        previous = day
     return items
 
 
@@ -86,7 +111,14 @@ def path_of(item):
 
 
 def heading(item):
-    return f"CHAD vs. DAVID Episode {item['num']}: {item['title']}" if item["kind"] == "chad" else item["title"]
+    if item["kind"] == "chad":
+        return f"CHAD vs. DAVID Episode {item['num']}: {item['title']}"
+    return f"CHAD vs. DAVID {item['title']}"
+
+
+def watch_url(item):
+    return (f"https://www.youtube.com/shorts/{item['youtube']}" if item["kind"] == "chad"
+            else f"https://youtu.be/{item['youtube']}")
 
 
 def clean_caption(description):
@@ -101,14 +133,18 @@ def summary(item):
 
 
 def key_frame(video):
-    """One frame from the episode's own video, or None when the video is not in the repo."""
-    if not video.exists():
+    """One frame from the episode's own video, or None when the video is not in the repo or will not read."""
+    if not video.is_file():
         return None
     with tempfile.TemporaryDirectory() as folder:
         shot = Path(folder) / "frame.png"
         for seconds in ("8", "1"):  # 8s is past the title overlay; 1s covers a very short clip
-            subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", seconds, "-i", str(video),
-                            "-frames:v", "1", str(shot)], check=True, timeout=120)
+            try:  # one unreadable video must not stop the whole site from rebuilding
+                subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", seconds, "-i", str(video),
+                                "-frames:v", "1", str(shot)], check=True, timeout=120)
+            except subprocess.SubprocessError as error:
+                log.warning("no frame from %s: %s", video.name, error)
+                return None
             if shot.exists():
                 with Image.open(shot) as image:
                     return image.convert("RGB")
@@ -151,11 +187,14 @@ def share_image(repo, item, dest):
     x, room = width + 44, 1200 - width - 80
     look.text(img, x, 46, "TICKET CLOSED:", 56, look.WHITE, stroke=2, shadow=5)
     look.text(img, x, 108, "CHAD VS. DAVID", 92, look.GREEN, stroke=3, shadow=6)
-    badge = f"EPISODE {item['num']}" if item["kind"] == "chad" else "SUNDAY RECAP"
+    badge = f"EPISODE {item['num']}" if item["kind"] == "chad" else "WEEKLY RECAP"
     badge_width = look.width(badge, 46) + 40
     ImageDraw.Draw(img).rectangle((x, 232, x + badge_width, 298), fill=look.RED)
     look.text(img, x + 20, 236, badge, 46, look.WHITE)
-    title = item["title"] if item["kind"] == "chad" else date.fromisoformat(item["date"]).strftime("%B %d, %Y")
+    title = item["title"]
+    if item["kind"] == "recap":  # "Episodes 1-8", or the date when no range is known
+        title = (title.partition("\u2014 ")[2].replace("\u2013", "-")
+                 or date.fromisoformat(item["date"]).strftime("%B %d, %Y"))
     size, lines = look.fit(title.upper(), room, 180, 100, 44, max_lines=3, gap=1.08)
     for index, line in enumerate(lines):
         look.text(img, x, 330 + index * int(size * 1.08), line, size, look.WHITE, stroke=3, shadow=5)
@@ -179,20 +218,23 @@ def write_pages(repo, out, items, links, umami_tag):
     """Write every episode and recap page plus sitemap.xml. Returns the page addresses."""
     template = Template((SITE / "episode.html").read_text(encoding="utf-8"))
     style, footer, social = page_parts((SITE / "index.html").read_text(encoding="utf-8"))
-    ordered = sorted(items, key=lambda i: (i["date"], i["kind"]))
+    ordered = sorted(items, key=lambda i: (i["kind"] != "chad", i["date"]))
     urls = []
-    for at, item in enumerate(ordered):
+    for item in ordered:
+        series = [i for i in ordered if i["kind"] == item["kind"]]  # episodes and recaps page separately
+        at = series.index(item)
         folder = path_of(item)
         slug = folder.strip("/").replace("/", "-")
         share_image(repo, item, out / "img" / "share" / f"{slug}.jpg")
         recorded = dict(links.get((item["date"], item["kind"]), {}))
-        recorded.setdefault("YouTube", f"https://www.youtube.com/shorts/{item['youtube']}")
+        recorded.setdefault("YouTube", watch_url(item))
         buttons = "".join(f'<a class="btn" href="{escape(recorded[name])}" target="_blank" rel="noopener">{text} \u2197</a>'
                           for name, _, text in PLATFORMS if name in recorded)
         pager = []
         for step, label in ((-1, "\u2190 {}"), (1, "{} \u2192")):
-            other = ordered[at + step] if 0 <= at + step < len(ordered) else None
-            short = other and (f"Episode {other['num']}" if other["kind"] == "chad" else "Sunday recap")
+            other = series[at + step] if 0 <= at + step < len(series) else None
+            short = other and (f"Episode {other['num']}" if other["kind"] == "chad"
+                               else other["title"].replace("Weekly Recap \u2014 ", "Recap: "))
             pager.append(f'<span><a class="btn" href="/{path_of(other)}">{label.format(short)}</a></span>' if other
                          else "<span></span>")
         url = f"{ORIGIN}/{folder}"

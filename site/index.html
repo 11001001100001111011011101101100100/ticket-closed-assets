@@ -186,6 +186,7 @@ video.art{height:auto;background:#000}
   };
   var ORDER = ["news", "noon", "fix", "reel", "chad"];
   var posts = window.TC_POSTS || [];
+  var recaps = window.TC_RECAPS || [];
   var live = window.TC_LIVE === true;
   if (live) SERIES.chad.about = "Animated episodes.";
   // Name the coworkers who really appear in the posted Reels.
@@ -235,10 +236,10 @@ video.art{height:auto;background:#000}
 
   // Archive cards for episodes and Reels open the live post when we have its real address.
   function card(p, stub, archive) {
-    var away = archive && p.url && (p.kind === "chad" || p.kind === "reel");
+    var away = archive && p.url && (p.kind === "chad" || p.kind === "reel" || p.kind === "recap");
     var site = away ? (/youtu/.test(p.url) ? "YouTube" : /facebook/.test(p.url) ? "Facebook" : /instagram/.test(p.url) ? "Instagram" : "TikTok") : "";
     var open = away && !p.page ? esc(p.url) + '" target="_blank" rel="noopener' : link(p);
-    var ratio = p.kind === "noon" ? "1/1" : (p.kind === "reel" || p.kind === "chad") ? "9/16" : "4/5";
+    var ratio = p.kind === "noon" ? "1/1" : (p.kind === "reel" || p.kind === "chad" || p.kind === "recap") ? "9/16" : "4/5";
     var fit = p.youtube ? "object-fit:cover;" : "";
     var head = '<span class="stub">' + (stub || "<span>" + day(p.date) + "</span><b>" + SERIES[p.kind].time + "</b>") + "</span>";
     var art = '<img class="art" style="' + fit + "aspect-ratio:" + ratio + '" loading="lazy" src="' + p.images[0] + '" alt="' + esc(label(p)) + '">';
@@ -258,7 +259,7 @@ video.art{height:auto;background:#000}
         '" data-title="' + esc(label(p)) + '">' + head +
         '<button type="button" class="play" aria-label="Play ' + esc(label(p)) + '">' + art + "</button>" +
         (p.page ? '<a class="name" href="' + p.page + '">' + esc(label(p)) + "</a>" : '<span class="name">' + esc(label(p)) + "</span>") +
-        '<span class="more">' + (p.page ? '<a class="watch" href="' + p.page + '">Episode page \u2192</a>' : "") +
+        '<span class="more">' + (p.page ? '<a class="watch" href="' + p.page + '">' + (p.kind === "recap" ? "Recap" : "Episode") + ' page \u2192</a>' : "") +
         (away ? '<a class="watch" href="' + esc(p.url) + '" target="_blank" rel="noopener">Watch on ' + site + " \u2197</a>" : "") + "</span></div>";
     }
     return '<a class="ticket" href="' + open + '">' + head + art +
@@ -321,6 +322,13 @@ video.art{height:auto;background:#000}
       "</div></div></section>";
   }
 
+  // Weekly recaps sit in the Chad vs. David section under their own label. They are not episodes.
+  function recapCards() {
+    return recaps.slice().reverse().map(function (r) {
+      return card(r, "<span>" + day(r.date) + "</span><b>6:00 PM</b>", true);
+    }).join("");
+  }
+
   function home(date) {
     var top = date ? "" : latest();
     var days = Array.from(new Set(posts.filter(function (p) { return p.kind !== "chad"; }).map(function (p) { return p.date; }))).sort();
@@ -347,6 +355,7 @@ video.art{height:auto;background:#000}
       if (!items.length) return;
       html += '<div class="bar"><h2>' + SERIES[kind].name + '</h2><a class="btn" href="#' + kind + '">See all ' + items.length + "</a></div>" +
         '<div class="shelf">' + newest(items).slice(0, 8).map(function (p) { return card(p, "", true); }).join("") + "</div>";
+      if (kind === "chad" && recaps.length) html += '<div class="bar"><h2>Weekly recaps</h2></div><div class="shelf">' + recapCards() + "</div>";
     });
     return html;
   }
@@ -368,7 +377,9 @@ video.art{height:auto;background:#000}
         return '<button type="button" class="btn" data-filter="' + esc(k) + '" aria-pressed="' + (k === filter) + '">' + (k ? esc(k) : "All") + "</button>";
       }).join("") + "</div>";
     }
-    return html + list(kind, newest(shown));
+    html += list(kind, newest(shown));
+    if (kind === "chad" && recaps.length) html += '<div class="bar"><h2>Weekly recaps</h2></div><div class="grid">' + recapCards() + "</div>";
+    return html;
   }
 
   function post(p) {

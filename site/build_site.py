@@ -270,9 +270,18 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
     logo = out / "img" / "logo.webp"
     save_image(repo / "tools" / "ticket_closed_logo.png", logo, 160)
     posts.sort(key=lambda p: (p["date"], POST_TIMES[p["kind"]]))
-    payload = json.dumps(posts, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    every = sorted({*months, *episode_months})
+    recap_pages = episode_pages.recaps(repo, every, pages) if live else []
+    links_by_site = (episode_pages.all_links(repo, every, LINK_SOURCES, POST_URL, {**SLOT_KINDS, "Recap": "recap"})
+                     if live else {})
+    weekly = [{"kind": "recap", "date": r["date"], "title": r["title"], "youtube": r["youtube"],
+               "url": links_by_site.get((r["date"], "recap"), {}).get("YouTube") or episode_pages.watch_url(r),
+               "page": episode_pages.path_of(r), "images": [f"https://i.ytimg.com/vi/{r['youtube']}/hqdefault.jpg"]}
+              for r in recap_pages]  # kept out of TC_POSTS so they never count as episodes
+    def js(value):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     flag = "window.TC_LIVE=true;" if live else ""
-    (out / "data.js").write_text(f"{flag}window.TC_POSTS={payload};\n", encoding="utf-8")
+    (out / "data.js").write_text(f"{flag}window.TC_POSTS={js(posts)};window.TC_RECAPS={js(weekly)};\n", encoding="utf-8")
     page = (Path(__file__).resolve().parent / "index.html").read_text(encoding="utf-8")
     if live:
         page = re.sub(r'<div class="wrap"><p class="note">.*?</p></div>\n', "", page)
@@ -282,11 +291,9 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
             page = page.replace("</head>", tag, 1)
     (out / "index.html").write_text(page, encoding="utf-8")
     if live:
-        every = sorted({*months, *episode_months})
         umami = (f'<script defer src="{UMAMI_SRC}" data-website-id="{umami_id}"></script>'
                  if re.fullmatch(r"[0-9a-f-]{36}", umami_id) else "")
-        links = episode_pages.all_links(repo, every, LINK_SOURCES, POST_URL, {**SLOT_KINDS, "Recap": "recap"})
-        episode_pages.write_pages(repo, out, pages + episode_pages.recaps(repo, every), links, umami)
+        episode_pages.write_pages(repo, out, pages + recap_pages, links_by_site, umami)
     counts = {kind: sum(p["kind"] == kind for p in posts) for kind in POST_TIMES}
     return {"counts": counts, "skipped": skipped}
 
