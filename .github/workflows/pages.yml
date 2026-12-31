@@ -6,7 +6,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ["site/**", "*/*/schedule.csv", "*/*/youtube.csv", ".github/workflows/pages.yml"]
+    paths: ["site/**", "*/*/schedule.csv", "*/*/youtube.csv", "*/*/tiktok.csv", ".github/workflows/pages.yml"]
   schedule:
     # Backup rebuilds after each post time (UTC; 1 hour later in ET during daylight saving time)
     - cron: "40 11 * * *"
