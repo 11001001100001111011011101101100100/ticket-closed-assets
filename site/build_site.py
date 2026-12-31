@@ -271,8 +271,8 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
         posted |= {(date, "chad") for date in EARLIER_EPISODES}
 
     links = post_links(repo, sorted({*months, *episode_months}))
-    links.update({(date, "chad"): f"https://www.youtube.com/shorts/{video}"
-                  for date, video in EARLIER_EPISODES.items() if (date, "chad") not in links})
+    links.update({(date, "chad"): f"https://www.youtube.com/shorts/{video}"   # YouTube still wins over TikTok
+                  for date, video in EARLIER_EPISODES.items() if "youtu" not in links.get((date, "chad"), "")})
 
     def add(kind, date, parsed, images=(), video=None):
         entry = {"kind": kind, "date": date, **parsed, "images": [], "video": None, "url": links.get((date, kind))}
