@@ -1,0 +1,213 @@
+"""
+ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.0
+Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/) and Sunday recap (/recap/DATE/),
+             each with its own share tags in the served HTML, a 1200x630 share image, and the sitemap.
+             Called by build_site.py --live. Style and footer come from index.html. Writes only inside --out.
+Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
+
+[SYNAPSE]
+{"ScriptName":"episode_pages.py",
+ "Category":"Web",
+ "Inputs":["repo","out","episodes","links","umami_tag"],
+ "Outputs":["episode/N/index.html","recap/DATE/index.html","img/share/*.jpg","sitemap.xml"],
+ "Async":false,
+ "Parallel":false,
+ "PSVersion":"n/a (Python)",
+ "GUIReady":false}
+[/SYNAPSE]
+"""
+import csv
+import io
+import logging
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.request
+from datetime import date
+from html import escape
+from pathlib import Path
+from string import Template
+
+from PIL import Image, ImageDraw
+
+SITE = Path(__file__).resolve().parent
+ORIGIN = "https://ticketcloseditmemes.com"
+log = logging.getLogger("episode_pages")
+
+# Platform name for a recorded link, in the order the page lists them.
+PLATFORMS = (("YouTube", ("youtu.be", "youtube.com"), "Watch on YouTube"), ("Facebook", ("facebook.com",), "On Facebook"),
+             ("Instagram", ("instagram.com",), "On Instagram"), ("TikTok", ("tiktok.com",), "On TikTok"))
+
+
+def all_links(repo, months, sources, pattern, slot_kinds):
+    """(date, kind) -> {platform: url}. Only addresses a CSV cell really holds."""
+    found = {}
+    for name, columns in sources:
+        for month in months:
+            listing = repo / month / name
+            if not listing.exists():
+                continue
+            with listing.open(encoding="utf-8-sig", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    for column in columns:
+                        match = pattern.search(row.get(column) or "")
+                        if not match:
+                            continue
+                        url = match.group(0).rstrip(".")
+                        host = url.split("/")[2].removeprefix("www.")
+                        for platform, hosts, _ in PLATFORMS:
+                            if host in hosts:
+                                found.setdefault((row["Date"], slot_kinds.get(row["Slot"])), {}).setdefault(platform, url)
+    return found
+
+
+def recaps(repo, months):
+    """Posted Sunday recaps that youtube.csv records with a video ID."""
+    items = []
+    for month in months:
+        listing = repo / month / "youtube.csv"
+        if not listing.exists():
+            continue
+        with listing.open(encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                video_id = (row.get("Video ID") or "").strip()
+                if (row.get("Slot") != "Recap" or not (row.get("YouTube status") or "").upper().startswith("POSTED")
+                        or not re.fullmatch(r"[\w-]{11}", video_id)):
+                    continue
+                items.append({"kind": "recap", "date": row["Date"], "youtube": video_id,
+                              "title": re.sub(r"\s*#Shorts\s*$", "", row["YouTube title"]).strip(),
+                              "description": row["YouTube description"], "source": repo / row["File"]})
+    return items
+
+
+def path_of(item):
+    return f"episode/{item['num']}/" if item["kind"] == "chad" else f"recap/{item['date']}/"
+
+
+def heading(item):
+    return f"CHAD vs. DAVID Episode {item['num']}: {item['title']}" if item["kind"] == "chad" else item["title"]
+
+
+def clean_caption(description):
+    """The recorded caption without its trailing hashtags."""
+    return re.sub(r"(\s*#\w+)+\s*$", "", description).strip()
+
+
+def summary(item):
+    """First line(s) of the caption, short enough for a share card."""
+    text = re.split(r"\s*(?:What|How|New episode|#)", item["description"])[0].strip() or clean_caption(item["description"])
+    return text if len(text) <= 200 else text[:197].rsplit(" ", 1)[0] + "..."
+
+
+def key_frame(video):
+    """One frame from the episode's own video, or None when the video is not in the repo."""
+    if not video.exists():
+        return None
+    with tempfile.TemporaryDirectory() as folder:
+        shot = Path(folder) / "frame.png"
+        for seconds in ("8", "1"):  # 8s is past the title overlay; 1s covers a very short clip
+            subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", seconds, "-i", str(video),
+                            "-frames:v", "1", str(shot)], check=True, timeout=120)
+            if shot.exists():
+                with Image.open(shot) as image:
+                    return image.convert("RGB")
+    return None
+
+
+def youtube_frame(video_id):
+    """The episode's YouTube thumbnail cropped to portrait, for an episode whose video is not in the repo."""
+    for name in ("maxresdefault", "hqdefault"):
+        try:
+            with urllib.request.urlopen(f"https://i.ytimg.com/vi/{video_id}/{name}.jpg", timeout=20) as reply:
+                image = Image.open(io.BytesIO(reply.read())).convert("RGB")
+        except OSError as error:
+            log.warning("thumbnail %s for %s: %s", name, video_id, error)
+            continue
+        width = min(image.width, round(image.height * 9 / 16))
+        left = (image.width - width) // 2
+        return image.crop((left, 0, left + width, image.height))
+    return None
+
+
+def share_image(repo, item, dest):
+    """1200x630 card in the Direction B look: the episode's own frame on the left, its title on the right."""
+    sys.path.insert(0, str(repo / "tools"))
+    import news_direction_b as look  # noqa: E402  (lives in the repo's tools folder)
+
+    img = look.background(1200, 630)
+    frame = key_frame(item["source"]) or youtube_frame(item["youtube"])
+    if frame:
+        scaled = frame.resize((round(frame.width * 630 / frame.height), 630), Image.LANCZOS)
+        width = min(scaled.width, 420)
+        crop = (scaled.width - width) // 2
+        img.paste(scaled.crop((crop, 0, crop + width, 630)), (0, 0))
+        ImageDraw.Draw(img).rectangle((width, 0, width + 8, 630), fill=look.GREEN)
+    else:  # no video and no thumbnail: David from the v2 character sheet (the news Chad is a different Chad)
+        width = 420
+        art = look.cut("david", "calm")
+        art = art.resize((round(art.width * 520 / art.height), 520), Image.LANCZOS)
+        img.paste(art, ((width - art.width) // 2, 630 - art.height), art)
+    x, room = width + 44, 1200 - width - 80
+    look.text(img, x, 46, "TICKET CLOSED:", 56, look.WHITE, stroke=2, shadow=5)
+    look.text(img, x, 108, "CHAD VS. DAVID", 92, look.GREEN, stroke=3, shadow=6)
+    badge = f"EPISODE {item['num']}" if item["kind"] == "chad" else "SUNDAY RECAP"
+    badge_width = look.width(badge, 46) + 40
+    ImageDraw.Draw(img).rectangle((x, 232, x + badge_width, 298), fill=look.RED)
+    look.text(img, x + 20, 236, badge, 46, look.WHITE)
+    title = item["title"] if item["kind"] == "chad" else date.fromisoformat(item["date"]).strftime("%B %d, %Y")
+    size, lines = look.fit(title.upper(), room, 180, 100, 44, max_lines=3, gap=1.08)
+    for index, line in enumerate(lines):
+        look.text(img, x, 330 + index * int(size * 1.08), line, size, look.WHITE, stroke=3, shadow=5)
+    look.brush(img, x, x + room - 60, 540, 14)
+    look.text(img, x, 566, "Watch at ticketcloseditmemes.com", 34, look.SUB, look.SEMI, shadow=3)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(dest, "JPEG", quality=88, optimize=True)
+
+
+def page_parts(index_html):
+    """The pieces of index.html every episode page reuses, so there is one place to edit them."""
+    style = re.search(r"<style>.*?</style>", index_html, re.S)
+    footer = re.search(r'<footer class="wrap">.*?</footer>', index_html, re.S)
+    social = re.search(r'<div class="social" role="group".*?</div>', footer.group(0) if footer else "", re.S)
+    if not (style and footer and social):
+        raise ValueError("index.html is missing its style block or footer")
+    return style.group(0), footer.group(0), social.group(0)
+
+
+def write_pages(repo, out, items, links, umami_tag):
+    """Write every episode and recap page plus sitemap.xml. Returns the page addresses."""
+    template = Template((SITE / "episode.html").read_text(encoding="utf-8"))
+    style, footer, social = page_parts((SITE / "index.html").read_text(encoding="utf-8"))
+    ordered = sorted(items, key=lambda i: (i["date"], i["kind"]))
+    urls = []
+    for at, item in enumerate(ordered):
+        folder = path_of(item)
+        slug = folder.strip("/").replace("/", "-")
+        share_image(repo, item, out / "img" / "share" / f"{slug}.jpg")
+        recorded = dict(links.get((item["date"], item["kind"]), {}))
+        recorded.setdefault("YouTube", f"https://www.youtube.com/shorts/{item['youtube']}")
+        buttons = "".join(f'<a class="btn" href="{escape(recorded[name])}" target="_blank" rel="noopener">{text} \u2197</a>'
+                          for name, _, text in PLATFORMS if name in recorded)
+        pager = []
+        for step, label in ((-1, "\u2190 {}"), (1, "{} \u2192")):
+            other = ordered[at + step] if 0 <= at + step < len(ordered) else None
+            short = other and (f"Episode {other['num']}" if other["kind"] == "chad" else "Sunday recap")
+            pager.append(f'<span><a class="btn" href="/{path_of(other)}">{label.format(short)}</a></span>' if other
+                         else "<span></span>")
+        url = f"{ORIGIN}/{folder}"
+        html = template.substitute(
+            title=escape(heading(item)), description=escape(summary(item)), url=url,
+            image=f"{ORIGIN}/img/share/{slug}.jpg", style=style, footer=footer, social=social, analytics=umami_tag,
+            date=date.fromisoformat(item["date"]).strftime("%a, %b %d, %Y").replace(" 0", " "),
+            video=item["youtube"], watch=escape(recorded["YouTube"]), caption=escape(clean_caption(item["description"])),
+            links=buttons, pager="".join(pager))
+        (out / folder).mkdir(parents=True, exist_ok=True)
+        (out / folder / "index.html").write_text(html, encoding="utf-8")
+        urls.append(url)
+        log.info("episode page: /%s", folder)
+    entries = "".join(f"  <url><loc>{u}</loc></url>\n" for u in [f"{ORIGIN}/", *urls])
+    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                     f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n',
+                                     encoding="utf-8")
+    return urls

@@ -1,8 +1,9 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.5
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.6
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Copies site/static/ (share image, favicons) and attaches each post's public link when a CSV has one.
+             --live also writes a page per episode and recap (episode_pages.py) and the sitemap.
              Read-only on the repo. Writes only inside --out. Posts nothing, pushes nothing.
 Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
 
@@ -10,7 +11,7 @@ Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, 
 {"ScriptName":"build_site.py",
  "Category":"Web",
  "Inputs":["repo","out","live","months","episode-months","as-of","posted-only","umami-id"],
- "Outputs":["index.html","data.js","img/","video/","JSON summary"],
+ "Outputs":["index.html","data.js","img/","video/","episode/","recap/","sitemap.xml","JSON summary"],
  "Async":false,
  "Parallel":true,
  "PSVersion":"n/a (Python)",
@@ -30,6 +31,8 @@ from datetime import datetime
 from pathlib import Path
 
 from PIL import Image
+
+import episode_pages
 
 log = logging.getLogger("build_site")
 
@@ -173,7 +176,7 @@ def save_video(source, dest, crf):
 def build(repo, out, months, episode_months, as_of, posted_only=False, live=False, umami_id=""):
     (out / "img").mkdir(parents=True, exist_ok=True)
     (out / "video").mkdir(parents=True, exist_ok=True)
-    posts, skipped, media_jobs = [], [], []
+    posts, skipped, media_jobs, pages = [], [], [], []
     posted = posted_keys(repo, [*months, *episode_months]) if posted_only else None
     if posted is not None:
         posted |= {(date, "chad") for date in EARLIER_EPISODES}
@@ -245,7 +248,12 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
                 story = re.split(r"\s*(?:What|How|New |#)", row["YouTube description"])[0].strip()
                 entry = {"num": int(name.group(1)), "title": name.group(2), "text": story}
                 if live:
-                    add("chad", date, {**entry, "youtube": video_id})
+                    if any(e["num"] == entry["num"] for e in pages):  # a page address is never reused
+                        skipped.append(f"{date}: episode {entry['num']} already has a page")
+                        continue
+                    pages.append({"kind": "chad", "date": date, "num": entry["num"], "title": entry["title"],
+                                  "description": row["YouTube description"], "youtube": video_id, "source": source})
+                    add("chad", date, {**entry, "youtube": video_id, "page": episode_pages.path_of(pages[-1])})
                     posts[-1]["images"] = [f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"]
                     continue
                 poster = out / "img" / f"{date}-chad.webp"
@@ -273,6 +281,12 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
             tag = f'<script defer src="{UMAMI_SRC}" data-website-id="{umami_id}"></script>\n</head>'
             page = page.replace("</head>", tag, 1)
     (out / "index.html").write_text(page, encoding="utf-8")
+    if live:
+        every = sorted({*months, *episode_months})
+        umami = (f'<script defer src="{UMAMI_SRC}" data-website-id="{umami_id}"></script>'
+                 if re.fullmatch(r"[0-9a-f-]{36}", umami_id) else "")
+        links = episode_pages.all_links(repo, every, LINK_SOURCES, POST_URL, {**SLOT_KINDS, "Recap": "recap"})
+        episode_pages.write_pages(repo, out, pages + episode_pages.recaps(repo, every), links, umami)
     counts = {kind: sum(p["kind"] == kind for p in posts) for kind in POST_TIMES}
     return {"counts": counts, "skipped": skipped}
 

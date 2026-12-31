@@ -34,6 +34,8 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install Pillow==12.0.0
+      - name: Install ffmpeg if the runner lacks it (episode share images)
+        run: command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
       - run: python site/build_site.py --repo . --out "$RUNNER_TEMP/site" --live --umami-id 4368c3b4-12f1-43c1-82e7-8cafeca54656
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

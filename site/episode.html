@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title | Ticket Closed</title>
+<meta name="description" content="$description">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ticket Closed: IT Memes">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$url">
+<meta property="og:image" content="$image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$title">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$title">
+<meta name="twitter:description" content="$description">
+<meta name="twitter:image" content="$image">
+<meta name="theme-color" content="#12141C">
+<link rel="canonical" href="$url">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+$style
+<style>
+.episode{max-width:720px}
+.episode .frame{max-width:360px;margin:0 auto}
+.episode .caption{margin:16px 0}
+.episode .links{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+$analytics
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="/"><img src="/img/logo.webp" alt=""><span>Ticket Closed: <em>IT Memes</em></span></a>
+  </div>
+  <nav class="wrap" aria-label="Series">
+    <a href="/">Home</a><a href="/#news">Daily News</a><a href="/#noon">Noon Ticket</a><a href="/#fix">Fix of the Day</a><a href="/#reel">Reels</a><a href="/#chad" aria-current="page">Chad vs. David</a>
+  </nav>
+</header>
+<div class="rule"></div>
+<div class="wrap intro">$social</div>
+<main class="wrap episode">
+  <p class="crumb"><a href="/#chad">All Chad vs. David</a></p>
+  <h1>$title</h1>
+  <p class="sub">$date</p>
+  <div class="frame"><a class="play" id="play" href="$watch" data-video="$video" aria-label="Play $title"><img class="art" src="https://i.ytimg.com/vi/$video/hqdefault.jpg" style="aspect-ratio:9/16;object-fit:cover" alt="$title"></a></div>
+  <p class="caption">$caption</p>
+  <p class="links">$links</p>
+  <div class="pager">$pager</div>
+</main>
+$footer
+<script>
+// Same as the cards on the homepage: nothing loads from YouTube until you press play.
+document.getElementById("play").addEventListener("click", function (e) {
+  e.preventDefault();
+  var frame = document.createElement("iframe");
+  frame.className = "art player";
+  frame.style.aspectRatio = "9/16";
+  frame.title = this.getAttribute("aria-label").replace(/^Play /, "");
+  frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+  frame.setAttribute("allowfullscreen", "");
+  frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(this.getAttribute("data-video")) + "?autoplay=1&playsinline=1&rel=0";
+  this.replaceWith(frame);
+});
+</script>
+</body>
+</html>

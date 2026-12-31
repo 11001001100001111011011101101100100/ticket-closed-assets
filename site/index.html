@@ -119,7 +119,9 @@ footer p{margin:10px 0 0}
 .play::after{content:"\25B6";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;padding-left:4px}
 .play:hover::after{background:var(--accent)}
 .video .name{padding-bottom:0;cursor:pointer}
-.watch{margin-top:auto;padding:10px 10px 12px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.more{margin-top:auto;display:flex;flex-wrap:wrap;column-gap:14px;padding:6px 10px 8px}
+.watch{padding:4px 0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+a.name{color:var(--text)}
 iframe.art{border:0;height:auto}
 video.art{height:auto;background:#000}
 .grid>.playing{grid-column:span 2}
@@ -210,7 +212,8 @@ video.art{height:auto;background:#000}
   }
   function ofKind(kind) { return posts.filter(function (p) { return p.kind === kind; }); }
   function newest(items) { return live ? items.slice().reverse() : items; }
-  function link(p) { return "#" + p.kind + "-" + p.date; }
+  // Episodes have their own page (for sharing); everything else is a view inside this page.
+  function link(p) { return p.page || "#" + p.kind + "-" + p.date; }
   function label(p) {
     if (p.kind === "fix") return "Fix #" + p.num + ": " + p.title;
     if (p.kind === "chad") return "Episode " + p.num + ": " + p.title;
@@ -234,7 +237,7 @@ video.art{height:auto;background:#000}
   function card(p, stub, archive) {
     var away = archive && p.url && (p.kind === "chad" || p.kind === "reel");
     var site = away ? (/youtu/.test(p.url) ? "YouTube" : /facebook/.test(p.url) ? "Facebook" : /instagram/.test(p.url) ? "Instagram" : "TikTok") : "";
-    var open = away ? esc(p.url) + '" target="_blank" rel="noopener' : link(p);
+    var open = away && !p.page ? esc(p.url) + '" target="_blank" rel="noopener' : link(p);
     var ratio = p.kind === "noon" ? "1/1" : (p.kind === "reel" || p.kind === "chad") ? "9/16" : "4/5";
     var fit = p.youtube ? "object-fit:cover;" : "";
     var head = '<span class="stub">' + (stub || "<span>" + day(p.date) + "</span><b>" + SERIES[p.kind].time + "</b>") + "</span>";
@@ -254,11 +257,12 @@ video.art{height:auto;background:#000}
       return '<div class="ticket video" ' + (youtube ? 'data-video="' + esc(p.youtube) : 'data-file="' + esc(p.video)) +
         '" data-title="' + esc(label(p)) + '">' + head +
         '<button type="button" class="play" aria-label="Play ' + esc(label(p)) + '">' + art + "</button>" +
-        '<span class="name">' + esc(label(p)) + "</span>" +
-        (away ? '<a class="watch" href="' + esc(p.url) + '" target="_blank" rel="noopener">Watch on ' + site + " \u2197</a>" : "") + "</div>";
+        (p.page ? '<a class="name" href="' + p.page + '">' + esc(label(p)) + "</a>" : '<span class="name">' + esc(label(p)) + "</span>") +
+        '<span class="more">' + (p.page ? '<a class="watch" href="' + p.page + '">Episode page \u2192</a>' : "") +
+        (away ? '<a class="watch" href="' + esc(p.url) + '" target="_blank" rel="noopener">Watch on ' + site + " \u2197</a>" : "") + "</span></div>";
     }
     return '<a class="ticket" href="' + open + '">' + head + art +
-      '<span class="name">' + esc(label(p)) + (away ? ' <span class="out">\u2197 ' + site + "</span>" : "") + "</span></a>";
+      '<span class="name">' + esc(label(p)) + (away && !p.page ? ' <span class="out">\u2197 ' + site + "</span>" : "") + "</span></a>";
   }
   // One player at a time. Nothing is loaded from YouTube until a card is clicked.
   function stop(cardEl) {
@@ -424,6 +428,7 @@ video.art{height:auto;background:#000}
     var date = hash.slice(kind.length + 1);
     var found = posts.filter(function (p) { return p.kind === kind && p.date === date; })[0];
     if (search.value.trim() && hash === "search") view.innerHTML = results(search.value.trim());
+    else if (found && found.page) { location.replace(found.page); return; }  // old #chad links land on the page
     else if (found) view.innerHTML = post(found);
     else if (SERIES[hash]) view.innerHTML = series(hash);
     else view.innerHTML = home(kind === "day" ? date : "");
