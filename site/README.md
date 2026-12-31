@@ -5,6 +5,7 @@ Not turned on yet: the workflow runs only once this is on `main` and Pages is en
 
 - `build_site.py`: `python3 site/build_site.py --repo . --out <folder> --live` (needs Pillow)
 - `index.html`: page template
+- `fix.html`, `episode.html`, `page.html`: templates for the Fix, episode/recap and info pages (`episode_pages.py`)
 - `../.github/workflows/pages.yml`: rebuilds when a CSV changes and after each post time
 
 ## Turn it on (owner)
@@ -22,6 +23,10 @@ The published site limit is 1 GB; Reel videos are copied into it, so check the s
 - `/submit/` and `/privacy/` are built from `site/pages/*.html` inside `site/page.html` by `episode_pages.py`.
 - The form posts straight to Jotform form 263638084814060 (the owner's account). Stories stay in Jotform; nothing reads them into the site or any poster.
 - Jotform free plan: 100 submissions a month. If you change a field there, update the field names in `site/pages/submit.html`.
+
+## Click counts (Umami events)
+- `static/track.js` sends `episode-play`, `recap-play`, `submit-tap` and `story-send`. See them in Umami under Events.
+- If you add another event, update `pages/privacy.html`.
 
 ## Google Search Console
 - The `google-site-verification` meta tag in `site/index.html` proves ownership. Removing it un-verifies the property.

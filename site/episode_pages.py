@@ -1,6 +1,7 @@
 """
-ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.2
-Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/) and weekly recap (/recap/DATE/),
+ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.3
+Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), weekly recap (/recap/DATE/)
+             and Fix of the Day (/fix/DATE/),
              each with its own share tags in the served HTML, a 1200x630 share image, the sitemap, and the
              story form (/submit/) and privacy (/privacy/) pages from site/pages/.
              Called by build_site.py --live. Style and footer come from index.html. Writes only inside --out.
@@ -9,8 +10,8 @@ Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow, ff
 [SYNAPSE]
 {"ScriptName":"episode_pages.py",
  "Category":"Web",
- "Inputs":["repo","out","episodes","links","umami_tag"],
- "Outputs":["episode/N/index.html","recap/DATE/index.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
+ "Inputs":["repo","out","episodes","links","umami_tag","fixes"],
+ "Outputs":["episode/N/index.html","recap/DATE/index.html","fix/DATE/index.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
  "Async":false,
  "Parallel":false,
  "PSVersion":"n/a (Python)",
@@ -113,10 +114,14 @@ def recaps(repo, months, episodes):
 
 
 def path_of(item):
+    if item["kind"] == "fix":
+        return f"fix/{item['date']}/"
     return f"episode/{item['num']}/" if item["kind"] == "chad" else f"recap/{item['date']}/"
 
 
 def heading(item):
+    if item["kind"] == "fix":
+        return f"Fix #{item['num']}: {item['title']}" if item["num"] else f"Fix of the Day: {item['title']}"
     if item["kind"] == "chad":
         return f"CHAD vs. DAVID Episode {item['num']}: {item['title']}"
     return f"CHAD vs. DAVID {item['title']}"
@@ -210,6 +215,86 @@ def share_image(repo, item, dest):
     img.convert("RGB").save(dest, "JPEG", quality=88, optimize=True)
 
 
+# Same token rules and classes as highlight() in index.html (VS Code Dark+ colors come from its style block).
+CODE_TOKENS = re.compile(r"""(#[^\n]*)|("(?:[^"`]|`.)*"|'[^']*')|(\$[\w:]+)|(\[[\w.]+\])|"""
+                         r"""\b(if|else|foreach|return|try|catch)\b|\b([A-Z][a-z]+-[A-Za-z]+)\b|(\s-[A-Za-z]+)|\b(\d+(?:[KMG]B)?)\b""")
+
+
+def highlight(code):
+    out, last = [], 0
+    for found in CODE_TOKENS.finditer(code):
+        out.append(escape(code[last:found.start()]))
+        out.append(f'<span class="{"csvtkfpn"[found.lastindex - 1]}">{escape(found.group(0))}</span>')
+        last = found.end()
+    return "".join(out) + escape(code[last:])
+
+
+def fix_share_image(repo, item, dest):
+    """1200x630 card: the fix's own poster on the left, its number and title on the right."""
+    sys.path.insert(0, str(repo / "tools"))
+    import news_direction_b as look  # noqa: E402  (lives in the repo's tools folder)
+
+    img = look.background(1200, 630)
+    with Image.open(item["source"]) as art:
+        width = round(art.width * 630 / art.height)
+        img.paste(art.convert("RGB").resize((width, 630), Image.LANCZOS), (0, 0))
+    ImageDraw.Draw(img).rectangle((width, 0, width + 8, 630), fill=look.GREEN)
+    x, room = width + 44, 1200 - width - 80
+    look.text(img, x, 46, "TICKET CLOSED:", 56, look.WHITE, stroke=2, shadow=5)
+    look.text(img, x, 112, "FIX OF THE DAY", 72, look.GREEN, stroke=3, shadow=6)
+    badge = f"FIX #{item['num']}" if item["num"] else date.fromisoformat(item["date"]).strftime("%b %d, %Y").upper()
+    badge_width = look.width(badge, 46) + 40
+    ImageDraw.Draw(img).rectangle((x, 222, x + badge_width, 288), fill=look.RED)
+    look.text(img, x + 20, 226, badge, 46, look.WHITE)
+    size, lines = look.fit(item["title"].upper(), room, 196, 90, 36, max_lines=4, gap=1.08)
+    for index, line in enumerate(lines):
+        look.text(img, x, 320 + index * int(size * 1.08), line, size, look.WHITE, stroke=3, shadow=5)
+    look.brush(img, x, x + room - 60, 540, 14)
+    look.text(img, x, 566, "Copy it at ticketcloseditmemes.com", 34, look.SUB, look.SEMI, shadow=3)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(dest, "JPEG", quality=88, optimize=True)
+
+
+def pager_links(series, at, short_name):
+    """Previous and next buttons within one series."""
+    pager = []
+    for step, label in ((-1, "\u2190 {}"), (1, "{} \u2192")):
+        other = series[at + step] if 0 <= at + step < len(series) else None
+        pager.append(f'<span><a class="btn" href="/{path_of(other)}">{escape(label.format(short_name(other)))}</a></span>'
+                     if other else "<span></span>")
+    return "".join(pager)
+
+
+def write_fix_pages(repo, out, fixes, links, style, footer, social, umami_tag):
+    """One page per posted Fix of the Day, oldest first. Returns their addresses."""
+    template = Template((SITE / "fix.html").read_text(encoding="utf-8"))
+    urls = []
+    for at, item in enumerate(fixes):
+        folder = path_of(item)
+        slug = folder.strip("/").replace("/", "-")
+        fix_share_image(repo, item, out / "img" / "share" / f"{slug}.jpg")
+        recorded = links.get((item["date"], "fix"), {})
+        buttons = "".join(f'<a class="btn" href="{escape(recorded[name])}" target="_blank" rel="noopener">{text} \u2197</a>'
+                          for name, _, text in PLATFORMS if name in recorded)
+        url = f"{ORIGIN}/{folder}"
+        short = item["summary"] if len(item["summary"]) <= 200 else item["summary"][:197].rsplit(" ", 1)[0] + "..."
+        why = item["why"][:1].upper() + item["why"][1:]
+        html = template.substitute(
+            title=escape(heading(item)), description=escape(short), url=url,
+            image=f"{ORIGIN}/img/share/{slug}.jpg", style=style, footer=footer, social=social, analytics=umami_tag,
+            date=date.fromisoformat(item["date"]).strftime("%a, %b %d, %Y").replace(" 0", " "),
+            summary=escape(item["summary"]), runin=escape(item["runin"]), code=highlight(item["code"]),
+            warn=escape(item["warn"]), why=escape(why), resolution=escape(item["res"]), links=buttons,
+            card=f"/img/{item['date']}-fix.webp",
+            pager=pager_links(fixes, at, lambda f: f"Fix #{f['num']}" if f["num"]
+                              else date.fromisoformat(f["date"]).strftime("%b %d").replace(" 0", " ")))
+        (out / folder).mkdir(parents=True, exist_ok=True)
+        (out / folder / "index.html").write_text(html, encoding="utf-8")
+        urls.append(url)
+        log.info("fix page: /%s", folder)
+    return urls
+
+
 def page_parts(index_html):
     """The pieces of index.html every episode page reuses, so there is one place to edit them."""
     style = re.search(r"<style>.*?</style>", index_html, re.S)
@@ -237,8 +322,8 @@ def write_info_pages(out, style, footer, umami_tag):
     return urls
 
 
-def write_pages(repo, out, items, links, umami_tag):
-    """Write every episode and recap page plus sitemap.xml. Returns the page addresses."""
+def write_pages(repo, out, items, links, umami_tag, fixes=()):
+    """Write every episode, recap and fix page plus sitemap.xml. Returns the page addresses."""
     template = Template((SITE / "episode.html").read_text(encoding="utf-8"))
     style, footer, social = page_parts((SITE / "index.html").read_text(encoding="utf-8"))
     ordered = sorted(items, key=lambda i: (i["kind"] != "chad", i["date"]))
@@ -253,24 +338,22 @@ def write_pages(repo, out, items, links, umami_tag):
         recorded.setdefault("YouTube", watch_url(item))
         buttons = "".join(f'<a class="btn" href="{escape(recorded[name])}" target="_blank" rel="noopener">{text} \u2197</a>'
                           for name, _, text in PLATFORMS if name in recorded)
-        pager = []
-        for step, label in ((-1, "\u2190 {}"), (1, "{} \u2192")):
-            other = series[at + step] if 0 <= at + step < len(series) else None
-            short = other and (f"Episode {other['num']}" if other["kind"] == "chad"
-                               else other["title"].replace("Weekly Recap \u2014 ", "Recap: "))
-            pager.append(f'<span><a class="btn" href="/{path_of(other)}">{label.format(short)}</a></span>' if other
-                         else "<span></span>")
         url = f"{ORIGIN}/{folder}"
         html = template.substitute(
             title=escape(heading(item)), description=escape(summary(item)), url=url,
             image=f"{ORIGIN}/img/share/{slug}.jpg", style=style, footer=footer, social=social, analytics=umami_tag,
             date=date.fromisoformat(item["date"]).strftime("%a, %b %d, %Y").replace(" 0", " "),
             video=item["youtube"], watch=escape(recorded["YouTube"]), caption=escape(clean_caption(item["description"])),
-            links=buttons, pager="".join(pager))
+            links=buttons,
+            event="episode-play" if item["kind"] == "chad" else "recap-play",
+            label=escape(f"Episode {item['num']}: {item['title']}" if item["kind"] == "chad" else item["title"]),
+            pager=pager_links(series, at, lambda o: f"Episode {o['num']}" if o["kind"] == "chad"
+                              else o["title"].replace("Weekly Recap \u2014 ", "Recap: ")))
         (out / folder).mkdir(parents=True, exist_ok=True)
         (out / folder / "index.html").write_text(html, encoding="utf-8")
         urls.append(url)
         log.info("episode page: /%s", folder)
+    urls += write_fix_pages(repo, out, list(fixes), links, style, footer, social, umami_tag)
     urls += write_info_pages(out, style, footer, umami_tag)
     entries = "".join(f"  <url><loc>{u}</loc></url>\n" for u in [f"{ORIGIN}/", *urls])
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'

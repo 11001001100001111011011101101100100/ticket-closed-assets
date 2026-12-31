@@ -211,6 +211,7 @@ video.art{height:auto;background:#000}
   <p><a href="/submit/">Submit your worst IT ticket</a> · <a href="/privacy/">Privacy</a></p>
 </footer>
 
+<script src="track.js"></script>
 <script src="data.js"></script>
 <script>
 (function () {
@@ -254,7 +255,7 @@ video.art{height:auto;background:#000}
   // Episodes have their own page (for sharing); everything else is a view inside this page.
   function link(p) { return p.page || "#" + p.kind + "-" + p.date; }
   function label(p) {
-    if (p.kind === "fix") return "Fix #" + p.num + ": " + p.title;
+    if (p.kind === "fix") return p.num ? "Fix #" + p.num + ": " + p.title : p.title;
     if (p.kind === "chad") return "Episode " + p.num + ": " + p.title;
     if (p.kind === "reel") return p.who + " vs. David: " + p.title;
     return p.title;
@@ -332,6 +333,7 @@ video.art{height:auto;background:#000}
       frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
       frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(cardEl.getAttribute("data-video")) + "?autoplay=1&playsinline=1&rel=0";
     }
+    if (!file && window.tcCount) window.tcCount(/^Episode /.test(frame.title) ? "episode-play" : "recap-play", { title: frame.title });
     cardEl.thumb = cardEl.querySelector(".play");
     cardEl.thumb.replaceWith(frame);
     cardEl.classList.add("playing");
@@ -339,7 +341,7 @@ video.art{height:auto;background:#000}
     if (cardEl.scrollIntoView) cardEl.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   function fixRow(p) {
-    return '<a class="fixrow" href="' + link(p) + '"><span class="num">#' + p.num + "</span><strong>" + esc(p.title) +
+    return '<a class="fixrow" href="' + link(p) + '"><span class="num">' + (p.num ? "#" + p.num : "Fix") + "</span><strong>" + esc(p.title) +
       "</strong><code>" + esc(p.code.split("\n").filter(function (l) { return l.charAt(0) !== "#"; })[0] || "") +
       "</code><small>" + day(p.date) + " · " + p.tags.map(esc).join(", ") + "</small></a>";
   }
@@ -452,7 +454,7 @@ video.art{height:auto;background:#000}
         '</span><button type="button" class="btn" id="copy">Copy command</button></div><pre><code id="code">' + highlight(p.code) +
         '</code></pre><div class="box"><b>Heads up</b>' + esc(p.warn) + '</div><div class="box why"><b>Why it works</b>' + esc(p.why.charAt(0).toUpperCase() + p.why.slice(1)) +
         '</div><p class="res">Ticket closed. (Resolution: ' + esc(p.res) + ".)</p>";
-      media = '<img class="media" src="' + p.images[0] + '" alt="Card for Fix #' + p.num + '">';
+      media = '<img class="media" src="' + p.images[0] + '" alt="Card for ' + esc(label(p)) + '">';
     } else if (p.kind === "noon") {
       text = p.pairs.map(function (pair) { return '<div class="said"><b>' + esc(pair[0]) + "</b>" + esc(pair[1]) + "</div>"; }).join("");
       media = '<img class="media" src="' + p.images[0] + '" alt="' + esc(p.title) + '">';

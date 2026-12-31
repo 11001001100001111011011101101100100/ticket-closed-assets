@@ -1,9 +1,9 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.7
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.8
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Copies site/static/ (share image, favicons) and attaches each post's public link when a CSV has one.
-             --live also writes a page per episode and recap (episode_pages.py) and the sitemap.
+             --live also writes a page per episode, recap and Fix of the Day (episode_pages.py) and the sitemap.
              Read-only on the repo. Writes only inside --out. Posts nothing, pushes nothing.
 Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
 
@@ -11,7 +11,7 @@ Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, 
 {"ScriptName":"build_site.py",
  "Category":"Web",
  "Inputs":["repo","out","live","months","episode-months","as-of","posted-only","umami-id"],
- "Outputs":["index.html","data.js","img/","video/","episode/","recap/","sitemap.xml","JSON summary"],
+ "Outputs":["index.html","data.js","img/","video/","episode/","recap/","fix/","sitemap.xml","JSON summary"],
  "Async":false,
  "Parallel":true,
  "PSVersion":"n/a (Python)",
@@ -41,6 +41,14 @@ UMAMI_SRC = "https://analytics.standbyprime.com/script.js"
 # Episodes that are on the YouTube channel but were posted before youtube.csv recorded them.
 # Kept here so the posting jobs' CSV stays untouched. Checked on the channel 12/30/2026.
 EARLIER_EPISODES = {"2026-12-26": "6cnLpwUllR4", "2026-12-27": "1KbAcTp1ol0"}
+
+# Unnumbered fixes (Dec 4-10) whose caption has no title line; the card file holds the title in capitals only.
+EARLIER_FIX_TITLES = {
+    "2026-12-04": "Worried about disk errors?", "2026-12-05": "Outlook stuck on loading profile?",
+    "2026-12-06": "Windows Search finds nothing?", "2026-12-07": "No sound and the volume is fine?",
+    "2026-12-08": "Group Policy not applying?", "2026-12-09": "Want a quick Defender scan?",
+    "2026-12-10": "Support wants the serial number?",
+}
 
 # Post time (ET) per series. A post is visible only when date + time <= --as-of.
 POST_TIMES = {"news": "06:00", "chad": "09:58", "noon": "12:00", "fix": "14:00", "reel": "20:00"}
@@ -104,19 +112,29 @@ def post_links(repo, months):
 
 
 def parse_fix(path):
+    """A Fix of the Day card file. Numbered ('Fix #N: Title') from Dec 19; older ones have no number."""
     text = read_text(path)
     caption = block(text, "FACEBOOK CAPTION:\n", r"\nINSTAGRAM CAPTION:")
     lines = caption.split("\n")
-    title = re.match(r"Fix #(\d+):\s*(.+)", lines[0])
+    numbered = re.match(r"Fix #(\d+):\s*(.+)", lines[0])
+    header = re.search(r"^TITLE:\s*(.+)$", text, re.M)
+    if numbered:
+        num, title = int(numbered.group(1)), numbered.group(2).strip()
+    elif header and lines[0].strip().upper() == header.group(1).strip().upper():
+        num, title = None, lines[0].strip()
+    else:
+        num, title = None, EARLIER_FIX_TITLES.get(path.name[:10])
     run = re.search(r"\n\n([^\n]+?) and run:\n(.*?)\n\nHeads up:", caption, re.S)
     tail = re.search(r"Heads up:\s*(.*?)\s*Why it works:\s*(.*?)\s*Ticket closed\.\s*\(Resolution:\s*(.*?)\.?\)", caption, re.S)
     if not (title and run and tail):
         raise ValueError("fix text is missing a title, command or heads-up")
-    tags = [t for t in re.findall(r"#(\w+)", caption.split("\n\n")[-1])
+    intro = [p.strip() for p in caption[:run.start()].split("\n\n")]
+    summary = " ".join(p for p in intro if p and p != title and not p.startswith("Fix #"))
+    tags = [t for t in re.findall(r"#(\w+)", caption.rstrip().split("\n")[-1])
             if t not in ("ITHumor", "HelpDesk", "FixOfTheDay", "TicketClosed")]
     return {
-        "num": int(title.group(1)), "title": title.group(2).strip(),
-        "summary": caption.split("\n\n")[1].strip(), "runin": run.group(1), "code": run.group(2),
+        "num": num, "title": title,
+        "summary": summary or title, "runin": run.group(1), "code": run.group(2),
         "warn": tail.group(1), "why": tail.group(2), "res": tail.group(3), "tags": tags,
     }
 
@@ -183,7 +201,7 @@ def save_video(source, dest, crf):
 def build(repo, out, months, episode_months, as_of, posted_only=False, live=False, umami_id=""):
     (out / "img").mkdir(parents=True, exist_ok=True)
     (out / "video").mkdir(parents=True, exist_ok=True)
-    posts, skipped, media_jobs, pages = [], [], [], []
+    posts, skipped, media_jobs, pages, fix_pages = [], [], [], [], []
     posted = posted_keys(repo, [*months, *episode_months]) if posted_only else None
     if posted is not None:
         posted |= {(date, "chad") for date in EARLIER_EPISODES}
@@ -216,7 +234,11 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
                 try:
                     art = base / folder / f"{date}{'_reel_cover' if kind == 'reel' else suffix}.jpg"
                     video = base / folder / f"{date}_reel.mp4" if kind == "reel" else None
-                    add(kind, date, parser(txt), [art], video)
+                    parsed = parser(txt)
+                    add(kind, date, parsed, [art], video)
+                    if live and kind == "fix":
+                        fix_pages.append({"kind": "fix", "date": date, "source": art, **parsed})
+                        posts[-1]["page"] = episode_pages.path_of(fix_pages[-1])
                 except (ValueError, OSError) as error:
                     skipped.append(f"{txt.name}: {error}")
         news_dates = set()
@@ -300,7 +322,8 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
     if live:
         umami = (f'<script defer src="{UMAMI_SRC}" data-website-id="{umami_id}"></script>'
                  if re.fullmatch(r"[0-9a-f-]{36}", umami_id) else "")
-        episode_pages.write_pages(repo, out, pages + recap_pages, links_by_site, umami)
+        episode_pages.write_pages(repo, out, pages + recap_pages, links_by_site, umami,
+                                  sorted(fix_pages, key=lambda f: f["date"]))
     counts = {kind: sum(p["kind"] == kind for p in posts) for kind in POST_TIMES}
     return {"counts": counts, "skipped": skipped}
 

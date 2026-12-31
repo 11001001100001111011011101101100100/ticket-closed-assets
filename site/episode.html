@@ -30,6 +30,7 @@ $style
 .episode .caption{margin:16px 0}
 .episode .links{display:flex;flex-wrap:wrap;gap:8px}
 </style>
+<script src="/track.js" defer></script>
 $analytics
 </head>
 <body>
@@ -47,7 +48,7 @@ $analytics
   <p class="crumb"><a href="/#chad">All Chad vs. David</a></p>
   <h1>$title</h1>
   <p class="sub">$date</p>
-  <div class="frame"><a class="play" id="play" href="$watch" data-video="$video" aria-label="Play $title"><img class="art" src="https://i.ytimg.com/vi/$video/hqdefault.jpg" style="aspect-ratio:9/16;object-fit:cover" alt="$title"></a></div>
+  <div class="frame"><a class="play" id="play" href="$watch" data-video="$video" data-count="$event" data-label="$label" aria-label="Play $title"><img class="art" src="https://i.ytimg.com/vi/$video/hqdefault.jpg" style="aspect-ratio:9/16;object-fit:cover" alt="$title"></a></div>
   <p class="caption">$caption</p>
   <p class="links">$links</p>
   <div class="pager">$pager</div>
@@ -57,6 +58,7 @@ $footer
 // Same as the cards on the homepage: nothing loads from YouTube until you press play.
 document.getElementById("play").addEventListener("click", function (e) {
   e.preventDefault();
+  if (window.tcCount) window.tcCount(this.getAttribute("data-count"), { title: this.getAttribute("data-label") });
   var frame = document.createElement("iframe");
   frame.className = "art player";
   frame.style.aspectRatio = "9/16";
