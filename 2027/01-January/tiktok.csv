@@ -170,3 +170,419 @@ What's the wildest time zone you've found a PC set to? 👇 Follow for daily IT 
 What's the strangest alert that ever woke you up? 👇 Follow for daily IT memes!
 
 #TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",,repo video
+2027-01-10,Sun,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-10_fix.mp4,"Fix #50: Spot invoice.pdf.exe before you click it
+
+Show the extensions. invoice.pdf.exe looks very different when you can read the .exe.
+
+Open PowerShell and run:
+$p = ""HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced""
+Set-ItemProperty -Path $p -Name HideFileExt -Value 0
+Stop-Process -Name explorer -Force
+
+Heads up: Explorer restarts and open folder windows close. Save your work first. Why it works: Windows hides known extensions by default, and attackers count on it. Ticket closed. (Resolution: extensions visible.)
+Save this for the next time you need it.
+
+What's the sneakiest fake PDF you've caught with file extensions turned on? 👇 Follow for daily IT memes!
+
+#TechTok #Security #Phishing #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-10,Sun,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-10_reel.mp4,"TYLER vs. DAVID: The ""screenshot"" was a blurry photo of the monitor. 📸
+
+What's the worst screenshot you've ever received? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",,repo video
+2027-01-11,Mon,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-11_fix.mp4,"Fix #51: Which auto services aren't running?
+
+List the services set to Automatic that aren't running. Not every one is a problem, but this is the shortlist.
+
+Open PowerShell and run:
+Get-Service |
+  Where-Object { $_.StartType -eq 'Automatic' -and $_.Status -ne 'Running' } |
+  Select-Object Name, Status
+
+Heads up: Some automatic services stop on purpose after finishing their job. Why it works: it filters to services that should be running and aren't. Ticket closed. (Resolution: services found.)
+Save this for the next time you need it.
+
+Which service gives you the most trouble after a reboot? 👇 Follow for daily IT memes!
+
+#TechTok #Services #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-11,Mon,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-11_reel.mp4,"BRENDA vs. DAVID: Five wrong tries in 30 seconds. Very locked. 🔐
+
+How many tries is your lockout set to? 👇 Follow for daily IT memes!
+
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",,repo video
+2027-01-12,Tue,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-12_fix.mp4,"Fix #52: Patch broke it? Remove just that one.
+
+Find the KB that landed before the problem started. If you must, remove that one update.
+
+Open Command Prompt as Administrator and run:
+wusa /uninstall /kb:1234567 /quiet /norestart
+
+Heads up: 1234567 is a placeholder. Check the KB number first. Removing a security update leaves the PC exposed. Why it works: wusa removes one installed update by its KB number. Ticket closed. (Resolution: update removed.)
+Save this for the next time you need it.
+
+Which Patch Tuesday update did you have to roll back last? 👇 Follow for daily IT memes!
+
+#TechTok #PatchTuesday #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-12,Tue,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-12_reel.mp4,"CHAD vs. DAVID: ""It's a routine patch."" Famous last words. 🩹
+
+What's the worst Patch Tuesday you've lived through? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #PatchTuesday #SysAdminLife #TechHumor #HelpDesk",,repo video
+2027-01-13,Wed,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-13_fix.mp4,"Fix #53: Last hour's errors in 1 command
+
+Pull the last ten system errors from the past hour. That is usually where the story starts.
+
+Open PowerShell and run:
+$f = @{ LogName='System'; Level=2;
+       StartTime=(Get-Date).AddHours(-1) }
+Get-WinEvent -FilterHashtable $f -MaxEvents 10
+
+Heads up: No errors in the window? PowerShell says no events were found. That's good news. Why it works: Level 2 means Error, and the filter keeps only the last hour. Ticket closed. (Resolution: errors found.)
+Save this for the next time you need it.
+
+What's the most useful thing Event Viewer has ever told you? 👇 Follow for daily IT memes!
+
+#TechTok #EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-13,Wed,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-13_reel.mp4,"TYLER vs. DAVID: It blue-screened and ""fixed itself."" It'll be back. 💙
+
+What's the most memorable blue screen you've seen? 👇 Follow for daily IT memes!
+
+#TechTok #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",,repo video
+2027-01-14,Thu,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-14_fix.mp4,"Fix #54: Find the oldest drivers on your PC
+
+Sort the installed drivers by date and look at the oldest ones first.
+
+Open PowerShell and run:
+Get-CimInstance Win32_PnPSignedDriver |
+  Where-Object DeviceName | Sort-Object DriverDate |
+  Select-Object -First 10 DeviceName, DriverVersion, DriverDate
+
+Heads up: Old doesn't mean broken. Update from the maker's site, not a driver tool. Why it works: each driver records its version and release date. Ticket closed. (Resolution: drivers listed.)
+Save this for the next time you need it.
+
+How old is the oldest driver you've found still running? 👇 Follow for daily IT memes!
+
+#TechTok #Drivers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-14,Thu,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-14_reel.mp4,"TYLER vs. DAVID: Free tool. Sketchy website. You know how this ends. 🛑
+
+What's the worst ""free tool"" request you've received? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",,repo video
+2027-01-15,Fri,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-15_fix.mp4,"Fix #55: Fix a stuck Microsoft Store in 1 command
+
+Before you reinstall anything, reset the Microsoft Store cache. Press Win+R and run it.
+
+Press Win+R and run:
+wsreset.exe
+
+Heads up: A blank window opens for a moment, then the Store relaunches. Give it a minute. Why it works: a corrupt Store cache causes most update and download failures. Ticket closed. (Resolution: store reset.)
+Save this for the next time you need it.
+
+What finally got the Microsoft Store to open the last time it wouldn't? 👇 Follow for daily IT memes!
+
+#TechTok #Windows11 #Store #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-15,Fri,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-15_reel.mp4,"SAM vs. DAVID: Two dead monitors. One guilty cable. 🔌
+
+How often is the dock the culprit? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",,repo video
+2027-01-16,Sat,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-16_fix.mp4,"Fix #56: Access denied? Check your groups.
+
+Before you ask for access, see which groups your account is actually in.
+
+Open Command Prompt and run:
+whoami /groups
+
+Heads up: New group memberships only show after you sign out and back in. Why it works: access is decided by the groups in your sign-in token. Ticket closed. (Resolution: groups checked.)
+Save this for the next time you need it.
+
+How many ""access denied"" tickets turned out to be a missing group? 👇 Follow for daily IT memes!
+
+#TechTok #Access #ActiveDirectory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-16,Sat,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-16_reel.mp4,"BRENDA vs. DAVID: Password stopped working? Check one key first. ⌨️
+
+How often does Caps Lock win? 👇 Follow for daily IT memes!
+
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",,repo video
+2027-01-17,Sun,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-17_fix.mp4,"Fix #57: Undo a hard-coded DNS setting in 1 line
+
+Hard-coded DNS from an old fix? Put the adapter back to getting DNS automatically.
+
+Open PowerShell as Administrator and run:
+Set-DnsClientServerAddress -InterfaceAlias ""Wi-Fi"" -ResetServerAddresses
+
+Heads up: Don't use this on a PC that needs static DNS. Check the adapter name first. Why it works: it clears the manual servers so DHCP supplies them again. Ticket closed. (Resolution: DNS reset.)
+Save this for the next time you need it.
+
+What's the oldest dead DNS server you've found a PC still pointing at? 👇 Follow for daily IT memes!
+
+#TechTok #DNS #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-17,Sun,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-17_reel.mp4,"TYLER vs. DAVID: ""Is my screen broken?"" It's set to 1%. 🔆
+
+What's the dimmest screen a user has called in as broken? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",,repo video
+2027-01-18,Mon,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-18_fix.mp4,"Fix #58: Empty the Recycle Bin in 1 command
+
+Open it and check first. Then empty it from the command line.
+
+Open PowerShell and run:
+Clear-RecycleBin -Force
+
+Heads up: This is permanent and covers every drive. Check what's in it first. Why it works: deleted files still use space until the bin is emptied. Ticket closed. (Resolution: bin emptied.)
+Save this for the next time you need it.
+
+What's the biggest Recycle Bin you've ever emptied? 👇 Follow for daily IT memes!
+
+#TechTok #DiskSpace #Cleanup #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-18,Mon,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-18_reel.mp4,"TYLER vs. DAVID: The link works fine. The meeting was last Tuesday. 📆
+
+How many old meeting links have you reused by accident? 👇 Follow for daily IT memes!
+
+#TechTok #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",,repo video
+2027-01-19,Tue,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-19_fix.mp4,"Fix #59: When did that remote PC last reboot?
+
+Ask the remote PC when it last started. No need to bother the user.
+
+Open PowerShell as Administrator and run:
+(Get-CimInstance Win32_OperatingSystem `
+  -ComputerName PC01).LastBootUpTime
+
+Heads up: PC01 is an example. Needs remote management access and a free firewall path. Why it works: the OS records its last boot time, and CIM can read it remotely. Ticket closed. (Resolution: uptime known.)
+Save this for the next time you need it.
+
+What's the longest uptime you've found on a remote PC? 👇 Follow for daily IT memes!
+
+#TechTok #RemoteSupport #CIM #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-19,Tue,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-19_reel.mp4,"GLORIA vs. DAVID: Nine copies of one 4 GB video. In three folders. 🎞️
+
+What's taking up the most space on your PC? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",,repo video
+2027-01-20,Wed,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-20_fix.mp4,"Fix #60: Bluetooth gone? Try this first.
+
+Before you re-pair anything, restart the Bluetooth service.
+
+Open PowerShell as Administrator and run:
+Restart-Service -Name bthserv
+Get-Service -Name bthserv
+
+Heads up: Connected devices may drop for a few seconds while it restarts. Why it works: the service can stall after sleep or a driver change. Ticket closed. (Resolution: Bluetooth restarted.)
+Save this for the next time you need it.
+
+How many times did you toggle Bluetooth before it paired last time? 👇 Follow for daily IT memes!
+
+#TechTok #Bluetooth #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-20,Wed,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-20_reel.mp4,"SAM vs. DAVID: The headphones are connected. To a phone in the parking lot. 🎧
+
+Where did your headphones last connect by mistake? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",,repo video
+2027-01-21,Thu,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-21_fix.mp4,"Fix #61: Ready for Windows 11? Check 2 things.
+
+Two things block most upgrades. Check Secure Boot and the TPM.
+
+Open PowerShell as Administrator and run:
+Confirm-SecureBootUEFI
+Get-Tpm
+
+Heads up: Confirm-SecureBootUEFI errors on older BIOS-mode PCs. That result is useful too. Why it works: Windows 11 needs both Secure Boot capability and a TPM. Ticket closed. (Resolution: Windows 11 ready.)
+Save this for the next time you need it.
+
+What's blocking your last few PCs from Windows 11? 👇 Follow for daily IT memes!
+
+#TechTok #Windows11 #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-21,Thu,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-21_reel.mp4,"TYLER vs. DAVID: 41 days of clicking ""later."" 🔁
+
+What's the longest uptime you've seen on a user PC? 👇 Follow for daily IT memes!
+
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",,repo video
+2027-01-22,Fri,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-22_fix.mp4,"Fix #62: Update your apps with 1 command
+
+See what's out of date first. If the list looks right, update everything.
+
+Open PowerShell and run:
+winget upgrade
+# List looks right? Update all
+winget upgrade --all
+
+Heads up: Review the list first. Some apps close or restart during updates. Why it works: winget checks each installed app against its source. Ticket closed. (Resolution: apps updated.)
+Save this for the next time you need it.
+
+How many apps did your last winget upgrade --all update? 👇 Follow for daily IT memes!
+
+#TechTok #Winget #Patching #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-22,Fri,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-22_reel.mp4,"TYLER vs. DAVID: ""The laptop on the left."" There are 40 on the left. 🏷️
+
+How long did it take to find the last missing laptop? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",,repo video
+2027-01-23,Sat,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-23_fix.mp4,"Fix #63: Is your drive dying? Ask Windows.
+
+Ask Windows what it thinks of the drive. Health and operational status for each disk.
+
+Open PowerShell as Administrator and run:
+Get-PhysicalDisk |
+  Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus
+
+Heads up: Healthy here doesn't promise the drive is fine. Keep backups. Why it works: Windows tracks drive health through the storage stack. Ticket closed. (Resolution: disk healthy.)
+Save this for the next time you need it.
+
+What was the first sign the last time a drive was dying? 👇 Follow for daily IT memes!
+
+#TechTok #Storage #Hardware #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-23,Sat,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-23_reel.mp4,"TYLER vs. DAVID: A 2-minute task. A 6-hour script. Worth it. ⚙️
+
+What's the longest you've spent automating a 2-minute task? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #PowerShell #SysAdminLife #TechHumor #ITLife",,repo video
+2027-01-24,Sun,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-24_fix.mp4,"Fix #64: Is Power Saver slowing your laptop?
+
+List the power plans, then switch to Balanced.
+
+Open Command Prompt and run:
+powercfg /list
+powercfg /setactive SCHEME_BALANCED
+
+Heads up: SCHEME_BALANCED is the built-in Balanced plan. Check the list first. Why it works: the power plan caps how hard the CPU is allowed to work. Ticket closed. (Resolution: plan set.)
+Save this for the next time you need it.
+
+How many slow laptops turned out to be on Power saver? 👇 Follow for daily IT memes!
+
+#TechTok #Power #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-24,Sun,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-24_reel.mp4,"TYLER vs. DAVID: A power strip in a power strip in a power strip. ⚡
+
+What's the most chained power setup you've seen? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",,repo video
+2027-01-25,Mon,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-25_fix.mp4,"Fix #65: Turn 50 attachments into 1 zip file
+
+Zip the folder from the command line. One file instead of fifty attachments.
+
+Open PowerShell and run:
+Compress-Archive -Path ""$env:USERPROFILE\Documents\Project"" `
+  -DestinationPath ""$env:USERPROFILE\Desktop\Project.zip""
+
+Heads up: Example paths. Compress-Archive can fail on files over 2 GB in Windows PowerShell 5.1. Why it works: it packs the whole folder into one compressed file. Ticket closed. (Resolution: zipped.)
+Save this for the next time you need it.
+
+What's the biggest folder someone has tried to email you? 👇 Follow for daily IT memes!
+
+#TechTok #Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-25,Mon,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-25_reel.mp4,"GLORIA vs. DAVID: ""Everything is gone!"" The sync icon is still spinning. 🔄
+
+What's the saddest ""it didn't sync"" story you know? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",,repo video
+2027-01-26,Tue,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-26_fix.mp4,"Fix #66: Find exactly where your connection dies
+
+Trace the route. The hop where it stops tells you which side to blame.
+
+Open PowerShell and run:
+Test-NetConnection 8.8.8.8 -TraceRoute
+
+Heads up: A timeout partway doesn't always mean a problem. Look at where it truly ends. Why it works: it lists each hop between your PC and the target. Ticket closed. (Resolution: path traced.)
+Save this for the next time you need it.
+
+What's the most hops you've counted on a tracert? 👇 Follow for daily IT memes!
+
+#TechTok #Networking #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-26,Tue,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-26_reel.mp4,"GLORIA vs. DAVID: That meeting could've been an email. That email could've been a ticket. 📧
+
+What's the last meeting that should have been an email? 👇 Follow for daily IT memes!
+
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",,repo video
+2027-01-27,Wed,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-27_fix.mp4,"Fix #67: Your IP, gateway and DNS in 1 view
+
+Get the address, gateway and DNS in one view. Watch for anything starting with 169.254.
+
+Open PowerShell and run:
+Get-NetIPConfiguration
+
+Heads up: An address starting 169.254 means DHCP failed. Check the cable, Wi-Fi or DHCP server. Why it works: it shows the IP, gateway and DNS for every active adapter. Ticket closed. (Resolution: IP found.)
+Save this for the next time you need it.
+
+How do your users describe ""what's your IP address"" back to you? 👇 Follow for daily IT memes!
+
+#TechTok #Networking #DHCP #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-27,Wed,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-27_reel.mp4,"BRENDA vs. DAVID: ""letmein1"" lasted four minutes. 🔑
+
+What's the worst password you've seen written on a sticky note? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",,repo video
+2027-01-28,Thu,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-28_fix.mp4,"Fix #68: Lock your PC in 1 second
+
+Happy Data Privacy Day. Locking takes a second and keeps your session yours.
+
+Open Command Prompt and run:
+rundll32.exe user32.dll,LockWorkStation
+# Or press Win + L
+
+Heads up: Win + L is faster. Use the command in a script or shortcut. Why it works: an unlocked PC is open to anyone who walks past. Ticket closed. (Resolution: PC locked.)
+Save this for the next time you need it.
+
+How many unlocked PCs did you walk past today? 👇 Follow for daily IT memes!
+
+#TechTok #DataPrivacyDay #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-28,Thu,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-28_reel.mp4,"GLORIA vs. DAVID: Data Privacy Day tip: close the salary sheet before you share. 🔒
+
+What's on your screen you'd rather not share? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #DataPrivacyDay #SysAdminLife #TechHumor #HelpDesk",,repo video
+2027-01-29,Fri,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-29_fix.mp4,"Fix #69: Your PC's specs in 1 command
+
+OS, version, boot time and memory in one command, filtered so you don't scroll.
+
+Open Command Prompt and run:
+systeminfo | findstr /B /C:""OS Name"" /C:""OS Version""
+  /C:""System Boot Time"" /C:""Total Physical Memory""
+
+Heads up: systeminfo takes a few seconds to run. Output follows your system language. Why it works: findstr keeps just the lines you asked for. Ticket closed. (Resolution: specs listed.)
+Save this for the next time you need it.
+
+What's the least RAM you've found in a PC someone called slow? 👇 Follow for daily IT memes!
+
+#TechTok #Inventory #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-29,Fri,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-29_reel.mp4,"GLORIA vs. DAVID: Holding the power button worked. The unsaved doc didn't make it. 🔘
+
+What did you lose to a forced shutdown? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",,repo video
+2027-01-30,Sat,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-30_fix.mp4,"Fix #70: Find the MAC address in 5 seconds
+
+Allow-listing a device? Get the adapter name, status and MAC address.
+
+Open PowerShell and run:
+Get-NetAdapter | Select-Object Name, Status, MacAddress, LinkSpeed
+
+Heads up: Wi-Fi may use a random address per network. That's a privacy feature. Why it works: each adapter reports its physical address and link speed. Ticket closed. (Resolution: MAC found.)
+Save this for the next time you need it.
+
+How often do you need a MAC address on the job? 👇 Follow for daily IT memes!
+
+#TechTok #Networking #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-30,Sat,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-30_reel.mp4,"TYLER vs. DAVID: Same ticket, sent five times. Here's what happens. 🎫
+
+What's your record for duplicate tickets on one issue? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",,repo video
+2027-01-31,Sun,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-31_fix.mp4,"Fix #71: Lost a spreadsheet? Find it fast.
+
+Month end. Search for it by extension instead of by memory.
+
+Open PowerShell and run:
+Get-ChildItem C:\Users -Recurse -Filter ""*.xlsx"" `
+  -ErrorAction SilentlyContinue |
+  Select-Object -First 20 FullName, LastWriteTime
+
+Heads up: Slow on big drives. Change *.xlsx to the type you need. Why it works: the filter matches the extension while it walks the folders. Ticket closed. (Resolution: file found.)
+Save this for the next time you need it.
+
+What's the most lost file a user swore was ""just there yesterday""? 👇 Follow for daily IT memes!
+
+#TechTok #Productivity #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-31,Sun,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-31_reel.mp4,"TYLER vs. DAVID: Was January quiet? Don't open the dashboard. 📊
+
+How many tickets did you close in January? 👇 Follow for daily IT memes!
+
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",,repo video
