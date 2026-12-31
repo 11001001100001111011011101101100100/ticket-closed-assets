@@ -3,7 +3,7 @@
 Single source of truth for how episodes are made. Update this file whenever the process changes, and log the change in `characters/CHANGELOG.md`.
 
 ## Format
-- Vertical 9:16, 720×1280, MP4, ~11–15 seconds per daily episode.
+- Vertical 9:16, 720×1280, MP4, exactly 20 seconds per daily episode (owner, Dec 31, 2026 — episodes were 11–15s through Episode 6; 20s chosen because YouTube and TikTok are the money platforms and ~20s is their best-performing band).
 - **FULL COLOR manga/anime style. Never black-and-white.** (B/W in Episodes 3–4 was an error, corrected Dec 28, 2026.)
 - Structure: Scene 1 setup (on-screen text "Episode N" + "STATUS: <topic>"), Scene 2 escalation, Scene 3 David deadpan punchline (exact scripted line), end card on black.
 - CATCHPHRASE RITUAL (owner, Dec 30, 2026 — every episode from Episode 6 on): Chad speaks FIRST, opening line verbatim every time: "David. You're gonna wanna see this." David's recurring despair line, delivered FLAT and weary when the damage becomes clear — the owner voice-noted the tone Dec 30, 2026: deadpan, tired, understated; the "!" lives in the words, never in the volume — David does not shout (before the scripted punchline): "Chad. What are we doing here!" The scripted episode punchline and the TICKET CLOSED stamp still close the episode. Recaps: Chad's opener starts the story; David's line lands at the biggest disaster beat.
