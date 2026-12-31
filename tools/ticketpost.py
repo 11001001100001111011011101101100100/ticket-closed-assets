@@ -3,8 +3,8 @@
 ScriptName: ticketpost.py
 Author: David
 CreatedDate: 12/07/2026
-LastModified: 12/30/2026
-Version: 1.2.0
+LastModified: 12/31/2026
+Version: 1.3.0
 Description: Posts the daily Ticket Closed slots (6 AM news, 12 PM meme, 2 PM fix, 8 PM Reel, and, once switched
              on, the CHAD vs. DAVID episode and Sunday recap) to the Facebook Page and Instagram via Graph API v26.0, from the public assets repo (schedule.csv + raw URLs). Duplicate guard
              (local state + live Graph check), status write-back to schedule.csv, Healthchecks.io pings, ntfy alerts.
@@ -25,6 +25,7 @@ Commands:
   status [--date] [--json] [--remote]                        read-only view of today's slots
   check                                                      token / repo / Healthchecks configuration check, posts nothing
   request-run                                                run the request file written by ticketpost-request (claudeops)
+  links [--month YYYY/MM-Month] [--dry-run]                  save missing Facebook / Instagram post addresses in the CSVs
   resolve --slot S --platform facebook|instagram (--posted ID | --repost) [--date] [--dry-run]
                                                              David's answer to a NEEDS_REVIEW alert (run it on the runner named in the alert)
   heartbeat                                                  ping HC_URL_BOX (box alive)
@@ -94,6 +95,12 @@ News carousel (1.2.0): if daily-news/YYYY-MM-DD_news-carousel.txt exists ("CAROU
   after 6:00, so the job's push cannot collide with the status write-back. All-or-nothing per platform: every card must
   be in the repo, and only the last call makes anything public. A File cell naming a numbered card with no carousel
   file posts nothing. Delete the carousel file to get a normal news day.
+Post links (1.3.0): after a post, the address Meta returns for it (permalink_url / permalink, never built from an ID)
+  is saved in schedule.csv columns "Facebook URL" / "Instagram URL" (added at the end of the header when missing); the
+  website turns them into buttons. A later run of any slot that day fills a lookup that failed. `links` fills older rows:
+  by the post id in the status cell, else by one post on that date whose caption matches. CHAD vs. DAVID episodes with no
+  schedule.csv row get the same columns in youtube.csv. A filled cell is never overwritten; unsure rows stay blank and are
+  listed. `links` posts nothing and changes no status cell.
 Exit codes: 0 ok (posted or already posted or dry-run), 75 content not ready yet (retry later), 1 failure, 2 usage.
 """
 import argparse
@@ -116,7 +123,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 DEFAULT_CONF = "/etc/ticket-post/ticketpost.conf"
 DEFAULTS = {
     "graph_version": "v26.0", "graph_base": "https://graph.facebook.com", "rupload_base": "https://rupload.facebook.com",
@@ -159,6 +166,8 @@ EPISODE_NO = re.compile(r"\bepisode\s*#?\s*(\d{1,4})\b")
 PLATFORMS = ("facebook", "instagram")
 STATUS_COL = {"facebook": "Facebook status", "instagram": "Instagram status"}
 CAPTION_COL = {"facebook": "Facebook caption", "instagram": "Instagram caption"}
+URL_COL = {"facebook": "Facebook URL", "instagram": "Instagram URL"}   # 1.3.0: public post addresses
+LINKS_FROM = "2026/12-December"   # 1.3.0: the website starts here
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
 MAX_JPEG = 8 * 1024 * 1024
@@ -953,13 +962,32 @@ def ig_carousel(cfg, c):
     return r.get("id")
 
 
+def public_link(platform, url):
+    """An address as Meta returned it -> full https address on that platform's own site, or ''."""
+    url = str(url or "").strip()
+    host = {"facebook": "facebook.com", "instagram": "instagram.com"}[platform]
+    if platform == "facebook" and url.startswith("/") and not url.startswith("//"):
+        url = "https://www.facebook.com" + url   # videos and Reels come back as a path on facebook.com
+    return url if re.fullmatch(r"https://(?:www\.)?" + re.escape(host) + r"/[\w./?=&@%-]+", url) else ""
+
+
 def permalink(cfg, platform, pid):
-    """Best effort public link for the alert; never affects the post."""
-    field = "permalink_url" if platform == "facebook" else "permalink"
-    try:
-        return str(graph(cfg, "GET", pid, {"fields": field}, retries=0, timeout=30).get(field, ""))
-    except ApiError:
+    """Best effort public link; never affects the post. Returns '' when Meta does not give one."""
+    pid = str(pid or "")
+    if not re.fullmatch(r"(?=.*\d)[A-Za-z0-9_]+", pid):   # not "manual" or "csv"
         return ""
+    field = "permalink_url" if platform == "facebook" else "permalink"
+    # a Facebook feed post is <page id>_<post id>; a video or Reel id is read as it is
+    ids = [f"{cfg.v['page_id']}_{pid}", pid] if platform == "facebook" and "_" not in pid else [pid]
+    for one in ids:
+        try:
+            found = public_link(platform, graph(cfg, "GET", one, {"fields": field}, retries=0, timeout=30).get(field))
+        except Exception as e:  # noqa: BLE001 - a missing link must never fail a run
+            log("info", f"{platform}: no permalink for {one}", error=scrub(e))
+            continue
+        if found:
+            return found
+    return ""
 
 
 def ig_publish(cfg, c, cover_url=None):
@@ -1253,6 +1281,24 @@ def hc_ping(cfg, key, what="", body=""):
 
 
 # ------------------------------------------------------------------ status write-back to schedule.csv
+def set_cell(rows, n, name, value):
+    """Set a named cell, adding the column at the end of the header when the file does not have it yet."""
+    head = [h.strip() for h in rows[0]]
+    if name not in head:
+        rows[0].append(name)
+        head.append(name)
+    col = head.index(name)
+    while len(rows[n]) <= col:
+        rows[n].append("")
+    rows[n][col] = value
+
+
+def get_cell(rows, n, name):
+    head = [h.strip() for h in rows[0]]
+    col = head.index(name) if name in head else None
+    return rows[n][col].strip() if col is not None and col < len(rows[n]) else ""
+
+
 def local_time(cfg):
     return cfg.now().strftime("%Y-%m-%d %I:%M %p ET")
 
@@ -1414,6 +1460,8 @@ def _writeback(cfg, c, results, kept):
                     rows[n].append("")
                 rows[n][col] = txt
                 changed = True
+                if entry.get("link") and not get_cell(rows, n, URL_COL[p]):   # 1.3.0
+                    set_cell(rows, n, URL_COL[p], entry["link"])
             if c.cards and any(e.get("state") in ("POSTED", "ALREADY") for e in results.values()):
                 note = f"carousel, {len(c.cards)} cards: {c.slot}-1..{len(c.cards)}"
                 old_note = rows[n][idx["Notes"]] if "Notes" in idx and idx["Notes"] < len(rows[n]) else ""
@@ -1680,9 +1728,8 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                     day_st[p] = entry
                     results[p] = entry
                     fresh.append(p)
-                    if kind == "carousel":
-                        save_state(cfg, st)   # the post is recorded before the extra link lookup
-                        entry["link"] = permalink(cfg, p, pid)
+                    save_state(cfg, st)   # the post is recorded before the extra link lookup
+                    entry["link"] = permalink(cfg, p, pid)
                     summary["platforms"][p] = f"POSTED ({kind} id {pid})" + (
                         f", cover: {entry['cover']}" if entry.get("cover") else "") + (
                         f" {entry['link']}" if entry.get("link") else "")
@@ -1717,6 +1764,10 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
                     if r.get("state") in ("POSTED", "FAILED", "UNKNOWN", "NEEDS_REVIEW")
                     or (r.get("state") == "ALREADY" and r.get("id") not in (None, "csv")
                         and not claim_state(cfg, c.row.get(STATUS_COL[p], "") if c.row else "")[0] == "posted")}
+        if not cfg.dry:
+            for p, r in to_write.items():   # 1.3.0: posts found by the live check get their link too
+                if r.get("state") in ("POSTED", "ALREADY") and not r.get("link"):
+                    r["link"] = permalink(cfg, p, r.get("id"))
         summary["writeback"] = writeback(cfg, c, to_write) if to_write else "nothing to change"
         if not cfg.dry and str(summary["writeback"]).startswith("failed") and any(
                 r.get("state") in ("POSTED", "UNKNOWN", "NEEDS_REVIEW") for r in to_write.values()):
@@ -1747,10 +1798,198 @@ def run_slot(cfg, slot, day=None, platforms=None, allow_early=False, source="tim
         return EXIT_FAIL, summary
     if alert_lines and not cfg.dry:
         notify(cfg, f"Ticket Closed: {name} status note", f"{day} {name} ({cfg.v['runner']})\n" + "\n".join(alert_lines), "warning")
+    fill_today(cfg, day)   # 1.3.0: a link Meta did not give at post time is picked up by a later run
     hc_ping(cfg, slot, "", f"{name} {day} ok ({cfg.v['runner']})\n" + "\n".join(lines))
     if fresh:   # 1.1.0: retry runs after a post no longer repeat the "posted" alert
         notify(cfg, f"Ticket Closed: {name} posted", f"{day} {name} via {cfg.v['runner']}\n" + "\n".join(lines))
     return EXIT_OK, summary
+
+
+# ------------------------------------------------------------------ 1.3.0 post links
+ID_IN_STATUS = {   # tried in order; the first "... id N" in a cell is the post id (a later "photo id"/"video id" is not)
+    "facebook": (re.compile(r"\b(\d{8,}_\d{8,})\b"), re.compile(r"\bid ((?:[A-Z]_)?\d+)\b"), re.compile(r"\b(\d{15,})\b")),
+    "instagram": (re.compile(r"\bid (\d+)\b"), re.compile(r"\b(1[78]\d{15})\b")),
+}
+WENT_OUT = ("POSTED", "SCHEDULED/POSTED", "MANUAL", "AUTO-POST")
+
+
+def status_id(platform, cell):
+    """The post id a status cell records, or '' (only cells that say the post went out)."""
+    if not (cell or "").strip().upper().startswith(WENT_OUT):
+        return ""
+    for pattern in ID_IN_STATUS[platform]:
+        found = pattern.search(cell)
+        if found:
+            return found.group(1)
+    return ""
+
+
+def account_posts(cfg, platform, since):
+    """Every post on the account since that date: [{id, text, when, url}]. Read only."""
+    if platform == "facebook":
+        path, params = f"{cfg.v['page_id']}/published_posts", {"fields": "id,message,created_time,permalink_url"}
+        text_key, time_key = "message", "created_time"
+    else:
+        path, params = f"{cfg.v['ig_user_id']}/media", {"fields": "id,caption,timestamp,permalink"}
+        text_key, time_key = "caption", "timestamp"
+    params["limit"] = 50
+    out = []
+    for _ in range(60):   # 3,000 posts at most
+        page = graph(cfg, "GET", path, params)
+        for it in page.get("data", []):
+            when = parse_ts(it.get(time_key, "1970-01-01T00:00:00+0000")).astimezone(cfg.tz).date()
+            url = public_link(platform, it.get("permalink_url" if platform == "facebook" else "permalink"))
+            out.append({"id": str(it.get("id", "")), "text": it.get(text_key, ""), "when": when, "url": url})
+        paging = page.get("paging") or {}
+        after = (paging.get("cursors") or {}).get("after")
+        if not after or not paging.get("next") or (out and out[-1]["when"] < since):
+            break
+        params["after"] = after
+    return out
+
+
+def match_post(cfg, platform, posts, row, day, slot_name, caption):
+    """(link, how) for one row, or ('', why). An id from the status cell wins; else one same-day caption match."""
+    cell = row.get(STATUS_COL[platform], "")
+    pid = status_id(platform, cell)
+    if pid:
+        ids = {pid, f"{cfg.v['page_id']}_{pid}"} if platform == "facebook" else {pid}
+        for post in posts:
+            if post["id"] in ids and post["url"]:
+                return post["url"], "id"
+        link = permalink(cfg, platform, pid)
+        if link:
+            return link, "id"
+    mark = handoff_mark(caption) if slot_name == "Episode" else None
+    hits = {p["url"] for p in posts if p["url"] and p["when"] == day
+            and (caption_match(p["text"], caption) or (mark and handoff_mark(p["text"]) == mark))}
+    if len(hits) == 1:
+        return hits.pop(), "date and caption"
+    return "", "two or more posts match" if hits else "no post matches"
+
+
+def fill_file(cfg, path, wanted, message, dry):
+    """Write wanted[(date, slot, column)] = link into empty cells of one CSV, compare-and-swap."""
+    for attempt in range(4):
+        try:
+            data, sha = gh_get_file(cfg, path)
+            rows = parse_csv(data)
+            head = [h.strip() for h in rows[0]]
+            done = 0
+            for n in range(1, len(rows)):
+                if len(rows[n]) <= max(head.index("Date"), head.index("Slot")):
+                    continue
+                date, slot_name = rows[n][head.index("Date")].strip(), rows[n][head.index("Slot")].strip()
+                for column in URL_COL.values():
+                    value = wanted.get((date, slot_name, column))
+                    if value and not get_cell(rows, n, column):
+                        set_cell(rows, n, column, value)
+                        done += 1
+            if done and not dry:
+                gh_put_file(cfg, path, dump_csv(rows), sha, message)
+            return done
+        except ApiError as e:
+            if e.http in (409, 422) and attempt < 3:   # someone else committed: re-read and re-apply
+                time.sleep(2 + attempt * 2)
+                continue
+            raise
+    return 0
+
+
+def fill_today(cfg, day):
+    """Best effort at the end of a run: links still missing from today's posted rows, by status-cell id only."""
+    if cfg.dry or not cfg.yes("status_writeback") or not cfg.gh_token:
+        return
+    try:
+        path = f"{month_dir(day)}/schedule.csv"
+        data, _ = gh_get_file(cfg, path)
+        if data is None:
+            return
+        rows = parse_csv(data)
+        head = [h.strip() for h in rows[0]]
+        wanted = {}
+        for r in rows[1:]:
+            row = dict(zip(head, r))
+            if row.get("Date", "").strip() != day.isoformat():
+                continue
+            for p in cfg.platforms():
+                cell = row.get(STATUS_COL[p], "")
+                if not row.get(URL_COL[p], "").strip() and cell.strip().upper().startswith("POSTED"):
+                    link = permalink(cfg, p, status_id(p, cell))
+                    if link:
+                        wanted[(day.isoformat(), row.get("Slot", "").strip(), URL_COL[p])] = link
+        if wanted:
+            fill_file(cfg, path, wanted, f"links: {day} ({cfg.v['runner']})", False)
+    except Exception as e:  # noqa: BLE001 - links are extra: never change a run's result
+        log("warn", "post links not saved; `ticketpost-admin links` fills them", error=scrub(e))
+
+
+def link_months(cfg, only):
+    """Month folders from the site's first month to the current one."""
+    if only:
+        return [only]
+    day, today, out = dt.date(2026, 12, 1), cfg.now().date(), []
+    while day <= today:
+        out.append(month_dir(day))
+        day = (day.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+    return out
+
+
+def cmd_links(cfg, a):
+    """Fill missing "Facebook URL" / "Instagram URL" cells for past posts. Reads the account; posts nothing."""
+    if not cfg.token or not cfg.gh_token:
+        log("error", "links needs FB_PAGE_TOKEN and GH_STATUS_TOKEN")
+        return EXIT_FAIL
+    if a.month and not re.fullmatch(r"20\d\d/(0[1-9]|1[0-2])-[A-Z][a-z]+", a.month):
+        log("error", "--month looks like 2026/12-December")
+        return EXIT_USAGE
+    today = cfg.now().date()
+    since = dt.date(2026, 12, 1)
+    report = {"dry_run": cfg.dry, "filled": {}, "unmatched": []}
+    posts = {p: account_posts(cfg, p, since) for p in cfg.platforms()}
+    for month in link_months(cfg, a.month):
+        scheduled_episodes = set()
+        for name in ("schedule.csv", "youtube.csv"):
+            path = f"{month}/{name}"
+            data, _ = gh_get_file(cfg, path)
+            if data is None:
+                continue
+            rows = parse_csv(data)
+            head = [h.strip() for h in rows[0]]
+            wanted = {}
+            for r in rows[1:]:
+                row = dict(zip(head, r))
+                date, slot_name = row.get("Date", "").strip(), row.get("Slot", "").strip()
+                try:
+                    day = dt.date.fromisoformat(date)
+                except ValueError:
+                    continue
+                if day > today:
+                    continue
+                if name == "youtube.csv" and (slot_name != "Episode" or date in scheduled_episodes):
+                    continue
+                if name == "schedule.csv" and slot_name == "Episode":
+                    scheduled_episodes.add(date)
+                for p in cfg.platforms():
+                    if row.get(URL_COL[p], "").strip():
+                        continue
+                    if name == "schedule.csv":
+                        cell, caption = row.get(STATUS_COL[p], ""), row.get(CAPTION_COL[p], "")
+                        if not cell.strip().upper().startswith(WENT_OUT):
+                            continue
+                    else:   # youtube.csv: the YouTube title carries "Episode N"
+                        caption = row.get("YouTube title", "")
+                    link, how = match_post(cfg, p, posts[p], row, day, slot_name, caption)
+                    if link:
+                        wanted[(date, slot_name, URL_COL[p])] = link
+                    else:
+                        report["unmatched"].append(f"{date} {slot_name} {p}: {how}")
+            if wanted:
+                done = fill_file(cfg, path, wanted, f"links: {month[:4]}-{month[5:7]} post addresses ({cfg.v['runner']})",
+                                 cfg.dry)
+                report["filled"][path] = done
+    print(json.dumps(report, indent=1, ensure_ascii=False))
+    return EXIT_OK
 
 
 # ------------------------------------------------------------------ commands
@@ -2010,6 +2249,9 @@ def main(argv=None):
     s.add_argument("--json", action="store_true")
     s.add_argument("--remote", action="store_true")
     sub.add_parser("check")
+    lk = sub.add_parser("links")
+    lk.add_argument("--month")
+    lk.add_argument("--dry-run", action="store_true")
     q = sub.add_parser("request-run")
     q.add_argument("--request-file", default="/var/lib/ticket-post-req/request")
     sub.add_parser("heartbeat")
@@ -2044,6 +2286,8 @@ def main(argv=None):
             return cmd_status(cfg, a)
         if a.cmd == "check":
             return cmd_check(cfg, a)
+        if a.cmd == "links":
+            return cmd_links(cfg, a)
         if a.cmd == "request-run":
             return cmd_request_run(cfg, a)
         if a.cmd == "resolve":
