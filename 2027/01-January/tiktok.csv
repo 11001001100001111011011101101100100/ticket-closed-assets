@@ -38,3 +38,135 @@ How many surprise local admins did your last audit turn up? 👇 Follow for dail
 How many files still say 2026 on your desktop? 👇 Follow for daily IT memes!
 
 #TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",,repo video; Studio schedule removed by owner Dec 30, 2026 - boxes post from repo
+2027-01-03,Sun,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-03_fix.mp4,"Fix #43: What changed since yesterday?
+
+List the files in Documents that changed in the last day. The logs and the file system agree more often than people do.
+
+Open PowerShell and run:
+Get-ChildItem ""$env:USERPROFILE\Documents"" -Recurse -File |
+  Where-Object LastWriteTime -gt (Get-Date).AddDays(-1) |
+  Select-Object FullName, LastWriteTime
+
+Heads up: Slow on big folders. Change the path to check another location. Why it works: every file records when it was last written. Ticket closed. (Resolution: changes found.)
+Save this for the next time you need it.
+
+What did the user ""not change"" last time? 👇 Follow for daily IT memes!
+
+#TechTok #Troubleshooting #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-03,Sun,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-03_reel.mp4,"TYLER vs. DAVID: Hello? Hello? Check the red icon. 🎤
+
+How many times have you said it this week? 👇 Follow for daily IT memes!
+
+#TechTok #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",,repo video
+2027-01-04,Mon,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-04_fix.mp4,"Fix #44: Is that PC even online?
+
+First Monday back. Before you open a ticket, check whether the machine answers at all.
+
+Open PowerShell and run:
+Test-Connection PC01 -Count 2 -Quiet
+
+Heads up: PC01 is an example. Firewalls can block pings, so False isn't proof it's off. Why it works: it sends two pings and returns True or False. Ticket closed. (Resolution: ping answered.)
+Save this for the next time you need it.
+
+What's the longest you've waited on a ping that never answered? 👇 Follow for daily IT memes!
+
+#TechTok #RemoteSupport #Networking #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-04,Mon,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-04_reel.mp4,"BRENDA vs. DAVID: First Monday of the year: 40 tickets, one cause. ☕
+
+How big was your first-Monday ticket pile? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",,repo video
+2027-01-05,Tue,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-05_fix.mp4,"Fix #45: See every printer this PC knows about
+
+Wrong printer, ghost printer, three of the same printer? List what's actually installed.
+
+Open PowerShell and run:
+Get-Printer | Select-Object Name, DriverName, PortName
+
+Heads up: To remove one, use Remove-Printer with the exact name. Check the list first. Why it works: you see the driver and port behind each printer. Ticket closed. (Resolution: printers listed.)
+Save this for the next time you need it.
+
+How many printers does your average PC think it has? 👇 Follow for daily IT memes!
+
+#TechTok #Printers #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-05,Tue,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-05_reel.mp4,"BRENDA vs. DAVID: New phone. Old phone wiped. Guess what was on it. 📱
+
+How many MFA resets for a lost phone have you done this year? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",,repo video
+2027-01-06,Wed,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-06_fix.mp4,"Fix #46: Check if a download was tampered with
+
+Compare the file's hash with the one the publisher lists. If they differ, don't run it.
+
+Open PowerShell and run:
+Get-FileHash .\setup.exe -Algorithm SHA256
+
+Heads up: setup.exe is an example. Only trust a hash from the publisher's own site. Why it works: any change to the file changes the hash completely. Ticket closed. (Resolution: hash verified.)
+Save this for the next time you need it.
+
+What's the worst thing a download turned out to be? 👇 Follow for daily IT memes!
+
+#TechTok #Security #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-06,Wed,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-06_reel.mp4,"TYLER vs. DAVID: ""Can you see my screen?"" Yes. All of it. 👀
+
+What's the most surprising thing you've seen on a shared screen? 👇 Follow for daily IT memes!
+
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",,repo video
+2027-01-07,Thu,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-07_fix.mp4,"Fix #47: One site broken? Check this file.
+
+One PC can't reach a site the others can? Check the hosts file for a leftover override.
+
+Open PowerShell and run:
+Get-Content ""$env:SystemRoot\System32\drivers\etc\hosts""
+
+Heads up: Lines starting with # are comments. Back up the file before you edit it as admin. Why it works: a hosts entry beats DNS, so one stale line can break one site. Ticket closed. (Resolution: hosts checked.)
+Save this for the next time you need it.
+
+What's the weirdest thing you've found in a hosts file? 👇 Follow for daily IT memes!
+
+#TechTok #Networking #DNS #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-07,Thu,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-07_reel.mp4,"GLORIA vs. DAVID: Local, OneDrive, or the other OneDrive? ☁️
+
+How many places did you check before you found it? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",,repo video
+2027-01-08,Fri,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-08_fix.mp4,"Fix #48: The proxy setting that breaks browsing
+
+A forgotten proxy setting can break browsing and updates. Check both places.
+
+Open PowerShell and run:
+netsh winhttp show proxy
+$p = ""HKCU:\Software\Microsoft\Windows\CurrentVersion""
+Get-ItemProperty ""$p\Internet Settings"" |
+  Select-Object ProxyEnable, ProxyServer
+
+Heads up: ProxyEnable 1 means the user proxy is on. A work PC may need one on purpose. Why it works: WinHTTP and the user settings use different proxy values. Ticket closed. (Resolution: proxy found.)
+Save this for the next time you need it.
+
+How long did the last leftover proxy setting take you to find? 👇 Follow for daily IT memes!
+
+#TechTok #Networking #Proxy #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-08,Fri,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-08_reel.mp4,"TYLER vs. DAVID: Seven years old. Not slow, just tired. 💻
+
+What's the oldest laptop still in service near you? 👇 Follow for daily IT memes!
+
+#TechTok #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",,repo video
+2027-01-09,Sat,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-09_fix.mp4,"Fix #49: Meetings off by an hour? Check this.
+
+Calendar invites off by an hour? Check the time zone, then set the right one.
+
+Open PowerShell as Administrator and run:
+Get-TimeZone
+Set-TimeZone -Id ""Eastern Standard Time""
+
+Heads up: Eastern is an example. See every ID with Get-TimeZone -ListAvailable. Why it works: meetings, logs and Kerberos all depend on the right zone. Ticket closed. (Resolution: zone fixed.)
+Save this for the next time you need it.
+
+What's the wildest time zone you've found a PC set to? 👇 Follow for daily IT memes!
+
+#TechTok #TimeSync #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video
+2027-01-09,Sat,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-09_reel.mp4,"TYLER vs. DAVID: 2:13 AM. Disk at 98%. Guess who's awake. 🚨
+
+What's the strangest alert that ever woke you up? 👇 Follow for daily IT memes!
+
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",,repo video
