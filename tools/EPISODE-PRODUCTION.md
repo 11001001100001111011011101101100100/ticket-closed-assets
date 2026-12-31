@@ -25,11 +25,12 @@ See `characters/README.md`. Reference sheets live in `characters/`:
 - `chad-reference-sheet.webp` — the original cartoon Chad, Episodes 1–5 only (retired).
 - Daily News / Reel cast sheets (all v2, approved Dec 30, 2026): `brenda-reference-sheet-v2.webp`, `gloria-reference-sheet-v2.webp`, `tyler-reference-sheet-v2.webp`, `sam-reference-sheet-v2.webp`, `pat-reboot-reference-sheet-v2.webp`. Chad Shaver is the one Chad in ALL content (owner ruling Dec 30, 2026) — episodes, Daily News and Reels; the old manager design is retired.
 
-## Public naming — Weekly Series (owner, Dec 31, 2026)
-- The Sunday installment is presented publicly as **"CHAD vs. DAVID — The Weekly Series"** — it is a new episode built from that week's daily episodes as one complete story, not a clip show.
-- Numbered by week: Week 1 = Sun Jan 3, 2027, covering Episodes 1–8. Each week gets its own story title (e.g. "Weekly Series — Week 1: <story title>").
-- The word "Recap" must NOT appear in public titles, captions, on-screen titles, or website labels for the Sunday installment.
-- Internal plumbing is unchanged: the CSV Slot stays "Recap" and files keep the `_recap.mp4` naming — the boxes and website key off those.
+## Public naming — Quick Scan (weekly) + Full Scan (monthly) (owner, Dec 31, 2026)
+- The Sunday installment is presented publicly as **"CHAD vs. DAVID — Quick Scan"** — a fast exactly-90-second scan over the week. It is a new episode built from that week's daily episodes as one complete story, not a clip show. (It was briefly named "The Weekly Series" on Dec 31, 2026; Quick Scan replaced it the same day, before anything posted.)
+- Numbered by week: Week 1 = Sun Jan 3, 2027, covering Episodes 1–8. Each week gets its own story title (e.g. "Quick Scan, Week 1: <story title>").
+- The monthly installment is presented publicly as **"CHAD vs. DAVID — Full Scan"** (e.g. "Full Scan: January 2027") — the deep 360-second scan built from the month's Quick Scan stories as one complete story.
+- The words "Recap" and "Weekly Series" must NOT appear in public titles, captions, on-screen titles, or website labels.
+- Internal plumbing is unchanged: the CSV Slots stay "Recap" / "Monthly Recap" and files keep the `_recap.mp4` / `_monthly-recap.mp4` naming — the boxes and website key off those.
 
 ## Schedule & posting
 - Daily episodes post ~9:58 AM ET as EXTRAS. They never touch the 4 main slots (6 AM Daily News, 12 PM meme, 2 PM Fix, 8 PM Reel).
