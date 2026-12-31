@@ -1,12 +1,12 @@
 """
-ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.5
+ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.6
 Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), Sunday Quick Scan (/quick-scan/DATE/),
              monthly Full Scan (/full-scan/YYYY-MM/),
              Fix of the Day (/fix/DATE/) and Noon Ticket (/noon/DATE/),
              each with its own share tags in the served HTML, a 1200x630 share image, the sitemap, and the
              story form (/submit/) and privacy (/privacy/) pages from site/pages/, and the 404 page.
              Called by build_site.py --live. Style and footer come from index.html. Writes only inside --out.
-Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
+Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow | RemoteExecution: No | GUIIntegration: No
 
 [SYNAPSE]
 {"ScriptName":"episode_pages.py",
@@ -20,13 +20,9 @@ Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow, ff
 [/SYNAPSE]
 """
 import csv
-import io
 import logging
 import re
-import subprocess
 import sys
-import tempfile
-import urllib.request
 from datetime import date, timedelta
 from html import escape
 from pathlib import Path
@@ -146,7 +142,7 @@ def recaps(repo, months):
         fields = (full_scan_fields if kind == "full" else quick_scan_fields)(row, date.fromisoformat(day))
         item = {"kind": kind, "date": day, "youtube": video_id, **fields,
                 "time": (row.get("Time (ET)") or "").strip() or "6:00 PM",
-                "description": row.get("YouTube description") or "", "source": repo / (row.get("File") or "missing")}
+                "description": row.get("YouTube description") or ""}
         if path_of(item) in used:  # a page address is never reused
             continue
         used.add(path_of(item))
@@ -188,58 +184,17 @@ def summary(item):
     return text if len(text) <= 200 else text[:197].rsplit(" ", 1)[0] + "..."
 
 
-def key_frame(video):
-    """One frame from the episode's own video, or None when the video is not in the repo or will not read."""
-    if not video.is_file():
-        return None
-    with tempfile.TemporaryDirectory() as folder:
-        shot = Path(folder) / "frame.png"
-        for seconds in ("8", "1"):  # 8s is past the title overlay; 1s covers a very short clip
-            try:  # one unreadable video must not stop the whole site from rebuilding
-                subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", seconds, "-i", str(video),
-                                "-frames:v", "1", str(shot)], check=True, timeout=120)
-            except subprocess.SubprocessError as error:
-                log.warning("no frame from %s: %s", video.name, error)
-                return None
-            if shot.exists():
-                with Image.open(shot) as image:
-                    return image.convert("RGB")
-    return None
-
-
-def youtube_frame(video_id):
-    """The episode's YouTube thumbnail cropped to portrait, for an episode whose video is not in the repo."""
-    for name in ("maxresdefault", "hqdefault"):
-        try:
-            with urllib.request.urlopen(f"https://i.ytimg.com/vi/{video_id}/{name}.jpg", timeout=20) as reply:
-                image = Image.open(io.BytesIO(reply.read())).convert("RGB")
-        except OSError as error:
-            log.warning("thumbnail %s for %s: %s", name, video_id, error)
-            continue
-        width = min(image.width, round(image.height * 9 / 16))
-        left = (image.width - width) // 2
-        return image.crop((left, 0, left + width, image.height))
-    return None
-
-
 def share_image(repo, item, dest):
-    """1200x630 card in the Direction B look: the episode's own frame on the left, its title on the right."""
+    """1200x630 card in the Direction B look: David from the current character sheet on the left, title on the right.
+    Never a video frame: early episodes show an older David."""
     sys.path.insert(0, str(repo / "tools"))
     import news_direction_b as look  # noqa: E402  (lives in the repo's tools folder)
 
     img = look.background(1200, 630)
-    frame = key_frame(item["source"]) or youtube_frame(item["youtube"])
-    if frame:
-        scaled = frame.resize((round(frame.width * 630 / frame.height), 630), Image.LANCZOS)
-        width = min(scaled.width, 420)
-        crop = (scaled.width - width) // 2
-        img.paste(scaled.crop((crop, 0, crop + width, 630)), (0, 0))
-        ImageDraw.Draw(img).rectangle((width, 0, width + 8, 630), fill=look.GREEN)
-    else:  # no video and no thumbnail: David from the v2 character sheet (the news Chad is a different Chad)
-        width = 420
-        art = look.cut("david", "calm")
-        art = art.resize((round(art.width * 520 / art.height), 520), Image.LANCZOS)
-        img.paste(art, ((width - art.width) // 2, 630 - art.height), art)
+    width = 420
+    art = look.cut("david", "calm")
+    art = art.resize((round(art.width * 520 / art.height), 520), Image.LANCZOS)
+    img.paste(art, ((width - art.width) // 2, 630 - art.height), art)
     x, room = width + 44, 1200 - width - 80
     look.text(img, x, 46, "TICKET CLOSED:", 56, look.WHITE, stroke=2, shadow=5)
     look.text(img, x, 108, "CHAD VS. DAVID", 92, look.GREEN, stroke=3, shadow=6)

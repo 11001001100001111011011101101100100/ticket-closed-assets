@@ -1,5 +1,5 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.10
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.11
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Copies site/static/ (share image, favicons) and attaches each post's public link when a CSV has one.
@@ -285,7 +285,7 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
                         skipped.append(f"{date}: episode {entry['num']} already has a page")
                         continue
                     pages.append({"kind": "chad", "date": date, "num": entry["num"], "title": entry["title"],
-                                  "description": row["YouTube description"], "youtube": video_id, "source": source})
+                                  "description": row["YouTube description"], "youtube": video_id})
                     add("chad", date, {**entry, "youtube": video_id, "page": episode_pages.path_of(pages[-1])})
                     posts[-1]["images"] = [f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"]
                     continue
