@@ -1,10 +1,10 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.11
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.12
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Copies site/static/ (share image, favicons) and attaches each post's public link when a CSV has one.
-             --live also writes a page per episode, Quick Scan, Full Scan, Fix of the Day and Noon Ticket (episode_pages.py),
-             the 404 page and the sitemap.
+             --live also writes a page per episode, Quick Scan, Full Scan, Daily News card, Noon Ticket, Fix of the Day
+             and Reel (episode_pages.py), the Meet the cast page, the 404 page and the sitemap.
              Read-only on the repo. Writes only inside --out. Posts nothing, pushes nothing.
 Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
 
@@ -12,7 +12,7 @@ Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, 
 {"ScriptName":"build_site.py",
  "Category":"Web",
  "Inputs":["repo","out","live","months","episode-months","as-of","posted-only","umami-id"],
- "Outputs":["index.html","data.js","img/","video/","episode/","quick-scan/","full-scan/","fix/","noon/","404.html","sitemap.xml","JSON summary"],
+ "Outputs":["index.html","data.js","img/","video/","episode/","quick-scan/","full-scan/","news/","noon/","fix/","reel/","cast/","404.html","sitemap.xml","JSON summary"],
  "Async":false,
  "Parallel":true,
  "PSVersion":"n/a (Python)",
@@ -166,14 +166,53 @@ def parse_reel(path):
             "line": line.group(2).strip(), "ask": block(text, "PINNED COMMENT:\n", r"\n\n")}
 
 
+# Daily News captions before Dec 19 open with this label, so their first sentence is not a title.
+NEWS_LABEL = "Satire from Ticket Closed: Daily News."
+# Where the Facebook caption ends in a news text file.
+AFTER_CAPTION = (r"\n(?:IG CAPTION|INSTAGRAM CAPTION|PINNED COMMENT|POST STATUS|STORY NOTE|CARD|IMAGE|RAW URL):"
+                 r"|\n(?:Facebook|Instagram|TikTok):")
+WORD = r"[A-Za-z0-9]+(?:[-.][A-Za-z0-9]+)*"
+
+
+def sentence_case(headline, reference):
+    """An all-capitals card headline as a sentence. Names keep the casing the post's own text gives them."""
+    names, plain = {}, set()
+    for found in re.finditer(WORD, reference):
+        word, before = found.group(0), reference[:found.start()].rstrip(" \"'(\u201c")
+        if word.islower():
+            plain.add(word)
+        elif any(c.isupper() for c in word[1:]):
+            names.setdefault(word.lower(), word)
+        elif word[0].isupper() and before and before[-1] not in ".!?:\n":
+            names.setdefault(word.lower(), word)
+    def cased(found):
+        word = found.group(0)
+        kept = names.get(word)
+        if word != "it" and kept and (word not in plain or any(c.isupper() for c in kept[1:])):
+            return kept
+        return word
+    text = re.sub(WORD, cased, headline.lower())
+    return re.sub(r"(^[\"'\u201c]?|[.!?] [\"'\u201c]?)([a-z])", lambda m: m.group(1) + m.group(2).upper(), text)
+
+
 def parse_news(path):
     text = read_text(path)
-    caption = block(text, "FB CAPTION:\n", r"\n\n") or block(text, "FACEBOOK CAPTION:\n", r"\n\n")
-    if not caption:
+    caption = (block(text, "FB CAPTION:\n", AFTER_CAPTION) or block(text, "FACEBOOK CAPTION:\n", AFTER_CAPTION))
+    clean = re.sub(r"[ \t]*#\w+", "", caption).replace("Follow for daily IT memes!", "")
+    body = [p.strip() for p in clean.split("\n") if p.strip()]
+    if not body:
         raise ValueError("news text has no caption")
-    body = re.sub(r"\s*#\w+", "", caption).strip()
-    first = re.split(r"(?<=[.!?:])\s", body)[0].rstrip(":")
-    return {"title": first, "text": body}
+    found = re.search(r"^HEADLINE:\s*(.+)$", text, re.M)
+    headline = found.group(1).strip() if found else ""
+    facts = re.search(r"^FACTS USED:\s*(.+)$", text, re.M)
+    named = sentence_case(headline, f"{clean}\n{facts.group(1) if facts else ''}") if headline else ""
+    who = re.search(r"customer:\s*(\w+)", text) or re.search(r"\b([A-Z]+) vs\. DAVID", caption)
+    lead = body[0].removeprefix(NEWS_LABEL).strip()
+    first = re.split(r"(?<=[.!?:])\s", lead)[0].rstrip(":")
+    title = named if named and body[0].startswith(NEWS_LABEL) else first
+    return {"title": title, "text": lead,
+            # page-only fields, kept out of data.js
+            "headline": named or title, "body": body, "who": who.group(1).lower() if who else ""}
 
 
 def save_image(source, dest, width):
@@ -203,6 +242,7 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
     (out / "img").mkdir(parents=True, exist_ok=True)
     (out / "video").mkdir(parents=True, exist_ok=True)
     posts, skipped, media_jobs, pages, fix_pages, noon_pages = [], [], [], [], [], []
+    news_pages, reel_pages = [], []
     posted = posted_keys(repo, [*months, *episode_months]) if posted_only else None
     if posted is not None:
         posted |= {(date, "chad") for date in EARLIER_EPISODES}
@@ -243,6 +283,9 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
                     elif live and kind == "noon":
                         noon_pages.append({"kind": "noon", "date": date, "source": art, **parsed})
                         posts[-1]["page"] = episode_pages.path_of(noon_pages[-1])
+                    elif live and kind == "reel":
+                        reel_pages.append({"kind": "reel", "date": date, "source": art, **parsed})
+                        posts[-1]["page"] = episode_pages.path_of(reel_pages[-1])
                 except (ValueError, OSError) as error:
                     skipped.append(f"{txt.name}: {error}")
         news_dates = set()
@@ -256,7 +299,12 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
                 images = slides or [base / "daily-news" / f"{date}_news.jpg"]
                 if not images[0].exists():
                     images = [base / "daily-news" / f"{date}_news.png"]
-                add("news", date, parse_news(txt), images)
+                parsed = parse_news(txt)
+                extra = {key: parsed.pop(key) for key in ("headline", "body", "who")}
+                add("news", date, parsed, images)
+                if live:
+                    news_pages.append({"kind": "news", "date": date, "sources": images, **parsed, **extra})
+                    posts[-1]["page"] = episode_pages.path_of(news_pages[-1])
                 news_dates.add(date)
             except (ValueError, OSError) as error:
                 skipped.append(f"{txt.name}: {error}")
@@ -329,6 +377,8 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
         episode_pages.write_pages(repo, out, pages + recap_pages, links_by_site, umami,
                                   fixes=sorted(fix_pages, key=lambda f: f["date"]),
                                   noons=sorted(noon_pages, key=lambda n: n["date"]),
+                                  news=sorted(news_pages, key=lambda n: n["date"]),
+                                  reels=sorted(reel_pages, key=lambda r: r["date"]),
                                   latest=posts[::-1][:8])
     counts = {kind: sum(p["kind"] == kind for p in posts) for kind in POST_TIMES}
     return {"counts": counts, "skipped": skipped}

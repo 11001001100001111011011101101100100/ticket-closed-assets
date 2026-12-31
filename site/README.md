@@ -5,7 +5,7 @@ Not turned on yet: the workflow runs only once this is on `main` and Pages is en
 
 - `build_site.py`: `python3 site/build_site.py --repo . --out <folder> --live` (needs Pillow)
 - `index.html`: page template
-- `fix.html`, `episode.html`, `noon.html`, `page.html`, `404.html`: templates for the Fix, episode/Quick Scan/Full Scan, Noon Ticket, info and not-found pages (`episode_pages.py`)
+- `post.html`, `noon.html`, `fix.html`, `episode.html`, `page.html`, `404.html`: templates for the News and Reel, Noon Ticket, Fix, episode/Quick Scan/Full Scan, info and not-found pages (`episode_pages.py`)
 - `static/share.js`: the Share button (device share sheet, or copy the link)
 - `../.github/workflows/pages.yml`: rebuilds when a CSV changes and after each post time
 
@@ -13,6 +13,10 @@ Not turned on yet: the workflow runs only once this is on `main` and Pages is en
 - A youtube.csv row with Slot `Recap` shows as **Quick Scan, Week N: <story title>** plus the date, at `/quick-scan/DATE/`. Week 1 is Sun Jan 3, 2027.
 - Slot `Monthly Recap` shows as **Full Scan — <Month Year>** at `/full-scan/YYYY-MM/`.
 - The story title comes from the row's `YouTube title`. A row appears once its status is `Posted` and it has a video ID or URL.
+
+## Meet the cast
+- `/cast/` is written by `episode_pages.py` (names and lines in `CAST`); pictures are cut from `characters/*-v2.webp`.
+- December News and Reels use older character art, so their share pictures are drawn from the current sheets. From Jan 1, 2027 the post's own card or cover is used.
 
 ## Turn it on (owner)
 

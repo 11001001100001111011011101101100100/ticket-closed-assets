@@ -1,18 +1,21 @@
 """
-ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.6
+ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.7
 Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), Sunday Quick Scan (/quick-scan/DATE/),
              monthly Full Scan (/full-scan/YYYY-MM/),
-             Fix of the Day (/fix/DATE/) and Noon Ticket (/noon/DATE/),
-             each with its own share tags in the served HTML, a 1200x630 share image, the sitemap, and the
-             story form (/submit/) and privacy (/privacy/) pages from site/pages/, and the 404 page.
+             Daily News (/news/DATE/), Noon Ticket (/noon/DATE/), Fix of the Day (/fix/DATE/) and Reel (/reel/DATE/),
+             each with its own share tags in the served HTML, a 1200x630 share image, the sitemap, the
+             Meet the cast page (/cast/), the story form (/submit/) and privacy (/privacy/) pages from site/pages/,
+             and the 404 page.
+             December News and Reels were drawn with older character art, so their share images are drawn here from
+             the current character sheets. From Jan 1, 2027 the post's own card or cover is used.
              Called by build_site.py --live. Style and footer come from index.html. Writes only inside --out.
 Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow | RemoteExecution: No | GUIIntegration: No
 
 [SYNAPSE]
 {"ScriptName":"episode_pages.py",
  "Category":"Web",
- "Inputs":["repo","out","episodes","links","umami_tag","fixes","noons","latest"],
- "Outputs":["episode/N/index.html","quick-scan/DATE/index.html","full-scan/YYYY-MM/index.html","fix/DATE/index.html","noon/DATE/index.html","404.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
+ "Inputs":["repo","out","episodes","links","umami_tag","fixes","noons","news","reels","latest"],
+ "Outputs":["episode/N/index.html","quick-scan/DATE/index.html","full-scan/YYYY-MM/index.html","news/DATE/index.html","noon/DATE/index.html","fix/DATE/index.html","reel/DATE/index.html","cast/index.html","img/cast/*.webp","404.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
  "Async":false,
  "Parallel":false,
  "PSVersion":"n/a (Python)",
@@ -37,6 +40,22 @@ INFO_PAGES = (
     ("privacy/", "privacy.html", "Privacy", "What the Ticket Closed story form collects and what it is for."),
 )
 ORIGIN = "https://ticketcloseditmemes.com"
+# Meet the cast: key, name, one line, usual ticket. The lines come from tools/cast_bible.py and characters/README.md.
+CAST = (
+    ("The help desk", "", (
+        ("david", "David", "The help desk tech. Deadpan, patient, seen every ticket twice.", ""),)),
+    ("The customers", "Each one brings a different kind of ticket.", (
+        ("chad", "Chad", "Wants it done now, on a Friday, without the change ticket.", "risky changes"),
+        ("brenda", "Brenda", "Locked out again, sure the password is right.", "passwords and lockouts"),
+        ("tyler", "Tyler", "Swears nothing was clicked; the laptop is just slow.", "slow PCs and crashes"),
+        ("gloria", "Gloria", "Saved it somewhere. Probably the desktop. Possibly as final_v2.", "lost files and email"),
+        ("sam", "Sam", "Reports that the internet is broken. It is usually the Wi-Fi. Sometimes the printer.",
+         "Wi-Fi, VPN and printers"))),
+    ("The expert", "", (
+        ("pat", "Dr. Pat Reboot", "The made-up expert quoted on Daily News cards. Very confident. A little too simple.",
+         ""),)),
+)
+CAST_POSES = {"chad": "alarm"}  # every other character uses the calm pose
 FIRST_QUICK_SCAN = date(2027, 1, 3)  # Week 1 covers Episodes 1-8; later weeks count from this Sunday
 # Words a Sunday row's title may carry around the story title. The site writes its own label instead.
 SCAN_NOISE = (r"(?:chad\s+vs\.?\s*david|(?:the\s+)?weekly\s+(?:series|recap)|quick\s+scan|recap|week\s*#?\s*\d+"
@@ -151,7 +170,7 @@ def recaps(repo, months):
 
 
 def path_of(item):
-    if item["kind"] in ("fix", "noon"):
+    if item["kind"] in ("fix", "noon", "news", "reel"):
         return f"{item['kind']}/{item['date']}/"
     if item["kind"] == "full":
         return f"full-scan/{item['month']}/"
@@ -159,6 +178,10 @@ def path_of(item):
 
 
 def heading(item):
+    if item["kind"] == "news":
+        return f"Daily News: {item['headline']}"
+    if item["kind"] == "reel":
+        return f"{item['who']} vs. David: {item['title']}"
     if item["kind"] == "noon":
         return f"Noon Ticket: {item['title']}"
     if item["kind"] == "fix":
@@ -333,6 +356,163 @@ def write_noon_pages(repo, out, noons, links, style, footer, social, umami_tag):
     return urls
 
 
+def clip(text, limit=200):
+    """Text short enough for a share card."""
+    return text if len(text) <= limit else text[:limit - 3].rsplit(" ", 1)[0] + "..."
+
+
+def cast_art(repo):
+    """The poster drawing module from tools/, with Dr. Pat's sheet added for the Meet the cast page.
+    The changes below last only for this build; tools/ is not edited."""
+    sys.path.insert(0, str(repo / "tools"))
+    import news_direction_b as look  # noqa: E402  (lives in the repo's tools folder)
+
+    look.SHEET.setdefault("pat", "pat-reboot-reference-sheet-v2")
+    look.CROP.setdefault(("pat", "calm"), (8, 8, 632, 950))  # top-left pose on the sheet
+    look.CROP[("gloria", "calm")] = (140, 0, 800, 648)  # the poster crop flattens the top of the hair
+    return look
+
+
+def cast_panel(look, who, size, edge, mood="calm"):
+    """One character, bottom-aligned on a light panel with a colored edge (the look of the January covers)."""
+    width, height = size
+    panel = Image.new("RGB", size, (236, 240, 248))
+    art = look.cut(who, mood)
+    # fit the panel, but a wide pose (Tyler's open hands) is trimmed at the sides before the face gets small
+    scale = max(min((height - 16) / art.height, width * 1.3 / art.width), height * 0.7 / art.height)
+    art = art.resize((round(art.width * scale), round(art.height * scale)), Image.LANCZOS)
+    panel.paste(art, ((width - art.width) // 2, height - art.height), art)
+    ImageDraw.Draw(panel).rectangle((0, 0, width - 1, height - 1), outline=edge, width=5)
+    return panel
+
+
+def cast_share_image(repo, dest, who, series, badge, title, tagline):
+    """1200x630 card drawn from the current character sheets: the customer and David left, title on the right."""
+    look = cast_art(repo)
+    img = look.background(1200, 630)
+    pair = [(who, (255, 131, 49))] if who in look.SHEET and who != "david" else []
+    pair.append(("david", look.GREEN))
+    panel_width = 268 if len(pair) == 2 else 548
+    for index, (key, edge) in enumerate(pair):
+        left = 32 + index * (panel_width + 12)
+        img.paste(cast_panel(look, key, (panel_width, 480), edge), (left, 96))
+        look.text(img, left + panel_width / 2, 40, key.upper(), 40, look.WHITE, stroke=3, shadow=4, anchor="m")
+    x, room = 624, 1200 - 624 - 36
+    look.text(img, x, 46, "TICKET CLOSED:", 52, look.WHITE, stroke=2, shadow=5)
+    size, lines = look.fit(series, room, 100, 80, 40, max_lines=1)
+    look.text(img, x, 108, lines[0], size, look.GREEN, stroke=3, shadow=6)
+    badge_width = look.width(badge, 40) + 40
+    ImageDraw.Draw(img).rectangle((x, 212, x + badge_width, 270), fill=look.RED)
+    look.text(img, x + 20, 217, badge, 40, look.WHITE)
+    size, lines = look.fit(title.upper(), room, 220, 84, 34, max_lines=4, gap=1.08)
+    for index, line in enumerate(lines):
+        look.text(img, x, 304 + index * int(size * 1.08), line, size, look.WHITE, stroke=3, shadow=5)
+    look.brush(img, x, x + room - 40, 540, 14)
+    look.text(img, x, 566, tagline, 28, look.SUB, look.SEMI, shadow=3)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(dest, "JPEG", quality=88, optimize=True)
+
+
+def write_post_pages(repo, out, items, links, style, footer, social, umami_tag):
+    """One page per posted Daily News card or Reel (all of one kind, oldest first). Returns their addresses."""
+    template = Template((SITE / "post.html").read_text(encoding="utf-8"))
+    look = cast_art(repo)
+    urls = []
+    for at, item in enumerate(items):
+        kind = item["kind"]
+        folder = path_of(item)
+        slug = folder.strip("/").replace("/", "-")
+        day = date.fromisoformat(item["date"])
+        stamp = short_date(day).upper()
+        if kind == "news":
+            name, series, tagline = "Daily News", "DAILY NEWS", "Read it at ticketcloseditmemes.com"
+            cover, share_title = item["sources"][0], item["headline"]
+            description = clip(" ".join(item["body"]).removeprefix("Satire from Ticket Closed: Daily News.").strip())
+        else:
+            name, series, tagline = "Reels", f"{item['who'].upper()} VS. DAVID", "Watch at ticketcloseditmemes.com"
+            cover, share_title = item["source"], item["title"]
+            description = clip(f"{item['line']} {item['ask']}".strip())
+        dest = out / "img" / "share" / f"{slug}.jpg"
+        if look.active({"date": item["date"]}):  # current art on the post itself
+            poster_share_image(repo, cover, dest, series, stamp, share_title, tagline)
+        else:
+            who = item["who"].lower()
+            cast_share_image(repo, dest, who, series, stamp, share_title, tagline)
+        url = f"{ORIGIN}/{folder}"
+        if kind == "news":
+            count = len(item["sources"])
+            names = [f"{item['date']}-news.webp" if count == 1 else f"{item['date']}-news-{n}.webp"
+                     for n in range(1, count + 1)]
+            pictures = "".join(f'<img class="media" src="/img/{n}" alt="{escape(item["headline"])}, card {i} of {count}">'
+                               for i, n in enumerate(names, 1))
+            media = f'<div class="slides" tabindex="0">{pictures}</div>'
+            text = "".join(f"<p>{escape(line)}</p>" for line in item["body"])
+            if count > 1:
+                text += f'<p class="sub">Swipe the card to see all {count}.</p>'
+        else:
+            media = (f'<video class="media tall" controls playsinline preload="none" '
+                     f'poster="/img/{item["date"]}-reel.webp" src="/video/{item["date"]}-reel.mp4"></video>')
+            text = (f'<div class="said"><b>{escape(item["who"])} vs. David</b>{escape(item["line"])}</div>'
+                    f'<p>{escape(item["ask"])}</p>')
+        recorded = links.get((item["date"], kind), {})
+        buttons = "".join(f'<a class="btn" href="{escape(recorded[n])}" target="_blank" rel="noopener">{label} \u2197</a>'
+                          for n, _, label in PLATFORMS if n in recorded)
+        html = template.substitute(
+            title=escape(heading(item)), description=escape(description), url=url,
+            image=f"{ORIGIN}/img/share/{slug}.jpg", style=style, footer=footer, social=social, analytics=umami_tag,
+            series=kind, name=name, date=day.strftime("%a, %b %d, %Y").replace(" 0", " "), text=text, media=media,
+            links=buttons, newscur=' aria-current="page"' if kind == "news" else "",
+            reelcur=' aria-current="page"' if kind == "reel" else "",
+            pager=pager_links(items, at, lambda o: date.fromisoformat(o["date"]).strftime("%b %d").replace(" 0", " ")))
+        (out / folder).mkdir(parents=True, exist_ok=True)
+        (out / folder / "index.html").write_text(html, encoding="utf-8")
+        urls.append(url)
+        log.info("%s page: /%s", kind, folder)
+    return urls
+
+
+def write_cast_page(repo, out, style, footer, umami_tag):
+    """/cast/: who David and the recurring customers are, drawn from the current character sheets."""
+    look = cast_art(repo)
+    (out / "img" / "cast").mkdir(parents=True, exist_ok=True)
+    everyone, sections = [], []
+    for title, intro, members in CAST:
+        cards = []
+        for key, name, line, ticket in members:
+            edge = look.GREEN if key == "david" else (0, 94, 255) if key == "pat" else (255, 131, 49)
+            mood = CAST_POSES.get(key, "calm")
+            cast_panel(look, key, (480, 520), edge, mood).save(out / "img" / "cast" / f"{key}.webp", "WEBP",
+                                                              quality=82, method=6)
+            everyone.append((key, edge, mood))
+            usual = f"<small>Usual ticket: {escape(ticket)}</small>" if ticket else ""
+            cards.append(f'<div class="member"><img src="/img/cast/{key}.webp" width="480" height="520" '
+                         f'alt="{escape(name)}"><h3>{escape(name)}</h3><p>{escape(line)}</p>{usual}</div>')
+        lead = f'<p class="sub">{escape(intro)}</p>' if intro else ""
+        sections.append(f'<h2>{escape(title)}</h2>{lead}<div class="cast">{"".join(cards)}</div>')
+    share = look.background(1200, 630)
+    look.text(share, 600, 34, "TICKET CLOSED:", 66, look.WHITE, stroke=2, shadow=6, anchor="m")
+    look.text(share, 600, 108, "MEET THE CAST", 120, look.GREEN, stroke=3, shadow=8, anchor="m")
+    width = (1200 - 40 - 8 * (len(everyone) - 1)) // len(everyone)
+    for index, (key, edge, mood) in enumerate(everyone):
+        share.paste(cast_panel(look, key, (width, 300), edge, mood), (20 + index * (width + 8), 266))
+    look.text(share, 600, 582, "ticketcloseditmemes.com", 34, look.SUB, look.SEMI, shadow=3, anchor="m")
+    (out / "img" / "share").mkdir(parents=True, exist_ok=True)
+    share.convert("RGB").save(out / "img" / "share" / "cast.jpg", "JPEG", quality=88, optimize=True)
+    main = ('<h1>Meet the cast</h1><p class="sub">One help desk tech, one queue that never empties, and the people who '
+            'keep filling it.</p>' + "".join(sections) +
+            '<p class="links"><a class="btn" href="/submit/">Submit Your Worst IT Ticket</a>'
+            '<a class="btn" href="/#chad">Watch CHAD vs. DAVID</a></p>')
+    url = f"{ORIGIN}/cast/"
+    html = Template((SITE / "page.html").read_text(encoding="utf-8")).substitute(
+        title="Meet the Cast", description=escape("David, the help desk tech, and the customers who keep the queue full."),
+        url=url, image=f"{ORIGIN}/img/share/cast.jpg", style=style, footer=footer, analytics=umami_tag,
+        castcur=' aria-current="page"', submitcur="", main=main)
+    (out / "cast").mkdir(parents=True, exist_ok=True)
+    (out / "cast" / "index.html").write_text(html, encoding="utf-8")
+    log.info("page: /cast/")
+    return [url]
+
+
 # Series name and picture shape for the cards on the 404 page (same shapes as card() in index.html).
 CARD_LOOKS = {"news": ("Daily News", "4/5"), "noon": ("Noon Ticket", "1/1"), "fix": ("Fix of the Day", "4/5"),
               "reel": ("Reels", "9/16"), "chad": ("Chad vs. David", "9/16")}
@@ -386,7 +566,8 @@ def write_info_pages(out, style, footer, umami_tag):
         url = f"{ORIGIN}/{folder}"
         html = template.substitute(
             title=escape(title), description=escape(description), url=url, style=style, footer=footer,
-            analytics=umami_tag, current=' aria-current="page"' if folder == "submit/" else "",
+            image=f"{ORIGIN}/img/og-share.jpg", castcur="",
+            analytics=umami_tag, submitcur=' aria-current="page"' if folder == "submit/" else "",
             main=(SITE / "pages" / name).read_text(encoding="utf-8").strip())
         (out / folder).mkdir(parents=True, exist_ok=True)
         (out / folder / "index.html").write_text(html, encoding="utf-8")
@@ -395,8 +576,8 @@ def write_info_pages(out, style, footer, umami_tag):
     return urls
 
 
-def write_pages(repo, out, items, links, umami_tag, fixes=(), noons=(), latest=()):
-    """Write every episode, Quick Scan, Full Scan, fix and noon page, 404.html and sitemap.xml. Returns the page addresses."""
+def write_pages(repo, out, items, links, umami_tag, fixes=(), noons=(), news=(), reels=(), latest=()):
+    """Write every post page, the cast, info and 404 pages and sitemap.xml. Returns the page addresses."""
     template = Template((SITE / "episode.html").read_text(encoding="utf-8"))
     style, footer, social = page_parts((SITE / "index.html").read_text(encoding="utf-8"))
     ordered = sorted(items, key=lambda i: (i["kind"] != "chad", i["date"]))
@@ -427,6 +608,9 @@ def write_pages(repo, out, items, links, umami_tag, fixes=(), noons=(), latest=(
         log.info("episode page: /%s", folder)
     urls += write_fix_pages(repo, out, list(fixes), links, style, footer, social, umami_tag)
     urls += write_noon_pages(repo, out, list(noons), links, style, footer, social, umami_tag)
+    urls += write_post_pages(repo, out, list(news), links, style, footer, social, umami_tag)
+    urls += write_post_pages(repo, out, list(reels), links, style, footer, social, umami_tag)
+    urls += write_cast_page(repo, out, style, footer, umami_tag)
     urls += write_info_pages(out, style, footer, umami_tag)
     write_not_found(out, latest, style, footer, social, umami_tag)  # not listed in the sitemap
     entries = "".join(f"  <url><loc>{u}</loc></url>\n" for u in [f"{ORIGIN}/", *urls])

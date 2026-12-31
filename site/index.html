@@ -199,7 +199,7 @@ video.art{height:auto;background:#000}
 <div class="rule"></div>
 <div class="wrap intro">
   <div class="social" id="follow" role="group" aria-label="Follow Ticket Closed"></div>
-  <p class="blurb" id="blurb" hidden>New here? Ticket Closed is daily IT humor from the help desk — a Daily News card at 6, a noon ticket at 12, a Fix of the Day at 2, a reel at 8, and a new CHAD vs. DAVID episode every morning. Follow along on whichever platform you live on.</p>
+  <p class="blurb" id="blurb" hidden>New here? Ticket Closed is daily IT humor from the help desk — a Daily News card at 6, a noon ticket at 12, a Fix of the Day at 2, a reel at 8, and a new CHAD vs. DAVID episode every morning. Follow along on whichever platform you live on. <a href="cast/"><u>Meet the cast</u></a></p>
 </div>
 <div class="wrap"><p class="note">Preview with January cards that haven't posted yet. The live site would show each post only after it goes out.</p></div>
 <main class="wrap" id="view"></main>
@@ -257,7 +257,7 @@ video.art{height:auto;background:#000}
   }
   function ofKind(kind) { return posts.filter(function (p) { return p.kind === kind; }); }
   function newest(items) { return live ? items.slice().reverse() : items; }
-  // Episodes, Quick Scans, Full Scans, fixes and noon tickets have their own page (for sharing); news and Reels are views inside this page.
+  // Every posted item on the live site has its own page (for sharing). The preview build shows them inside this page.
   function link(p) { return p.page || "#" + p.kind + "-" + p.date; }
   function label(p) {
     if (p.kind === "fix") return p.num ? "Fix #" + p.num + ": " + p.title : p.title;
@@ -308,7 +308,7 @@ video.art{height:auto;background:#000}
         '" data-title="' + esc(label(p)) + '">' + head +
         '<button type="button" class="play" aria-label="Play ' + esc(label(p)) + '">' + art + "</button>" +
         (p.page ? '<a class="name" href="' + p.page + '">' + esc(label(p)) + "</a>" : '<span class="name">' + esc(label(p)) + "</span>") +
-        '<span class="more">' + shareButton(p) + (p.page ? '<a class="watch" href="' + p.page + '">' + ({ recap: "Quick Scan", full: "Full Scan" }[p.kind] || "Episode") + ' page \u2192</a>' : "") +
+        '<span class="more">' + shareButton(p) + (p.page ? '<a class="watch" href="' + p.page + '">' + ({ recap: "Quick Scan", full: "Full Scan", reel: "Reel" }[p.kind] || "Episode") + ' page \u2192</a>' : "") +
         (away ? '<a class="watch" href="' + esc(p.url) + '" target="_blank" rel="noopener">Watch on ' + site + " \u2197</a>" : "") + "</span></div>";
     }
     // A noon poster already shows its headline, so the line under it is the rest of the recorded caption.
@@ -523,7 +523,7 @@ video.art{height:auto;background:#000}
     document.getElementById("tabs").innerHTML = ["home"].concat(ORDER).map(function (k) {
       var on = k === kind || (k === "home" && kind === "day");
       return '<a href="#' + k + '"' + (on ? ' aria-current="page"' : "") + ">" + (k === "home" ? "Home" : SERIES[k].name) + "</a>";
-    }).join("") + '<a href="submit/">Submit a Ticket</a>';
+    }).join("") + '<a href="cast/">Meet the Cast</a><a href="submit/">Submit a Ticket</a>';
     edges();
   }
 
