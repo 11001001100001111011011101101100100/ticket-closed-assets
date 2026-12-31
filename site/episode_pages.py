@@ -1,6 +1,6 @@
 """
 ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.5
-Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), Sunday Quick Scan (/recap/DATE/),
+Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), Sunday Quick Scan (/quick-scan/DATE/),
              monthly Full Scan (/full-scan/YYYY-MM/),
              Fix of the Day (/fix/DATE/) and Noon Ticket (/noon/DATE/),
              each with its own share tags in the served HTML, a 1200x630 share image, the sitemap, and the
@@ -12,7 +12,7 @@ Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow, ff
 {"ScriptName":"episode_pages.py",
  "Category":"Web",
  "Inputs":["repo","out","episodes","links","umami_tag","fixes","noons","latest"],
- "Outputs":["episode/N/index.html","recap/DATE/index.html","full-scan/YYYY-MM/index.html","fix/DATE/index.html","noon/DATE/index.html","404.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
+ "Outputs":["episode/N/index.html","quick-scan/DATE/index.html","full-scan/YYYY-MM/index.html","fix/DATE/index.html","noon/DATE/index.html","404.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
  "Async":false,
  "Parallel":false,
  "PSVersion":"n/a (Python)",
@@ -159,7 +159,7 @@ def path_of(item):
         return f"{item['kind']}/{item['date']}/"
     if item["kind"] == "full":
         return f"full-scan/{item['month']}/"
-    return f"episode/{item['num']}/" if item["kind"] == "chad" else f"recap/{item['date']}/"
+    return f"episode/{item['num']}/" if item["kind"] == "chad" else f"quick-scan/{item['date']}/"
 
 
 def heading(item):

@@ -10,7 +10,7 @@ Not turned on yet: the workflow runs only once this is on `main` and Pages is en
 - `../.github/workflows/pages.yml`: rebuilds when a CSV changes and after each post time
 
 ## Quick Scan and Full Scan
-- A youtube.csv row with Slot `Recap` shows as **Quick Scan, Week N: <story title>** plus the date, at `/recap/DATE/`. Week 1 is Sun Jan 3, 2027.
+- A youtube.csv row with Slot `Recap` shows as **Quick Scan, Week N: <story title>** plus the date, at `/quick-scan/DATE/`. Week 1 is Sun Jan 3, 2027.
 - Slot `Monthly Recap` shows as **Full Scan — <Month Year>** at `/full-scan/YYYY-MM/`.
 - The story title comes from the row's `YouTube title`. A row appears once its status is `Posted` and it has a video ID or URL.
 
