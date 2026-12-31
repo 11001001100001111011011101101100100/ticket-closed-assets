@@ -1,5 +1,5 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.13
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.14
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Episode pictures are cut from the repo video when it is there, else YouTube's thumbnail is used.
@@ -94,7 +94,9 @@ def posted_keys(repo, months):
 # A post's public address, taken only from a cell that holds one. Never built from an ID.
 POST_URL = re.compile(r"https://(?:youtu\.be/|(?:www\.)?(?:youtube|facebook|instagram|tiktok)\.com/)[\w./?=&@%-]+")
 LINK_SOURCES = (("youtube.csv", ("URL", "YouTube status")), ("schedule.csv", ("Facebook URL", "Facebook status")),
-                ("schedule.csv", ("Instagram URL", "Instagram status")), ("tiktok.csv", ("TikTok URL", "TikTok status")))
+                ("schedule.csv", ("Instagram URL", "Instagram status")),
+                ("youtube.csv", ("Facebook URL",)), ("youtube.csv", ("Instagram URL",)),   # episodes with no schedule row
+                ("tiktok.csv", ("TikTok URL", "TikTok status")))
 
 
 def post_links(repo, months):
