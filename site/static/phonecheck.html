@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="robots" content="noindex"><title>Temporary phone width check</title>
+<style>body{margin:0;font:12px/1.4 monospace;background:#000;color:#fff}iframe{display:block;border:0;width:390px;height:844px}pre{white-space:pre-wrap;padding:8px}</style>
+<iframe id="f"></iframe><pre id="o">measuring</pre>
+<script>
+var q = new URLSearchParams(location.search), f = document.getElementById("f");
+var want = Number(q.get("w") || 390);
+f.addEventListener("load", function () {
+  setTimeout(function () {
+    var w = f.contentWindow, d = w.document, root = d.documentElement;
+    f.style.width = (want + (f.offsetWidth - root.clientWidth)) + "px";
+    setTimeout(function () {
+      var vw = root.clientWidth, bad = [];
+      d.querySelectorAll("body *").forEach(function (e) {
+        var r = e.getBoundingClientRect();
+        if (!r.width || r.right <= vw + 1) return;
+        for (var p = e.parentElement; p && p !== d.body; p = p.parentElement)
+          if (/auto|scroll|hidden/.test(w.getComputedStyle(p).overflowX)) return;
+        bad.push(e.tagName + "." + e.className + " right=" + Math.round(r.right));
+      });
+      function box(s) { var e = d.querySelector(s); if (!e) return s + ": none"; var r = e.getBoundingClientRect();
+        return s + ": x=" + Math.round(r.left) + " y=" + Math.round(r.top + w.scrollY) + " w=" + Math.round(r.width) + " h=" + Math.round(r.height); }
+      var cards = Array.from(d.querySelectorAll(".queue>*"));
+      var cols = new Set(cards.map(function (c) { return Math.round(c.getBoundingClientRect().left); })).size;
+      document.getElementById("o").textContent = ["layout width " + vw + ", scroll width " + root.scrollWidth,
+        "sticking out: " + (bad.slice(0, 8).join("; ") || "nothing"), "queue cards " + cards.length + " in " + cols + " column(s)",
+        box("header"), box("header .mast"), box("nav"), box("#search"), box(".blurb"), box(".latest .play"), box(".latest .info"),
+        box("h1"), box(".queue>*"), box(".episode .frame")].join("\n");
+      w.scrollTo(0, Number(q.get("y") || 0));
+    }, 600);
+  }, 2500);
+});
+f.src = "/" + (q.get("page") || "");
+</script>

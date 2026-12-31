@@ -1,5 +1,5 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.6
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.7
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Copies site/static/ (share image, favicons) and attaches each post's public link when a CSV has one.
@@ -122,11 +122,16 @@ def parse_fix(path):
 
 
 def parse_noon(path):
-    joke = block(read_text(path), "JOKE:\n", r"\nCAPTION:").strip()
+    text = read_text(path)
+    joke = block(text, "JOKE:\n", r"\nCAPTION:").strip()
     if not joke:
         raise ValueError("noon text has no JOKE block")
     pairs = [line.split(": ", 1) if ": " in line else ["", line] for line in joke.split("\n")]
-    return {"title": pairs[0][1].strip("“”\""), "pairs": pairs}
+    # the recorded caption minus the lines already drawn on the poster and the hashtags
+    drawn = {line.strip() for line in joke.split("\n")}
+    rest = [line.strip() for line in block(text, "CAPTION:\n", r"\n\Z").split("\n")
+            if line.strip() and line.strip() not in drawn and not re.fullmatch(r"(#\w+\s*)+", line.strip())]
+    return {"title": pairs[0][1].strip("“”\""), "pairs": pairs, "caption": " ".join(rest)}
 
 
 def parse_reel(path):

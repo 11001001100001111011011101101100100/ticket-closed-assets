@@ -1,6 +1,6 @@
 """
-ScriptName: make_brand_assets.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.0
-Description: Draw the website's 1200x630 share image and favicon set in the Direction B look.
+ScriptName: make_brand_assets.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.1
+Description: Draw the website's 1200x630 share image, favicon set and header art in the Direction B look.
              Reuses the drawing helpers and v2 cast cutouts in tools/news_direction_b.py. Writes only to site/static/.
 Tags: ticket-closed, static-site, open-graph, favicon | Requires: Python 3.9+, Pillow | RemoteExecution: No | GUIIntegration: No
 
@@ -8,7 +8,7 @@ Tags: ticket-closed, static-site, open-graph, favicon | Requires: Python 3.9+, P
 {"ScriptName":"make_brand_assets.py",
  "Category":"Web",
  "Inputs":[],
- "Outputs":["site/static/img/og-share.jpg","site/static/favicon.ico","site/static/favicon-32.png","site/static/apple-touch-icon.png"],
+ "Outputs":["site/static/img/og-share.jpg","site/static/img/masthead.png","site/static/img/header-bg.jpg","site/static/favicon.ico","site/static/favicon-32.png","site/static/apple-touch-icon.png"],
  "Async":false,
  "Parallel":false,
  "PSVersion":"n/a (Python)",
@@ -48,6 +48,16 @@ def share_image(dest):
     img.convert("RGB").save(dest, "JPEG", quality=88, optimize=True)
 
 
+def header_art(folder):
+    """Stacked masthead (transparent, 2x size) and the streaked navy strip behind the header."""
+    art = Image.new("RGBA", (900, 290), (0, 0, 0, 0))
+    art.alpha_composite(look.sprite("TICKET CLOSED:", 92, look.WHITE, stroke=2, shadow=6), (0, 0))
+    art.alpha_composite(look.sprite("IT MEMES", 158, look.GREEN, stroke=3, shadow=8), (0, 82))
+    look.brush(art, 4, 610, 254, 16)
+    art.crop(art.getbbox()).save(folder / "img" / "masthead.png", optimize=True)
+    look.background(1600, 320).convert("RGB").save(folder / "img" / "header-bg.jpg", "JPEG", quality=82, optimize=True)
+
+
 def icons(folder):
     logo = Image.open(ROOT / "tools" / "ticket_closed_logo.png").convert("RGBA")
     logo = logo.crop(logo.getbbox())
@@ -79,6 +89,7 @@ def main():
     try:
         (static / "img").mkdir(parents=True, exist_ok=True)
         share_image(static / "img" / "og-share.jpg")
+        header_art(static)
         icons(static)
     except (OSError, ValueError) as error:
         log.error("asset build failed: %s", error)
