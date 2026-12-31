@@ -17,3 +17,8 @@ Not turned on yet: the workflow runs only once this is on `main` and Pages is en
 
 No CNAME file is needed when Pages is published by a workflow.
 The published site limit is 1 GB; Reel videos are copied into it, so check the size once a year.
+
+## Story form and privacy page
+- `/submit/` and `/privacy/` are built from `site/pages/*.html` inside `site/page.html` by `episode_pages.py`.
+- The form posts straight to Jotform form 263638084814060 (the owner's account). Stories stay in Jotform; nothing reads them into the site or any poster.
+- Jotform free plan: 100 submissions a month. If you change a field there, update the field names in `site/pages/submit.html`.

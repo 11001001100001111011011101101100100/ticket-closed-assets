@@ -1,7 +1,8 @@
 """
-ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.1
+ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.2
 Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/) and weekly recap (/recap/DATE/),
-             each with its own share tags in the served HTML, a 1200x630 share image, and the sitemap.
+             each with its own share tags in the served HTML, a 1200x630 share image, the sitemap, and the
+             story form (/submit/) and privacy (/privacy/) pages from site/pages/.
              Called by build_site.py --live. Style and footer come from index.html. Writes only inside --out.
 Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
 
@@ -9,7 +10,7 @@ Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow, ff
 {"ScriptName":"episode_pages.py",
  "Category":"Web",
  "Inputs":["repo","out","episodes","links","umami_tag"],
- "Outputs":["episode/N/index.html","recap/DATE/index.html","img/share/*.jpg","sitemap.xml"],
+ "Outputs":["episode/N/index.html","recap/DATE/index.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
  "Async":false,
  "Parallel":false,
  "PSVersion":"n/a (Python)",
@@ -32,6 +33,11 @@ from string import Template
 from PIL import Image, ImageDraw
 
 SITE = Path(__file__).resolve().parent
+INFO_PAGES = (
+    ("submit/", "submit.html", "Submit Your Worst IT Ticket",
+     "Send us the IT ticket that still haunts you. Keep it anonymous. A human reads every one."),
+    ("privacy/", "privacy.html", "Privacy", "What the Ticket Closed story form collects and what it is for."),
+)
 ORIGIN = "https://ticketcloseditmemes.com"
 log = logging.getLogger("episode_pages")
 
@@ -214,6 +220,23 @@ def page_parts(index_html):
     return style.group(0), footer.group(0), social.group(0)
 
 
+def write_info_pages(out, style, footer, umami_tag):
+    """The story form and the privacy page, wrapped in the same header and footer. Returns their addresses."""
+    template = Template((SITE / "page.html").read_text(encoding="utf-8"))
+    urls = []
+    for folder, name, title, description in INFO_PAGES:
+        url = f"{ORIGIN}/{folder}"
+        html = template.substitute(
+            title=escape(title), description=escape(description), url=url, style=style, footer=footer,
+            analytics=umami_tag, current=' aria-current="page"' if folder == "submit/" else "",
+            main=(SITE / "pages" / name).read_text(encoding="utf-8").strip())
+        (out / folder).mkdir(parents=True, exist_ok=True)
+        (out / folder / "index.html").write_text(html, encoding="utf-8")
+        urls.append(url)
+        log.info("page: /%s", folder)
+    return urls
+
+
 def write_pages(repo, out, items, links, umami_tag):
     """Write every episode and recap page plus sitemap.xml. Returns the page addresses."""
     template = Template((SITE / "episode.html").read_text(encoding="utf-8"))
@@ -248,6 +271,7 @@ def write_pages(repo, out, items, links, umami_tag):
         (out / folder / "index.html").write_text(html, encoding="utf-8")
         urls.append(url)
         log.info("episode page: /%s", folder)
+    urls += write_info_pages(out, style, footer, umami_tag)
     entries = "".join(f"  <url><loc>{u}</loc></url>\n" for u in [f"{ORIGIN}/", *urls])
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                      f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n',

@@ -8,14 +8,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ticket Closed: IT Memes">
 <meta property="og:title" content="Ticket Closed: IT Memes">
-<meta property="og:description" content="Daily IT memes, a Fix of the Day, and CHAD vs. DAVID — a new episode every morning. The ticket queue, served fresh.">
+<meta property="og:description" content="TICKET CLOSED. SANITY NOT RESTORED. Daily IT memes, a Fix of the Day, and CHAD vs. DAVID — a new episode every morning. The ticket queue, served fresh.">
 <meta property="og:url" content="https://ticketcloseditmemes.com/">
 <meta property="og:image" content="https://ticketcloseditmemes.com/img/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ticket Closed: IT Memes">
-<meta name="twitter:description" content="Daily IT memes, a Fix of the Day, and CHAD vs. DAVID — a new episode every morning. The ticket queue, served fresh.">
+<meta name="twitter:description" content="TICKET CLOSED. SANITY NOT RESTORED. Daily IT memes, a Fix of the Day, and CHAD vs. DAVID — a new episode every morning. The ticket queue, served fresh.">
 <meta name="twitter:image" content="https://ticketcloseditmemes.com/img/og-share.jpg">
 <meta name="theme-color" content="#12141C">
 <link rel="canonical" href="https://ticketcloseditmemes.com/">
@@ -46,6 +46,10 @@ header{background:var(--panel) url("/img/header-bg.jpg") center top/cover}
 .brand{display:flex;align-items:center;gap:16px;margin-right:auto;min-width:0}
 .brand .logo{width:88px;height:88px;border-radius:50%;box-shadow:0 0 18px rgba(3,194,82,.45)}
 .brand .mast{height:112px;width:auto;max-width:100%;display:block}
+.lockup{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.brand .tagline{display:block;width:310px;max-width:100%;height:auto}
+.pitch{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:18px;color:var(--link)}
+.pitch .btn{min-height:40px;padding:8px 20px}
 input,select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:6px 10px;min-height:36px}
 input::placeholder{color:var(--muted)}
 #search{width:min(320px,100%)}
@@ -160,7 +164,8 @@ video.art{height:auto;background:#000}
   .top{gap:10px}
   .brand{gap:10px;width:100%}
   .brand .logo{width:60px;height:60px}
-  .brand .mast{height:auto;width:min(230px,calc(100% - 70px))}
+  .lockup{flex:1}
+  .brand .mast{height:auto;width:min(230px,100%)}
   #search{width:100%}
   nav{flex-wrap:wrap;overflow:visible;gap:0 2px}
   nav a{padding:6px 8px;font-size:15px}
@@ -181,7 +186,7 @@ video.art{height:auto;background:#000}
 <body>
 <header>
   <div class="wrap top">
-    <a class="brand" href="#home"><img class="logo" src="img/logo.webp" alt=""><img class="mast" src="img/masthead.png" alt="Ticket Closed: IT Memes"></a>
+    <a class="brand" href="#home"><img class="logo" src="img/logo.webp" alt=""><span class="lockup"><img class="mast" src="img/masthead.png" alt="Ticket Closed: IT Memes"><img class="tagline" src="img/tagline.png" alt="Ticket Closed. Sanity not restored."></span></a>
     <input id="search" type="search" placeholder="Search fixes, jokes, names" aria-label="Search every post">
   </div>
   <nav class="wrap" id="tabs" aria-label="Series"></nav>
@@ -202,6 +207,7 @@ video.art{height:auto;background:#000}
     <a href="https://www.youtube.com/@ticketclosed_itmemes" target="_blank" rel="noopener" aria-label="Ticket Closed on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M9 8h7.5v8H9z"/><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
   </div>
   <p>Satire. Commands were reviewed, not run on a live PC.</p>
+  <p><a href="/submit/">Submit your worst IT ticket</a> · <a href="/privacy/">Privacy</a></p>
 </footer>
 
 <script src="data.js"></script>
@@ -363,6 +369,9 @@ video.art{height:auto;background:#000}
     }).join("");
   }
 
+  // Story intake lives on its own page; this is its doorway from the Chad vs. David section.
+  var PITCH = '<div class="pitch"><span>Got a ticket worse than Chad\'s?</span><a class="btn" href="submit/">Submit Your Worst IT Ticket</a></div>';
+
   // A sideways row: no scrollbar; arrows and a fade show only while there is more to see that way.
   function rail(cards) {
     return '<div class="rail"><button type="button" class="arrow prev" data-rail="-1" aria-label="Scroll back">\u2039</button>' +
@@ -403,6 +412,7 @@ video.art{height:auto;background:#000}
       html += '<div class="bar"><h2>' + SERIES[kind].name + '</h2><a class="btn" href="#' + kind + '">See all ' + items.length + "</a></div>" +
         rail(newest(items).slice(0, 8).map(function (p) { return card(p, "", true); }).join(""));
       if (kind === "chad" && recaps.length) html += '<div class="bar"><h2>Weekly recaps</h2></div>' + rail(recapCards());
+      if (kind === "chad") html += PITCH;
     });
     return html;
   }
@@ -426,6 +436,7 @@ video.art{height:auto;background:#000}
     }
     html += list(kind, newest(shown));
     if (kind === "chad" && recaps.length) html += '<div class="bar"><h2>Weekly recaps</h2></div><div class="grid">' + recapCards() + "</div>";
+    if (kind === "chad") html += PITCH;
     return html;
   }
 
@@ -493,7 +504,7 @@ video.art{height:auto;background:#000}
     document.getElementById("tabs").innerHTML = ["home"].concat(ORDER).map(function (k) {
       var on = k === kind || (k === "home" && kind === "day");
       return '<a href="#' + k + '"' + (on ? ' aria-current="page"' : "") + ">" + (k === "home" ? "Home" : SERIES[k].name) + "</a>";
-    }).join("");
+    }).join("") + '<a href="submit/">Submit a Ticket</a>';
     edges();
   }
 

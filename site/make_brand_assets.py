@@ -1,6 +1,6 @@
 """
-ScriptName: make_brand_assets.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.1
-Description: Draw the website's 1200x630 share image, favicon set and header art in the Direction B look.
+ScriptName: make_brand_assets.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.2
+Description: Draw the website's 1200x630 share image, favicon set, header art and tagline in the Direction B look.
              Reuses the drawing helpers and v2 cast cutouts in tools/news_direction_b.py. Writes only to site/static/.
 Tags: ticket-closed, static-site, open-graph, favicon | Requires: Python 3.9+, Pillow | RemoteExecution: No | GUIIntegration: No
 
@@ -8,7 +8,7 @@ Tags: ticket-closed, static-site, open-graph, favicon | Requires: Python 3.9+, P
 {"ScriptName":"make_brand_assets.py",
  "Category":"Web",
  "Inputs":[],
- "Outputs":["site/static/img/og-share.jpg","site/static/img/masthead.png","site/static/img/header-bg.jpg","site/static/favicon.ico","site/static/favicon-32.png","site/static/apple-touch-icon.png"],
+ "Outputs":["site/static/img/og-share.jpg","site/static/img/masthead.png","site/static/img/tagline.png","site/static/img/header-bg.jpg","site/static/favicon.ico","site/static/favicon-32.png","site/static/apple-touch-icon.png"],
  "Async":false,
  "Parallel":false,
  "PSVersion":"n/a (Python)",
@@ -56,6 +56,9 @@ def header_art(folder):
     look.brush(art, 4, 610, 254, 16)
     art.crop(art.getbbox()).save(folder / "img" / "masthead.png", optimize=True)
     look.background(1600, 320).convert("RGB").save(folder / "img" / "header-bg.jpg", "JPEG", quality=82, optimize=True)
+    # tagline: its own picture so phones can show it wider than the name
+    line = look.sprite("TICKET CLOSED. SANITY NOT RESTORED.", 48, look.WHITE, stroke=2, shadow=4)
+    line.crop(line.getbbox()).save(folder / "img" / "tagline.png", optimize=True)
 
 
 def icons(folder):
