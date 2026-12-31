@@ -1,7 +1,8 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.4
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/30/2026 | Version: 1.5
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
+             Copies site/static/ (share image, favicons) and attaches each post's public link when a CSV has one.
              Read-only on the repo. Writes only inside --out. Posts nothing, pushes nothing.
 Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
 
@@ -75,6 +76,28 @@ def posted_keys(repo, months):
                     if any((row.get(c) or "").upper().startswith("POSTED") for c in columns):
                         keys.add((row["Date"], SLOT_KINDS.get(row["Slot"])))
     return keys
+
+
+# A post's public address, taken only from a cell that holds one. Never built from an ID.
+POST_URL = re.compile(r"https://(?:youtu\.be/|(?:www\.)?(?:youtube|facebook|instagram|tiktok)\.com/)[\w./?=&@%-]+")
+LINK_SOURCES = (("youtube.csv", ("URL", "YouTube status")), ("schedule.csv", ("Facebook URL", "Facebook status")),
+                ("schedule.csv", ("Instagram URL", "Instagram status")), ("tiktok.csv", ("TikTok URL", "TikTok status")))
+
+
+def post_links(repo, months):
+    """(date, kind) -> public link. YouTube wins, then Facebook, Instagram, TikTok."""
+    links = {}
+    for name, columns in LINK_SOURCES:
+        for month in months:
+            listing = repo / month / name
+            if not listing.exists():
+                continue
+            with listing.open(encoding="utf-8-sig", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    found = next((m for m in (POST_URL.search(row.get(c) or "") for c in columns) if m), None)
+                    if found:
+                        links.setdefault((row["Date"], SLOT_KINDS.get(row["Slot"])), found.group(0).rstrip("."))
+    return links
 
 
 def parse_fix(path):
@@ -155,8 +178,12 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
     if posted is not None:
         posted |= {(date, "chad") for date in EARLIER_EPISODES}
 
+    links = post_links(repo, sorted({*months, *episode_months}))
+    links.update({(date, "chad"): f"https://www.youtube.com/shorts/{video}"
+                  for date, video in EARLIER_EPISODES.items() if (date, "chad") not in links})
+
     def add(kind, date, parsed, images=(), video=None):
-        entry = {"kind": kind, "date": date, **parsed, "images": [], "video": None}
+        entry = {"kind": kind, "date": date, **parsed, "images": [], "video": None, "url": links.get((date, kind))}
         for index, source in enumerate(images):
             name = f"img/{date}-{kind}{'' if len(images) == 1 else f'-{index + 1}'}.webp"
             media_jobs.append((save_image, source, out / name, 720))
@@ -231,6 +258,7 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
         for future in [pool.submit(*job) for job in media_jobs]:
             future.result()
 
+    shutil.copytree(Path(__file__).resolve().parent / "static", out, dirs_exist_ok=True)
     logo = out / "img" / "logo.webp"
     save_image(repo / "tools" / "ticket_closed_logo.png", logo, 160)
     posts.sort(key=lambda p: (p["date"], POST_TIMES[p["kind"]]))

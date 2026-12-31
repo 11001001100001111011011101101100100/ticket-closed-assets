@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ticket Closed site preview</title>
+<meta name="description" content="Daily IT memes, a Fix of the Day, and CHAD vs. DAVID — a new episode every morning. The ticket queue, served fresh.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ticket Closed: IT Memes">
+<meta property="og:title" content="Ticket Closed: IT Memes">
+<meta property="og:description" content="Daily IT memes, a Fix of the Day, and CHAD vs. DAVID — a new episode every morning. The ticket queue, served fresh.">
+<meta property="og:url" content="https://ticketcloseditmemes.com/">
+<meta property="og:image" content="https://ticketcloseditmemes.com/img/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ticket Closed: IT Memes">
+<meta name="twitter:description" content="Daily IT memes, a Fix of the Day, and CHAD vs. DAVID — a new episode every morning. The ticket queue, served fresh.">
+<meta name="twitter:image" content="https://ticketcloseditmemes.com/img/og-share.jpg">
+<meta name="theme-color" content="#12141C">
+<link rel="canonical" href="https://ticketcloseditmemes.com/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="Preview of a website for the Ticket Closed: IT Memes posts, sorted by series: daily news, noon memes, Fix of the Day commands, coworker vs. David Reels and episodes. Readers search, browse by day and copy commands. Dark navy design.">
 <style>
 /* Layout: series tabs over a daily ticket queue; each post gets its own page. Single dark theme from the Chat theme. */
@@ -89,6 +107,8 @@ footer p{margin:10px 0 0}
 .social{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .social a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:700}
 .social a.word{padding:0 12px}
+.follow{padding-top:12px}
+.out{color:var(--muted);font-size:12px;white-space:nowrap}
 .social a:hover{border-color:var(--accent);background:var(--surface)}
 @media (max-width:820px){
   .queue{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -110,6 +130,7 @@ footer p{margin:10px 0 0}
   <nav class="wrap" id="tabs" aria-label="Series"></nav>
 </header>
 <div class="rule"></div>
+<div class="wrap follow social" id="follow" role="group" aria-label="Follow Ticket Closed"></div>
 <div class="wrap"><p class="note">Preview with January cards that haven't posted yet. The live site would show each post only after it goes out.</p></div>
 <main class="wrap" id="view"></main>
 <footer class="wrap">
@@ -145,6 +166,8 @@ footer p{margin:10px 0 0}
     SERIES.reel.about = "A coworker, a ticket, and David. So far: " +
       coworkers.slice(0, -1).join(", ") + " and " + coworkers[coworkers.length - 1] + ".";
   }
+  // The top follow row is a copy of the footer links, so there is one place to edit them.
+  document.getElementById("follow").innerHTML = document.querySelector("footer .social").innerHTML;
   var view = document.getElementById("view");
   var search = document.getElementById("search");
   var filter = "";
@@ -180,12 +203,16 @@ footer p{margin:10px 0 0}
     return out + esc(code.slice(last));
   }
 
-  function card(p, stub) {
+  // Archive cards for episodes and Reels open the live post when we have its real address.
+  function card(p, stub, archive) {
+    var away = archive && p.url && (p.kind === "chad" || p.kind === "reel");
+    var site = away ? (/youtu/.test(p.url) ? "YouTube" : /facebook/.test(p.url) ? "Facebook" : /instagram/.test(p.url) ? "Instagram" : "TikTok") : "";
+    var open = away ? esc(p.url) + '" target="_blank" rel="noopener' : link(p);
     var ratio = p.kind === "noon" ? "1/1" : (p.kind === "reel" || p.kind === "chad") ? "9/16" : "4/5";
     var fit = p.youtube ? "object-fit:cover;" : "";
-    return '<a class="ticket" href="' + link(p) + '"><span class="stub">' + (stub || "<span>" + day(p.date) + "</span><b>" + SERIES[p.kind].time + "</b>") +
+    return '<a class="ticket" href="' + open + '"><span class="stub">' + (stub || "<span>" + day(p.date) + "</span><b>" + SERIES[p.kind].time + "</b>") +
       '</span><img class="art" style="' + fit + "aspect-ratio:" + ratio + '" loading="lazy" src="' + p.images[0] + '" alt="' + esc(label(p)) + '">' +
-      '<span class="name">' + esc(label(p)) + "</span></a>";
+      '<span class="name">' + esc(label(p)) + (away ? ' <span class="out">\u2197 ' + site + "</span>" : "") + "</span></a>";
   }
   function fixRow(p) {
     return '<a class="fixrow" href="' + link(p) + '"><span class="num">#' + p.num + "</span><strong>" + esc(p.title) +
@@ -195,7 +222,7 @@ footer p{margin:10px 0 0}
   function list(kind, items) {
     if (!items.length) return '<p class="sub">Nothing here yet.</p>';
     return kind === "fix" ? '<div class="fixes">' + items.map(fixRow).join("") + "</div>"
-      : '<div class="grid">' + items.map(function (p) { return card(p); }).join("") + "</div>";
+      : '<div class="grid">' + items.map(function (p) { return card(p, "", true); }).join("") + "</div>";
   }
 
   function home(date) {
@@ -222,7 +249,7 @@ footer p{margin:10px 0 0}
       var items = ofKind(kind);
       if (!items.length) return;
       html += '<div class="bar"><h2>' + SERIES[kind].name + '</h2><a class="btn" href="#' + kind + '">See all ' + items.length + "</a></div>" +
-        '<div class="shelf">' + newest(items).slice(0, 8).map(function (p) { return card(p); }).join("") + "</div>";
+        '<div class="shelf">' + newest(items).slice(0, 8).map(function (p) { return card(p, "", true); }).join("") + "</div>";
     });
     return html;
   }

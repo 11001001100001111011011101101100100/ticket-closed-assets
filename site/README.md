@@ -1,6 +1,6 @@
 # Ticket Closed website
 
-Static site built from this repo. It shows posts from December 2026 on that the month CSVs mark as posted. It posts nothing to social media.
+Static site built from this repo. It shows posts from December 2026 on that the month CSVs mark as posted. It posts nothing to social media. The share image and favicons in site/static/ are drawn by site/make_brand_assets.py; rerun it only when the art changes.
 Not turned on yet: the workflow runs only once this is on `main` and Pages is enabled.
 
 - `build_site.py`: `python3 site/build_site.py --repo . --out <folder> --live` (needs Pillow)
