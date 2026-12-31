@@ -127,10 +127,12 @@ def parse_noon(path):
     if not joke:
         raise ValueError("noon text has no JOKE block")
     pairs = [line.split(": ", 1) if ": " in line else ["", line] for line in joke.split("\n")]
-    # the recorded caption minus the lines already drawn on the poster and the hashtags
+    # the recorded caption minus the lines already drawn on the poster, the submit line and the hashtags
     drawn = {line.strip() for line in joke.split("\n")}
     rest = [line.strip() for line in block(text, "CAPTION:\n", r"\n\Z").split("\n")
-            if line.strip() and line.strip() not in drawn and not re.fullmatch(r"(#\w+\s*)+", line.strip())]
+            if line.strip() and line.strip() not in drawn
+            and not line.startswith("Got a worse one? Submit your ticket")   # the site has its own Submit link
+            and not re.fullmatch(r"(#\w+\s*)+", line.strip())]
     return {"title": pairs[0][1].strip("“”\""), "pairs": pairs, "caption": " ".join(rest)}
 
 
