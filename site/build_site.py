@@ -1,11 +1,12 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.14
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.15
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Episode pictures are cut from the repo video when it is there, else YouTube's thumbnail is used.
              Copies site/static/ (share image, favicons) and attaches each post's public link when a CSV has one.
              --live also writes a page per episode, Quick Scan, Full Scan, Daily News card, Noon Ticket, Fix of the Day
-             and Reel (episode_pages.py), the Meet the cast page, the 404 page and the sitemap.
+             and Reel (episode_pages.py), the Meet the cast page, the 404 page, the sitemap and the Fix of the Day
+             RSS feed.
              Read-only on the repo. Writes only inside --out. Posts nothing, pushes nothing.
 Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, ffmpeg | RemoteExecution: No | GUIIntegration: No
 
@@ -13,7 +14,7 @@ Tags: ticket-closed, static-site, github-pages | Requires: Python 3.9+, Pillow, 
 {"ScriptName":"build_site.py",
  "Category":"Web",
  "Inputs":["repo","out","live","months","episode-months","as-of","posted-only","umami-id"],
- "Outputs":["index.html","data.js","img/","video/","episode/","quick-scan/","full-scan/","news/","noon/","fix/","reel/","cast/","404.html","sitemap.xml","JSON summary"],
+ "Outputs":["index.html","data.js","img/","video/","episode/","quick-scan/","full-scan/","news/","noon/","fix/","reel/","cast/","404.html","sitemap.xml","feed.xml","JSON summary"],
  "Async":false,
  "Parallel":true,
  "PSVersion":"n/a (Python)",
@@ -43,6 +44,11 @@ UMAMI_SRC = "https://analytics.standbyprime.com/script.js"
 # Episodes that are on the YouTube channel but were posted before youtube.csv recorded them.
 # Kept here so the posting jobs' CSV stays untouched. Checked on the channel 12/30/2026.
 EARLIER_EPISODES = {"2026-12-26": "6cnLpwUllR4", "2026-12-27": "1KbAcTp1ol0"}
+
+# Posted by hand before the posting jobs kept a record; the CSV row says "Scheduled/posted (per David)".
+EARLIER_REELS = {"2026-12-03"}
+# Reels before this date have no "<NAME> vs. DAVID" line or pinned comment, and Dec 1-7 have no cover picture.
+FIRST_VS_REEL = "2026-12-19"
 
 # Unnumbered fixes (Dec 4-10) whose caption has no title line; the card file holds the title in capitals only.
 EARLIER_FIX_TITLES = {
@@ -167,6 +173,14 @@ def parse_reel(path):
     text = read_text(path)
     title = re.search(r"^TITLE:\s*(.+)$", text, re.M)
     who = re.search(r"customer (\w+)", text)
+    if title and path.name[:10] < FIRST_VS_REEL:
+        # The caption is a hook line, then a question. Dec 1-3 are text cards with no customer.
+        caption = [p.strip() for p in block(text, "CAPTION (Facebook and Instagram):\n", r"\n\Z").split("\n\n")]
+        if not caption[0]:
+            raise ValueError("reel text has no caption")
+        ask = re.sub(r"\s*\U0001F447.*", "", caption[1], flags=re.S) if len(caption) > 1 else ""
+        return {"title": title.group(1).strip(), "who": who.group(1).capitalize() if who else "",
+                "line": caption[0], "ask": ask}
     line = re.search(r"^([A-Z]+) vs\. DAVID:\s*(.+)$", text, re.M)
     if not (title and line):
         raise ValueError("reel text has no TITLE or vs. line")
@@ -246,6 +260,15 @@ def save_video(source, dest, crf):
                     "-movflags", "+faststart", str(dest)])
 
 
+def save_frame(source, dest, width):
+    """A Reel's picture when it has no cover file: the frame at 6 seconds, when both panels are showing."""
+    if not dest.exists():
+        frame = dest.with_suffix(".png")
+        run_ffmpeg(["-ss", "6", "-i", str(source), "-frames:v", "1", str(frame)])
+        save_image(frame, dest, width)
+        frame.unlink()
+
+
 def episode_poster(source, video_id, out, date):
     """A sharp picture for an episode: the opening frame of the repo video. YouTube's small thumbnail if there is none."""
     name, frame = f"img/{date}-chad.webp", out / "img" / f"{date}-chad.png"
@@ -270,7 +293,7 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
     news_pages, reel_pages = [], []
     posted = posted_keys(repo, [*months, *episode_months]) if posted_only else None
     if posted is not None:
-        posted |= {(date, "chad") for date in EARLIER_EPISODES}
+        posted |= {(date, "chad") for date in EARLIER_EPISODES} | {(date, "reel") for date in EARLIER_REELS}
 
     links = post_links(repo, sorted({*months, *episode_months}))
     links.update({(date, "chad"): f"https://www.youtube.com/shorts/{video}"   # YouTube still wins over TikTok
@@ -280,7 +303,7 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
         entry = {"kind": kind, "date": date, **parsed, "images": [], "video": None, "url": links.get((date, kind))}
         for index, source in enumerate(images):
             name = f"img/{date}-{kind}{'' if len(images) == 1 else f'-{index + 1}'}.webp"
-            media_jobs.append((save_image, source, out / name, 720))
+            media_jobs.append((save_frame if source.suffix == ".mp4" else save_image, source, out / name, 720))
             entry["images"].append(name)
         if video:
             name = f"video/{date}-{kind}.mp4"
@@ -300,6 +323,8 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
                 try:
                     art = base / folder / f"{date}{'_reel_cover' if kind == 'reel' else suffix}.jpg"
                     video = base / folder / f"{date}_reel.mp4" if kind == "reel" else None
+                    if video and not art.exists():
+                        art = video
                     parsed = parser(txt)
                     add(kind, date, parsed, [art], video)
                     if live and kind == "fix":
@@ -309,7 +334,8 @@ def build(repo, out, months, episode_months, as_of, posted_only=False, live=Fals
                         noon_pages.append({"kind": "noon", "date": date, "source": art, **parsed})
                         posts[-1]["page"] = episode_pages.path_of(noon_pages[-1])
                     elif live and kind == "reel":
-                        reel_pages.append({"kind": "reel", "date": date, "source": art, **parsed})
+                        cover = out / posts[-1]["images"][0] if art == video else art
+                        reel_pages.append({"kind": "reel", "date": date, "source": cover, **parsed})
                         posts[-1]["page"] = episode_pages.path_of(reel_pages[-1])
                 except (ValueError, OSError) as error:
                     skipped.append(f"{txt.name}: {error}")

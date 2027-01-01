@@ -1,11 +1,11 @@
 """
-ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.8
+ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.9
 Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), Sunday Quick Scan (/quick-scan/DATE/),
              monthly Full Scan (/full-scan/YYYY-MM/),
              Daily News (/news/DATE/), Noon Ticket (/noon/DATE/), Fix of the Day (/fix/DATE/) and Reel (/reel/DATE/),
              each with its own share tags in the served HTML, a 1200x630 share image, the sitemap, the
              Meet the cast page (/cast/), the story form (/submit/) and privacy (/privacy/) pages from site/pages/,
-             and the 404 page.
+             the 404 page and the Fix of the Day RSS feed (/feed.xml).
              December News and Reels were drawn with older character art, so their share images are drawn here from
              the current character sheets. From Jan 1, 2027 the post's own card or cover is used.
              Called by build_site.py --live. Style and footer come from index.html. Writes only inside --out.
@@ -15,7 +15,7 @@ Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow | R
 {"ScriptName":"episode_pages.py",
  "Category":"Web",
  "Inputs":["repo","out","episodes","links","umami_tag","fixes","noons","news","reels","latest"],
- "Outputs":["pages.js","episode/N/index.html","quick-scan/DATE/index.html","full-scan/YYYY-MM/index.html","news/DATE/index.html","noon/DATE/index.html","fix/DATE/index.html","reel/DATE/index.html","cast/index.html","img/cast/*.webp","404.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml"],
+ "Outputs":["pages.js","episode/N/index.html","quick-scan/DATE/index.html","full-scan/YYYY-MM/index.html","news/DATE/index.html","noon/DATE/index.html","fix/DATE/index.html","reel/DATE/index.html","cast/index.html","img/cast/*.webp","404.html","submit/index.html","privacy/index.html","img/share/*.jpg","sitemap.xml","feed.xml"],
  "Async":false,
  "Parallel":false,
  "PSVersion":"n/a (Python)",
@@ -27,10 +27,12 @@ import json
 import logging
 import re
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from email.utils import format_datetime
 from html import escape
 from pathlib import Path
 from string import Template
+from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageDraw
 
@@ -44,6 +46,7 @@ INFO_PAGES = (
     ("privacy/", "privacy.html", "Privacy", "What the Ticket Closed story form collects and what it is for."),
 )
 ORIGIN = "https://ticketcloseditmemes.com"
+FEED_ITEMS = 30  # newest fixes kept in the RSS feed
 # Meet the cast: key, name, one line, usual ticket. The lines come from tools/cast_bible.py and characters/README.md.
 CAST = (
     ("The help desk", "", (
@@ -185,7 +188,7 @@ def heading(item):
     if item["kind"] == "news":
         return f"Daily News: {item['headline']}"
     if item["kind"] == "reel":
-        return f"{item['who']} vs. David: {item['title']}"
+        return f"{item['who']} vs. David: {item['title']}" if item["who"] else f"Reel: {item['title']}"
     if item["kind"] == "noon":
         return f"Noon Ticket: {item['title']}"
     if item["kind"] == "fix":
@@ -444,11 +447,13 @@ def write_post_pages(repo, out, items, links, style, footer, social, umami_tag):
             cover, share_title = item["sources"][0], item["headline"]
             description = clip(" ".join(item["body"]).removeprefix("Satire from Ticket Closed: Daily News.").strip())
         else:
-            name, series, tagline = "Reels", f"{item['who'].upper()} VS. DAVID", "Watch at ticketcloseditmemes.com"
+            series = f"{item['who'].upper()} VS. DAVID" if item["who"] else "REEL"
+            name, tagline = "Reels", "Watch at ticketcloseditmemes.com"
             cover, share_title = item["source"], item["title"]
             description = clip(f"{item['line']} {item['ask']}".strip())
         dest = out / "img" / "share" / f"{slug}.jpg"
-        if look.active({"date": item["date"]}):  # current art on the post itself
+        # current art on the post itself, or a text-only Reel with no cast in it
+        if look.active({"date": item["date"]}) or (kind == "reel" and not item["who"]):
             poster_share_image(repo, cover, dest, series, stamp, share_title, tagline)
         else:
             who = item["who"].lower()
@@ -467,7 +472,8 @@ def write_post_pages(repo, out, items, links, style, footer, social, umami_tag):
         else:
             media = (f'<video class="media tall" controls playsinline preload="none" '
                      f'poster="/img/{item["date"]}-reel.webp" src="/video/{item["date"]}-reel.mp4"></video>')
-            text = (f'<div class="said"><b>{escape(item["who"])} vs. David</b>{escape(item["line"])}</div>'
+            pair = f"{item['who']} vs. David" if item["who"] else "Ticket Closed"
+            text = (f'<div class="said"><b>{escape(pair)}</b>{escape(item["line"])}</div>'
                     f'<p>{escape(item["ask"])}</p>')
         recorded = links.get((item["date"], kind), {})
         buttons = "".join(f'<a class="btn" href="{escape(recorded[n])}" target="_blank" rel="noopener">{label} \u2197</a>'
@@ -539,8 +545,41 @@ def card_label(post):
     if post["kind"] == "chad":
         return f"Episode {post['num']}: {post['title']}"
     if post["kind"] == "reel":
-        return f"{post['who']} vs. David: {post['title']}"
+        return f"{post['who']} vs. David: {post['title']}" if post["who"] else post["title"]
     return post["title"]
+
+
+def write_feed(out, fixes):
+    """feed.xml: an RSS 2.0 feed of the newest Fix of the Day posts, newest first, each with its full text."""
+    eastern = ZoneInfo("America/New_York")
+    def clean(text):  # characters XML does not allow, then markup
+        return escape(re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text))
+    items, newest = [], ""
+    for fix in sorted(fixes, key=lambda f: f["date"], reverse=True)[:FEED_ITEMS]:
+        url = f"{ORIGIN}/{path_of(fix)}"
+        when = format_datetime(datetime.fromisoformat(f"{fix['date']}T14:00").replace(tzinfo=eastern))  # posts at 2 PM ET
+        newest = newest or when
+        why = fix["why"][:1].upper() + fix["why"][1:]
+        body = (f'<p>{escape(fix["summary"])}</p><p>{escape(fix["runin"])}:</p><pre><code>{escape(fix["code"])}</code></pre>'
+                f'<p><strong>Heads up:</strong> {escape(fix["warn"])}</p>'
+                f'<p><strong>Why it works:</strong> {escape(why)}</p>'
+                f'<p>Commands were reviewed, not run on a live PC.</p>'
+                f'<p><a href="{url}">See the card at ticketcloseditmemes.com</a></p>')
+        tags = "".join(f"<category>{clean(tag)}</category>" for tag in fix["tags"])
+        items.append(f"  <item>\n    <title>{clean(heading(fix))}</title>\n    <link>{url}</link>\n"
+                     f'    <guid isPermaLink="true">{url}</guid>\n    <pubDate>{when}</pubDate>\n'
+                     f"    {tags}\n    <description>{clean(body)}</description>\n  </item>\n")
+    built = f"  <lastBuildDate>{newest}</lastBuildDate>\n" if newest else ""
+    (out / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
+        "  <title>Ticket Closed: Fix of the Day</title>\n"
+        f"  <link>{ORIGIN}/</link>\n"
+        f'  <atom:link href="{ORIGIN}/feed.xml" rel="self" type="application/rss+xml"/>\n'
+        "  <description>One command, what to watch for, and why it works. A new fix every day from Ticket Closed: "
+        "IT Memes.</description>\n  <language>en-us</language>\n"
+        f"{built}{''.join(items)}</channel>\n</rss>\n", encoding="utf-8")
+    log.info("feed: /feed.xml, %d fixes", len(items))
 
 
 def write_not_found(out, latest, style, footer, social, umami_tag):
@@ -639,6 +678,7 @@ def write_pages(repo, out, items, links, umami_tag, fixes=(), noons=(), news=(),
     urls += write_cast_page(repo, out, style, footer, umami_tag)
     urls += write_info_pages(out, style, footer, umami_tag)
     write_not_found(out, latest, style, footer, social, umami_tag)  # not listed in the sitemap
+    write_feed(out, list(fixes))
     entries = "".join(f"  <url><loc>{u}</loc></url>\n" for u in [f"{ORIGIN}/", *urls])
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                      f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n',

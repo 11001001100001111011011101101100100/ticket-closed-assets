@@ -20,6 +20,15 @@ Not turned on yet: the workflow runs only once this is on `main` and Pages is en
 - `/cast/` is written by `episode_pages.py` (names and lines in `CAST`); pictures are cut from `characters/*-v2.webp`.
 - December News and Reels use older character art, so their share pictures are drawn from the current sheets. From Jan 1, 2027 the post's own card or cover is used.
 
+## RSS feed
+- `/feed.xml` holds the newest 30 Fix of the Day posts with their full text (`write_feed` in `episode_pages.py`). It follows the same rule as the site: a fix appears once the month CSV marks it as posted.
+- The home page and Fix pages name the feed in their head, and every footer links to it.
+
+## Early Reels (Dec 1-18, 2026)
+- Their text files have no "<NAME> vs. DAVID" line, so the hook line and question come from the caption.
+- Dec 1-3 are text cards with no coworker. Dec 1-7 have no cover file, so their picture is a frame of the video.
+- Dec 3 was posted by hand, so it is listed in `EARLIER_REELS` in `build_site.py`.
+
 ## Turn it on (owner)
 
 1. Buy the domain and merge this branch into `main`.
