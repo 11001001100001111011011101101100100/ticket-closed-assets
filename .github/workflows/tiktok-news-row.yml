@@ -1,4 +1,4 @@
-# .github/workflows/tiktok-news-row.yml (v1.0, 12/18/2026)
+# .github/workflows/tiktok-news-row.yml (v1.1, 12/31/2026: the new row gets the website line, tools/site_line.py)
 # After the 6 AM job pushes the day's news, add that video to the month's tiktok.csv so Muse posts it to TikTok
 # at 6:30 AM ET. Touches only <year>/<MM-Month>/tiktok.csv. Posts nothing. No secrets, no third-party actions
 # beyond actions/checkout, no pull_request trigger.
@@ -33,6 +33,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             /tools/tiktok_news_row.py
+            /tools/site_line.py
             /*/*/daily-news/*_news.txt
             /*/*/daily-news/*_news.mp4
             /*/*/tiktok.csv
@@ -44,6 +45,8 @@ jobs:
           set -eu
           # shellcheck disable=SC2086
           python3 -I tools/tiktok_news_row.py . $DATES
+          # A push by this Action starts no other workflow, so add the website line here.
+          python3 -I tools/site_line.py .
           if git diff --quiet -- '*/*/tiktok.csv' && [ -z "$(git ls-files --others --exclude-standard -- '*/*/tiktok.csv')" ]; then
             echo "Nothing to commit"; exit 0
           fi

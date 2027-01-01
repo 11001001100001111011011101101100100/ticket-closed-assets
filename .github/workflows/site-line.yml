@@ -1,0 +1,57 @@
+# .github/workflows/site-line.yml (v1.0, 12/31/2026)
+# After any push that changes a month CSV or a news carousel file, add "More at ticketcloseditmemes.com" to the
+# captions that are not posted yet (tools/site_line.py). Posts nothing. No secrets, no third-party actions beyond
+# actions/checkout, no pull_request trigger.
+name: Website line in captions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*/*/schedule.csv"
+      - "*/*/tiktok.csv"
+      - "*/*/youtube.csv"
+      - "*/*/daily-news/*_news-carousel.txt"
+      - "tools/site_line.py"
+      - ".github/workflows/site-line.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # captions only
+
+concurrency:
+  group: site-line
+  cancel-in-progress: false
+
+jobs:
+  line:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /tools/site_line.py
+            /*/*/schedule.csv
+            /*/*/tiktok.csv
+            /*/*/youtube.csv
+            /*/*/daily-news/*_news-carousel.txt
+          sparse-checkout-cone-mode: false
+      - name: Add the website line
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Start over from the newest main on each try: the boxes write these CSVs too.
+          for i in 1 2 3 4; do
+            git fetch -q --depth=1 origin main
+            git reset -q --hard FETCH_HEAD
+            python3 -I tools/site_line.py .
+            if git diff --quiet; then echo "Nothing to add"; exit 0; fi
+            git commit -qam "captions: add the website line"
+            if git push -q origin HEAD:main; then echo "Pushed"; exit 0; fi
+            sleep $((i * 5))
+          done
+          echo "::error::Could not push the captions"; exit 1

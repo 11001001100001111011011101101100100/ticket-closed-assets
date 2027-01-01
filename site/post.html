@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title | Ticket Closed</title>
+<meta name="description" content="$description">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ticket Closed: IT Memes">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$url">
+<meta property="og:image" content="$image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$title">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$title">
+<meta name="twitter:description" content="$description">
+<meta name="twitter:image" content="$image">
+<meta name="theme-color" content="#12141C">
+<link rel="canonical" href="$url">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+$style
+<style>
+.links{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<script src="/track.js" defer></script>
+<script src="/share.js" defer></script>
+<script src="/pages.js" defer></script>
+<script src="/random.js" defer></script>
+$analytics
+</head>
+<body class="single">
+<header>
+  <div class="wrap top">
+    <a class="brand" href="/"><img class="logo" src="/img/logo.webp" alt=""><span class="lockup"><img class="mast" src="/img/masthead.png" alt="Ticket Closed: IT Memes"><img class="tagline" src="/img/tagline.png" alt="Ticket Closed. Sanity not restored."></span></a>
+  </div>
+  <nav class="wrap" aria-label="Series">
+    <a href="/">Home</a><a href="/#news"$newscur>Daily News</a><a href="/#noon">Noon Ticket</a><a href="/#fix">Fix of the Day</a><a href="/#reel"$reelcur>Reels</a><a href="/#chad">Chad vs. David</a><a href="/cast/">Meet the Cast</a><a href="/submit/">Submit a Ticket</a>
+  </nav>
+</header>
+<div class="rule"></div>
+<div class="wrap intro">$social</div>
+<main class="wrap">
+  <div class="post">
+    <div>
+      <p class="crumb"><a href="/#$series">All $name</a></p>
+      <h1>$title</h1>
+      <p class="sub">$date</p>
+      $text
+      <p class="links"><button type="button" class="btn share" data-share="$url" data-title="$title">Share</button>$links</p>
+    </div>
+    <div>$media</div>
+  </div>
+  <div class="pager">$pager</div>
+</main>
+$footer
+</body>
+</html>

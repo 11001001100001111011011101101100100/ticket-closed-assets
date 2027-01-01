@@ -18,6 +18,9 @@ Rules (unchanged house rules, repeated here so a builder needs only this file):
 Character art: <key>_character.png (white background) in the Ticket Closed Claude project Library; David's is
 tools/david_character.png. Visual notes below describe that art so a new panel matches it.
 
+Voice (owner, Dec 30 2026): how each character sounds and how their card line is written, printed next to the look.
+Canon: characters/README.md "Voices & card tones" and tools/EPISODE-PRODUCTION.md "THE TWO TONES"; change those first.
+
 Daily News casting (owner, Dec 30 2026; characters/README.md "Daily News casting"), builds from Jan 1 2027 ET:
 Chad and David anchor. Chad is the default; Brenda, Tyler, Gloria or Sam take the customer panel only when the
 story is literally their ticket type (news_pick()). The 8 PM Reel still uses pick(), unchanged.
@@ -33,18 +36,22 @@ import re
 import sys
 
 DAVID = dict(key="david", name="David", trait="The help desk tech. Deadpan, patient, seen every ticket twice.",
-             visual="Brown swept hair, black rectangular glasses, full beard, lavender shirt, dark green tie.")
+             visual="Brown swept hair, black rectangular glasses, full beard, lavender shirt, dark green tie.",
+             voice="Flat, low, weary; never shouts. The deadpan closer — one short verdict line, dry, ends the joke.")
 
 # Order matters only for ties: the first customer listed wins.
 CUSTOMERS = [
     dict(key="brenda", name="Brenda", trait="Locked out again, sure the password is right.",
          visual="Silver-gray bob, black glasses, pearl earrings, light blue cardigan.",
+         voice="Certain she is right and the system is wrong. Slightly indignant, polite edge.",
          tickets="passwords, sign-in, lockouts, MFA codes and prompts, Caps Lock, PINs, account access, recovery keys",
          words="password passwords passcode pin sign-in signin sign login log-in locked lockout lockouts mfa 2fa "
                "authenticator code codes otp caps account accounts credential credentials reset expired expire "
                "bitlocker recovery key keys identity okta entra sso"),
     dict(key="chad", name="Chad", trait="Wants it done now, on a Friday, without the change ticket.",
          visual="Chad Shaver: glasses, short dark hair, gray-white goatee, bright blue shirt, navy striped tie, red scarf.",
+         voice="Bright, animated, confident at the start; rises sure → worried → terrified. The overconfident "
+               "setup — wants it done now, certain it'll be fine.",
          tickets="risky changes, Friday deploys, outages, security shortcuts (turn off the antivirus, admin rights, "
                  "approving the 3 AM prompt), phishing, shadow IT, cloud moves, backups that supposedly exist",
          words="change changes deploy deployment rollout friday freeze outage outages down incident server servers "
@@ -53,6 +60,7 @@ CUSTOMERS = [
                "vulnerability exploit ransomware"),
     dict(key="tyler", name="Tyler", trait="Swears nothing was clicked; the laptop is just slow.",
          visual="Curly dark hair, over-ear headset, green hoodie.",
+         voice="Casual denial. Swears nothing was clicked; shrug energy; the laptop is 'just slow.'",
          tickets="slow PCs, updates and restarts, crashes and blue screens, frozen apps, browser tabs and RAM, "
                  "startup apps, meetings and calls (audio, camera, screen share)",
          words="slow slowness update updates updating restart reboot rebooted crash crashed crashes blue screen bsod "
@@ -61,6 +69,7 @@ CUSTOMERS = [
                "audio headset share"),
     dict(key="gloria", name="Gloria", trait="Saved it somewhere. Probably the desktop. Possibly as final_v2.",
          visual="Long dark wavy hair, purple blazer, pearl earrings.",
+         voice="Breezy and unbothered. Saved it 'somewhere'; details are approximate.",
          tickets="lost files and folders, desktop clutter, file names and versions, email (inbox, reply all, "
                  "attachments, out-of-office), Office documents, sharing and OneDrive, the recycle bin",
          words="file files folder folders desktop saved save download downloads document documents doc docx pdf "
@@ -68,6 +77,7 @@ CUSTOMERS = [
                "attachments mailbox onedrive sharepoint share shared drive recycle deleted search"),
     dict(key="sam", name="Sam", trait="Reports that the internet is broken. It is usually the Wi-Fi. Sometimes the printer.",
          visual="Auburn hair, short beard, light blue button-down shirt, ID lanyard.",
+         voice="Big dramatic declaration: the whole internet is 'broken.' It is usually the Wi-Fi.",
          tickets="Wi-Fi, internet and VPN, DNS, routers and remote work, printers, monitors, docks, cables and "
                  "other hardware",
          words="wifi wi-fi wireless internet network networking vpn dns router routers ip ethernet connected "
@@ -191,6 +201,7 @@ def caption_first_line(key, hook):
 def check():
     assert 4 <= len(CUSTOMERS) <= 6, "keep the cast small (4 to 6 customers)"
     assert len(set(KEYS)) == len(KEYS) and "pat" not in KEYS and "david" not in KEYS
+    assert all(c.get("voice") for c in [DAVID] + CUSTOMERS), "every character needs a voice line"
     for topic, want in EXAMPLES:
         assert pick(topic) == want, (topic, pick(topic), want)
     return None
@@ -203,7 +214,9 @@ if __name__ == "__main__":
         topic = " ".join(sys.argv[2:])
         print(news_pick(topic) if sys.argv[1] == "news-pick" else cli_pick(topic))
     else:
-        print(f"DAVID (constant): {DAVID['trait']} Look: {DAVID['visual']}")
+        if hasattr(sys.stdout, "reconfigure"):   # the voice lines use arrows; a piped Windows console is cp1252
+            sys.stdout.reconfigure(encoding="utf-8")
+        print(f"DAVID (constant): {DAVID['trait']} Look: {DAVID['visual']} Voice: {DAVID['voice']}")
         print("Daily News from Jan 1 2027: Chad is the default; others only when the story is their ticket type.")
         for c in CUSTOMERS:
-            print(f"{c['name'].upper()}: {c['trait']} Look: {c['visual']} Brings: {c['tickets']}")
+            print(f"{c['name'].upper()}: {c['trait']} Look: {c['visual']} Voice: {c['voice']} Brings: {c['tickets']}")

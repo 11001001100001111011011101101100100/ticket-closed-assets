@@ -36,6 +36,17 @@ The customers below belong to the 6 AM Daily News and the 8 PM Reel. David is th
 ## Daily News casting (owner, Dec 30, 2026)
 Chad and David ANCHOR the 6 AM Daily News — they are the default pair and the face of the slot. A cast customer joins (or takes the customer panel) only when the day's story is literally their ticket type: Brenda for passwords/lockouts/MFA, Tyler for slow PCs/updates/crashes, Gloria for lost files/email, Sam for Wi-Fi/VPN/printers. Dr. Pat Reboot stays the quoted expert either way. Do not rotate for variety's sake.
 
+## Voices & card tones (owner, Dec 30, 2026)
+How each character sounds and how their line is written on a card. The look comes from the sheets above; the tone comes from here.
+
+- **David** — Delivery: flat, low, weary; never shouts. On cards: the deadpan closer — one short verdict line, dry, ends the joke.
+- **Chad** — Delivery: bright, animated, confident at the start; rises sure → worried → terrified. On cards: the overconfident setup — wants it done now, certain it'll be fine.
+- **Brenda** — Certain she is right and the system is wrong. Slightly indignant, polite edge. ("I KNOW my password.") Brings the lockout energy.
+- **Tyler** — Casual denial. Swears nothing was clicked; shrug energy; the laptop is "just slow."
+- **Gloria** — Breezy and unbothered. Saved it "somewhere"; details are approximate; final_v2 energy.
+- **Sam** — Big dramatic declaration: the whole internet is "broken." It is usually the Wi-Fi. Sometimes the printer.
+- **Dr. Pat Reboot** — Cheerful fake-expert certainty. His quote line is quotable, confident, and a little too simple to be true.
+
 ## Rules
 - Full color, always.
 - David's punchline is scripted word-for-word in the brief; do not let the generator improvise it.

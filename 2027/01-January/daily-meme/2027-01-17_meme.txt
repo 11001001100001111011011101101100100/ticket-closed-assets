@@ -9,5 +9,6 @@ The backup: runs every night at 2 AM.
 The restore test: scheduled for never.
 
 Which one have YOU lived? Drop your own pair in the comments 👇
+Got a worse one? Submit your ticket — it might become a post: ticketcloseditmemes.com/submit
 
 #ITHumor #HelpDesk #TechSupport #ITLife

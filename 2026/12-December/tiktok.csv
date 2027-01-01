@@ -7,16 +7,16 @@ Which app keeps grabbing the port you need? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #Networking #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-13,made from card
+#TechTok #Networking #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-13 https://www.tiktok.com/@ticketclosed_itmemes/video/7718594646640758029,made from card
 2026-12-13,Sun,7:45 PM,Reel,02_2026-12-13_reel.mp4,"2,914 days of uptime. Nobody knows what it does. 🖥️
 
 What's the oldest thing still running in your office? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-13,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-13 https://www.tiktok.com/@ticketclosed_itmemes/video/7718500816583249165,repo video
 2026-12-14,Mon,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-14_news.mp4,"Satire from Ticket Closed: Daily News. On Dec 13, Microsoft said a subset of Azure Storage infrastructure across multiple regions became unavailable, taking down dependent services like Virtual Machines, SQL Database, Key Vault and Web Apps. Microsoft traced it to the Host Agent that manages the storage servers, which was unexpectedly terminating or failing to start, with indications of memory corruption, possibly tied to a recent change it had not yet confirmed. Its initial analysis found no evidence of a cybersecurity event, and it recovered servers with a procedure that restarted the agent without a full reboot. Even the cloud needs a restart. Does your DR plan survive a storage outage? Follow for daily IT memes!
-#TechTok #ITHumor #HelpDesk #SysAdmin #Azure #Microsoft #TicketClosed #ITLife #ITMemes #CloudComputing #Outage #TechHumor #Sysadminlife",Posted 2026-12-18,"repo video; backfill added 2026-12-18, already on FB and IG"
+#TechTok #ITHumor #HelpDesk #SysAdmin #Azure #Microsoft #TicketClosed #ITLife #ITMemes #CloudComputing #Outage #TechHumor #Sysadminlife",Posted 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720661347058322702,"repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-14,Mon,1:45 PM,Fix of the Day,03_2026-12-14_fix.mp4,"Find your BitLocker key first
 
 The command is on screen. Save this for the next ticket.
@@ -25,16 +25,16 @@ Where do you keep BitLocker recovery keys so you're not hunting at 7 AM? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #BitLocker #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-14,made from card
+#TechTok #BitLocker #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-14 https://www.tiktok.com/@ticketclosed_itmemes/video/7718595047779831054,made from card
 2026-12-14,Mon,7:45 PM,Reel,04_2026-12-14_reel.mp4,"The ""broken"" monitor had one problem. 🔘
 
 What's your best ""it wasn't plugged in"" story? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-14,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-14 https://www.tiktok.com/@ticketclosed_itmemes/video/7718592394442149134,repo video
 2026-12-15,Tue,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-15_news.mp4,"Satire from Ticket Closed: Daily News. Microsoft's Azure status history says that between 10:55 and 16:00 UTC on Dec 14, a subset of customers using Azure DNS, including Private DNS zones, saw intermittent DNS resolution failures and timeouts, primarily in West Europe. Services that depend on DNS, including Microsoft Entra ID, Microsoft Graph and Azure Front Door, were among those affected. Microsoft says some DNS resolver backend nodes became unhealthy after reaching operational thresholds; it isolated them from rotation and shifted traffic to healthy resolvers, and it is still investigating other contributing factors. It was DNS. Of course it was DNS. Did DNS ruin your Monday too? Follow for daily IT memes!
-#TechTok #ITHumor #HelpDesk #SysAdmin #DNS #Azure #TicketClosed #ITLife #ITMemes #ItsAlwaysDNS #Microsoft #TechHumor #Sysadminlife",Posted 2026-12-18,"repo video; backfill added 2026-12-18, already on FB and IG"
+#TechTok #ITHumor #HelpDesk #SysAdmin #DNS #Azure #TicketClosed #ITLife #ITMemes #ItsAlwaysDNS #Microsoft #TechHumor #Sysadminlife",Posted 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720661534937976077,"repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-15,Tue,1:45 PM,Fix of the Day,05_2026-12-15_fix.mp4,"Unlock a locked-out user in 2 lines
 
 The command is on screen. Save this for the next ticket.
@@ -43,20 +43,20 @@ What's the record number of lockouts for one user in a day where you work? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #ActiveDirectory #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-15,made from card
+#TechTok #ActiveDirectory #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-15 https://www.tiktok.com/@ticketclosed_itmemes/video/7718594070423047438,made from card
 2026-12-15,Tue,7:45 PM,Reel,06_2026-12-15_reel.mp4,"This ticket has five words. None of them help. 🙏
 
 What's the most useless ticket description you've ever seen? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-15,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-15 https://www.tiktok.com/@ticketclosed_itmemes/video/7718595503310572813,repo video
 2026-12-16,Wed,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-16_news.mp4,"Satire from Ticket Closed: Daily News. Microsoft disclosed a 365 flaw (ADV260002, nicknamed SoftSeal by researchers at Guardio) that let attackers send mail that appeared to come from domains they don't own, and under certain connector setups it passed SPF and DMARC. Phishing impersonating 100+ brands got through. Microsoft says it deployed a fix Dec 6 and customers need no action; it still recommends DKIM-signing outbound mail and DMARC quarantine or reject. David: ""Tyler, Microsoft patched it. Sign your mail, set DMARC to reject."" Ticket closed.
 
 Is your DMARC set to reject yet?
 Follow for daily IT memes!
 
-#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #DMARC #SPF #Phishing #CyberSecurity #TechHumor #ITLife",Posted 2026-12-18,"repo video; backfill added 2026-12-18, already on FB and IG"
+#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #DMARC #SPF #Phishing #CyberSecurity #TechHumor #ITLife",Posted 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720661632317279501,"repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-16,Wed,1:45 PM,Fix of the Day,07_2026-12-16_fix.mp4,"Fix a broken domain trust, no rejoin
 
 The command is on screen. Save this for the next ticket.
@@ -65,20 +65,20 @@ Reset the secure channel or rejoin the domain? Which do you reach for? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #ActiveDirectory #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-16,made from card
+#TechTok #ActiveDirectory #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-16 https://www.tiktok.com/@ticketclosed_itmemes/video/7718595836480998670,made from card
 2026-12-16,Wed,7:45 PM,Reel,08_2026-12-16_reel.mp4,"No error code. No screenshot. Still solved. 🔍
 
 What's your favorite error message of all time? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-16,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-16 https://www.tiktok.com/@ticketclosed_itmemes/video/7718596092681669901,repo video
 2026-12-17,Thu,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-17_news.mp4,"Satire from Ticket Closed: Daily News. Since Dec 11, Microsoft 365 apps on Windows (Word, Excel, PowerPoint, Outlook) have asked some users to sign in again every time the app restarts (Microsoft incident MO1588495). Microsoft blamed a code error from a recent service-side update in a shared authentication component, and says fixed Office builds started rolling out Dec 14 and were expected to reach everyone by Dec 16. David: ""Gloria, Microsoft's update broke it. Install the fixed build."" Ticket closed.
 
 How many sign-in prompts did you answer?
 Follow for daily IT memes!
 
-#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #Office365 #Outlook #Windows #TechSupport #TechHumor #ITLife",Posted 2026-12-18,"repo video; backfill added 2026-12-18, already on FB and IG"
+#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Microsoft365 #Office365 #Outlook #Windows #TechSupport #TechHumor #ITLife",Posted 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720661766375525645,"repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-17,Thu,1:45 PM,Fix of the Day,09_2026-12-17_fix.mp4,"Who's signed in? Check before restart
 
 The command is on screen. Save this for the next ticket.
@@ -87,20 +87,20 @@ How do you check who's signed in before you remote in? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #RemoteSupport #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-17,made from card
+#TechTok #RemoteSupport #ITSupport #HelpDesk #FixOfTheDay",Posted 2026-12-17 https://www.tiktok.com/@ticketclosed_itmemes/video/7718597279136877838,made from card
 2026-12-17,Thu,7:45 PM,Reel,10_2026-12-17_reel.mp4,"Windows said 10 minutes. It's been an hour. ⏳
 
 What's the longest update you've ever waited through? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-17,repo video
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Posted 2026-12-17 https://www.tiktok.com/@ticketclosed_itmemes/video/7718597774383664397,repo video
 2026-12-18,Fri,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-18_news.mp4,"Satire from Ticket Closed: Daily News. Elastic warned on Dec 17 that Elasticsearch snapshots written to an Azure repository on certain versions (8.19.22-8.19.26, 9.4.7-9.4.10, 9.5.4-9.5.8) can report success while the stored data is corrupt, and the problem may only show up when you restore. Elastic says 9.6.0 and later are fixed, upgrading prevents new cases but does not repair existing snapshots, and to treat snapshots from affected versions as unverified. David: ""Sam, test a restore. Then upgrade Elasticsearch."" Ticket closed.
 
 When did you last test a restore?
 Follow for daily IT memes!
 
-#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Backups #DisasterRecovery #Elasticsearch #Azure #DevOps #TechHumor #ITLife",Posted 2026-12-18,"repo video; backfill added 2026-12-18, already on FB and IG"
+#TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Backups #DisasterRecovery #Elasticsearch #Azure #DevOps #TechHumor #ITLife",Posted 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720661853847686414,"repo video; backfill added 2026-12-18, already on FB and IG"
 2026-12-18,Fri,1:45 PM,Fix of the Day,11_2026-12-18_fix.mp4,"The polite way to restart a remote PC
 
 The command is on screen. Save this for the next ticket.
@@ -109,15 +109,15 @@ How much warning do you give users before a remote restart? 👇
 
 Follow for a daily IT fix.
 
-#TechTok #RemoteSupport #ITSupport #HelpDesk #FixOfTheDay",Scheduled in TikTok Studio 2026-12-12,made from card
+#TechTok #RemoteSupport #ITSupport #HelpDesk #FixOfTheDay",Scheduled in TikTok Studio 2026-12-12 https://www.tiktok.com/@ticketclosed_itmemes/video/7718598185425308942,made from card
 2026-12-18,Fri,7:45 PM,Reel,12_2026-12-18_reel.mp4,"412 icons on one desktop. Find the file. 📁
 
 Where do you actually save your files? 👇
 
 Follow for daily IT memes.
 
-#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-12,repo video
-2026-12-19,Sat,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-19_news.mp4,"Ticket Closed: Daily News. TYLER vs. DAVID. From Dec 15, some Windows users of Zoom Contact Center saw a white screen and could not accept inbound calls. Zoom tied it to a Microsoft Edge WebView2 update (version 159). Microsoft released 159.0.4402.70 as the fix, Zoom's workaround was the Chrome web client, and Zoom closed the incident Dec 18. David: ""Tyler, Edge WebView2 broke it. Install 159.0.4402.70."" Ticket closed. How many calls has a bad update made you miss? Follow for daily IT memes! #TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Zoom #ZoomContactCenter #MicrosoftEdge #WebView2 #Windows #TechHumor #ITLife",Posted 2026-12-19,repo video; posted by David via TikTok app 12:30 PM ET after 3 Studio immediate posts vanished
+#TechTok #ITHumor #HelpDesk #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-12 https://www.tiktok.com/@ticketclosed_itmemes/video/7718598794249587982,repo video
+2026-12-19,Sat,6:00 AM,Daily News,2026/12-December/daily-news/2026-12-19_news.mp4,"Ticket Closed: Daily News. TYLER vs. DAVID. From Dec 15, some Windows users of Zoom Contact Center saw a white screen and could not accept inbound calls. Zoom tied it to a Microsoft Edge WebView2 update (version 159). Microsoft released 159.0.4402.70 as the fix, Zoom's workaround was the Chrome web client, and Zoom closed the incident Dec 18. David: ""Tyler, Edge WebView2 broke it. Install 159.0.4402.70."" Ticket closed. How many calls has a bad update made you miss? Follow for daily IT memes! #TechTok #TicketClosed #ITMemes #ITSupport #HelpDesk #SysAdmin #Zoom #ZoomContactCenter #MicrosoftEdge #WebView2 #Windows #TechHumor #ITLife",Posted 2026-12-19 https://www.tiktok.com/@ticketclosed_itmemes/video/7721068864703925534,repo video; posted by David via TikTok app 12:30 PM ET after 3 Studio immediate posts vanished
 2026-12-19,Sat,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-19_fix.mp4,"Fix #28: Fix a stuck adapter, no reboot
 
 List the adapters, then restart the one that's misbehaving. Quicker than a full reboot.
@@ -131,12 +131,12 @@ Save this for the next time you need it.
 
 What's the longest you've waited on a network adapter stuck on Identifying? 👇 Follow for daily IT memes!
 
-#TechTok #Networking #WiFi #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,made from card
+#TechTok #Networking #WiFi #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720857638157765902,made from card
 2026-12-19,Sat,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-19_reel.mp4,"CHAD vs. DAVID: Backed up? Sure. Ever restored? 💾
 
 When did you last test your backups? 👇 Follow for daily IT memes!
 
-#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Scheduled in TikTok Studio 2026-12-18,repo video
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720857905867574541,repo video
 2026-12-20,Sun,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-20_news.mp4,"The December Windows update failed at 99%. Microsoft's backup plan is a reinstall.
 
 TYLER vs. DAVID. Microsoft says some Windows 11 PCs fail to install the December security update (KB5135566) with error 0x800f081f, sometimes at 99%, after an earlier update from Oct 28 or later such as KB5127936. Microsoft says an automatic repair through Windows Update lets affected devices install it, and some PCs may still need a reinstall. David: ""Tyler, run the repair from Windows Update. Reinstall is the last resort."" Ticket closed.
@@ -146,7 +146,7 @@ Follow for daily IT memes!
 
 Satire from Ticket Closed: Daily News.
 
-#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #WindowsUpdate #Windows11 #KB5135566 #Microsoft #Troubleshooting #ITLife",Posted 2026-12-23,"repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-20_news.mp4; added by tiktok_news_row.py; posted via Zernio API 2026-12-23 (missed Dec 20, backfilled)"
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #WindowsUpdate #Windows11 #KB5135566 #Microsoft #Troubleshooting #ITLife",Posted 2026-12-23 https://www.tiktok.com/@ticketclosed_itmemes/video/7722692282884902158,"repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-20_news.mp4; added by tiktok_news_row.py; posted via Zernio API 2026-12-23 (missed Dec 20, backfilled)"
 2026-12-20,Sun,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-20_fix.mp4,"Fix #29: Did your PC reboot itself? Check.
 
 Event 41 means it restarted without a clean shutdown. Look at the last five.
@@ -160,12 +160,12 @@ Save this for the next time you need it.
 
 What turned out to be behind your last surprise reboot? 👇 Follow for daily IT memes!
 
-#TechTok #EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #EventViewer #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720858250253454606,repo video; scheduled by Muse
 2026-12-20,Sun,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-20_reel.mp4,"SAM vs. DAVID: Holiday dinner, then the printer question. 🥧
 
 What's the first thing a relative asked you to fix? 👇 Follow for daily IT memes!
 
-#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720858359854861599,repo video; scheduled by Muse
 2026-12-21,Mon,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-21_news.mp4,"Cisco says the fix for this firewall flaw shipped in September. The announcement came in December.
 
 CHAD vs. DAVID. On Dec 16 Cisco disclosed CVE-2026-131524, a CVSS 10.0 flaw in the VPN web server of Secure Firewall ASA and FTD software with IKEv2 remote access VPN (client services) or SSL VPN enabled. Cisco says it learned of exploitation in November, there is no workaround, and its September hardening releases already include the fix. Four separate SSL VPN flaws disclosed the same day need newer releases. David: ""Chad, Cisco fixed it in September. Check the version, then upgrade."" Ticket closed.
@@ -175,7 +175,7 @@ Follow for daily IT memes!
 
 Satire from Ticket Closed: Daily News.
 
-#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #Cisco #Firewall #VPN #CyberSecurity #Patching #ITLife",Posted 2026-12-21,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-21_news.mp4; added by tiktok_news_row.py
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #Cisco #Firewall #VPN #CyberSecurity #Patching #ITLife",Posted 2026-12-21 https://www.tiktok.com/@ticketclosed_itmemes/video/7721718228837305614,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-21_news.mp4; added by tiktok_news_row.py
 2026-12-21,Mon,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-21_fix.mp4,"Fix #30: Is your battery worn out? Ask Windows.
 
 Don't guess. Generate the battery report and compare design capacity to full charge capacity.
@@ -189,12 +189,12 @@ Save this for the next time you need it.
 
 What's the worst battery health number you've seen in a battery report? 👇 Follow for daily IT memes!
 
-#TechTok #Laptop #Battery #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #Laptop #Battery #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720858496928845070,repo video; scheduled by Muse
 2026-12-21,Mon,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-21_reel.mp4,"CHAD vs. DAVID: The freeze starts Friday. 26 changes showed up Thursday. 🧊
 
 How many changes have you seen squeezed in right before a freeze? 👇 Follow for daily IT memes!
 
-#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720858656580898078,repo video; scheduled by Muse
 2026-12-22,Tue,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-22_news.mp4,"Someone is answering GitHub bug reports with a fix. The fix is a malware installer.
 
 TYLER vs. DAVID. BleepingComputer reported on Dec 19 that threat actors are replying to GitHub bug reports with tailored fake fixes that tell users to paste a one-line PowerShell command, which fetches and runs a loader in memory. A researcher counted 50 comments from 36 accounts across 45 repositories. Anyone who ran one should treat the device as compromised and rotate credentials from a clean machine. David: ""Tyler, never paste a stranger's PowerShell. Read it first."" Ticket closed.
@@ -204,7 +204,7 @@ Follow for daily IT memes!
 
 Satire from Ticket Closed: Daily News.
 
-#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #PowerShell #GitHub #Windows #CyberSecurity #Malware #ITLife",Posted 2026-12-22,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-22_news.mp4; added by tiktok_news_row.py
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #PowerShell #GitHub #Windows #CyberSecurity #Malware #ITLife",Posted 2026-12-22 https://www.tiktok.com/@ticketclosed_itmemes/video/7722089556169739533,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-22_news.mp4; added by tiktok_news_row.py
 2026-12-22,Tue,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-22_fix.mp4,"Fix #31: Find what's eating your CPU in 5 seconds
 
 Slow PC? Rank the processes by how much processor time they've used. The top one is usually the answer.
@@ -218,12 +218,12 @@ Save this for the next time you need it.
 
 What's the sneakiest process you've caught eating a CPU? 👇 Follow for daily IT memes!
 
-#TechTok #Performance #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #Performance #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720858941139291405,repo video; scheduled by Muse
 2026-12-22,Tue,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-22_reel.mp4,"GLORIA vs. DAVID: 47,000 unread emails. A bigger inbox isn't the fix. 📬
 
 What's the biggest unread count you've ever seen? 👇 Follow for daily IT memes!
 
-#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720859051399122190,repo video; scheduled by Muse
 2026-12-23,Wed,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-23_news.mp4,"A security incident took a cloud help desk offline. Now every credential stored in it needs rotating.
 
 BRENDA vs. DAVID. Ivanti suspended its cloud ITSM service after a security incident (status page, Dec 21 UTC, still suspended Dec 23). Microsoft says an AI-assisted campaign it tracks as Storm-3429 abused application credentials tied to Ivanti apps in Entra ID since Dec 19. Ivanti says there is no evidence of a zero-day and tells ITSM customers to treat shared credentials as compromised and rotate them. David: ""Brenda, rotate every secret you stored in it. Paper ticket for now."" Ticket closed.
@@ -233,7 +233,7 @@ Follow for daily IT memes!
 
 Satire from Ticket Closed: Daily News.
 
-#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #ITSM #CyberSecurity #Entra #Microsoft #Credentials #ITLife",Posted 2026-12-23,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-23_news.mp4; added by tiktok_news_row.py
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #ITSM #CyberSecurity #Entra #Microsoft #Credentials #ITLife",Posted 2026-12-23 https://www.tiktok.com/@ticketclosed_itmemes/video/7722459839405804814,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-23_news.mp4; added by tiktok_news_row.py
 2026-12-23,Wed,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-23_fix.mp4,"Fix #32: Catch the app hogging your RAM
 
 Before you blame the hardware, check what's actually holding the memory.
@@ -248,12 +248,12 @@ Save this for the next time you need it.
 
 Which app is the biggest RAM hog in your office? 👇 Follow for daily IT memes!
 
-#TechTok #Performance #Memory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #Performance #Memory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720859580229553421,repo video; scheduled by Muse
 2026-12-23,Wed,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-23_reel.mp4,"GLORIA vs. DAVID: Report_final_v2_USE_THIS_ONE (3). Which one is final? 📄
 
 What's the worst file name you've ever found? 👇 Follow for daily IT memes!
 
-#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720859815924305165,repo video; scheduled by Muse
 2026-12-24,Thu,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-24_news.mp4,"A router web server flaw from 2013 let anyone who could reach the admin page run commands as root. It is patched now.
 
 SAM vs. DAVID. OpenWrt says a critical flaw (CVSS 9.8) in uhttpd, the web server enabled by default with LuCI, lets anyone who can reach a router's web interface run commands as root without logging in. The affected code dates back to 2013 and the fix is in OpenWrt 25.12.7. The default firewall blocks WAN access, so an attacker needs LAN access. Until you update, limit the web interface to trusted hosts. David: ""Sam, nothing. That was the problem. Update to 25.12.7."" Ticket closed.
@@ -277,12 +277,12 @@ Save this for the next time you need it.
 
 How many startup apps did the last slow PC you fixed have? 👇 Follow for daily IT memes!
 
-#TechTok #Startup #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #Startup #Performance #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720859943666011422,repo video; scheduled by Muse
 2026-12-24,Thu,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-24_reel.mp4,"SAM vs. DAVID: Christmas Eve, 9:12 PM. The VPN had other plans. 🎄
 
 What's your worst holiday on-call story? 👇 Follow for daily IT memes!
 
-#TechTok #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720860093654240526,repo video; scheduled by Muse
 2026-12-25,Fri,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-25_news.mp4,"A DNS resolver checked the signature, then vouched for a forged address. The fix shipped in July.
 
 SAM vs. DAVID. Researchers from Palo Alto Networks' Unit 42 and three universities showed that BIND, Knot Resolver and PowerDNS Recursor could return forged addresses for nonexistent names and mark them as DNSSEC-authenticated. An attacker only needed a DNSSEC-signed domain of their own. BIND, Unbound, PowerDNS and Knot all shipped fixes on July 22, and no active attacks have been reported. If your resolver is older, update it and keep DNSSEC validation on. David: ""Sam, check your resolver version. The fix shipped July 22."" Ticket closed.
@@ -292,7 +292,7 @@ Follow for daily IT memes!
 
 Satire from Ticket Closed: Daily News.
 
-#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #DNS #DNSSEC #Networking #BIND #CyberSecurity #ITLife",Posted 2026-12-25,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-25_news.mp4; added by tiktok_news_row.py
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #DNS #DNSSEC #Networking #BIND #CyberSecurity #ITLife",Posted 2026-12-25 https://www.tiktok.com/@ticketclosed_itmemes/video/7723202341838621966,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-25_news.mp4; added by tiktok_news_row.py
 2026-12-25,Fri,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-25_fix.mp4,"Fix #34: Forgot the Wi-Fi? Windows didn't.
 
 Merry Christmas. If this PC has joined the network before, Windows still has the key. List it, then show it.
@@ -306,12 +306,12 @@ Save this for the next time you need it.
 
 How many times a year do you get asked for the Wi-Fi password? 👇 Follow for daily IT memes!
 
-#TechTok #WiFi #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #WiFi #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720860262563187981,repo video; scheduled by Muse
 2026-12-25,Fri,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-25_reel.mp4,"SAM vs. DAVID: Twenty new gadgets. One old router. 📡
 
 What was the first tech problem someone handed you today? 👇 Follow for daily IT memes!
 
-#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720860391185632526,repo video; scheduled by Muse
 2026-12-26,Sat,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-26_news.mp4,"Microsoft published an SMB flaw advisory with three workarounds and no patch date.
 
 GLORIA vs. DAVID. Microsoft's Dec 23 advisory ADV260003 (CVE-2026-126983) says an attacker who can intercept SMB traffic on a session that negotiated AES-GMAC signing could forge signed requests and read, change or delete files the signed-in user can reach. It affects Windows 11 23H2 and later and Windows Server 2022 and 2025, and Microsoft says it is not exploited yet. A security update is in development. Until then: require SMB encryption, remove AES-GMAC from the signing order, or disable SMB Multichannel, and keep TCP 445 on trusted networks. David: ""Gloria, require SMB encryption until the patch ships."" Ticket closed.
@@ -321,7 +321,8 @@ Follow for daily IT memes!
 
 Satire from Ticket Closed: Daily News.
 
-#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #SMB #Windows11 #WindowsServer #Microsoft #CyberSecurity #ITLife",Posted 2026-12-26,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-26_news.mp4; added by tiktok_news_row.py
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #SMB #Windows11 #WindowsServer #Microsoft #CyberSecurity #ITLife",Posted 2026-12-26 https://www.tiktok.com/@ticketclosed_itmemes/video/7723573189762125069,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-26_news.mp4; added by tiktok_news_row.py
+2026-12-26,Sat,9:58 AM,Episode,2026/12-December/daily-episode/2026-12-26_episode.mp4,CHAD vs. DAVID Episode 1: The Queue Froze,Posted 2026-12-26 https://www.tiktok.com/@ticketclosed_itmemes/video/7723627167443062029,row added 2026-12-31 to record the TikTok link; caption is the YouTube title
 2026-12-26,Sat,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-26_fix.mp4,"Fix #35: Your exact Windows build in 1 line
 
 Don't guess the version. Ask Windows for the edition, version and build number in one go.
@@ -335,12 +336,12 @@ Save this for the next time you need it.
 
 What's the oldest Windows version you've found still running at work? 👇 Follow for daily IT memes!
 
-#TechTok #Windows11 #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #Windows11 #Inventory #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720860622849658125,repo video; scheduled by Muse
 2026-12-26,Sat,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-26_reel.mp4,"BRENDA vs. DAVID: Password reset 1 of 37. Pour the coffee. ☕
 
 How many password resets did your first day back bring? 👇 Follow for daily IT memes!
 
-#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Scheduled in TikTok Studio 2026-12-18,repo video; scheduled by Muse
+#TechTok #ITSupport #TechSupport #TicketLife #TechHumor #SysAdminLife",Scheduled in TikTok Studio 2026-12-18 https://www.tiktok.com/@ticketclosed_itmemes/video/7720860864512937229,repo video; scheduled by Muse
 2026-12-27,Sun,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-27_news.mp4,"Apple's advisory said traffic interception. Researchers say the same bug also skipped an AirDrop prompt.
 
 TYLER vs. DAVID. Apple fixed CVE-2026-114015, a certificate validation flaw in its BoringSSL build, in iOS 27.3.1 on Dec 21. Apple's advisory describes only a risk of intercepted network traffic. Security firm Calif reports that a nearby attacker could pose as an owner over AirDrop and push a file to an iPhone without the usual accept prompt, even on Contacts Only. Its full takeover claim is not independently verified, and no attacks have been reported. Update every device signed in to the Apple Account. David: ""Tyler, update every device on your Apple Account."" Ticket closed.
@@ -350,7 +351,8 @@ Follow for daily IT memes!
 
 Satire from Ticket Closed: Daily News.
 
-#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #iOS #AirDrop #Apple #iPhone #CyberSecurity #ITLife",Posted 2026-12-27,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-27_news.mp4; added by tiktok_news_row.py
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #iOS #AirDrop #Apple #iPhone #CyberSecurity #ITLife",Posted 2026-12-27 https://www.tiktok.com/@ticketclosed_itmemes/video/7723945412545006862,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-27_news.mp4; added by tiktok_news_row.py
+2026-12-27,Sun,9:58 AM,Episode,2026/12-December/daily-episode/2026-12-27_episode.mp4,CHAD vs. DAVID Episode 2: The Printer Is Down,Posted 2026-12-27 https://www.tiktok.com/@ticketclosed_itmemes/video/7724001242892094734,row added 2026-12-31 to record the TikTok link; caption is the YouTube title
 2026-12-27,Sun,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-27_fix.mp4,"Fix #36: Find out what keeps waking your PC
 
 Find out what is keeping it awake, and what woke it last.
@@ -364,12 +366,12 @@ Save this for the next time you need it.
 
 What's the strangest thing you've caught waking a PC at night? 👇 Follow for daily IT memes!
 
-#TechTok #Power #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+#TechTok #Power #Troubleshooting #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23 https://www.tiktok.com/@ticketclosed_itmemes/video/7722668241276914958,repo video; scheduled by Muse
 2026-12-27,Sun,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-27_reel.mp4,"CHAD vs. DAVID: Uptime: 14 days. The lid closed every night. 💤
 
 How long has your PC gone without a real restart? 👇 Follow for daily IT memes!
 
-#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Scheduled in TikTok Studio 2026-12-23 https://www.tiktok.com/@ticketclosed_itmemes/video/7722668287624105229,repo video; scheduled by Muse
 2026-12-28,Mon,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-28_news.mp4,"A security appliance was exploited before its CVEs were published.
 
 CHAD vs. DAVID. Trellix says attackers exploited a zero-day in its HX appliances; exploitation was confirmed Dec 5, a hotfix shipped Dec 7, and the CVEs (CVE-2026-13403, -107105, -107101; CVSS up to 10.0) were issued Dec 14. Trellix says exploitation needs network access to the controller's agent-facing web service, which is typically reachable when the appliance is internet-facing. Update HX Security Content and apply HX-DMZ HF1 on DMZ appliances. Trellix says on-box checks may not be reliable on a compromised appliance. David: ""Chad, no. Restrict it and confirm the hotfix."" Ticket closed.
@@ -379,7 +381,8 @@ Follow for daily IT memes!
 
 Satire from Ticket Closed: Daily News.
 
-#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #Trellix #CyberSecurity #InfoSec #ZeroDay #Patching #ITLife",Posted 2026-12-28,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-28_news.mp4; added by tiktok_news_row.py; via Zernio (GoogleVM) zernio id 6b32483d260f4d1282787500
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #Trellix #CyberSecurity #InfoSec #ZeroDay #Patching #ITLife",Posted 2026-12-28 https://www.tiktok.com/@ticketclosed_itmemes/video/7724315336295714062,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-28_news.mp4; added by tiktok_news_row.py; via Zernio (GoogleVM) zernio id 6b32483d260f4d1282787500
+2026-12-28,Mon,9:58 AM,Episode,2026/12-December/daily-episode/2026-12-28_episode.mp4,CHAD vs. DAVID Episode 3: The Wi-Fi Is Down,Posted 2026-12-28 https://www.tiktok.com/@ticketclosed_itmemes/video/7724369283752496397,row added 2026-12-31 to record the TikTok link; caption is the YouTube title
 2026-12-28,Mon,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-28_fix.mp4,"Fix #37: Really activated? 1 command tells you.
 
 Skip the settings maze. One command reports the activation status and expiry.
@@ -392,12 +395,12 @@ Save this for the next time you need it.
 
 What gave it away the last time a PC wasn't really activated? 👇 Follow for daily IT memes!
 
-#TechTok #Licensing #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+#TechTok #Licensing #Windows11 #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23 https://www.tiktok.com/@ticketclosed_itmemes/video/7722668408382311694,repo video; scheduled by Muse
 2026-12-28,Mon,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-28_reel.mp4,"GLORIA vs. DAVID: Access denied. And that's the good news. 🔒
 
 What's the funniest access request you've gotten? 👇 Follow for daily IT memes!
 
-#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",Scheduled in TikTok Studio 2026-12-23 https://www.tiktok.com/@ticketclosed_itmemes/video/7722668655879720206,repo video; scheduled by Muse
 2026-12-29,Tue,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-29_news.mp4,"PaperCut told admins to take the print server off the internet until the patch shipped.
 
 SAM vs. DAVID. PaperCut says attackers are exploiting internet-facing NG/MF servers, chaining up to 4 vulnerabilities into remote code execution. Advance notice went out Dec 24, and versions 26.0.8 and 25.0.15 were released Dec 28 (23:00 UTC). PaperCut says all NG/MF versions are affected, 24.x and earlier get no fix and should move to 26.0.8, and it recommends the server not be on the internet at all. Update the Application Server and all Site Servers together. David: ""Sam, no. Take it off the internet, then update it."" Ticket closed.
@@ -407,7 +410,8 @@ Follow for daily IT memes!
 
 Satire from Ticket Closed: Daily News.
 
-#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #PaperCut #Printers #CyberSecurity #InfoSec #Patching #ITLife",Posted 2026-12-29,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-29_news.mp4; added by tiktok_news_row.py; via Zernio (HermesBox) zernio id 6b33a0dfdaf2fab326373481
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #PaperCut #Printers #CyberSecurity #InfoSec #Patching #ITLife",Posted 2026-12-29 https://www.tiktok.com/@ticketclosed_itmemes/video/7724694433899269389,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-29_news.mp4; added by tiktok_news_row.py; via Zernio (HermesBox) zernio id 6b33a0dfdaf2fab326373481
+2026-12-29,Tue,9:58 AM,Episode,2026/12-December/daily-episode/2026-12-29_episode.mp4,CHAD vs. DAVID Episode 4: Reply-All,Posted 2026-12-29 https://www.tiktok.com/@ticketclosed_itmemes/video/7724740196746546446,row added 2026-12-31 to record the TikTok link; caption is the YouTube title
 2026-12-29,Tue,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-29_fix.mp4,"Fix #38: Don't trust the green icon. Check Defender.
 
 Don't trust the green icon. Check the service, real-time protection and when the definitions last updated.
@@ -422,12 +426,12 @@ Save this for the next time you need it.
 
 How often do you double-check that Defender is really on? 👇 Follow for daily IT memes!
 
-#TechTok #Defender #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+#TechTok #Defender #Security #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23 https://www.tiktok.com/@ticketclosed_itmemes/video/7722668915993644301,repo video; scheduled by Muse
 2026-12-29,Tue,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-29_reel.mp4,"TYLER vs. DAVID: A video call, a 40 GB download, 50 tabs. Guess the problem. 🐌
 
 What was really eating your bandwidth last time? 👇 Follow for daily IT memes!
 
-#TechTok #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+#TechTok #ITLife #SysAdminLife #TechMemes #ITSupport #HelpDesk",Scheduled in TikTok Studio 2026-12-23 https://www.tiktok.com/@ticketclosed_itmemes/video/7722669190573772046,repo video; scheduled by Muse
 2026-12-30,Wed,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-30_news.mp4,"Microsoft is turning off the old way scanners send email, and it says blocked mail is by design.
 
 GLORIA vs. DAVID. Microsoft says it will start disabling SMTP AUTH basic authentication by default for existing Exchange Online tenants toward the end of January 2027, as a slow, gradual rollout. New tenants will not have it at all. Admins can find affected apps and devices in the SMTP AUTH Clients Submission report in the Exchange admin center, move them to OAuth, or self-service exempt up to 50 mailboxes until March 31, 2027. David: ""Gloria, not by default. Check the report, then move it to OAuth."" Ticket closed.
@@ -437,7 +441,7 @@ Follow for daily IT memes!
 
 Satire from Ticket Closed: Daily News.
 
-#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #Exchange #Microsoft365 #OAuth #Email #CyberSecurity #ITLife",Posted 2026-12-30,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-30_news.mp4; added by tiktok_news_row.py; via Zernio (GoogleVM) zernio id 6b34eb3d0d86f73f9ce31253
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #Exchange #Microsoft365 #OAuth #Email #CyberSecurity #ITLife",Posted 2026-12-30 https://www.tiktok.com/@ticketclosed_itmemes/video/7725057831388433678,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-30_news.mp4; added by tiktok_news_row.py; via Zernio (GoogleVM) zernio id 6b34eb3d0d86f73f9ce31253
 2026-12-30,Wed,9:58 AM,Episode,2026/12-December/daily-episode/2026-12-30_episode.mp4,"Episode 5 — CHAD vs. DAVID: The Update 🔄
 
 Chad: ""It's been stuck at 99% for an hour!""
@@ -447,7 +451,7 @@ What's the longest an update has ever kept YOU waiting at 99%? 👇
 New episode daily — follow for Episode 6!
 Also on Instagram + YouTube @ticketclosed_itmemes
 
-#TechTok #TicketClosed #ITMemes #HelpDesk #ITHumor #TechSupport #ITLife #WindowsUpdate",Posted 2026-12-30,"CHAD vs. DAVID Episode 5; cutover delivery by Muse, boxes post; via Zernio (GoogleVM) zernio id 6b351c07b42dfe59efbb9293"
+#TechTok #TicketClosed #ITMemes #HelpDesk #ITHumor #TechSupport #ITLife #WindowsUpdate",Posted 2026-12-30 https://www.tiktok.com/@ticketclosed_itmemes/video/7725111532270390541,"CHAD vs. DAVID Episode 5; cutover delivery by Muse, boxes post; via Zernio (GoogleVM) zernio id 6b351c07b42dfe59efbb9293"
 2026-12-30,Wed,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-30_fix.mp4,"Fix #39: See your last 10 updates in 5 seconds
 
 Year-end audit. List the ten most recent updates and when each one landed.
@@ -461,12 +465,25 @@ Save this for the next time you need it.
 
 How many updates was the last PC you checked missing? 👇 Follow for daily IT memes!
 
-#TechTok #Patching #Audit #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+#TechTok #Patching #Audit #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Scheduled in TikTok Studio 2026-12-23 https://www.tiktok.com/@ticketclosed_itmemes/video/7722669698172587277,repo video; scheduled by Muse
 2026-12-30,Wed,7:45 PM,Reel,2026/12-December/daily-reel/2026-12-30_reel.mp4,"GLORIA vs. DAVID: Last year's documentation: one sticky note. 📝
 
 Where does your team really keep its procedures? 👇 Follow for daily IT memes!
 
-#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Scheduled in TikTok Studio 2026-12-23,repo video; scheduled by Muse
+#TechTok #ITSupport #HelpDesk #SysAdminLife #TechHumor #ITLife",Scheduled in TikTok Studio 2026-12-23 https://www.tiktok.com/@ticketclosed_itmemes/video/7722670004340018446,repo video; scheduled by Muse
+2026-12-31,Thu,6:30 AM,Daily News,2026/12-December/daily-news/2026-12-31_news.mp4,"Microsoft says an iOS 27 Wi-Fi feature can open sites that Defender blocked, and there is no fix date yet.
+
+CHAD vs. DAVID. In a Message Center advisory (MC1603750, Dec 23), Microsoft says that on iOS 27, sites blocked by Defender for Endpoint Web Protection may still open when Apple's Connectivity Assist moves requests from Wi-Fi to cellular. It happens with Web Protection on, Wi-Fi and mobile data both on, and Connectivity Assist enabled. Microsoft has not shared a fix timeline. The workaround is to turn off Connectivity Assist in the device Wi-Fi settings and for each connected network. David: ""Chad, no. Turn off Connectivity Assist, device and Wi-Fi."" Ticket closed.
+
+How many iPhones in your fleet are on iOS 27 right now?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #iOS #iPhone #MicrosoftDefender #CyberSecurity #MDM #ITLife",Posted 2026-12-31 https://www.tiktok.com/@ticketclosed_itmemes/video/7725428726653095182,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-31_news.mp4; added by tiktok_news_row.py; via Zernio (GoogleVM) zernio id 6b363cbe990b57da9623989f
+2026-12-31,Thu,9:58 AM,Episode,2026/12-December/daily-episode/2026-12-31_episode.mp4,"Episode 6 — CHAD vs. DAVID: It Did. Five Times. 🖱️ Chad clicked submit five times on a frozen app. It did. Five times. How many times have YOU clicked a frozen button? 👇
+Lived this one? Submit your worst ticket — it might become an episode: ticketcloseditmemes.com/submit
+#TechTok #TicketClosed #ITMemes #HelpDesk #ITHumor #TechSupport #ITLife",Posted 2026-12-31 https://www.tiktok.com/@ticketclosed_itmemes/video/7725498483234376974,"CHAD vs. DAVID Episode 6; cutover delivery by Muse, boxes post; via Zernio (GoogleVM) zernio id 6b366d86314586cce5121245; [try 2] voiced re-post asked by owner 2026-12-31; old post 7725482482056826125 deleted; same video under a new file name so Zernio's 24 h duplicate check does not block it; via Zernio (GoogleVM) zernio id 6b367c0727a5eff993a8e9bc"
 2026-12-31,Thu,1:45 PM,Fix of the Day,2026/12-December/daily-fix/2026-12-31_fix.mp4,"Fix #40: Is Windows waiting to restart?
 
 Before the year ends, check whether Windows is waiting for a restart.

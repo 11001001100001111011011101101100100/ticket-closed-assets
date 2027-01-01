@@ -1,0 +1,38 @@
+DATE: 2026-12-31
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Chad, expert: Dr. Pat Reboot
+HEADLINE: THE PHONE USED CELLULAR TO WALK PAST THE BLOCK
+SOURCE: https://mc.merill.net/message/MC1603750 (archive copy of Microsoft 365 Message Center MC1603750, Dec 23 2026, read directly) ; https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/ (BleepingComputer, Dec 29 2026, read directly). Not opened: Microsoft's own admin center copy of MC1603750 (login required); Apple documentation for Connectivity Assist.
+FACTS USED: Microsoft says that on iOS 27, sites blocked by Defender for Endpoint Web Protection may still open, associated with Apple's Connectivity Assist moving requests from Wi-Fi to cellular; conditions: iOS 27+, Web Protection on, Wi-Fi and mobile data both on, Connectivity Assist on; no established fix timeline; workaround is turning off Connectivity Assist in device Wi-Fi settings and per connected network (a device-level setting users change, admins communicate). Message Center archive dates it Dec 23; BleepingComputer says the alert was issued on Christmas Eve; caption cites MC1603750 without a day-specific claim beyond the archive date. No victims named.
+
+PINNED COMMENT:
+Turn off Connectivity Assist on iOS 27 devices. Source: Microsoft
+
+CARD: 2026-12-31_news.jpg / .png ; VIDEO: 2026/12-December/daily-news/2026-12-31_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2026/12-December/daily-news/2026-12-31_news.mp4
+
+FB CAPTION:
+Microsoft says an iOS 27 Wi-Fi feature can open sites that Defender blocked, and there is no fix date yet.
+
+CHAD vs. DAVID. In a Message Center advisory (MC1603750, Dec 23), Microsoft says that on iOS 27, sites blocked by Defender for Endpoint Web Protection may still open when Apple's Connectivity Assist moves requests from Wi-Fi to cellular. It happens with Web Protection on, Wi-Fi and mobile data both on, and Connectivity Assist enabled. Microsoft has not shared a fix timeline. The workaround is to turn off Connectivity Assist in the device Wi-Fi settings and for each connected network. David: "Chad, no. Turn off Connectivity Assist, device and Wi-Fi." Ticket closed.
+
+How many iPhones in your fleet are on iOS 27 right now?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #iOS #Defender #HelpDesk
+
+IG CAPTION:
+Microsoft says an iOS 27 Wi-Fi feature can open sites that Defender blocked, and there is no fix date yet.
+
+CHAD vs. DAVID. In a Message Center advisory (MC1603750, Dec 23), Microsoft says that on iOS 27, sites blocked by Defender for Endpoint Web Protection may still open when Apple's Connectivity Assist moves requests from Wi-Fi to cellular. It happens with Web Protection on, Wi-Fi and mobile data both on, and Connectivity Assist enabled. Microsoft has not shared a fix timeline. The workaround is to turn off Connectivity Assist in the device Wi-Fi settings and for each connected network. David: "Chad, no. Turn off Connectivity Assist, device and Wi-Fi." Ticket closed.
+
+How many iPhones in your fleet are on iOS 27 right now?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #iOS #iPhone #MicrosoftDefender #CyberSecurity #MDM #ITLife
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David, from repo)
