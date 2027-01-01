@@ -1,12 +1,12 @@
 """
-ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.9
+ScriptName: episode_pages.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.10
 Description: Write one plain HTML page per CHAD vs. DAVID episode (/episode/N/), Sunday Quick Scan (/quick-scan/DATE/),
              monthly Full Scan (/full-scan/YYYY-MM/),
              Daily News (/news/DATE/), Noon Ticket (/noon/DATE/), Fix of the Day (/fix/DATE/) and Reel (/reel/DATE/),
              each with its own share tags in the served HTML, a 1200x630 share image, the sitemap, the
              Meet the cast page (/cast/), the story form (/submit/) and privacy (/privacy/) pages from site/pages/,
              the 404 page and the Fix of the Day RSS feed (/feed.xml).
-             December News and Reels were drawn with older character art, so their share images are drawn here from
+             December News, Reels and Noon Tickets to Dec 28 were drawn with older character art, so their share images are drawn here from
              the current character sheets. From Jan 1, 2027 the post's own card or cover is used.
              Called by build_site.py --live. Style and footer come from index.html. Writes only inside --out.
 Tags: ticket-closed, static-site, open-graph | Requires: Python 3.9+, Pillow | RemoteExecution: No | GUIIntegration: No
@@ -351,18 +351,22 @@ def write_noon_pages(repo, out, noons, links, style, footer, social, umami_tag):
         folder = path_of(item)
         slug = folder.strip("/").replace("/", "-")
         day = date.fromisoformat(item["date"])
-        poster_share_image(repo, item["source"], out / "img" / "share" / f"{slug}.jpg", "NOON TICKET",
-                           day.strftime("%b %d, %Y").replace(" 0", " ").upper(), item["title"],
-                           "Read more at ticketcloseditmemes.com")
+        dest, stamp, tagline = out / "img" / "share" / f"{slug}.jpg", short_date(day).upper(), "Read more at ticketcloseditmemes.com"
+        if item.get("who"):  # the comics of Dec 4-28 use older character art
+            cast_share_image(repo, dest, item["who"].lower(), "NOON TICKET", stamp, item["title"], tagline)
+        else:
+            poster_share_image(repo, item["source"], dest, "NOON TICKET", stamp, item["title"], tagline)
         recorded = links.get((item["date"], "noon"), {})
         buttons = "".join(f'<a class="btn" href="{escape(recorded[name])}" target="_blank" rel="noopener">{text} \u2197</a>'
                           for name, _, text in PLATFORMS if name in recorded)
         lines = " / ".join(f"{who}: {line}" if who else line for who, line in item["pairs"])
         short = lines if len(lines) <= 200 else lines[:197].rsplit(" ", 1)[0] + "..."
         said = "".join(f'<div class="said"><b>{escape(who)}</b>{escape(line)}</div>' for who, line in item["pairs"])
+        if item.get("res"):
+            said += f'<p class="res">Ticket closed. (Resolution: {escape(item["res"])})</p>'
         url = f"{ORIGIN}/{folder}"
         html = template.substitute(
-            title=escape(heading(item)), description=escape(short), url=url,
+            title=escape(heading(item)), description=escape(short), url=url, own="ticket" if item.get("who") else "pair",
             image=f"{ORIGIN}/img/share/{slug}.jpg", style=style, footer=footer, social=social, analytics=umami_tag,
             date=day.strftime("%a, %b %d, %Y").replace(" 0", " "), said=said, caption=escape(item["caption"]),
             links=buttons, card=f"/img/{item['date']}-noon.webp", alt=escape(item["title"]),

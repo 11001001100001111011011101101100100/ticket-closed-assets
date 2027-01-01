@@ -1,5 +1,5 @@
 """
-ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.15
+ScriptName: build_site.py | Author: David | CreatedDate: 12/30/2026 | LastModified: 12/31/2026 | Version: 1.16
 Description: Build the Ticket Closed website (or its preview) from a checkout of ticket-closed-assets.
              --live shows only posts the CSVs mark as posted and embeds episodes from YouTube.
              Episode pictures are cut from the repo video when it is there, else YouTube's thumbnail is used.
@@ -153,9 +153,21 @@ def parse_fix(path):
 COMMENT_INVITE = re.compile(r"\s*Drop your [^.?!\n]*?in the comments[.!]?\s*(?:\U0001F447)?", re.I)
 
 
+# Noon Tickets of Dec 4-28 were "what the user says / what David hears" comics. Their text files hold only the caption,
+# so the words drawn on each poster are kept here (taken from tools/manga_data.py and tools/noon_data.py).
+EARLY_NOON = json.loads((Path(__file__).resolve().parent / "early-noon.json").read_text(encoding="utf-8"))
+
+
 def parse_noon(path):
     text = read_text(path)
     joke = block(text, "JOKE:\n", r"\nCAPTION:").strip()
+    early = EARLY_NOON.get(path.name[:10])
+    if early and not joke:
+        caption = block(text, "CAPTION (Facebook and Instagram):\n", r"\n\Z")
+        lines = [line.strip() for line in re.sub(r"\s*\U0001F447[^\n]*", "", caption).split("\n")]
+        return {"title": early["title"], "pairs": [[early["who"], early["says"]], ["David", early["hears"]]],
+                "caption": " ".join(line for line in lines if line and not line.startswith("#")),
+                "who": early["who"], "res": early["res"], "tall": True}
     if not joke:
         raise ValueError("noon text has no JOKE block")
     pairs = [line.split(": ", 1) if ": " in line else ["", line] for line in joke.split("\n")]

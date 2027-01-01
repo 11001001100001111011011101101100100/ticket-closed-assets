@@ -298,7 +298,7 @@ video.art{height:auto;background:#000}
     var away = archive && p.url && (p.kind === "chad" || p.kind === "reel" || p.kind === "recap" || p.kind === "full");
     var site = away ? (/youtu/.test(p.url) ? "YouTube" : /facebook/.test(p.url) ? "Facebook" : /instagram/.test(p.url) ? "Instagram" : "TikTok") : "";
     var open = away && !p.page ? esc(p.url) + '" target="_blank" rel="noopener' : link(p);
-    var ratio = p.kind === "noon" ? "1/1" : (p.kind === "reel" || p.kind === "chad" || p.kind === "recap" || p.kind === "full") ? "9/16" : "4/5";
+    var ratio = p.kind === "noon" && !p.tall ? "1/1" : (p.kind === "reel" || p.kind === "chad" || p.kind === "recap" || p.kind === "full") ? "9/16" : "4/5";
     var fit = p.youtube ? "object-fit:cover;" : "";
     var head = '<span class="stub">' + (stub || "<span>" + day(p.date) + "</span><b>" + SERIES[p.kind].time + "</b>") + "</span>";
     var art = '<img class="art" style="' + fit + "aspect-ratio:" + ratio + '" loading="lazy" src="' + p.images[0] + '" alt="' + esc(label(p)) + '">';

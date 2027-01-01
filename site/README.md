@@ -24,6 +24,11 @@ Not turned on yet: the workflow runs only once this is on `main` and Pages is en
 - `/feed.xml` holds the newest 30 Fix of the Day posts with their full text (`write_feed` in `episode_pages.py`). It follows the same rule as the site: a fix appears once the month CSV marks it as posted.
 - The home page and Fix pages name the feed in their head, and every footer links to it.
 
+## Early Noon Tickets (Dec 4-28, 2026)
+- These were two-panel comics whose text files hold only the caption. The words on each poster are in `early-noon.json`, which does not change.
+- Their share pictures are drawn from the current character sheets.
+- Dec 1-3 were posted by hand and are not listed.
+
 ## Early Reels (Dec 1-18, 2026)
 - Their text files have no "<NAME> vs. DAVID" line, so the hook line and question come from the caption.
 - Dec 1-3 are text cards with no coworker. Dec 1-7 have no cover file, so their picture is a frame of the video.
