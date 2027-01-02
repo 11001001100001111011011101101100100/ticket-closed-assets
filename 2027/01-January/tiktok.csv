@@ -1,4 +1,14 @@
 ﻿Date,Day,Time (ET),Slot,File,TikTok caption,TikTok status,Notes
+2027-01-01,Fri,6:30 AM,Daily News,2027/01-January/daily-news/2027-01-01_news.mp4,"The first tickets of 2027: a server error, a failed backup, expired passwords and a monitor that was off. What will YOUR first ticket of 2027 be?
+More at ticketcloseditmemes.com
+
+Satire from Ticket Closed: Daily News.
+
+#TechTok #Satire #ITHumor #HelpDesk #TechSupport #ITLife",Posted 2027-01-01 https://www.tiktok.com/@ticketclosed_itmemes/video/7725933095752420621,"repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-news/2027-01-01_news.mp4; carousel video, added by carousel_video.py; via Zernio (GoogleVM) zernio id 6b38074e5f1f8306e2f1e58b"
+2027-01-01,Fri,9:58 AM,Episode,2027/01-January/daily-episode/2027-01-01_episode.mp4,"Episode 7 — CHAD vs. DAVID: I Already Restarted It 🔁 Chad swore he restarted his frozen PC three times. Uptime: 94 days. He restarted the monitor. Have YOU ever done this? 👇\nLived this one? Submit your worst ticket — it might become an episode: ticketcloseditmemes.com/submit\n#TechTok
+More at ticketcloseditmemes.com
+
+#TicketClosed #ITMemes #HelpDesk #ITHumor #TechSupport #ITLife",Posted 2027-01-01 https://www.tiktok.com/@ticketclosed_itmemes/video/7725857966485818638,"CHAD vs. DAVID Episode 7; cutover delivery by Muse, boxes post; reserved banked idea ""I already restarted it"" (owner Dec 29, 2026); 20s voiced, catchphrase ritual; via Zernio (GoogleVM) zernio id 6b37c30297566b998052ab95"
 2027-01-01,Fri,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-01_fix.mp4,"Fix #41: Free space on every drive at once
 
 New year, check the disk before it checks you. Free and used space per drive.
@@ -15,13 +25,24 @@ Save this for the next time you need it.
 What's the least free space you've found on a C drive? 👇 Follow for daily IT memes!
 More at ticketcloseditmemes.com
 
-#TechTok #DiskSpace #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Posted 2027-01-01 https://www.tiktok.com/@ticketclosed_itmemes/video/7725912091898531086,repo video; Studio schedule removed by owner Dec 30; via Zernio (GoogleVM) zernio id 6b37f430fbe9e52b07059713, 2026 - boxes post from repo
+#TechTok #DiskSpace #PowerShell #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",Posted 2027-01-01 https://www.tiktok.com/@ticketclosed_itmemes/video/7725912091898531086,repo video; Studio schedule removed by owner Dec 30; via Zernio (GoogleVM) zernio id 6b37f430fbe9e52b07059713
 2027-01-01,Fri,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-01_reel.mp4,"BRENDA vs. DAVID: Password2026 just got an upgrade. 🔐
 
 What's the most predictable password change you've seen? 👇 Follow for daily IT memes!
 More at ticketcloseditmemes.com
 
-#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Posted 2027-01-01 https://www.tiktok.com/@ticketclosed_itmemes/video/7726004906070494478,repo video; Studio schedule removed by owner Dec 30; via Zernio (GoogleVM) zernio id 6b384896bf95d0d5bf89d16d, 2026 - boxes post from repo
+#TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",Posted 2027-01-01 https://www.tiktok.com/@ticketclosed_itmemes/video/7726004906070494478,repo video; Studio schedule removed by owner Dec 30; via Zernio (GoogleVM) zernio id 6b384896bf95d0d5bf89d16d
+2027-01-02,Sat,6:30 AM,Daily News,2027/01-January/daily-news/2027-01-02_news.mp4,"Unit 42 says fake IT support chats and calls led to a remote-tool intrusion that copied about 43.8 GB to cloud storage in roughly 80 minutes.
+
+CHAD vs. DAVID. Unit 42 tracked the campaign from Nov. 20 to Dec. 10: callers posing as help desk staff talked employees into running remote-support tools and installers. At one organization it confirmed three intrusions, and in the largest the attacker used AzCopy to upload about 43.8 GB in about 80 minutes. Unit 42 says to look for unexpected Python running from odd folders under AppData and for AzCopy on workstations. David: ""Chad, I'm IT. I did not message you."" Ticket closed.
+
+How many times this month did someone claiming to be IT contact you?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+More at ticketcloseditmemes.com
+
+#TechTok #TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #Phishing #SocialEngineering #CyberSecurity #InfoSec #RemoteSupport #ITLife",To post on TikTok,repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-news/2027-01-02_news.mp4; added by tiktok_news_row.py
 2027-01-02,Sat,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-02_fix.mp4,"Fix #42: Who really has admin on this PC?
 
 Know who has the keys. List the members of the local Administrators group.
@@ -35,13 +56,13 @@ Save this for the next time you need it.
 How many surprise local admins did your last audit turn up? 👇 Follow for daily IT memes!
 More at ticketcloseditmemes.com
 
-#TechTok #Security #LocalAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video; Studio schedule removed by owner Dec 30, 2026 - boxes post from repo
+#TechTok #Security #LocalAdmin #ITHumor #HelpDesk #SysAdmin #FixOfTheDay #ITSupport #TechHumor #ITLife #DesktopSupport #WindowsTips #TicketClosed",,repo video; Studio schedule removed by owner Dec 30
 2027-01-02,Sat,7:45 PM,Reel,2027/01-January/daily-reel/2027-01-02_reel.mp4,"GLORIA vs. DAVID: It's 2027. The budget file didn't get the memo. 📅
 
 How many files still say 2026 on your desktop? 👇 Follow for daily IT memes!
 More at ticketcloseditmemes.com
 
-#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",,repo video; Studio schedule removed by owner Dec 30, 2026 - boxes post from repo
+#TechTok #ITSupport #WindowsAdmin #TechHumor #HelpDesk #ITLife",,repo video; Studio schedule removed by owner Dec 30
 2027-01-03,Sun,1:45 PM,Fix of the Day,2027/01-January/daily-fix/2027-01-03_fix.mp4,"Fix #43: What changed since yesterday?
 
 List the files in Documents that changed in the last day. The logs and the file system agree more often than people do.
@@ -648,13 +669,3 @@ How many tickets did you close in January? 👇 Follow for daily IT memes!
 More at ticketcloseditmemes.com
 
 #TechTok #HelpDesk #ITHumor #TechSupport #SysAdmin #ITLife",,repo video
-2027-01-01,Fri,9:58 AM,Episode,2027/01-January/daily-episode/2027-01-01_episode.mp4,"Episode 7 — CHAD vs. DAVID: I Already Restarted It 🔁 Chad swore he restarted his frozen PC three times. Uptime: 94 days. He restarted the monitor. Have YOU ever done this? 👇\nLived this one? Submit your worst ticket — it might become an episode: ticketcloseditmemes.com/submit\n#TechTok
-More at ticketcloseditmemes.com
-
-#TicketClosed #ITMemes #HelpDesk #ITHumor #TechSupport #ITLife",Posted 2027-01-01 https://www.tiktok.com/@ticketclosed_itmemes/video/7725857966485818638,"CHAD vs. DAVID Episode 7; cutover delivery by Muse, boxes post; reserved banked idea ""I already restarted it"" (owner Dec 29, 2026); 20s voiced, catchphrase ritual; via Zernio (GoogleVM) zernio id 6b37c30297566b998052ab95"
-2027-01-01,Fri,6:30 AM,Daily News,2027/01-January/daily-news/2027-01-01_news.mp4,"The first tickets of 2027: a server error, a failed backup, expired passwords and a monitor that was off. What will YOUR first ticket of 2027 be?
-More at ticketcloseditmemes.com
-
-Satire from Ticket Closed: Daily News.
-
-#TechTok #Satire #ITHumor #HelpDesk #TechSupport #ITLife",Posted 2027-01-01 https://www.tiktok.com/@ticketclosed_itmemes/video/7725933095752420621,"repo video https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-news/2027-01-01_news.mp4; carousel video, added by carousel_video.py; via Zernio (GoogleVM) zernio id 6b38074e5f1f8306e2f1e58b"
