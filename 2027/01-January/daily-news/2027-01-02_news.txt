@@ -1,0 +1,38 @@
+DATE: 2027-01-02
+FORMAT: 1080x1920 video (news_to_video.py) + 1080x1350 manga card, customer: Chad, expert: Dr. Pat Reboot
+HEADLINE: THE IT SUPPORT CALL WAS NOT FROM IT SUPPORT
+SOURCE: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel (Unit 42 timely threat intel, Dec 29 2026, read directly) ; https://www.bleepingcomputer.com/ (BleepingComputer, Dec 30 2026, read directly). Not opened: Expel's Aug 2026 SynkLoader post.
+FACTS USED: Unit 42 tracked a fake IT support campaign Nov 20-Dec 10 2026 (help desk impersonation over external chat and voice calls; victims guided to run remote-support tools, droppers or shell commands). Three confirmed intrusions at one organization; two other organizations contacted the same staging/C2 hosts. In the Nov 27 intrusion about 43.8 GB was uploaded with AzCopy over about 80 minutes. Defender hints: python running from 9-character folders under %LOCALAPPDATA%, web3/pywin32 pip installs on workstations, azcopy.exe from user Downloads. No victim named.
+
+PINNED COMMENT:
+Verify unexpected IT support contacts before running anything. Source: Palo Alto Networks Unit 42
+
+CARD: 2027-01-02_news.jpg / .png ; VIDEO: 2027/01-January/daily-news/2027-01-02_news.mp4
+RAW URL: https://raw.githubusercontent.com/11001001100001111011011101101100100/ticket-closed-assets/main/2027/01-January/daily-news/2027-01-02_news.mp4
+
+FB CAPTION:
+Unit 42 says fake IT support chats and calls led to a remote-tool intrusion that copied about 43.8 GB to cloud storage in roughly 80 minutes.
+
+CHAD vs. DAVID. Unit 42 tracked the campaign from Nov. 20 to Dec. 10: callers posing as help desk staff talked employees into running remote-support tools and installers. At one organization it confirmed three intrusions, and in the largest the attacker used AzCopy to upload about 43.8 GB in about 80 minutes. Unit 42 says to look for unexpected Python running from odd folders under AppData and for AzCopy on workstations. David: "Chad, I'm IT. I did not message you." Ticket closed.
+
+How many times this month did someone claiming to be IT contact you?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #HelpDesk #Phishing #CyberSecurity
+
+IG CAPTION:
+Unit 42 says fake IT support chats and calls led to a remote-tool intrusion that copied about 43.8 GB to cloud storage in roughly 80 minutes.
+
+CHAD vs. DAVID. Unit 42 tracked the campaign from Nov. 20 to Dec. 10: callers posing as help desk staff talked employees into running remote-support tools and installers. At one organization it confirmed three intrusions, and in the largest the attacker used AzCopy to upload about 43.8 GB in about 80 minutes. Unit 42 says to look for unexpected Python running from odd folders under AppData and for AzCopy on workstations. David: "Chad, I'm IT. I did not message you." Ticket closed.
+
+How many times this month did someone claiming to be IT contact you?
+Follow for daily IT memes!
+
+Satire from Ticket Closed: Daily News.
+
+#TicketClosed #ITMemes #Satire #ITSupport #HelpDesk #SysAdmin #Phishing #SocialEngineering #CyberSecurity #InfoSec #RemoteSupport #ITLife
+
+POST STATUS: Queued for TicketPost (Google VM)
+TikTok: manual (David, from repo)
